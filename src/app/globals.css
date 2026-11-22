@@ -1592,6 +1592,82 @@ select option {
   transform: scale(0.98);
 }
 
+/* WeChat: hover / focus reveals the QR card above the contact. */
+.site-footer__qr-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.site-footer__qr {
+  position: absolute;
+  z-index: 80;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  width: 15rem;
+  padding: 1.15rem 1.15rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(24, 24, 28, 0.96);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 8px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 260ms;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Invisible bridge so the card stays open while the pointer travels up to it. */
+.site-footer__qr::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.85rem;
+}
+
+.site-footer__qr-anchor:hover .site-footer__qr,
+.site-footer__qr-anchor:focus-within .site-footer__qr {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+.site-footer__qr-title {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-footer__qr-frame {
+  width: 100%;
+  padding: 0.55rem;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.site-footer__qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.site-footer__qr-hint {
+  color: var(--night-muted, rgba(244, 244, 245, 0.6));
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .site-footer__toast {
   position: fixed;
   z-index: 90;
@@ -1644,6 +1720,13 @@ select option {
 
   .site-footer__toast {
     animation: none;
+  }
+
+  .site-footer__qr,
+  .site-footer__qr-anchor:hover .site-footer__qr,
+  .site-footer__qr-anchor:focus-within .site-footer__qr {
+    transform: translate(-50%, 0);
+    transition: none;
   }
 }
 
@@ -2525,6 +2608,24 @@ select option {
   .site-footer__contact[data-contact="email"],
   .site-footer__contact[data-contact="location"] {
     grid-column: 1 / -1;
+  }
+
+  .site-footer__qr-anchor {
+    display: flex;
+    width: 100%;
+  }
+
+  /* WeChat sits in the right column on small screens: anchor the card to its right edge. */
+  .site-footer__qr {
+    left: auto;
+    right: 0;
+    transform: translateY(8px) scale(0.96);
+    transform-origin: 100% 100%;
+  }
+
+  .site-footer__qr-anchor:hover .site-footer__qr,
+  .site-footer__qr-anchor:focus-within .site-footer__qr {
+    transform: translateY(0) scale(1);
   }
 
   .site-footer__contact > span {

@@ -117,20 +117,47 @@ export default function SiteFooter() {
         <p className="site-footer__note">{t.hero.subtitle}</p>
       </div>
       <div className="site-footer__contacts">
-        {contacts.map((contact) => (
-          <button
-            key={contact.key}
-            type="button"
-            className="site-footer__contact"
-            data-contact={contact.key}
-            onClick={() => copyToClipboard(contact.value)}
-            aria-label={`${t.ui.copy} ${contact.label}`}
-            title={t.ui.clickToCopy}
-          >
-            {contact.icon}
-            <span>{contact.label}</span>
-          </button>
-        ))}
+        {contacts.map((contact) => {
+          const isWeChat = contact.key === "wechat";
+          const button = (
+            <button
+              key={contact.key}
+              type="button"
+              className="site-footer__contact"
+              data-contact={contact.key}
+              onClick={() => copyToClipboard(contact.value)}
+              aria-label={`${t.ui.copy} ${contact.label}`}
+              aria-describedby={isWeChat ? "site-footer-wechat-qr" : undefined}
+              title={isWeChat ? undefined : t.ui.clickToCopy}
+            >
+              {contact.icon}
+              <span>{contact.label}</span>
+            </button>
+          );
+
+          if (!isWeChat) return button;
+
+          return (
+            <div key={contact.key} className="site-footer__qr-anchor" data-contact={contact.key}>
+              {button}
+              <div id="site-footer-wechat-qr" className="site-footer__qr" role="tooltip">
+                <p className="site-footer__qr-title">{t.ui.wechatQrTitle}</p>
+                <div className="site-footer__qr-frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/contact/wechat-qr.png"
+                    alt={t.ui.wechatQrHint}
+                    width={632}
+                    height={632}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <p className="site-footer__qr-hint">{t.ui.wechatQrHint}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
       {toast && (
         <div key={toast.id} className="site-footer__toast" role="status" aria-live="polite">

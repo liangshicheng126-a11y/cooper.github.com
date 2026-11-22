@@ -13,6 +13,8 @@ export const interfaceTranslations = {
     clickToCopy: "点击复制",
     copied: "已复制",
     copyFailed: "复制失败，请重试",
+    wechatQrTitle: "微信",
+    wechatQrHint: "微信扫一扫，添加我为好友",
   },
   en: {
     siteTitle: "Designer Portfolio",
@@ -26,6 +28,8 @@ export const interfaceTranslations = {
     clickToCopy: "Click to copy",
     copied: "Copied",
     copyFailed: "Copy failed. Please try again.",
+    wechatQrTitle: "WeChat",
+    wechatQrHint: "Scan with WeChat to add me as a friend",
   },
   ja: {
     siteTitle: "デザイナーポートフォリオ",
@@ -39,6 +43,8 @@ export const interfaceTranslations = {
     clickToCopy: "クリックしてコピー",
     copied: "コピーしました",
     copyFailed: "コピーできませんでした。もう一度お試しください。",
+    wechatQrTitle: "WeChat",
+    wechatQrHint: "WeChatでスキャンして友だち追加",
   },
   ko: {
     siteTitle: "디자이너 포트폴리오",
@@ -52,5 +58,7 @@ export const interfaceTranslations = {
     clickToCopy: "클릭하여 복사",
     copied: "복사되었습니다",
     copyFailed: "복사하지 못했습니다. 다시 시도해 주세요.",
+    wechatQrTitle: "WeChat",
+    wechatQrHint: "WeChat으로 스캔해 친구 추가",
   },
 } satisfies Record<Language, Record<string, string>>;
