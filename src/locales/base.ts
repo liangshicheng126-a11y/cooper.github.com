@@ -419,7 +419,16 @@ export const baseTranslations = {
       gateNameLabel: "你的名称",
       gateNamePlaceholder: "例如：张三 / HR Lily",
       gateContinue: "开始聊天",
-      chattingAs: "当前访客"
+      chattingAs: "当前访客",
+      role: "Cooper 的数字分身",
+      status: "在线",
+      profileBio: "我会基于 Cooper 公开的履历和作品回答问题。正式合作或面试邀约，建议直接联系本人。",
+      contactTitle: "联系本人",
+      emailAction: "发邮件",
+      newChat: "新对话",
+      changeName: "更换",
+      composerHint: "Enter 发送 · Shift + Enter 换行",
+      askMe: "可以问我"
     },
     taskBrief: {
       eyebrow: "TASK BRIEF",
@@ -890,7 +899,16 @@ export const baseTranslations = {
       gateNameLabel: "Your name",
       gateNamePlaceholder: "e.g. Alex / HR Lily",
       gateContinue: "Start chatting",
-      chattingAs: "Visiting as"
+      chattingAs: "Visiting as",
+      role: "Cooper's digital twin",
+      status: "Online",
+      profileBio: "I answer from Cooper's public résumé and work. For collaborations or interview invitations, please contact him directly.",
+      contactTitle: "Contact Cooper",
+      emailAction: "Email",
+      newChat: "New chat",
+      changeName: "Change",
+      composerHint: "Enter to send · Shift + Enter for a new line",
+      askMe: "Try asking"
     },
     taskBrief: {
       eyebrow: "TASK BRIEF",

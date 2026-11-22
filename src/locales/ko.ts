@@ -411,7 +411,16 @@ export const ko: TranslationType = {
     gateNameLabel: "이름",
     gateNamePlaceholder: "예: Alex / HR Lily",
     gateContinue: "대화 시작",
-    chattingAs: "현재 방문자"
+    chattingAs: "현재 방문자",
+    role: "Cooper의 디지털 분신",
+    status: "온라인",
+    profileBio: "Cooper의 공개된 이력과 작품을 바탕으로 답변해요. 정식 협업이나 면접 제안은 본인에게 직접 연락해 주세요.",
+    contactTitle: "본인에게 연락",
+    emailAction: "이메일",
+    newChat: "새 대화",
+    changeName: "변경",
+    composerHint: "Enter로 전송 · Shift + Enter로 줄바꿈",
+    askMe: "이렇게 물어보세요"
   },
   taskBrief: {
     eyebrow: "작업 의뢰",

@@ -411,7 +411,16 @@ export const ja: TranslationType = {
     gateNameLabel: "お名前",
     gateNamePlaceholder: "例：张三 / HR Lily",
     gateContinue: "チャットを始める",
-    chattingAs: "現在の訪問者"
+    chattingAs: "現在の訪問者",
+    role: "Cooperのデジタル分身",
+    status: "オンライン",
+    profileBio: "Cooperの公開経歴と作品をもとにお答えします。正式なご依頼や面接のご案内は、本人へ直接ご連絡ください。",
+    contactTitle: "本人に連絡",
+    emailAction: "メール",
+    newChat: "新しい会話",
+    changeName: "変更",
+    composerHint: "Enterで送信・Shift + Enterで改行",
+    askMe: "こんな質問ができます"
   },
   taskBrief: {
     eyebrow: "デザインブリーフ",

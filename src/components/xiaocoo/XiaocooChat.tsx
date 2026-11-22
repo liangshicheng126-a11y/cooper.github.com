@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { motion, type Transition } from "framer-motion";
-import { Loader2, Send } from "lucide-react";
+import { ArrowUp, Check, Copy, Loader2, Mail, RotateCcw } from "lucide-react";
+import WeChatIcon from "@/components/icons/WeChatIcon";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { shouldUseGsap } from "@/lib/motion";
-import { subscribeToMediaQuery } from "@/lib/mediaQuery";
 import {
   findCannedReply,
   getCannedReply,
@@ -39,8 +47,9 @@ const MAX_NAME_LEN = 40;
 const MAX_STORED_MESSAGES = 40;
 const CANNED_THINK_MS = 800;
 const CANNED_THINK_REDUCED_MS = 300;
-/** Stable positions: introduction, current location, then future plans. */
-const MOBILE_SUGGESTION_INDICES = [0, 5, 3] as const;
+const CONTACT_EMAIL = "liangshicheng303@126.com";
+const CONTACT_WECHAT = "llqsc1122";
+const COMPOSER_MAX_HEIGHT = 160;
 
 class ChatRequestError extends Error {
   constructor(readonly code: ChatErrorCode) {
@@ -112,6 +121,73 @@ function persistMessages(messages: UiMessage[]) {
   }
 }
 
+/** Light formatting for replies: **bold**, e-mail addresses and links become tappable. */
+const RICH_TOKEN =
+  /(\*\*[^*\n]+\*\*|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/[^\s，。、）)]+|cooperliang\.top(?:\/[^\s，。、）)]*)?)/g;
+
+function renderRich(text: string): ReactNode {
+  const parts = text.split(RICH_TOKEN);
+  return parts.map((part, index) => {
+    if (!part) return null;
+    if (index % 2 === 0) return <Fragment key={index}>{part}</Fragment>;
+    if (part.startsWith("**")) {
+      return (
+        <strong key={index} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    const isEmail = part.includes("@") && !part.startsWith("http");
+    const href = isEmail ? `mailto:${part}` : part.startsWith("http") ? part : `https://${part}`;
+    return (
+      <a
+        key={index}
+        href={href}
+        className="xiaocoo-link"
+        target={isEmail ? undefined : "_blank"}
+        rel={isEmail ? undefined : "noopener noreferrer"}
+      >
+        {part}
+      </a>
+    );
+  });
+}
+
+function XiaocooAvatar({ size = "md", live = false }: { size?: "sm" | "md" | "lg"; live?: boolean }) {
+  return (
+    <span className={cn("xiaocoo-avatar", `xiaocoo-avatar--${size}`)} aria-hidden>
+      <span className="xiaocoo-avatar__orb" />
+      <span className="xiaocoo-avatar__label">coo</span>
+      {live && <span className="xiaocoo-avatar__live" />}
+    </span>
+  );
+}
+
+async function copyText(value: string) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {
+    /* fall through */
+  }
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.readOnly = true;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    textarea.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function bubbleMotion(role: "user" | "assistant", enabled: boolean) {
   if (!enabled) {
     return {
@@ -150,21 +226,19 @@ export default function XiaocooChat() {
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<ChatErrorCode | null>(null);
   const [hydrated, setHydrated] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [wechatCopied, setWechatCopied] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Set when the visitor just entered their name, so the chat can scroll into view once. */
+  const justJoinedRef = useRef(false);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const deviceIdRef = useRef<string>("anonymous");
   const useMotionRef = useRef(useMotion);
   useMotionRef.current = useMotion;
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobile(mq.matches);
-    sync();
-    return subscribeToMediaQuery(mq, sync);
-  }, []);
 
   useEffect(() => {
     try {
@@ -201,8 +275,35 @@ export default function XiaocooChat() {
   }, [messages, streaming, useMotion]);
 
   useEffect(() => {
-    return () => abortRef.current?.abort();
+    return () => {
+      abortRef.current?.abort();
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
   }, []);
+
+  /* Composer grows with its content up to a few lines. */
+  useEffect(() => {
+    const el = composerRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, COMPOSER_MAX_HEIGHT)}px`;
+  }, [input, visitorName]);
+
+  /* After the name gate, bring the whole chat (including the composer) into view. */
+  useEffect(() => {
+    if (!visitorName || !justJoinedRef.current) return;
+    justJoinedRef.current = false;
+    const frame = requestAnimationFrame(() => {
+      layoutRef.current?.scrollIntoView({
+        block: "end",
+        behavior: useMotionRef.current ? "smooth" : "auto",
+      });
+      if (!window.matchMedia("(max-width: 767px)").matches) {
+        composerRef.current?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [visitorName]);
 
   if (!mounted || !hydrated) return null;
 
@@ -210,6 +311,7 @@ export default function XiaocooChat() {
     event.preventDefault();
     const name = nameDraft.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LEN);
     if (!name) return;
+    justJoinedRef.current = true;
     setVisitorName(name);
     try {
       sessionStorage.setItem(VISITOR_NAME_KEY, name);
@@ -321,34 +423,87 @@ export default function XiaocooChat() {
     void send(input);
   };
 
+  const resetChat = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setStreaming(false);
+    setError(null);
+    setMessages([]);
+    setInput("");
+  };
+
+  const changeName = () => {
+    setNameDraft(visitorName ?? "");
+    setVisitorName(null);
+    try {
+      sessionStorage.removeItem(VISITOR_NAME_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const copyWechat = async () => {
+    const ok = await copyText(CONTACT_WECHAT);
+    if (!ok) return;
+    setWechatCopied(true);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setWechatCopied(false), 1600);
+  };
+
   const allSuggestions = XIAOCOO_SUGGESTION_IDS.map((id, index) => ({
     id,
     label: t.xiaocoo.suggestions[index],
-  }));
-  const suggestions = (isMobile
-    ? MOBILE_SUGGESTION_INDICES.map((index) => allSuggestions[index])
-    : allSuggestions).filter((suggestion) => Boolean(suggestion?.label));
+  })).filter((suggestion) => Boolean(suggestion.label));
+  const asked = new Set(
+    messages.filter((m) => m.role === "user").map((m) => m.content.trim())
+  );
+  const remainingSuggestions = allSuggestions.filter((s) => !asked.has(s.label.trim()));
+
+  const contactButtons = (
+    <div className="xiaocoo-contact">
+      <a className="xiaocoo-contact__btn" href={`mailto:${CONTACT_EMAIL}`}>
+        <Mail className="size-4" aria-hidden />
+        <span>{t.xiaocoo.emailAction}</span>
+      </a>
+      <button
+        type="button"
+        className="xiaocoo-contact__btn"
+        onClick={() => void copyWechat()}
+        aria-label={`${t.ui.copy} ${CONTACT_WECHAT}`}
+      >
+        <WeChatIcon className="size-4" />
+        <span>{wechatCopied ? t.ui.copied : CONTACT_WECHAT}</span>
+        {wechatCopied ? (
+          <Check className="size-3.5 xiaocoo-contact__icon" aria-hidden />
+        ) : (
+          <Copy className="size-3.5 xiaocoo-contact__icon" aria-hidden />
+        )}
+      </button>
+    </div>
+  );
 
   if (!visitorName) {
     return (
-      <div className="flex flex-col gap-6 w-full min-w-0 flex-1">
-        <div
-          className={cn(
-            "xiaocoo-gate",
-            "p-6 sm:p-8 max-w-lg"
-          )}
-        >
+      <div className="xiaocoo-gate">
+        <div className="xiaocoo-gate__main">
+          <div className="flex items-center gap-3 mb-5">
+            <XiaocooAvatar size="md" live />
+            <div className="min-w-0">
+              <p className="text-base font-semibold text-white">{t.xiaocoo.title}</p>
+              <p className="text-xs text-foreground/60">
+                {t.xiaocoo.role} · <span className="text-emerald-400/90">{t.xiaocoo.status}</span>
+              </p>
+            </div>
+          </div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
             {t.xiaocoo.gateTitle}
           </h2>
-          <p className="mb-6 text-[15px] leading-relaxed text-foreground/80">
+          <p className="mb-6 text-[15px] leading-relaxed text-foreground/75">
             {t.xiaocoo.gateHint}
           </p>
-          <form onSubmit={commitName} className="space-y-4">
-            <label className="block space-y-2">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/70">
-                {t.xiaocoo.gateNameLabel}
-              </span>
+          <form onSubmit={commitName} className="xiaocoo-gate__form">
+            <label className="flex-1 min-w-0">
+              <span className="sr-only">{t.xiaocoo.gateNameLabel}</span>
               <input
                 ref={nameInputRef}
                 type="text"
@@ -357,11 +512,11 @@ export default function XiaocooChat() {
                 value={nameDraft}
                 onChange={(e) => setNameDraft(e.target.value)}
                 placeholder={t.xiaocoo.gateNamePlaceholder}
+                aria-label={t.xiaocoo.gateNameLabel}
                 className={cn(
-                  "xiaocoo-field w-full rounded-xl px-4 py-3 text-[15px]",
+                  "xiaocoo-field w-full h-12 rounded-xl px-4 text-[15px]",
                   "border",
-                  "outline-none focus:border-indigo-500/40 focus:ring-2 focus:ring-indigo-500/20",
-                  "placeholder:text-foreground/60"
+                  "outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25"
                 )}
               />
             </label>
@@ -369,161 +524,210 @@ export default function XiaocooChat() {
               type="submit"
               disabled={!nameDraft.trim()}
               className={cn(
-                "w-full sm:w-auto px-6 h-12 rounded-xl font-medium",
-                "bg-white text-slate-950 hover:bg-zinc-200 transition-colors",
-                "disabled:opacity-40 disabled:pointer-events-none"
+                "xiaocoo-gate__submit h-12 px-6 rounded-xl font-semibold shrink-0",
+                "transition-colors disabled:opacity-40 disabled:pointer-events-none"
               )}
             >
               {t.xiaocoo.gateContinue}
             </button>
           </form>
         </div>
+        <div className="xiaocoo-gate__aside">
+          <p className="xiaocoo-eyebrow mb-3">{t.xiaocoo.askMe}</p>
+          <ul className="space-y-2">
+            {allSuggestions.map((suggestion) => (
+              <li key={suggestion.id} className="xiaocoo-gate__sample">
+                {suggestion.label}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     );
   }
 
-  return (
-    <div className="flex flex-col gap-6 w-full min-w-0 flex-1">
-      <p className="xiaocoo-identity px-1 text-sm font-medium text-foreground/75">
-        {t.xiaocoo.chattingAs}
-        <span className="ml-2 font-semibold text-indigo-700 dark:text-indigo-300">
-          {visitorName}
-        </span>
-      </p>
+  const isEmpty = messages.length === 0;
 
-      <div
-        className={cn(
-          "xiaocoo-chat",
-          "flex flex-col min-h-[min(70vh,640px)] max-h-[min(78vh,720px)] overflow-hidden"
-        )}
-      >
-        <div ref={transcriptRef} className="xiaocoo-chat__transcript flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-7 space-y-4">
-          {messages.length === 0 && (
-            <div className="space-y-2">
-              <p className="text-[15px] font-medium leading-relaxed text-foreground/90 sm:text-base">
+  return (
+    <div ref={layoutRef} className="xiaocoo-layout">
+      <aside className="xiaocoo-profile">
+        <XiaocooAvatar size="lg" live />
+        <div>
+          <p className="text-xl font-bold tracking-tight text-white">{t.xiaocoo.title}</p>
+          <p className="mt-1 text-sm text-foreground/60">{t.xiaocoo.role}</p>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400/90">
+            <span className="xiaocoo-status-dot" aria-hidden />
+            {t.xiaocoo.status}
+          </p>
+        </div>
+        <p className="text-sm leading-relaxed text-foreground/70">{t.xiaocoo.profileBio}</p>
+        <div className="xiaocoo-profile__visitor">
+          <span className="text-foreground/55">{t.xiaocoo.chattingAs}</span>
+          <span className="font-semibold text-indigo-200 truncate">{visitorName}</span>
+          <button type="button" className="xiaocoo-text-btn ml-auto" onClick={changeName}>
+            {t.xiaocoo.changeName}
+          </button>
+        </div>
+        <div>
+          <p className="xiaocoo-eyebrow mb-2.5">{t.xiaocoo.contactTitle}</p>
+          {contactButtons}
+        </div>
+      </aside>
+
+      <section className="xiaocoo-chat" aria-label={t.xiaocoo.title}>
+        <header className="xiaocoo-chat__header">
+          <XiaocooAvatar size="sm" live />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-white leading-tight">{t.xiaocoo.title}</p>
+            <p className="text-[11px] text-foreground/55 leading-tight truncate">
+              <span className="lg:hidden">
+                {t.xiaocoo.chattingAs} · {visitorName}{" "}
+                <button type="button" className="xiaocoo-text-btn" onClick={changeName}>
+                  {t.xiaocoo.changeName}
+                </button>
+              </span>
+              <span className="hidden lg:inline">{t.xiaocoo.role}</span>
+            </p>
+          </div>
+          {!isEmpty && (
+            <button
+              type="button"
+              className="xiaocoo-ghost-btn ml-auto"
+              onClick={resetChat}
+            >
+              <RotateCcw className="size-3.5" aria-hidden />
+              <span>{t.xiaocoo.newChat}</span>
+            </button>
+          )}
+        </header>
+
+        <div
+          ref={transcriptRef}
+          className="xiaocoo-chat__transcript"
+          aria-live="polite"
+          aria-busy={streaming || undefined}
+        >
+          {isEmpty ? (
+            <div className="xiaocoo-empty">
+              <XiaocooAvatar size="lg" />
+              <p className="max-w-md text-[15px] font-medium leading-relaxed text-foreground/90 sm:text-base">
                 {t.xiaocoo.welcome}
               </p>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/65">
-                {t.xiaocoo.emptyHint}
-              </p>
+              <p className="xiaocoo-eyebrow">{t.xiaocoo.emptyHint}</p>
+              <div className="xiaocoo-empty__grid">
+                {allSuggestions.map((suggestion) => (
+                  <button
+                    key={suggestion.id}
+                    type="button"
+                    disabled={streaming}
+                    onClick={() => void send(suggestion.label, suggestion.id)}
+                    className="xiaocoo-suggestion xiaocoo-suggestion--card"
+                  >
+                    {suggestion.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
-
-          {messages.map((message) => {
-            const motionProps = bubbleMotion(message.role, useMotion);
-            const showThinking =
-              message.role === "assistant" && !message.content.trim() && streaming;
-            return (
-              <motion.div
-                key={message.id}
-                initial={motionProps.initial}
-                animate={motionProps.animate}
-                transition={motionProps.transition}
-                style={motionProps.style}
-                className={cn(
-                  "flex",
-                  message.role === "user" ? "justify-end" : "justify-start"
-                )}
-              >
-                <div
-                  className={cn(
-                    "max-w-[92%] sm:max-w-[78%] rounded-2xl px-3.5 sm:px-4 py-3 text-[14px] sm:text-[15px] leading-relaxed whitespace-pre-wrap",
-                    message.role === "user"
-                      ? "xiaocoo-message xiaocoo-message--user text-white rounded-br-md"
-                      : "xiaocoo-message xiaocoo-message--assistant rounded-bl-md border text-foreground"
-                  )}
+          ) : (
+            messages.map((message) => {
+              const motionProps = bubbleMotion(message.role, useMotion);
+              const isUser = message.role === "user";
+              const showThinking = !isUser && !message.content.trim() && streaming;
+              return (
+                <motion.div
+                  key={message.id}
+                  initial={motionProps.initial}
+                  animate={motionProps.animate}
+                  transition={motionProps.transition}
+                  style={motionProps.style}
+                  className={cn("xiaocoo-row", isUser ? "xiaocoo-row--user" : "xiaocoo-row--assistant")}
                 >
-                  {showThinking ? (
-                    <span className="inline-flex items-center gap-2 text-foreground/70">
-                      <Loader2 className="size-4 animate-spin" />
-                      {t.xiaocoo.thinking}
-                    </span>
-                  ) : (
-                    message.content
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
+                  {!isUser && <XiaocooAvatar size="sm" />}
+                  <div
+                    className={cn(
+                      "xiaocoo-message",
+                      isUser ? "xiaocoo-message--user" : "xiaocoo-message--assistant"
+                    )}
+                  >
+                    {showThinking ? (
+                      <span className="xiaocoo-typing" role="status" aria-label={t.xiaocoo.thinking}>
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    ) : isUser ? (
+                      message.content
+                    ) : (
+                      renderRich(message.content)
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })
+          )}
           <div ref={bottomRef} />
         </div>
 
-        <div className="xiaocoo-suggestions px-3 pt-3 pb-1 sm:px-5">
-          {messages.length > 0 && (
-            <p className="mb-2 px-0.5 text-xs font-bold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-200">
-              {t.xiaocoo.suggestionsHint}
-            </p>
-          )}
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 max-h-[28vh] overflow-y-auto pb-2">
-            {suggestions.map((suggestion) => (
+        {!isEmpty && remainingSuggestions.length > 0 && (
+          <div className="xiaocoo-suggestions" role="group" aria-label={t.xiaocoo.suggestionsHint}>
+            {remainingSuggestions.map((suggestion) => (
               <button
                 key={suggestion.id}
                 type="button"
                 disabled={streaming}
                 onClick={() => void send(suggestion.label, suggestion.id)}
-                className={cn(
-                  "xiaocoo-suggestion min-h-11 text-left text-[13px] sm:min-h-0 sm:text-sm px-3.5 py-2.5 sm:py-2 rounded-xl",
-                  "border text-foreground transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2",
-                  "disabled:opacity-50 w-full sm:w-auto"
-                )}
+                className="xiaocoo-suggestion"
               >
                 {suggestion.label}
               </button>
             ))}
           </div>
-        </div>
+        )}
 
-        <form
-          onSubmit={onSubmit}
-          className="xiaocoo-composer flex items-end gap-2 border-t p-3 sm:gap-3 sm:p-4"
-        >
-          <label className="flex-1 min-w-0">
-            <span className="sr-only">{t.xiaocoo.placeholder}</span>
-            <textarea
-              rows={1}
-              value={input}
-              disabled={streaming}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
-                  e.preventDefault();
-                  void send(input);
-                }
-              }}
-              placeholder={t.xiaocoo.placeholder}
-              className={cn(
-                "xiaocoo-field w-full resize-none rounded-xl px-4 py-3 text-[15px]",
-                "border text-foreground",
-                "outline-none focus:border-indigo-500/70 focus:ring-2 focus:ring-indigo-500/30",
-                "placeholder:text-foreground/70 dark:placeholder:text-indigo-100/75 disabled:opacity-60"
+        <form onSubmit={onSubmit} className="xiaocoo-composer">
+          <div className="xiaocoo-composer__box">
+            <label className="flex-1 min-w-0">
+              <span className="sr-only">{t.xiaocoo.placeholder}</span>
+              <textarea
+                ref={composerRef}
+                rows={1}
+                value={input}
+                disabled={streaming}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
+                    e.preventDefault();
+                    void send(input);
+                  }
+                }}
+                placeholder={t.xiaocoo.placeholder}
+                className="xiaocoo-composer__input"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={streaming || !input.trim()}
+              className="xiaocoo-send"
+              aria-label={t.xiaocoo.send}
+            >
+              {streaming ? (
+                <Loader2 className="size-[18px] animate-spin" />
+              ) : (
+                <ArrowUp className="size-[18px]" strokeWidth={2.4} />
               )}
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={streaming || !input.trim()}
-            className={cn(
-              "xiaocoo-send shrink-0 h-12 w-12 rounded-xl inline-flex items-center justify-center",
-              "text-white transition-colors",
-              "disabled:opacity-40 disabled:pointer-events-none"
-            )}
-            aria-label={t.xiaocoo.send}
-          >
-            {streaming ? (
-              <Loader2 className="size-5 animate-spin" />
-            ) : (
-              <Send className="size-5" />
-            )}
-          </button>
+            </button>
+          </div>
+          <p className="xiaocoo-composer__hint">{t.xiaocoo.composerHint}</p>
         </form>
-      </div>
 
-      {error && (
-        <p className="text-sm text-rose-500/90 px-1 whitespace-pre-wrap" role="alert">
-          {chatErrorMessage(language, error)}
-        </p>
-      )}
+        {error && (
+          <p className="xiaocoo-error" role="alert">
+            {chatErrorMessage(language, error)}
+          </p>
+        )}
+      </section>
+
+      <div className="xiaocoo-contact-mobile">{contactButtons}</div>
     </div>
   );
 }
