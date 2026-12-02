@@ -2453,12 +2453,29 @@ select option {
 }
 
 .xiaocoo-gate__sample {
+  display: block;
+  width: 100%;
   padding: 0.65rem 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   color: rgba(244, 244, 245, 0.72);
   background: rgba(255, 255, 255, 0.025);
   font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.xiaocoo-gate__sample:hover,
+.xiaocoo-gate__sample[aria-pressed="true"] {
+  border-color: rgba(165, 180, 252, 0.45);
+  color: #fff;
+  background: rgba(129, 140, 248, 0.15);
+}
+
+.xiaocoo-gate__sample:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
 }
 
 /* Chat layout */
@@ -2898,7 +2915,7 @@ select option {
     white-space: nowrap;
   }
 
-  .xiaocoo-gate__sample:nth-child(n + 4) {
+  .xiaocoo-gate__aside li:nth-child(n + 4) {
     display: none;
   }
 

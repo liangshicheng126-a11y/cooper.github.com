@@ -227,6 +227,9 @@ export default function XiaocooChat() {
   const [error, setError] = useState<ChatErrorCode | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [wechatCopied, setWechatCopied] = useState(false);
+  /** A question picked on the name gate; it is sent as soon as the visitor has a name. */
+  const [pendingAsk, setPendingAsk] = useState<{ id: CannedReplyId; label: string } | null>(null);
+  const sendRef = useRef<((text: string, suggestionId?: CannedReplyId) => Promise<void>) | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const layoutRef = useRef<HTMLDivElement>(null);
@@ -305,18 +308,43 @@ export default function XiaocooChat() {
     return () => cancelAnimationFrame(frame);
   }, [visitorName]);
 
+  /* Send the question picked on the name gate once the chat is open. */
+  useEffect(() => {
+    if (!visitorName || !pendingAsk) return;
+    const ask = pendingAsk;
+    setPendingAsk(null);
+    void sendRef.current?.(ask.label, ask.id);
+  }, [visitorName, pendingAsk]);
+
   if (!mounted || !hydrated) return null;
 
-  const commitName = (event: FormEvent) => {
-    event.preventDefault();
-    const name = nameDraft.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LEN);
-    if (!name) return;
+  const normalizedDraft = () => nameDraft.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LEN);
+
+  const joinAs = (name: string) => {
     justJoinedRef.current = true;
     setVisitorName(name);
     try {
       sessionStorage.setItem(VISITOR_NAME_KEY, name);
     } catch {
       /* ignore */
+    }
+  };
+
+  const commitName = (event: FormEvent) => {
+    event.preventDefault();
+    const name = normalizedDraft();
+    if (!name) return;
+    joinAs(name);
+  };
+
+  /** Clicking a sample question on the gate: send it right away if a name is typed, otherwise ask for the name first. */
+  const askFromGate = (suggestion: { id: CannedReplyId; label: string }) => {
+    setPendingAsk(suggestion);
+    const name = normalizedDraft();
+    if (name) {
+      joinAs(name);
+    } else {
+      nameInputRef.current?.focus();
     }
   };
 
@@ -417,6 +445,8 @@ export default function XiaocooChat() {
       abortRef.current = null;
     }
   };
+
+  sendRef.current = send;
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -536,8 +566,15 @@ export default function XiaocooChat() {
           <p className="xiaocoo-eyebrow mb-3">{t.xiaocoo.askMe}</p>
           <ul className="space-y-2">
             {allSuggestions.map((suggestion) => (
-              <li key={suggestion.id} className="xiaocoo-gate__sample">
-                {suggestion.label}
+              <li key={suggestion.id}>
+                <button
+                  type="button"
+                  className="xiaocoo-gate__sample"
+                  aria-pressed={pendingAsk?.id === suggestion.id}
+                  onClick={() => askFromGate(suggestion)}
+                >
+                  {suggestion.label}
+                </button>
               </li>
             ))}
           </ul>
