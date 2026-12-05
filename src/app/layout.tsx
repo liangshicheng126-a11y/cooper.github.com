@@ -65,13 +65,13 @@ export const viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "Designer Portfolio",
+    title: "COOPER",
     description: "Independent Designer / Visual Developer Portfolio",
     images: ["/preview.svg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Designer Portfolio",
+    title: "COOPER",
     description: "Independent Designer / Visual Developer Portfolio",
     images: ["/preview.svg"],
   },
