@@ -55,7 +55,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, mounted }}>
-      <title>{`COOPER. · ${t.ui.siteTitle}`}</title>
+      <title>COOPER</title>
       <meta name="description" content={t.hero.subtitle} />
       {children}
     </LanguageContext.Provider>
