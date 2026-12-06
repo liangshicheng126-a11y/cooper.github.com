@@ -1,0 +1,640 @@
+/* =========================================================
+   订场下单流程：订场首页 → 场馆详情 → 选日期时间（底部弹层）
+   → 提交订单 → 微信支付 → 预定成功
+   ========================================================= */
+(function () {
+  'use strict';
+  var NN = window.NN;
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+  /* ---------- 1. 演示数据 ---------- */
+  var TODAY = { y: 2026, m: 12, d: 8 };          // 设计稿里的「今天」：12 月 8 日（周二）
+  var LAST = { y: 2027, m: 1, d: 6 };            // 可预约到 1 月 6 日
+  var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  function weekday(dt) { return new Date(dt.y, dt.m - 1, dt.d).getDay(); }
+  function cmp(a, b) { return (a.y - b.y) * 10000 + (a.m - b.m) * 100 + (a.d - b.d); }
+  function same(a, b) { return cmp(a, b) === 0; }
+  function addDays(dt, n) { var t = new Date(dt.y, dt.m - 1, dt.d + n); return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
+  function relName(dt) { if (same(dt, TODAY)) return '今天'; if (same(dt, addDays(TODAY, 1))) return '明天'; return ''; }
+  function weekName(dt) { return '周' + WEEK[weekday(dt)]; }
+  function chipName(dt) { return relName(dt) || weekName(dt); }
+  function md(dt) { return dt.m + '月' + dt.d + '日'; }
+  function longName(dt) { var r = relName(dt); return md(dt) + ' ' + weekName(dt) + (r ? '（' + r + '）' : ''); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // 半小时一格：0 = 10:00 … 23 = 21:30，结束时间最多到 24 = 22:00
+  var FREE = [3, 3, 2, 2, 2, 2, 4, 4, 2, 2, 3, 3, 2, 2, 0, 0, 0, 0, 2, 2, 4, 4, 4, 4];
+  var BUSY = { 4: [], 3: [2], 2: [2, 3], 0: [1, 2, 3, 4] };
+  var PRICE = 50;
+  function hm(i) { var m = 600 + i * 30; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function range(s, e, dash) { return hm(s) + (dash || '–') + hm(e); }
+  function hours(s, e) { return (e - s) / 2; }
+  function courtFree(c, s, e) { for (var i = s; i < e; i++) if (BUSY[FREE[i]].indexOf(c) >= 0) return false; return true; }
+  function freeCourts(s, e) { var r = []; for (var c = 1; c <= 4; c++) if (courtFree(c, s, e)) r.push(c); return r; }
+  function rangeOk(s, e) { if (s < 0 || e > 24 || e - s < 2) return false; for (var i = s; i < e; i++) if (!FREE[i]) return false; return true; }
+  function courtsText(list) { return list.join('、') + '号场'; }
+
+  // 日历里的状态（12 月）
+  var DEC = { 8: 'few', 11: 'few', 12: 'full', 13: 'mine', 18: 'few', 19: 'few', 26: 'full', 31: 'few' };
+  var STATUS_TEXT = { few: '余少', full: '已满', mine: '已约' };
+  function status(dt) { return (dt.y === 2026 && dt.m === 12 && DEC[dt.d]) || ''; }
+  function inRange(dt) { return cmp(dt, TODAY) >= 0 && cmp(dt, LAST) <= 0; }
+
+  var VENUES = [
+    { name: '妞妞羽毛球馆', sports: ['羽毛球', '乒乓球'], photo: 'assets/img/venue-niuniu.jpg',
+      hero: ['assets/img/vd-hero.jpg', 'assets/img/vd-photo-2.jpg', 'assets/img/vd-photo-3.jpg'],
+      score: '4.8分', booked: '1.4万人预订过', price: '14.4', orig: '¥16', addr: '浦东新区唐镇唐兴路288号',
+      hours: '09:00 – 22:00', dist: 4.3, badge: true, area: '浦东新区', road: '王桥路299号', walk: '距离学林路步行1.5公里' },
+    { name: '星跃篮球馆', sports: ['篮球'], photo: 'assets/img/venue-xingyue.jpg', hero: ['assets/img/venue-xingyue.jpg'],
+      score: '4.8分', booked: '8600人预订过', price: '79.2', orig: '¥88', addr: '浦东新区三林路1500号',
+      hours: '10:00 – 22:00', dist: 2.1, area: '浦东新区', road: '三林路1500号', walk: '距离三林路站步行800米' },
+    { name: '浦发银行东方体育中心', sports: ['羽毛球', '网球'], photo: 'assets/img/trip-1.jpg', hero: ['assets/img/trip-1.jpg'],
+      score: '4.9分', booked: '2.3万人预订过', price: '58', orig: '¥68', addr: '浦东新区泳耀路300号',
+      hours: '08:00 – 22:00', dist: 1.2, area: '浦东新区', road: '泳耀路300号', walk: '距离东方体育中心站步行600米' },
+    { name: '源深体育中心', sports: ['足球', '网球'], photo: 'assets/img/trip-3.jpg', hero: ['assets/img/trip-3.jpg'],
+      score: '4.7分', booked: '1.1万人预订过', price: '45', orig: '¥60', addr: '浦东新区源深路655号',
+      hours: '07:00 – 22:00', dist: 4.5, area: '浦东新区', road: '源深路655号', walk: '距离世纪大道站步行1.1公里' }
+  ];
+  var SPORT_ICON = {
+    '羽毛球': ['assets/icons/s31-badminton.svg', 30.83, 30.71],
+    '乒乓球': ['assets/icons/s36-pingpong.svg', 29, 28],
+    '篮球': ['assets/icons/s36-basketball.svg', 32, 32],
+    '网球': ['assets/icons/s36-tennis.svg', 32, 32],
+    '足球': ['assets/icons/s36-football.svg', 28, 28.8]
+  };
+
+  // 当前订单
+  var S = { v: VENUES[0], sport: '羽毛球', date: addDays(TODAY, 1), s: 18, e: 22, courts: [1] };
+  function amount() { return PRICE * hours(S.s, S.e) * S.courts.length; }
+  var VOUCHER = 10;
+
+  /* ---------- 2. 订场首页 ---------- */
+  var list = $('bkList');
+  var tabKey = 'reco';
+  function card(v) {
+    var i = VENUES.indexOf(v);
+    return '<div class="vcard" data-venue="' + i + '" role="button" tabindex="0" aria-label="' + v.name + '">' +
+      '<img class="ph" src="' + v.photo + '" alt="">' +
+      (v.badge ? '<div class="badge"><span style="position:relative;width:24px;height:24px;transform:rotate(-12.09deg)"><img class="abs" src="assets/icons/venue-badge.svg" style="left:-4px;top:-1px;width:32px;height:33px" alt=""></span></div>' : '') +
+      '<p class="nm">' + v.name + '</p>' +
+      '<div class="tags"><span class="tag tag-gray">' + v.score + '</span><span class="tag tag-soft">' + v.booked + '</span></div>' +
+      '<div class="price"><span class="tag tag-brand">会员价</span><span class="y">¥</span><span class="n">' + v.price + '</span><span class="q">起</span><span class="o">' + v.orig + '</span></div>' +
+      '<div class="info"><p class="addr">' + v.addr + '</p>' +
+      '<div class="meta"><img src="assets/icons/clock-14.svg" alt=""><span class="k">营业</span><span>' + v.hours + '</span><i class="gap"></i><img src="assets/icons/mappin-14.svg" alt=""><span>距离' + v.dist + 'km</span></div>' +
+      '<a class="vact tap" style="left:231px" data-toast="导航演示版暂未开放"><img src="assets/icons/nav-28.svg" alt=""><span>导航</span></a>' +
+      '<a class="vact tap" style="left:275px" data-toast="拨打电话演示版暂未开放"><img src="assets/icons/phone-28.svg" alt=""><span>电话</span></a>' +
+      '</div>' +
+      '<button class="fav' + (v.fav ? ' is-on' : '') + '" data-fav data-fav-venue="' + i + '" aria-label="收藏" aria-pressed="' + (v.fav ? 'true' : 'false') + '"><span class="fav-icon"><img class="off" src="assets/icons/star-44.svg" alt=""><img class="on" src="assets/icons/star-44-on.svg" alt=""></span></button>' +
+      '</div>';
+  }
+  function renderList() {
+    var items = VENUES.slice();
+    if (tabKey === 'near') items.sort(function (a, b) { return a.dist - b.dist; });
+    if (tabKey === 'fav') items = items.filter(function (v) { return v.fav; });
+    list.innerHTML = items.length ? items.map(card).join('') :
+      '<p class="bk-empty">还没有收藏的场馆<br>点场馆卡片右上角的星标，就能收藏到这里</p>';
+    $('bkContent').style.height = Math.max(812, 420 + list.offsetHeight + 24) + 'px';
+  }
+  renderList();
+  NN.initTabs($('bkTabs'), function (key) {
+    tabKey = key;
+    list.classList.add('is-fading');
+    setTimeout(function () { renderList(); list.classList.remove('is-fading'); }, 180);
+  });
+  // 任何页面上的场馆卡片（订场列表、搜索结果、为你推荐）点了都进场馆详情
+  document.getElementById('app').addEventListener('click', function (e) {
+    if (e.target.closest('[data-fav],[data-toast]')) return;
+    var c = e.target.closest('.vcard[data-venue]');
+    if (!c) return;
+    S.v = VENUES[+c.getAttribute('data-venue')];
+    S.sport = S.v.sports[0];
+    NN.go('venue');
+  });
+
+  // 收藏状态记在场馆数据里（列表切换、详情页都能看到）
+  document.getElementById('app').addEventListener('click', function (e) {
+    var f = e.target.closest('[data-fav-venue]');
+    if (f) { VENUES[+f.getAttribute('data-fav-venue')].fav = f.classList.contains('is-on'); return; }
+    if (e.target.closest('#page-venue [data-fav]')) S.v.fav = e.target.closest('[data-fav]').classList.contains('is-on');
+  }, true);
+
+  NN.hooks.book = {
+    resume: function () { if (tabKey === 'fav') renderList(); else each(list.querySelectorAll('[data-fav-venue]'), function (b) { var on = !!VENUES[+b.getAttribute('data-fav-venue')].fav; b.classList.toggle('is-on', on); }); }
+  };
+
+  /* ---------- 3. 场馆详情 ---------- */
+  var vdHero = $('vdHero');
+  var vdTrack = $('vdTrack');
+  var vdHead = $('vdHead');
+  var vdScroll = $('vdScroll');
+  var hero = null;
+  var vdTabs = NN.initTabs($('vdTabs'), function (key) { S.sport = S.v.sports[+key] || S.v.sports[0]; });
+  NN.initTabs($('vdMenu'));
+
+  function renderVenue() {
+    var v = S.v;
+    vdTrack.innerHTML = v.hero.map(function (src) { return '<img class="slide" src="' + src + '" alt="">'; }).join('');
+    $('vdCount').textContent = '1/' + v.hero.length;
+    $('vdName').textContent = v.name;
+    $('vdHeadTitle').textContent = v.name;
+    $('vdArea').innerHTML = v.area + ' <span style="color:#999">丨</span> ' + v.road;
+    $('vdDist').textContent = v.walk;
+    var fav = document.querySelector('#page-venue [data-fav]');
+    fav.classList.toggle('is-on', !!v.fav);
+    var btns = $('vdTabs').querySelectorAll('[data-tab-key]');
+    each(btns, function (b, i) { b.textContent = v.sports[i] || ''; b.style.display = v.sports[i] ? '' : 'none'; });
+    vdTabs.select('0');
+    S.sport = v.sports[0];
+    var days = '';
+    for (var i = 0; i < 7; i++) {
+      var dt = addDays(TODAY, i);
+      days += '<button class="vd-day" style="left:' + (14 + 50.4 * i).toFixed(1) + 'px" data-day="' + i + '">' +
+        '<span class="w">' + chipName(dt) + '</span><span class="d">' + dt.m + '.' + dt.d + '</span><span class="b">预约</span></button>';
+    }
+    $('vdDays').innerHTML = days;
+    if (hero) hero.goTo(0);
+  }
+  renderVenue();
+  hero = new NN.Carousel(vdHero);
+  hero.onChange = function (i) { $('vdCount').textContent = (i + 1) + '/' + S.v.hero.length; };
+
+  $('vdDays').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-day]');
+    if (!b) return;
+    S.date = addDays(TODAY, +b.getAttribute('data-day'));
+    NN.go('booking');
+  });
+
+  // 往上滑过大图后，顶部出现白色标题栏，状态栏换回黑色
+  var solid = false;
+  function setSolid(on) {
+    if (on === solid) return;
+    solid = on;
+    vdHead.classList.toggle('is-solid', on);
+    NN.setStatusBar('venue', on ? 'dark' : 'light');
+  }
+  vdScroll.addEventListener('scroll', function () { setSolid(vdScroll.scrollTop > 196); }, { passive: true });
+  NN.hooks.venue = {
+    enter: function () { setSolid(false); renderVenue(); }
+  };
+
+  /* ---------- 4. 选择日期时间 · 订场页 ---------- */
+  var bkDates = $('bkDates');
+  var BAR_H = { 0: 4, 2: 14, 3: 19, 4: 24 };
+
+  function buildBars(el) {
+    var h = '';
+    for (var i = 0; i < 24; i++) h += '<i style="left:' + (i * 13) + 'px;height:' + BAR_H[FREE[i]] + 'px"' + (FREE[i] ? '' : ' class="z"') + '></i>';
+    el.innerHTML = h + '<b class="win"></b>';
+  }
+  function paintBars(el, s, e) {
+    each(el.querySelectorAll('i'), function (b, i) { b.classList.toggle('on', i >= s && i < e && FREE[i] > 0); });
+    var w = el.querySelector('.win');
+    w.style.width = (13 * (e - s) + 2) + 'px';
+    w.style.transform = 'translate3d(' + (13 * s - 2) + 'px,0,0)';
+  }
+  // 点或拖动时间条：改开始时间，时长不变
+  function nearestStart(target, dur) {
+    for (var k = 0; k < 24; k++) {
+      var a = target + k, b = target - k;
+      if (rangeOk(a, a + dur)) return a;
+      if (rangeOk(b, b + dur)) return b;
+    }
+    return -1;
+  }
+  function barsDrag(el, get, set) {
+    var down = false;
+    function pick(e, final) {
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / NN.scale();
+      var i = Math.max(0, Math.min(23, Math.floor(x / 13)));
+      var cur = get();
+      var dur = cur.e - cur.s;
+      var s = Math.min(i, 24 - dur);
+      var ok = rangeOk(s, s + dur);
+      if (!ok) s = nearestStart(s, dur);
+      if (s >= 0) set(s, s + dur);
+      if (final && !ok && !FREE[i]) NN.toast('该时段已订满，已帮你挪到最近的空闲时段');
+    }
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      down = true;
+      el.classList.add('is-drag');
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+      pick(e, false);
+    });
+    el.addEventListener('pointermove', function (e) { if (down) pick(e, false); });
+    function up(e) {
+      if (!down) return;
+      down = false;
+      el.classList.remove('is-drag');
+      pick(e, true);
+    }
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', function () { down = false; el.classList.remove('is-drag'); });
+  }
+
+  function chipList() {
+    var arr = [];
+    for (var i = 0; i < 7; i++) arr.push(addDays(TODAY, i));
+    if (!arr.some(function (d) { return same(d, S.date); })) arr.push(S.date);
+    return arr;
+  }
+  function renderDates(smooth) {
+    bkDates.innerHTML = chipList().map(function (dt) {
+      var full = status(dt) === 'full';
+      return '<button class="dchip' + (same(dt, S.date) ? ' is-on' : '') + (full ? ' is-full' : '') + '" data-date="' + dt.y + '-' + dt.m + '-' + dt.d + '">' +
+        '<span class="w">' + chipName(dt) + '</span><span class="d">' + dt.d + '</span></button>';
+    }).join('');
+    var on = bkDates.querySelector('.is-on');
+    if (on) {
+      var left = Math.max(0, on.offsetLeft - 16 - (375 - 58 - 32) / 2);
+      if (smooth) bkDates.scrollTo({ left: left, behavior: 'smooth' }); else bkDates.scrollLeft = left;
+    }
+  }
+  function fixCourts() {
+    var free = freeCourts(S.s, S.e);
+    S.courts = S.courts.filter(function (c) { return free.indexOf(c) >= 0; });
+    if (!S.courts.length && free.length) S.courts = [free[0]];
+  }
+  function renderCourts() {
+    var free = freeCourts(S.s, S.e);
+    var h = '';
+    for (var c = 1; c <= 4; c++) {
+      var off = free.indexOf(c) < 0, on = S.courts.indexOf(c) >= 0;
+      h += '<button class="court' + (off ? ' is-off' : on ? ' is-on' : '') + '" data-court="' + c + '"' + (off ? ' aria-disabled="true"' : '') + '>' +
+        '<span class="n">' + c + ' 号场</span><span class="p">¥' + PRICE + '/小时</span>' +
+        '<span class="s">' + (off ? '该时段已占用' : '室内 · 木地板') + '</span></button>';
+    }
+    $('bkCourts').innerHTML = h;
+    $('bkFree').textContent = free.length + ' 片场整段空闲';
+  }
+  function renderSummary() {
+    $('bkRange').textContent = range(S.s, S.e);
+    $('bkAmt').textContent = '¥' + amount();
+    $('bkDesc').textContent = md(S.date) + ' ' + range(S.s, S.e) + ' · ' + courtsText(S.courts);
+    paintBars($('bkBars'), S.s, S.e);
+  }
+  function renderBooking() {
+    $('bkTitle').textContent = S.v.name;
+    renderDates(false);
+    renderCourts();
+    renderSummary();
+  }
+  buildBars($('bkBars'));
+  barsDrag($('bkBars'), function () { return S; }, function (s, e) {
+    if (s === S.s && e === S.e) return;
+    S.s = s; S.e = e;
+    fixCourts();
+    renderCourts();
+    renderSummary();
+  });
+
+  bkDates.addEventListener('click', function (e) {
+    var b = e.target.closest('.dchip');
+    if (!b) return;
+    if (b.classList.contains('is-full')) { NN.toast('当天场地已订满，换一天试试'); return; }
+    var p = b.getAttribute('data-date').split('-');
+    S.date = { y: +p[0], m: +p[1], d: +p[2] };
+    each(bkDates.children, function (c) { c.classList.toggle('is-on', c === b); });
+    renderSummary();
+  });
+  $('bkCourts').addEventListener('click', function (e) {
+    var b = e.target.closest('.court');
+    if (!b || b.classList.contains('is-off')) return;
+    var c = +b.getAttribute('data-court');
+    var i = S.courts.indexOf(c);
+    if (i >= 0) {
+      if (S.courts.length === 1) { NN.toast('至少选择 1 片场地'); return; }
+      S.courts.splice(i, 1);
+    } else {
+      S.courts.push(c);
+      S.courts.sort();
+    }
+    renderCourts();
+    renderSummary();
+  });
+  $('bkSubmit').addEventListener('click', function () { NN.go('order'); });
+
+  NN.hooks.booking = {
+    enter: function () {
+      S.s = 18; S.e = 22; S.courts = [1];
+      if (!S.date || !inRange(S.date)) S.date = addDays(TODAY, 1);
+      if (status(S.date) === 'full') S.date = addDays(TODAY, 1);
+      renderBooking();
+    }
+  };
+  renderBooking();
+
+  /* ---------- 5. 选择日期弹层（日历） ---------- */
+  var cal = { y: 2026, m: 12, pick: null };
+  function renderCal() {
+    $('calTitle').textContent = cal.y + '年' + cal.m + '月';
+    var first = new Date(cal.y, cal.m - 1, 1).getDay();
+    var lead = (first + 6) % 7;                    // 周一开头
+    var days = new Date(cal.y, cal.m, 0).getDate();
+    var h = '';
+    for (var k = 0; k < lead; k++) h += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var dt = { y: cal.y, m: cal.m, d: d };
+      var st = status(dt);
+      var ok = inRange(dt) && st !== 'full';
+      var on = same(dt, cal.pick);
+      var cls = 'cal-cell' + (!inRange(dt) ? ' past' : st ? ' ' + st : '') + (on ? ' is-on' : '');
+      var name = relName(dt) || d;
+      var sub = on ? '¥' + PRICE + '起' : (inRange(dt) && st ? STATUS_TEXT[st] : '');
+      h += '<button class="' + cls + '"' + (ok ? ' data-d="' + d + '"' : ' disabled') + '><span class="d">' + name + '</span>' +
+        (sub ? '<span class="s">' + sub + '</span>' : '') + '</button>';
+    }
+    $('calGrid').innerHTML = h;
+    var isFirst = cal.y === TODAY.y && cal.m === TODAY.m;
+    var isLast = cal.y === LAST.y && cal.m === LAST.m;
+    $('calPrev').disabled = isFirst;
+    $('calNext').disabled = isLast;
+    $('calPrev').querySelector('img').src = 'assets/icons/' + (isFirst ? 'cal-prev-off' : 'cal-prev') + '.svg';
+    $('calNext').querySelector('img').src = 'assets/icons/' + (isLast ? 'cal-next-off' : 'cal-next') + '.svg';
+    $('calPicked').textContent = '已选 ' + longName(cal.pick);
+  }
+  $('calGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-d]');
+    if (!b) return;
+    cal.pick = { y: cal.y, m: cal.m, d: +b.getAttribute('data-d') };
+    renderCal();
+  });
+  $('calPrev').addEventListener('click', function () { if (cal.m === 1) { cal.y--; cal.m = 12; } else cal.m--; renderCal(); });
+  $('calNext').addEventListener('click', function () { if (cal.m === 12) { cal.y++; cal.m = 1; } else cal.m++; renderCal(); });
+  $('calOk').addEventListener('click', function () {
+    S.date = cal.pick;
+    NN.closeSheet();
+    renderDates(true);
+    renderSummary();
+  });
+  NN.hooks['sheet-date'] = {
+    enter: function () { cal.y = S.date.y; cal.m = S.date.m; cal.pick = S.date; renderCal(); }
+  };
+
+  /* ---------- 6. 选择时间弹层（开始 + 结束滚轮） ---------- */
+  var T = { s: 18, e: 22 };
+  var ROW = 44;
+  var wStart = $('wStart');
+  var wEnd = $('wEnd');
+  var START_MIN = 0, END_MIN = 2;           // 开始 10:00–21:00，结束 11:00–22:00
+
+  function buildWheel(el, from, to) {
+    var h = '<div class="pad"></div>';
+    for (var i = from; i <= to; i++) h += '<div class="it" data-v="' + i + '">' + hm(i) + '</div>';
+    el.innerHTML = h + '<div class="pad"></div>';
+  }
+  buildWheel(wStart, 0, 22);
+  buildWheel(wEnd, 2, 24);
+
+  function markBad() {
+    each(wStart.querySelectorAll('.it'), function (it) { var v = +it.getAttribute('data-v'); it.classList.toggle('bad', !FREE[v]); });
+    each(wEnd.querySelectorAll('.it'), function (it) { var v = +it.getAttribute('data-v'); it.classList.toggle('bad', !rangeOk(T.s, v)); });
+  }
+  function paintWheel(el) {
+    var c = Math.round(el.scrollTop / ROW);
+    each(el.querySelectorAll('.it'), function (it, k) {
+      var d = Math.abs(k - c);
+      it.classList.toggle('d0', d === 0);
+      it.classList.toggle('d1', d === 1);
+    });
+    return c;
+  }
+  function wheelTo(el, idx, smooth) {
+    var top = idx * ROW;
+    if (smooth && !NN.reduced()) el.scrollTo({ top: top, behavior: 'smooth' });
+    else el.scrollTop = top;
+    paintWheel(el);
+  }
+  function tsSummary() {
+    var free = freeCourts(T.s, T.e);
+    var keep = S.courts.filter(function (c) { return free.indexOf(c) >= 0; });
+    var n = Math.max(1, keep.length);
+    var h = hours(T.s, T.e);
+    $('tsAmt').textContent = '¥' + (PRICE * h * n);
+    $('tsDesc').textContent = '¥' + PRICE + ' × ' + h + ' 小时' + (n > 1 ? ' × ' + n + ' 片' : '') + ' · ' + free.length + ' 片场可订';
+    paintBars($('tsBars'), T.s, T.e);
+  }
+  function settleStart() {
+    var s = Math.round(wStart.scrollTop / ROW) + START_MIN;
+    var dur = Math.max(2, T.e - T.s);
+    if (!FREE[s] || !rangeOk(s, s + 2)) {
+      var best = -1;
+      for (var k = 1; k < 24 && best < 0; k++) {
+        if (s + k <= 22 && rangeOk(s + k, s + k + 2)) best = s + k;
+        else if (s - k >= 0 && rangeOk(s - k, s - k + 2)) best = s - k;
+      }
+      s = best;
+      wheelTo(wStart, s - START_MIN, true);
+    }
+    T.s = s;
+    var e = Math.min(24, s + dur);
+    if (!rangeOk(s, e)) {
+      e = -1;
+      for (var x = Math.min(24, s + dur); x >= s + 2; x--) if (rangeOk(s, x)) { e = x; break; }
+      if (e < 0) for (var y = s + dur + 1; y <= 24; y++) if (rangeOk(s, y)) { e = y; break; }
+    }
+    T.e = e;
+    markBad();
+    wheelTo(wEnd, e - END_MIN, true);
+    tsSummary();
+  }
+  function settleEnd() {
+    var e = Math.round(wEnd.scrollTop / ROW) + END_MIN;
+    if (!rangeOk(T.s, e)) {
+      var best = -1;
+      for (var k = 1; k < 24 && best < 0; k++) {
+        if (rangeOk(T.s, e - k)) best = e - k;
+        else if (rangeOk(T.s, e + k)) best = e + k;
+      }
+      e = best;
+      wheelTo(wEnd, e - END_MIN, true);
+    }
+    T.e = e;
+    tsSummary();
+  }
+
+  // 滚动停下来以后再校正（跳过已满时段、保证至少 1 小时）
+  function watchWheel(el, settle) {
+    var timer = 0, raf = 0, dragging = false;
+    function onScroll() {
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; paintWheel(el); });
+      clearTimeout(timer);
+      if (!dragging) timer = setTimeout(settle, 140);
+    }
+    el.addEventListener('scroll', onScroll, { passive: true });
+    // 电脑上用鼠标拖动滚轮
+    var sy = 0, st = 0, moved = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; moved = false; sy = e.clientY; st = el.scrollTop;
+      el.style.scrollSnapType = 'none';
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dy = (e.clientY - sy) / NN.scale();
+      if (Math.abs(dy) > 3) moved = true;
+      el.scrollTop = st - dy;
+    });
+    function up() {
+      if (!dragging) return;
+      dragging = false;
+      el.style.scrollSnapType = '';
+      if (moved) { wheelTo(el, Math.round(el.scrollTop / ROW), true); NN.suppressNextClick(); }
+      clearTimeout(timer);
+      timer = setTimeout(settle, 260);
+    }
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    // 点某一行：滚到中间
+    el.addEventListener('click', function (e) {
+      var it = e.target.closest('.it');
+      if (!it) return;
+      var idx = Array.prototype.indexOf.call(el.querySelectorAll('.it'), it);
+      wheelTo(el, idx, true);
+    });
+  }
+  watchWheel(wStart, settleStart);
+  watchWheel(wEnd, settleEnd);
+
+  buildBars($('tsBars'));
+  barsDrag($('tsBars'), function () { return T; }, function (s, e) {
+    T.s = s; T.e = e;
+    markBad();
+    wheelTo(wStart, s - START_MIN, true);
+    wheelTo(wEnd, e - END_MIN, true);
+    tsSummary();
+  });
+
+  $('tsOk').addEventListener('click', function () {
+    S.s = T.s; S.e = T.e;
+    fixCourts();
+    NN.closeSheet();
+    renderCourts();
+    renderSummary();
+  });
+  NN.hooks['sheet-time'] = {
+    enter: function () {
+      T.s = S.s; T.e = S.e;
+      $('tsSub').textContent = longName(S.date) + ' 1 小时起订';
+      markBad();
+      wheelTo(wStart, T.s - START_MIN, false);
+      wheelTo(wEnd, T.e - END_MIN, false);
+      tsSummary();
+    }
+  };
+
+  /* ---------- 7. 场地平面图弹层 ---------- */
+  var C = [1];
+  function renderPlan() {
+    var free = freeCourts(S.s, S.e);
+    each(document.querySelectorAll('#sheet-court .pcourt'), function (b) {
+      var c = +b.getAttribute('data-court');
+      var off = free.indexOf(c) < 0, on = C.indexOf(c) >= 0;
+      b.className = 'pcourt' + (off ? ' is-off' : on ? ' is-on' : '');
+      b.querySelector('.s').textContent = off ? '已占用' : on ? '已选' : '可订';
+    });
+    $('cmSub').textContent = md(S.date) + ' ' + range(S.s, S.e) + ' · ' + free.length + ' 片场整段空闲';
+  }
+  document.querySelector('#sheet-court .plan').addEventListener('click', function (e) {
+    var b = e.target.closest('.pcourt');
+    if (!b || b.classList.contains('is-off')) return;
+    var c = +b.getAttribute('data-court');
+    var i = C.indexOf(c);
+    if (i >= 0) {
+      if (C.length === 1) { NN.toast('至少选择 1 片场地'); return; }
+      C.splice(i, 1);
+    } else { C.push(c); C.sort(); }
+    renderPlan();
+  });
+  $('cmOk').addEventListener('click', function () {
+    S.courts = C.slice();
+    NN.closeSheet();
+    renderCourts();
+    renderSummary();
+  });
+  NN.hooks['sheet-court'] = { enter: function () { C = S.courts.slice(); renderPlan(); } };
+
+  /* ---------- 8. 价格明细弹层 ---------- */
+  NN.hooks['sheet-price'] = {
+    enter: function (trigger) {
+      var fromOrder = trigger && trigger.getAttribute && trigger.getAttribute('data-from') === 'order';
+      var per = PRICE * hours(S.s, S.e);
+      var h = S.courts.map(function (c) {
+        return '<div class="prow"><span>' + c + ' 号场</span><span class="t">' + range(S.s, S.e) + '</span><span class="v">¥' + per + '</span></div>';
+      }).join('');
+      if (fromOrder) {
+        h += '<div class="prow"><span>代金券减免</span><span class="v">−¥' + VOUCHER + '</span></div>';
+        h += '<div class="prow total"><span>应付</span><span class="v">¥' + (amount() - VOUCHER) + '</span></div>';
+      } else {
+        h += '<div class="prow total"><span>合计</span><span class="v">¥' + amount() + '</span></div>';
+      }
+      $('psRows').innerHTML = h;
+    }
+  };
+
+  /* ---------- 9. 提交订单 · 微信支付 ---------- */
+  function ymd(dt, sep) { return dt.y + sep + pad(dt.m) + sep + pad(dt.d); }
+  NN.hooks.order = {
+    enter: function () {
+      var total = amount();
+      var pay = Math.max(0, total - VOUCHER);
+      $('oVenue').textContent = S.v.name;
+      $('oCourt').textContent = S.sport + courtsText(S.courts);
+      $('oTime').textContent = ymd(S.date, '-') + ' ' + weekName(S.date) + ' ' + range(S.s, S.e);
+      $('oPay').textContent = pay;
+      $('oSub').textContent = '原价 ¥' + total + ' · 已优惠 ¥' + VOUCHER;
+      $('wxAmt').textContent = pay.toFixed(2);
+    }
+  };
+
+  var wxload = $('wxload');
+  var payTimer = 0;
+  NN.hideLoading = function () {
+    clearTimeout(payTimer);
+    wxload.classList.remove('is-on');
+    wxload.setAttribute('aria-hidden', 'true');
+  };
+  $('wxPay').addEventListener('click', function () {
+    NN.closeSheet(true);
+    wxload.classList.add('is-on');
+    wxload.setAttribute('aria-hidden', 'false');
+    clearTimeout(payTimer);
+    payTimer = setTimeout(function () { NN.go('success', 'replace'); }, 1500);
+  });
+
+  /* ---------- 10. 预定成功（惊喜动效：插画弹出、标题上浮、卡片依次出现） ---------- */
+  NN.hooks.success = {
+    enter: function () {
+      var ic = SPORT_ICON[S.sport] || SPORT_ICON['羽毛球'];
+      var img = $('okIcon');
+      img.src = ic[0]; img.style.width = ic[1] + 'px'; img.style.height = ic[2] + 'px';
+      $('okSport').textContent = S.sport;
+      $('okVenue').textContent = S.v.name;
+      $('okItem').textContent = S.sport;
+      $('okDate').textContent = ymd(S.date, '.');
+      $('okSlot').textContent = courtsText(S.courts) + '｜' + range(S.s, S.e, '-');
+      if (NN.addTrip) NN.addTrip({ name: S.v.name, dist: S.v.dist + 'km', date: S.date.m + '.' + pad(S.date.d) + ' ' + weekName(S.date), time: range(S.s, S.e, '-'), img: S.v.photo });
+    },
+    show: function () {
+      var reduce = NN.reduced();
+      function play(el, from, dur, delay, ease) {
+        if (!el.animate) return;
+        el.animate([from, { opacity: 1, transform: 'none' }], { duration: dur, delay: delay, easing: ease || NN.EASE_OUT, fill: 'backwards' });
+      }
+      if (reduce) {
+        [$('okArt'), $('okTitle'), $('okCard'), $('okBtns')].forEach(function (el, i) { play(el, { opacity: 0 }, 300, 120 + i * 60); });
+        return;
+      }
+      play($('okArt'), { opacity: 0, transform: 'scale(0.6)' }, 520, 250, 'cubic-bezier(0.34, 1.56, 0.64, 1)');
+      play($('okTitle'), { opacity: 0, transform: 'translateY(8px)' }, 400, 340);
+      play($('okCard'), { opacity: 0, transform: 'translateY(16px)' }, 440, 400);
+      play($('okBtns'), { opacity: 0, transform: 'translateY(8px)' }, 360, 480);
+    }
+  };
+
+  NN.booking = { S: S, VENUES: VENUES, cardHTML: card };
+})();

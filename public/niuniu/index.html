@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#cff434">
+<title>牛牛运动 · 小程序演示</title>
+<link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="viewport">
+<div class="device">
+<div id="app">
+
+  <!-- =================== 首页 =================== -->
+  <section class="page" id="page-home" data-page="home">
+    <div class="scroll">
+      <div class="content" style="height:1550px">
+        <div class="home-hero"></div>
+        <div class="home-court"></div>
+        <div class="home-court-line"></div>
+
+        <a class="city tap" style="left:17px;top:111px;height:41px" data-go="city" aria-label="切换城市">
+          <p class="name" style="top:3px">上海</p>
+          <img class="arrow" style="top:4px" src="assets/icons/city-arrow.svg" alt="">
+          <p class="temp" style="top:23px">24°C</p>
+          <img class="weather" style="left:28.06px;top:26.25px;width:11.42px;height:10.35px" src="assets/icons/weather-cloudy.svg" alt="">
+        </a>
+        <a class="search-pill home-search tap" data-go="search">
+          <p class="ph">足球/三林体育场</p>
+          <img class="ico" style="left:207px;top:6px;width:16px;height:16px" src="assets/icons/search-18.svg" alt="">
+        </a>
+        <a class="icon-btn tap" style="left:333px;top:119px;width:24px;height:24px" data-go="msg" aria-label="消息">
+          <img src="assets/icons/msg-24.svg" width="24" height="24" alt="">
+        </a>
+
+        <div class="carousel" style="top:169.38px;height:144px" data-carousel data-autoplay="4000">
+          <div class="carousel-track">
+            <div class="banner tap" data-toast>
+              <img src="assets/img/banner-1.jpg" alt="">
+              <p class="b-title">One Tap to Book.
+Let’s Go.</p>
+              <p class="b-sub">一键订场，马上开动</p>
+            </div>
+            <div class="banner tap" data-toast>
+              <img src="assets/img/banner-2.jpg" alt="">
+              <p class="b-title" style="left:18px;top:11.62px">Play More</p>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-dark home-book tap" data-go="book"><span>我要订场</span></a>
+
+        <div class="section-head" style="left:16px;top:410px;width:343px;height:28px">
+          <p class="fs18 w7">我的行程</p>
+          <a class="more tap" data-go="trips">
+            <span class="fs12 c-ter">全部</span>
+            <img src="assets/icons/chevron-right-12.svg" style="width:12px;height:13.5px" alt="">
+          </a>
+        </div>
+
+        <div class="carousel" style="top:448px;height:98px" data-carousel data-dots="trip-dots">
+          <div class="carousel-track">
+            <div class="trip tap" data-toast>
+              <div class="bg"><img src="assets/img/trip-1.jpg" alt=""></div>
+              <p class="name">浦发银行东方体育中心</p>
+              <p class="dist">1.22km</p>
+              <p class="chip date">12.04 周四</p>
+              <p class="chip time">19:00-21:00</p>
+              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            </div>
+            <div class="trip tap" data-toast>
+              <div class="bg"><img src="assets/img/trip-2.jpg" alt=""></div>
+              <p class="name">三林体育场</p>
+              <p class="dist">2.80km</p>
+              <p class="chip date">12.06 周日</p>
+              <p class="chip time">15:00-17:00</p>
+              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            </div>
+            <div class="trip tap" data-toast>
+              <div class="bg"><img src="assets/img/trip-3.jpg" alt=""></div>
+              <p class="name">源深体育中心</p>
+              <p class="dist">4.50km</p>
+              <p class="chip date">12.09 周三</p>
+              <p class="chip time">20:00-22:00</p>
+              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            </div>
+          </div>
+        </div>
+        <div class="dots" id="trip-dots" style="left:170.5px;top:548px"><i class="dot is-on"></i><i class="dot"></i><i class="dot"></i></div>
+
+        <div class="notes" style="top:584px">
+          <div class="notes-col" style="gap:24px">
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
+              <p class="tag" style="width:40px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span>
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img src="assets/img/note-run.jpg" alt=""></div>
+              <p class="tag" style="width:40px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span>
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="notes-col" style="gap:24px">
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-tennis.jpg" alt=""></div>
+              <p class="tag" style="width:40px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span>
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img src="assets/img/note-stadium.jpg" alt=""></div>
+              <p class="tag" style="width:40px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span>
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-footer">
+          <img src="assets/icons/footer-logo.svg" alt="">
+          <p>Get Moving<br>Play Now</p>
+        </div>
+        <div class="abs" style="left:0;top:1440px;width:375px;height:110px;background:#fff"></div>
+      </div>
+    </div>
+    <header class="fixed-top home-top">
+      <img class="logo-bull" src="assets/icons/logo-bull.svg" alt="">
+      <img class="logo-word" src="assets/icons/logo-word.svg" alt="NiuGo">
+    </header>
+  </section>
+
+  <!-- =================== 社牛首页 =================== -->
+  <section class="page" id="page-shequ" data-page="shequ">
+    <div class="scroll">
+      <div class="content grad-lime" style="height:1197px">
+        <div class="notes shequ-notes" style="top:147px">
+          <div class="notes-col">
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img src="assets/img/note-run.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="notes-col">
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-tennis.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img src="assets/img/note-stadium.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运输</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic"><img src="assets/img/note-tennis.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="fixed-top shequ-top grad-lime-head">
+      <div class="row-search">
+        <a class="city tap" style="left:16px;top:6px;height:32px" data-go="city" aria-label="切换城市">
+          <p class="name c-body" style="top:-1px">上海</p>
+          <img class="arrow" style="top:4px" src="assets/icons/city-arrow.svg" alt="">
+          <p class="temp" style="top:19px">24°C</p>
+          <img class="weather" style="left:25.06px;top:20.25px;width:11.42px;height:10.35px" src="assets/icons/weather-cloudy.svg" alt="">
+        </a>
+        <a class="search-pill small-search tap" data-go="search">
+          <p class="ph">搜索笔记、场馆或用户</p>
+          <img class="voice" src="assets/img/voice-18.png" alt="">
+        </a>
+      </div>
+      <div class="shequ-tabs">
+        <a class="avatar-entry tap" style="left:16px;top:0" data-toast aria-label="我的头像">
+          <img class="abs" style="left:0;top:0;width:44px;height:44px" src="assets/img/avatar-me-44.png" alt="">
+        </a>
+        <div class="top-tab" style="left:84px;width:90px"><p class="fs16 w7">发现</p><i class="bar"></i></div>
+        <a class="top-tab tap" style="left:198px;width:90px" data-go="newyou" aria-label="New友"><img src="assets/icons/newyou-logo.svg" style="width:59px;height:18px" alt="New友"></a>
+        <a class="icon-btn tap" style="left:322px;top:10px;width:24px;height:24px" data-go="msg" aria-label="消息"><img src="assets/icons/msg-24b.svg" width="24" height="24" alt=""></a>
+      </div>
+    </header>
+  </section>
+
+  <!-- =================== 地图首页 =================== -->
+  <section class="page page-map" id="page-map" data-page="map">
+    <img class="map-canvas" src="assets/img/map.jpg" alt="">
+    <span class="map-marker" style="left:187px;top:348px"><img src="assets/icons/map-marker.svg" alt=""></span>
+    <span class="map-marker" style="left:276px;top:320px"><img src="assets/icons/map-marker.svg" alt=""></span>
+    <span class="map-marker" style="left:113px;top:399px"><img src="assets/icons/map-marker-2.svg" alt=""></span>
+    <span class="map-marker" style="left:276px;top:417px"><img src="assets/icons/map-marker.svg" alt=""></span>
+    <div class="map-selected"></div>
+    <img class="abs" src="assets/icons/map-house.svg" style="left:174.85px;top:409.57px;width:24.35px;height:23.13px" alt="">
+    <img class="abs" src="assets/icons/map-label.svg" style="left:129.22px;top:466.71px;width:116.56px;height:43.22px" alt="">
+    <p class="abs fs14 w5 c-body" style="left:152.68px;top:480.43px">牛牛足球场</p>
+
+    <div class="map-top"></div>
+    <button class="back-btn" data-back aria-label="返回">
+      <img src="assets/icons/back-btn.svg" alt="">
+      <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+    </button>
+    <a class="map-search tap" data-go="search">
+      <p class="abs fs12 c-dis" style="left:16px;top:8px">浦东足球场</p>
+      <img class="abs" src="assets/img/voice-16.png" style="left:174.08px;top:8px;width:16px;height:16px" alt="">
+    </a>
+    <div class="sport-row" data-dragscroll>
+      <div class="sport-track" data-choice>
+        <button class="sport-chip is-on" style="width:61.34px"><img src="assets/icons/sport-football.svg" style="width:11.94px;height:11.94px;transform:scaleX(-1)" alt="">足球</button>
+        <button class="sport-chip" style="width:61.34px"><img src="assets/icons/sport-basketball.svg" style="width:12.44px;height:12.44px;margin:0 0.26px" alt="">篮球</button>
+        <button class="sport-chip" style="width:74px;height:28px"><img src="assets/icons/sport-badminton.svg" style="width:13.54px;height:13.42px" alt="">羽毛球</button>
+        <button class="sport-chip" style="width:61.34px;--chip-gap:4px"><img src="assets/icons/sport-frisbee.svg" style="width:13.64px;height:18.89px" alt="">飞盘</button>
+        <button class="sport-chip" style="width:61.34px;--chip-gap:4px"><img src="assets/icons/sport-tennis.svg" style="width:12.77px;height:12.74px;margin:0 0.43px" alt="">网球</button>
+      </div>
+    </div>
+    <a class="filter-pill tap" style="left:18.66px" data-toast>
+      <img class="pbg" src="assets/icons/map-filter-pill.svg" alt="">
+      <p>距离 / 区域</p>
+      <img class="arr" src="assets/icons/map-filter-arrow.svg" alt="">
+    </a>
+    <a class="filter-pill tap" style="left:128px" data-toast>
+      <img class="pbg" src="assets/icons/map-filter-pill.svg" alt="">
+      <p>更多筛选</p>
+      <img class="arr" src="assets/icons/map-filter-arrow.svg" alt="">
+    </a>
+
+    <div class="venue-card">
+      <div style="display:flex;gap:12px">
+        <img src="assets/img/venue.jpg" style="width:88px;height:88px;border-radius:12px;flex:none" alt="">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <p class="fs16 w7" style="padding-right:28px">羽毛球馆</p>
+            <div style="display:flex;gap:8px">
+              <span class="tagl" style="background:var(--bg-subtle);color:var(--text-secondary)">4.8分</span>
+              <span class="tagl" style="background:var(--brand-soft);color:var(--brand-emphasis)">1.4万人预订过</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:4px">
+            <span class="tagl" style="background:var(--brand);color:var(--text-primary)">会员价</span>
+            <span style="display:flex;align-items:baseline;gap:2px"><b class="fs12 w7">¥</b><b class="fs20 w7">14.4</b><span class="fs12 c-ter">起</span></span>
+            <s class="fs10 c-ter">¥16</s>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:0.5px solid var(--divider);padding-top:12px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+          <p class="fs14 c-body" style="overflow:hidden;text-overflow:ellipsis">浦东新区唐镇唐兴路288号</p>
+          <div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">
+            <span style="display:flex;align-items:center;gap:4px"><img src="assets/icons/clock-14.svg" style="width:14px;height:14px" alt=""><span class="fs12 c-ter">营业</span><span class="fs12 c-sec">09:00 – 22:00</span></span>
+            <span style="display:flex;align-items:center;gap:4px"><img src="assets/icons/mappin-14.svg" style="width:14px;height:14px" alt=""><span class="fs12 c-sec">距离4.3km</span></span>
+          </div>
+        </div>
+        <div style="display:flex">
+          <a class="quick tap" data-toast><span class="qc"><img src="assets/icons/navigation-14.svg" style="width:14px;height:14px" alt=""></span><span class="fs12 c-sec">导航</span></a>
+          <a class="quick tap" data-toast><span class="qc"><img src="assets/icons/phone-14.svg" style="width:14px;height:14px" alt=""></span><span class="fs12 c-sec">电话</span></a>
+        </div>
+      </div>
+      <a class="abs tap" style="right:4px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center" data-toast aria-label="收藏"><img src="assets/icons/star-20.svg" style="width:20px;height:20px" alt=""></a>
+      <a class="btn btn-primary tap" style="height:40px;padding:0 20px" data-toast><span class="fs14 w7">去预订</span></a>
+    </div>
+    <div class="venue-badge" style="bottom:248.53px"><span style="position:relative;width:24px;height:24px;transform:rotate(-12.09deg)"><img class="abs" src="assets/icons/venue-badge.svg" style="left:-4px;top:-1px;width:32px;height:33px" alt=""></span></div>
+  </section>
+
+  <!-- =================== 聚牛首页 =================== -->
+  <section class="page" id="page-juniu" data-page="juniu">
+    <div class="scroll">
+      <div class="content grad-lime" style="height:1068px">
+        <div class="date-row" data-choice>
+          <button class="date-chip"><p class="d1">今天</p><p class="d2">6.10</p></button>
+          <button class="date-chip"><p class="d1">明天</p><p class="d2">6.11</p></button>
+          <button class="date-chip is-on"><p class="d1">6.12</p><p class="d2">周五</p></button>
+          <a class="date-chip cal tap" data-toast><img src="assets/icons/calendar-16.svg" style="width:16px;height:16px" alt=""><p class="d2">日历</p></a>
+        </div>
+
+        <div class="feed" style="top:220px">
+          <div class="feed-head">
+            <p class="fs16 w7">活动广场</p>
+            <div style="display:flex;align-items:center;gap:8px">
+              <p class="fs12 c-sec">共 3 场活动</p>
+              <a class="tap" style="display:flex;align-items:center;justify-content:center;gap:4px;width:60px;height:28px" data-toast><img src="assets/icons/filter-16.svg" style="width:16px;height:16px" alt=""><span class="fs12 w5">筛选</span></a>
+            </div>
+          </div>
+          <article class="act tap" data-toast>
+            <div class="cover"><img src="assets/img/act-badminton.jpg" alt=""></div>
+            <div class="info">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="t-row"><p class="fs16 w7">国展周五 · 羽毛球</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
+                <div class="line" style="gap:6px"><p class="w5 c-sec">#羽毛球</p><p class="c-sec">9999+ 人玩过</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="line"><img src="assets/icons/calendar-14.svg" style="width:14px;height:14px" alt=""><p class="c-primary">6.12 周五&nbsp;&nbsp;20:00–22:00</p></div>
+                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">国展体育公园</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w7">MoFish</p><p class="fs12 c-sec">发起</p></div>
+                <div class="act-row"><p><span class="fs14 w7">24/30</span><span class="fs12 c-sec"> 人已上车</span></p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="feed" style="top:474px">
+          <article class="act tap" data-toast>
+            <div class="cover"><img src="assets/img/act-run.jpg" alt=""></div>
+            <div class="info">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="t-row"><p class="fs16 w7">追着晚风，跑过西岸</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
+                <div class="line" style="gap:6px"><p class="w5 c-sec">#跑步</p><p class="c-sec">1200+ 人玩过</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="line"><img src="assets/icons/calendar-14b.svg" style="width:14px;height:14px" alt=""><p class="c-primary">6.12 周五&nbsp;&nbsp;19:30–21:00</p></div>
+                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">西岸滨江 · 龙腾大道集合</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w5">夜行跑步俱乐部</p><p class="fs12 c-sec">发起</p></div>
+                <div class="act-row"><p><span class="fs14 w7">18/20</span><span class="fs12 c-sec"> 人已上车</span></p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="act tap" data-toast>
+            <div class="cover"><img src="assets/img/act-tennis.jpg" alt=""></div>
+            <div class="info">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="t-row"><p class="fs16 w7">周末网球双打局</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
+                <div class="line" style="gap:6px"><p class="w5 c-sec">#网球</p><p class="c-sec">860+ 人玩过</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="line"><img src="assets/icons/calendar-14b.svg" style="width:14px;height:14px" alt=""><p class="c-primary">6.13 周六&nbsp;&nbsp;09:00–11:00</p></div>
+                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">徐汇网球中心 · 3 号场</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w5">周末网球俱乐部</p><p class="fs12 c-sec">发起</p></div>
+                <div class="act-row"><p class="fs14 w7">6/8 人已上车</p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
+              </div>
+            </div>
+          </article>
+          <div class="feed-end"><i></i><p class="fs12 c-sec">好局不赶场，喜欢就上车</p><i></i></div>
+        </div>
+      </div>
+    </div>
+    <header class="fixed-top juniu-top grad-lime-head">
+      <div class="row-search">
+        <a class="city tap" style="left:16px;top:6px;height:32px" data-go="city" aria-label="切换城市">
+          <p class="name c-body" style="top:-1px">上海</p>
+          <img class="arrow" style="top:4px" src="assets/icons/city-arrow.svg" alt="">
+          <p class="temp" style="top:19px">24°C</p>
+          <img class="weather" style="left:25.06px;top:20.25px;width:11.42px;height:10.35px" src="assets/icons/weather-cloudy.svg" alt="">
+        </a>
+        <a class="search-pill small-search tap" data-go="search">
+          <p class="ph">搜索笔记、场馆或用户</p>
+          <img class="voice" src="assets/img/voice-18.png" alt="">
+        </a>
+      </div>
+      <div class="juniu-tabs">
+        <div style="width:94px;height:44px;flex:none">
+          <a class="tap" style="position:relative;display:block;width:44px;height:44px" data-toast aria-label="我的头像"><img class="abs" style="left:3px;top:7px;width:38px;height:38px" src="assets/img/avatar-me-38.png" alt=""></a>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px">
+          <a class="tap" style="position:relative;width:64px;height:44px" data-toast>
+            <span class="abs" style="left:8px;top:9.75px;width:48px;height:24.49px">
+              <span style="display:flex;align-items:center;justify-content:space-between;width:48px"><span class="fs16 w7" style="color:#000">全部</span><img src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
+              <i class="abs" style="left:5.44px;top:21.81px;width:17.12px;height:2.68px;border-radius:1.34px;background:#000"></i>
+            </span>
+          </a>
+          <a class="tap" style="width:72px;height:44px;display:flex;align-items:center;justify-content:center" data-toast><span class="fs16 w7">俱乐部</span></a>
+        </div>
+        <div style="width:75px;height:44px;flex:none;display:flex;align-items:center;justify-content:flex-end;padding-right:4px">
+          <a class="icon-btn tap" style="position:relative;width:28px;height:28px" data-go="msg" aria-label="消息"><img src="assets/icons/msg-24b.svg" width="24" height="24" alt=""></a>
+        </div>
+      </div>
+    </header>
+  </section>
+
+  <!-- =================== 我的 =================== -->
+  <section class="page" id="page-mine" data-page="mine">
+    <div class="scroll">
+      <div class="content grad-soft" style="height:934px">
+        <div class="mine-avatar tap" data-toast>
+          <img class="abs" src="assets/icons/avatar-bg.svg" style="left:-12px;top:-24px;width:89px;height:89px" alt="">
+          <img class="abs" src="assets/img/mine-mascot.png" style="left:8px;top:6px;width:43px;height:54.33px" alt="">
+        </div>
+        <img class="abs" src="assets/icons/avatar-edit-circle.svg" style="left:61.46px;top:142.46px;width:20px;height:20px" alt="">
+        <img class="abs" src="assets/icons/avatar-edit-pen.svg" style="left:67.65px;top:146.96px;width:7.47px;height:7.74px" alt="">
+        <i class="abs" style="left:67.65px;top:155.44px;width:7.62px;height:1.45px;background:#fff"></i>
+
+        <p class="abs fs20 w7" style="left:93px;top:108px">niuniu</p>
+        <img class="badge16" src="assets/icons/badge-circle.svg" style="left:165px;top:114px" alt="">
+        <img class="abs" src="assets/icons/badge-v.svg" style="left:168.95px;top:118.96px;width:8.26px;height:6.89px" alt="">
+        <img class="badge16" src="assets/icons/badge-circle.svg" style="left:186px;top:114px" alt="">
+        <img class="abs" src="assets/icons/badge-heart-a.svg" style="left:189.86px;top:119.54px;width:8.58px;height:6.30px" alt="">
+        <img class="abs" src="assets/icons/badge-heart-b.svg" style="left:197.41px;top:117.72px;width:1.72px;height:1.97px;transform:rotate(13.12deg)" alt="">
+        <img class="abs" src="assets/icons/badge-heart-c.svg" style="left:194.94px;top:116.48px;width:1.95px;height:2.42px;transform:rotate(-27.15deg)" alt="">
+        <img class="badge16" src="assets/icons/badge-shield-bg.svg" style="left:207px;top:114px" alt="">
+        <img class="abs" src="assets/icons/badge-shield.svg" style="left:210.59px;top:116.94px;width:8.82px;height:10.12px" alt="">
+
+        <a class="abs tap" style="left:93px;top:138px;display:flex;align-items:center;gap:4px" data-toast>
+          <span class="fs12 c-sec">ID 10086</span>
+          <span style="position:relative;width:12px;height:12px">
+            <img class="abs" src="assets/icons/copy-back.svg" style="left:2.88px;top:0.63px;width:8.5px;height:8.5px" alt="">
+            <img class="abs" src="assets/icons/copy-front.svg" style="left:0.63px;top:2.88px;width:8.5px;height:8.5px" alt="">
+          </span>
+        </a>
+        <p class="abs fs12 c-ter" style="left:22px;top:182px">上海</p>
+        <p class="abs fs12 c-ter" style="left:48px;top:182px">｜</p>
+        <p class="abs fs12 c-ter" style="left:62px;top:182px">2025.12.12 加入</p>
+
+        <a class="round-btn tap" style="left:274px;top:156px" data-toast aria-label="编辑资料">
+          <img class="abs" src="assets/icons/edit-btn-bg.svg" style="left:-15px;top:-11px;width:68px;height:68px" alt="">
+          <img class="abs" src="assets/icons/edit-rect.svg" style="left:12.39px;top:12.59px;width:13.21px;height:13.21px" alt="">
+          <img class="abs" src="assets/icons/edit-pen.svg" style="left:18.56px;top:12.38px;width:6.09px;height:9.91px;transform:rotate(5.09deg)" alt="">
+        </a>
+        <a class="round-btn tap" style="left:322px;top:156px" data-go="qrcode" aria-label="我的二维码">
+          <img class="abs" src="assets/icons/qr-btn-mine.svg" style="left:-30px;top:-26px;width:98px;height:98px" alt="">
+          <img class="abs" src="assets/icons/qr-glyph-mine.svg" style="left:12.3px;top:13.26px;width:13.4px;height:13.4px" alt="">
+        </a>
+
+        <div class="vip">
+          <img class="abs" src="assets/icons/vip-deco.svg" style="left:237.67px;top:26.76px;width:85px;height:80px;transform:rotate(21.41deg)" alt="">
+          <img class="abs" src="assets/icons/vip-glow-1.svg" style="left:-74.63px;top:54.37px;width:175.67px;height:175.67px" alt="">
+          <img class="abs" src="assets/img/vip-ribbon.webp" style="left:45.35px;top:-147.19px;width:184.38px;height:333.18px;transform:rotate(67.44deg)" alt="">
+          <img class="abs" src="assets/icons/vip-glow-2.svg" style="left:259.37px;top:67.37px;width:175.67px;height:175.67px" alt="">
+          <img class="abs" src="assets/icons/vip-logo.svg" style="left:17px;top:27px;width:59px;height:23px" alt="VIP">
+          <p class="abs fs16 w7" style="left:121px;top:30px;transform:translateX(-50%)">运动达人</p>
+          <img class="abs" src="assets/icons/vip-track.svg" style="left:18.5px;top:60.5px;width:196.07px;height:5px" alt="">
+          <img class="abs" src="assets/icons/vip-fill.svg" style="left:18.5px;top:60.5px;width:99.56px;height:5px" alt="">
+          <p class="abs" style="left:30.62px;top:72px;transform:translateX(-50%);font-family:var(--font-din);font-weight:500;font-size:15.6px;line-height:19.5px;color:rgba(0,0,0,.71)">302</p>
+          <img class="abs" src="assets/icons/vip-slash.svg" style="left:45px;top:79.56px;width:2.58px;height:8.29px" alt="">
+          <p class="abs" style="left:59.13px;top:74.48px;transform:translateX(-50%);font-family:var(--font-din);font-weight:500;font-size:11.7px;line-height:19.5px;color:rgba(0,0,0,.71)">450</p>
+          <p class="abs" style="left:121.93px;top:73.48px;transform:translateX(-50%);font-family:var(--font-pf);font-weight:500;font-size:10.72px;line-height:19.5px;color:rgba(0,0,0,.71)">超越73.56%的用户</p>
+          <a class="abs tap" style="left:280px;top:19px;width:72.14px;height:22.42px;border-radius:999px 0 0 999px;background:#fff" data-toast>
+            <p class="abs" style="left:33px;top:2px;transform:translateX(-50%);font-family:var(--font-pf);font-weight:500;font-size:11.7px;line-height:19.5px;letter-spacing:-0.49px;color:#000">会员中心</p>
+            <img class="abs" src="assets/icons/vip-chevron.svg" style="left:61.13px;top:7.31px;width:4.67px;height:8.77px;transform:rotate(180deg)" alt="">
+          </a>
+          <div class="vip-panel"></div>
+          <a class="order tap" style="left:44px" data-toast><span class="oi"><img src="assets/icons/order-all.svg" style="width:16.04px;height:20.08px" alt=""></span><p>全部订单</p></a>
+          <a class="order tap" style="left:108.5px" data-toast><span class="oi"><img src="assets/icons/order-pay.svg" style="width:19.71px;height:20.40px" alt=""></span><p>待付款</p></a>
+          <a class="order tap" style="left:173.5px" data-toast><span class="oi"><img src="assets/icons/order-use.svg" style="width:19.71px;height:18.86px" alt=""></span><p>待使用</p></a>
+          <a class="order tap" style="left:238.5px" data-toast><span class="oi"><img src="assets/icons/order-review.svg" style="width:19.71px;height:17.93px" alt=""></span><p>待评价</p></a>
+          <a class="order tap" style="left:304.5px" data-toast><span class="oi"><img src="assets/icons/order-refund.svg" style="width:19.71px;height:20.28px" alt=""></span><p>售后/退款</p></a>
+          <img class="abs" src="assets/icons/vip-badge.svg" style="left:306px;top:109px;width:16px;height:16px" alt="">
+          <p class="abs fs12 w5 c-body" style="left:306px;top:108px;width:16px;text-align:center">2</p>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-list">
+            <a class="menu-item tap" data-toast><img src="assets/icons/star-24.svg" style="width:24px;height:24px" alt=""><span class="label">我的收藏</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-history.svg" style="width:24px;height:24px" alt=""><span class="label">浏览记录</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-draft.svg" style="width:24px;height:24px" alt=""><span class="label">草稿箱</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-wallet.svg" style="width:24px;height:24px" alt=""><span class="label">我的钱包</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-info.svg" style="width:24px;height:24px" alt=""><span class="label">常用信息</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-signup.svg" style="width:24px;height:24px" alt=""><span class="label">我的报名</span><span class="grow"></span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-service.svg" style="width:24px;height:24px" alt=""><span class="label">联系客服</span><span class="grow"></span><span class="hint">有什么可以帮到您</span><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+            <a class="menu-item tap" data-toast><img src="assets/icons/menu-settings.svg" style="width:24px;height:24px" alt=""><span class="label">系统设置</span><span class="grow"></span><span class="hint" style="margin-right:-4px">版本更新</span><img src="assets/icons/red-dot.svg" style="width:7px;height:7px" alt=""><img src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="fixed-top mine-top grad-soft-head">
+      <p class="abs fs16 w7" style="left:21px;top:57px">我的</p>
+    </header>
+  </section>
+
+
+  <!-- =================== 订场首页（牛牛订场） =================== -->
+  <section class="page sub" id="page-book" data-page="book" data-parent="home" style="background:#f4f4f4">
+    <div class="scroll">
+      <div class="content" id="bkContent" style="height:1290px">
+        <div class="abs" style="left:0;top:0;width:375px;height:287px;background:var(--brand)"></div>
+        <a class="city tap" style="left:16px;top:110px;height:38px" data-go="city" aria-label="切换城市">
+          <p class="name" style="top:0">上海</p>
+          <img class="arrow" style="top:4px" src="assets/icons/city-arrow.svg" alt="">
+          <p class="temp" style="top:20px">24°C</p>
+          <img class="weather" style="left:25.3px;top:20.8px;width:11.42px;height:10.35px" src="assets/icons/weather-cloudy.svg" alt="">
+        </a>
+        <a class="search-pill bk-search tap" data-go="search">
+          <p class="ph">足球/三林体育场</p>
+          <img class="voice" src="assets/img/voice-18.png" alt="">
+        </a>
+        <div class="abs" style="left:0;top:177px;width:375px;height:256px;background:#fff;border-radius:30px 30px 0 0"></div>
+
+        <button class="sport" style="left:19px;top:203px" data-toast="足球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-football.svg" style="left:2.97px;top:0.52px;width:30.54px;height:31.44px;transform:rotate(-4deg)" alt=""></span><span class="lb">足球</span></button>
+        <button class="sport" style="left:89px;top:203px" data-toast="羽毛球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-badminton.svg" style="left:0;top:0;width:36px;height:36px" alt=""></span><span class="lb">羽毛球</span></button>
+        <button class="sport" style="left:159px;top:203px" data-toast="网球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-tennis.svg" style="left:0;top:0;width:36px;height:36px" alt=""></span><span class="lb">网球</span></button>
+        <button class="sport" style="left:229px;top:203px" data-toast="篮球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-basketball.svg" style="left:0;top:0;width:36px;height:36px" alt=""></span><span class="lb">篮球</span></button>
+        <button class="sport" style="left:298px;top:203px" data-toast="匹克球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-pickleball.svg" style="left:0;top:0;width:36px;height:36px" alt=""></span><span class="lb">匹克球</span></button>
+        <button class="sport" style="left:19px;top:273px" data-toast="飞盘场地筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-frisbee.svg" style="left:-2.54px;top:-1.47px;width:40.82px;height:39.09px" alt=""></span><span class="lb">飞盘</span></button>
+        <button class="sport" style="left:89px;top:273px" data-toast="排球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-volleyball.svg" style="left:4px;top:4px;width:29.06px;height:29.06px" alt=""></span><span class="lb">排球</span></button>
+        <button class="sport" style="left:159px;top:273px" data-toast="乒乓球场馆筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-pingpong.svg" style="left:2px;top:2.84px;width:32.09px;height:31.02px" alt=""></span><span class="lb">乒乓球</span></button>
+        <button class="sport" style="left:229px;top:273px" data-toast="滑雪场筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-ski.svg" style="left:0;top:1.21px;width:36px;height:34.79px" alt=""></span><span class="lb">滑雪</span></button>
+        <button class="sport" style="left:299px;top:273px" data-toast="高尔夫球场筛选演示版暂未开放"><span class="ic"><img src="assets/icons/s36-golf.svg" style="left:0;top:0;width:36px;height:36px" alt=""></span><span class="lb">高尔夫</span></button>
+        <img class="abs" src="assets/icons/dots-19x4.svg" style="left:178px;top:345px;width:19px;height:4px" alt="">
+
+        <div class="abs" style="left:0;top:361px;width:375px;bottom:0;background:#fafafa;border-radius:30px 30px 0 0"></div>
+        <div class="tabs bk-tabs" id="bkTabs" style="left:20px;top:364px;width:220px;height:44px">
+          <button data-tab-key="reco" class="is-on" style="left:0">推荐</button>
+          <button data-tab-key="near" style="left:78px">附近</button>
+          <button data-tab-key="fav" style="left:156px">收藏</button>
+          <i class="tabs-ind" data-w="28" style="top:39px;width:28px"></i>
+        </div>
+        <a class="bk-filter tap" data-toast="筛选演示版暂未开放">筛选</a>
+        <div class="bk-list" id="bkList"></div>
+      </div>
+    </div>
+    <header class="nav" style="background:var(--brand)">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title">牛牛订场</p>
+    </header>
+  </section>
+
+  <!-- =================== 场馆详情 =================== -->
+  <section class="page sub" id="page-venue" data-page="venue" data-parent="book" data-sb="light" style="background:#f4f4f4">
+    <div class="scroll" id="vdScroll">
+      <div class="content" style="height:1083px">
+        <div class="vd-hero" id="vdHero" data-gap="0"><div class="carousel-track" id="vdTrack"></div></div>
+        <div class="vd-shade"></div>
+        <p class="vd-count" id="vdCount">1/3</p>
+        <div class="vd-card">
+          <p class="abs fs20 w7" id="vdName" style="left:16px;top:18px;width:290px;overflow:hidden;text-overflow:ellipsis">妞妞羽毛球馆</p>
+          <button class="fav" data-fav style="left:322px;top:10px;width:44px;height:44px" aria-label="收藏" aria-pressed="false"><span class="fav-icon" style="width:18px;height:18px"><img class="off" src="assets/icons/star-18.svg" alt=""><img class="on" src="assets/icons/star-18-on.svg" alt=""></span></button>
+          <p class="abs fs12 c-sec" style="left:17px;top:56px">今日开放<span style="margin:0 3px">｜</span>需预约入场<span style="margin:0 3px">｜</span>10:00-22:00</p>
+          <a class="abs row tap" style="left:282px;top:50px;height:30px" data-toast="场馆设施详情演示版暂未开放"><span class="fs12" style="color:#92b500">详情/设施</span><img src="assets/icons/chev-16-green.svg" style="width:16px;height:16px;margin-left:3px" alt=""></a>
+          <a class="vd-rate tap" data-toast="场馆评价演示版暂未开放">
+            <span class="vd-score">4.7</span>
+            <span class="abs fs12" style="left:37px;top:9px;color:#9cc100">超棒</span>
+            <span class="abs fs12" style="left:68px;top:9px;color:#818181">3121条</span>
+            <img class="abs" src="assets/icons/chev-16-gray.svg" style="left:106px;top:10px;width:16px;height:16px" alt="">
+            <span class="abs" style="left:9px;top:35px;width:112px;font-size:11px;line-height:18px;color:#35363b;white-space:normal">刚刚发现一个宝藏足球场馆，爽爆了！</span>
+          </a>
+          <a class="vd-addr tap" data-toast="地图导航演示版暂未开放">
+            <i class="deco"></i>
+            <span class="abs" style="left:10px;top:17px;font-size:12px;line-height:20px;font-weight:500;color:var(--text-body)" id="vdArea">浦东新区 <span style="color:#999">丨</span> 王桥路299号</span>
+            <span class="abs" style="left:10px;top:42px;font-size:12px;line-height:18px;color:#818181" id="vdDist">距离学林路步行1.5公里</span>
+            <img class="abs" src="assets/icons/map-18.svg" style="left:177px;top:17px;width:18px;height:18px" alt="">
+            <span class="abs fs14 w5 c-body" style="left:172px;top:40px">地图</span>
+          </a>
+          <div class="abs" style="left:18px;top:174px;width:335px;height:1px;background:rgba(0,0,8,0.05)"></div>
+          <p class="abs" style="left:26px;top:184px;width:328px;font-size:11px;line-height:18px;color:#818181;white-space:normal">*温馨提示：具体场地场馆可能会根据实际情况调整。请遵守场馆管理规定，禁止各类培训及商业活动，文明运动。...</p>
+          <a class="abs row tap" style="left:22px;top:226px;height:32px;padding:0 4px" data-toast="拨打场馆电话演示版暂未开放"><img src="assets/icons/phone-16.svg" style="width:16px;height:16px" alt=""><span class="fs12" style="margin-left:-1px;color:#818181">17636295763</span></a>
+          <a class="abs row tap" style="left:283px;top:227px;height:32px;padding-left:4px" data-toast="订场须知演示版暂未开放"><span class="fs12" style="color:#818181">订场必读</span><img src="assets/icons/chev-16-gray.svg" style="width:16px;height:16px;margin-left:3px" alt=""></a>
+        </div>
+
+        <div class="vd-days">
+          <div class="tabs vd-tabs" id="vdTabs" style="left:9px;top:7px;width:130px;height:40px">
+            <button data-tab-key="0" class="is-on" style="left:2px;width:60px">羽毛球</button>
+            <button data-tab-key="1" style="left:62px;width:60px">乒乓球</button>
+            <i class="tabs-ind" data-w="29.5" style="top:38.5px;width:29.5px"></i>
+          </div>
+          <p class="abs fs12" style="left:259px;top:17px;line-height:20px;color:rgba(150,151,153,0.66)">3小时前有人预定</p>
+          <div id="vdDays"></div>
+        </div>
+
+        <div class="vd-deals">
+          <p class="abs fs16 w7" style="left:19px;top:20px">场馆特惠</p>
+          <div class="tabs vd-mtabs" id="vdMenu" style="left:9px;top:51px;width:270px;height:40px">
+            <button data-tab-key="1" class="is-on" style="left:16px">测试菜单1</button>
+            <button data-tab-key="2" style="left:109px">测试菜单2</button>
+            <button data-tab-key="3" style="left:205px">测试菜单3</button>
+            <i class="tabs-ind" data-w="41" style="top:32px;width:41px"></i>
+          </div>
+          <div class="deal" style="top:103px">
+            <img class="im" src="assets/img/deal.jpg" alt="">
+            <p class="t">新人体验课</p>
+            <div class="tg"><span class="tag-line">随时退</span><span class="tag-line">过期退</span></div>
+            <div class="pr"><span class="y">¥</span><span class="n">9.9</span><span class="tag-mini">0.8折</span><span class="o">¥180</span></div>
+            <p class="left">剩23张</p>
+            <a class="btn btn-primary buy tap" data-toast="特惠抢购演示版暂未开放">抢购</a>
+          </div>
+          <div class="deal" style="top:197px">
+            <img class="im" src="assets/img/deal.jpg" alt="">
+            <p class="t">特惠订场1小时</p>
+            <div class="tg"><span class="tag-line">随时退</span><span class="tag-line">过期退</span></div>
+            <div class="pr"><span class="y">¥</span><span class="n">9.9</span><span class="tag-mini">0.8折</span><span class="o">¥180</span></div>
+            <p class="left">剩23张</p>
+            <a class="btn btn-primary buy tap" data-toast="特惠抢购演示版暂未开放">抢购</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="vd-head" id="vdHead">
+      <div class="bg"></div>
+      <button class="back-btn" data-back aria-label="返回">
+        <img class="plain" src="assets/icons/back-photo.svg" alt="">
+        <img class="base" src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title" id="vdHeadTitle">妞妞羽毛球馆</p>
+    </header>
+  </section>
+
+  <!-- =================== 选择日期时间（订场页） =================== -->
+  <section class="page sub" id="page-booking" data-page="booking" data-parent="venue">
+    <div class="scroll">
+      <div class="content" style="height:700px">
+        <div class="card" style="left:16px;top:218px;width:343px;height:138px">
+          <button class="tcard-head" data-sheet="time" aria-label="选择时间">
+            <span class="abs fs16 w7" style="left:16px;top:16px">选择时间</span>
+            <span class="rng"><span id="bkRange">19:00–21:00</span><img class="chev" src="assets/icons/chev-12.svg" alt=""></span>
+          </button>
+          <div class="bars" id="bkBars" style="left:16px;top:40px"></div>
+          <span class="axis" style="left:16px;top:78px">10:00</span>
+          <span class="axis" style="left:104px;top:78px">14:00</span>
+          <span class="axis" style="left:208px;top:78px">18:00</span>
+          <span class="axis" style="left:296px;top:78px">22:00</span>
+          <span class="axis" style="left:16px;top:104px">点或拖动时间条选开始时间</span>
+          <span class="axis" style="left:199px;top:104px">柱越高空场越多</span>
+          <i class="abs" style="left:291px;top:111px;width:8px;height:4px;border-radius:2px;background:#dcdee0"></i>
+          <span class="axis" style="left:303px;top:104px">已满</span>
+        </div>
+        <div class="card" style="left:16px;top:368px;width:343px;height:216px">
+          <p class="abs fs16 w7" style="left:16px;top:16px">可选场地</p>
+          <p class="abs fs12 c-ter" style="left:88px;top:20px" id="bkFree">2 片场整段空闲</p>
+          <a class="abs row tap" style="left:245px;top:14px;height:28px;padding:0 16px 0 8px;gap:2px" data-sheet="court"><span class="fs12 c-ter">场地平面图</span><img class="chev" src="assets/icons/chev-12.svg" alt=""></a>
+          <div class="courts" id="bkCourts"></div>
+        </div>
+      </div>
+    </div>
+    <header class="bk-top">
+      <div class="nav">
+        <button class="back-btn" data-back aria-label="返回">
+          <img src="assets/icons/back-btn.svg" alt="">
+          <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+        </button>
+        <p class="nav-title" id="bkTitle">妞妞羽毛球馆</p>
+      </div>
+      <p class="abs fs16 w7" style="left:16px;top:100px">选择日期</p>
+      <p class="abs fs12 c-ter" style="left:88px;top:104px">2026年12月</p>
+      <a class="bk-more tap" data-sheet="date">更多日期<img class="chev" src="assets/icons/chev-12.svg" alt=""></a>
+      <div class="dates" id="bkDates" data-dragscroll></div>
+    </header>
+    <div class="bottombar bk-bar">
+      <div class="sum"><span class="amt" id="bkAmt">¥100</span><a class="detail tap" data-sheet="price" data-from="booking">明细<img class="chev" src="assets/icons/chev-down-12.svg" alt=""></a></div>
+      <p class="desc" id="bkDesc">12月9日 19:00–21:00 · 1号场</p>
+      <a class="btn btn-primary btn-lg go tap" id="bkSubmit">提交订单</a>
+    </div>
+  </section>
+
+  <!-- =================== 提交订单 =================== -->
+  <section class="page sub" id="page-order" data-page="order" data-parent="booking">
+    <div class="scroll">
+      <div class="content" style="height:620px">
+        <div class="ocard" style="top:99px;height:188px">
+          <img class="abs" src="assets/icons/venue-bld-22.svg" style="left:20px;top:21px;width:22px;height:22px" alt="">
+          <p class="abs fs16 w7" style="left:50px;top:20px" id="oVenue">妞妞羽毛球馆</p>
+          <p class="abs fs12 c-sec row" style="left:20px;top:57px;gap:11px"><span id="oCourt">羽毛球1号场</span><span id="oTime">2026-12-09 周三 19:00–21:00</span></p>
+          <div class="abs" style="left:20px;top:95px;width:303px;height:0.5px;background:#f2f2f3"></div>
+          <span class="otag" style="left:20px;background:var(--brand)">提前退</span>
+          <span class="otag" style="left:75px;height:22px;line-height:22px;padding:0 9px;background:#ffcd5d;font-weight:500;color:var(--text-body)">不支持改签</span>
+          <a class="abs fs12 w5 c-body tap" style="left:283px;top:108px;padding:7px 0" data-toast="订场须知演示版暂未开放">订场必读</a>
+        </div>
+        <a class="ocard tap" style="top:303px;height:59px" data-toast="已为你选择最优代金券">
+          <p class="abs fs14 w5" style="left:18.5px;top:19.5px">优惠活动</p>
+          <p class="abs fs14 w5" style="right:27px;top:19.5px">平台代金券 −¥10</p>
+          <img class="abs" src="assets/icons/chev-green-5.svg" style="left:324px;top:25.5px;width:3.5px;height:7px" alt="">
+        </a>
+        <div class="ocard" style="top:378px;height:111px">
+          <p class="abs fs14 w5" style="left:18.5px;top:16.5px">当日天气</p>
+          <img class="abs" src="assets/icons/sun-39.svg" style="left:19px;top:50px;width:39px;height:39px" alt="">
+          <p class="abs fs12 c-sec" style="left:74.5px;top:50.5px">晴转多云</p>
+          <p class="abs fs12 c-sec" style="left:74.5px;top:71px">12-24°C</p>
+        </div>
+      </div>
+    </div>
+    <header class="nav" style="background:var(--bg-page)">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title">提交订单</p>
+    </header>
+    <div class="bottombar o-bar" style="height:93px;box-shadow:0 -2px 20px rgba(100,101,102,0.15)">
+      <div class="abs row" style="left:14px;top:15px;align-items:flex-start">
+        <span style="font-size:12px;line-height:18px;font-weight:500;margin-top:2px">¥</span>
+        <span style="margin-left:3px;font-size:24px;line-height:32px;font-weight:700" id="oPay">90</span>
+        <a class="row tap" style="margin:5px 0 0 9px;padding:6px 0;gap:3px;font-size:12px;line-height:18px;color:var(--text-tertiary)" data-sheet="price" data-from="order">明细<img src="assets/icons/chev-down-7.svg" style="width:6px;height:3px;margin-top:2px" alt=""></a>
+      </div>
+      <p class="sub" id="oSub">原价 ¥100 · 已优惠 ¥10</p>
+      <a class="btn btn-primary pay tap" data-sheet="wxpay">立即支付</a>
+    </div>
+  </section>
+
+  <!-- =================== 预定成功 =================== -->
+  <section class="page sub" id="page-success" data-page="success" data-parent="home" style="background:#fafafa">
+    <div class="scroll">
+      <div class="content" style="height:790px">
+        <div class="ok-grad"></div>
+        <img class="ok-art" id="okArt" src="assets/icons/ok-art.svg" alt="">
+        <p class="ok-title" id="okTitle">预定成功</p>
+        <div class="ok-card" id="okCard">
+          <div class="ok-ico"><img src="assets/icons/s31-badminton.svg" style="width:30.83px;height:30.71px" alt="" id="okIcon"></div>
+          <p class="abs fs16 w7" style="left:100px;top:56px" id="okSport">羽毛球</p>
+          <div class="ok-row" style="top:124px"><span class="k">场馆</span><span class="v" id="okVenue">妞妞羽毛球馆</span></div>
+          <div class="ok-row" style="top:158px"><span class="k">项目</span><span class="v" id="okItem">羽毛球</span></div>
+          <div class="ok-row" style="top:192px"><span class="k">日期</span><span class="v" id="okDate">2026.12.09</span></div>
+          <div class="ok-row" style="top:226px"><span class="k">场次</span><span class="v" id="okSlot">1号场｜19:00-21:00</span></div>
+          <div class="abs" style="left:32px;top:276px;width:275px;height:1px;background:rgba(0,0,8,0.05)"></div>
+          <div class="ok-row" style="top:308px"><span class="k" style="width:76px">预定人手机</span><span class="v">139 **** <b style="font-weight:700;color:#4fae57">9876</b></span></div>
+          <p class="abs fs12" style="left:108px;top:338px">入场后凭该手机号后四位验证核销</p>
+        </div>
+        <div class="ok-btns" id="okBtns">
+          <a class="btn btn-primary abs tap" style="left:23.5px;top:613px;width:160px;height:44px" data-toast="分享到微信演示版暂未开放"><span class="fs16 w7">通知微信好友</span></a>
+          <a class="btn btn-white abs tap" style="left:195px;top:613px;width:160px;height:44px" data-toast="通知牛牛好友演示版暂未开放"><span class="fs16 w7">通知牛牛好友</span></a>
+          <a class="btn btn-outline abs tap" style="left:16px;top:673px;width:343px;height:48px" data-home><span class="fs16 w7">返回首页</span></a>
+          <a class="abs fs12 w5 c-body tap" style="left:16px;top:731px;width:343px;height:30px;line-height:30px;text-align:center" data-go="trips">查看订单</a>
+        </div>
+      </div>
+    </div>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+    </header>
+  </section>
+
+
+  <!-- =================== 搜索 =================== -->
+  <section class="page sub" id="page-search" data-page="search" data-parent="home">
+    <div class="scroll">
+      <div class="content" id="srContent" style="height:1100px">
+        <div class="sr-pane is-on" data-pane="venue" id="srVenues" style="left:16px;top:214px;width:343px"></div>
+        <div class="sr-pane" data-pane="note" style="left:0;top:214px;width:375px;height:600px">
+          <div class="notes" style="top:0">
+            <div class="notes-col" style="gap:12px">
+              <div class="note tap" data-toast="笔记详情演示版暂未开放">
+                <div class="pic"><img src="assets/img/note-run.jpg" alt=""></div>
+                <div class="panel"><p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                  <div class="meta"><span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span><p class="author">阿凯爱运动</p><span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span></div></div>
+              </div>
+              <div class="note tap" data-toast="笔记详情演示版暂未开放">
+                <div class="pic"><img src="assets/img/note-stadium.jpg" alt=""></div>
+                <div class="panel"><p class="title">浦东这家球场的灯光太舒服了，夜场强推</p>
+                  <div class="meta"><span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span><p class="author">阿凯爱运动</p><span class="like"><img src="assets/icons/like-16.svg" alt=""><span>186</span></span></div></div>
+              </div>
+            </div>
+            <div class="notes-col" style="gap:12px">
+              <div class="note tap" data-toast="笔记详情演示版暂未开放">
+                <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
+                <div class="panel"><p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                  <div class="meta"><span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span><p class="author">阿凯爱运动</p><span class="like"><img src="assets/icons/like-16.svg" alt=""><span>250</span></span></div></div>
+              </div>
+              <div class="note tap" data-toast="笔记详情演示版暂未开放">
+                <div class="pic"><img src="assets/img/note-tennis.jpg" alt=""></div>
+                <div class="panel"><p class="title">周末约球攻略：浦东 5 个宝藏场地</p>
+                  <div class="meta"><span class="avatar"><img src="assets/img/avatar-beach.png" alt=""></span><p class="author">阿凯爱运动</p><span class="like"><img src="assets/icons/like-16.svg" alt=""><span>98</span></span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sr-pane" data-pane="act" style="left:16px;top:214px;width:343px">
+          <article class="act tap" data-toast="活动详情演示版暂未开放">
+            <div class="cover"><img src="assets/img/act-tennis.jpg" alt=""></div>
+            <div class="info">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="t-row"><p class="fs16 w7">匹克球场打3小时</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
+                <div class="line" style="gap:6px"><p class="w5 c-sec">#中高端局</p><p class="c-sec">1234+ 人玩过</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div class="line"><img src="assets/icons/calendar-14.svg" style="width:14px;height:14px" alt=""><p class="c-primary">12.18 周四&nbsp;&nbsp;19:00–21:00</p></div>
+                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">东方体育中心 · 2.1km</p></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w7">阿凯爱运动</p><p class="fs12 c-sec">发起</p></div>
+                <div class="act-row"><p><span class="fs14 w7">8/12</span><span class="fs12 c-sec"> 人已上车</span></p><a class="btn btn-primary btn-on tap" data-toast="报名演示版暂未开放">上车</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="sr-pane" data-pane="empty" style="left:0;top:0;width:375px;height:740px">
+          <img class="abs" src="assets/icons/flag-empty.svg" style="left:128.5px;top:263px;width:117px;height:87.35px" alt="">
+          <p class="abs fs14 c-sec" id="srEmptyText" style="left:0;top:365px;width:375px;text-align:center">没有找到相关场地</p>
+          <a class="btn btn-outline btn-lg abs tap" id="srNear" style="left:16px;top:406px;width:343px">查看附近场馆</a>
+          <p class="abs fs18 w7" style="left:16px;top:465px">为你推荐</p>
+          <div class="abs" id="srReco" style="left:16px;top:505px;width:343px"></div>
+        </div>
+      </div>
+    </div>
+    <header class="sr-head">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <div class="sr-box"></div>
+      <label class="sr-pill">
+        <img class="sr-ico" src="assets/icons/search-18.svg" alt="">
+        <input id="srInput" type="search" value="浦东足球场" placeholder="搜索场馆、笔记、活动" enterkeyhint="search" autocomplete="off" aria-label="搜索">
+        <button class="sr-clear" id="srClear" type="button" aria-label="清空"><img src="assets/icons/clear-16.svg" alt=""></button>
+      </label>
+      <button class="sr-go" id="srGo">搜索</button>
+      <div class="tabs sr-tabs" id="srTabs" style="left:0;top:160px;width:260px;height:44px">
+        <button data-tab-key="venue" class="is-on" style="left:12.5px;width:56px">场地</button>
+        <button data-tab-key="note" style="left:90.5px;width:56px">笔记</button>
+        <button data-tab-key="act" style="left:177.5px;width:72px">活动/赛事</button>
+        <i class="tabs-ind" data-w="28" style="top:35px;width:28px"></i>
+      </div>
+    </header>
+  </section>
+
+  <!-- =================== 消息 =================== -->
+  <section class="page sub" id="page-msg" data-page="msg" data-parent="home" style="background:#fff">
+    <div class="scroll">
+      <div class="content" id="msgContent" style="height:880px">
+        <div class="msg-pane is-on" data-pane="pm" id="msgPm"></div>
+        <div class="msg-pane" data-pane="hd">
+          <div class="tabs msg-sub" id="msgHdTabs" style="left:22px;top:0;width:331px;height:40px;background:#fff">
+            <button data-tab-key="like" style="left:9.5px">收到的赞</button>
+            <button data-tab-key="cmt" class="is-on" style="left:92px">评论</button>
+            <button data-tab-key="at" style="left:175px">@我的</button>
+            <button data-tab-key="fans" style="left:257.5px">新关注</button>
+            <i class="tabs-ind" data-w="28" style="top:36px;width:28px"></i>
+          </div>
+          <div id="msgHdList"></div>
+          <p class="msg-empty" id="msgHdEmpty">暂时没有新的消息</p>
+        </div>
+        <div class="msg-pane" data-pane="fw">
+          <div class="tabs msg-sub" id="msgFwTabs" style="left:0;top:0;width:375px;height:32px">
+            <button data-tab-key="all" class="is-on" style="left:28.5px">全部</button>
+            <button data-tab-key="book" style="left:113px">订场</button>
+            <button data-tab-key="match" style="left:198px">赛事</button>
+            <button data-tab-key="wait" style="left:282.5px">候补</button>
+          </div>
+          <div class="svc-list" id="msgFwList">
+            <div class="svc" data-kind="wait">
+              <img class="ic" src="assets/icons/svc-clock.svg" alt="">
+              <p class="t">候补名额已释放</p>
+              <span class="st" style="background:#cce95b">待确认</span>
+              <p class="l1">周末羽毛球局 · 已为你保留1个名额</p>
+              <p class="l2" style="color:#f43434">请在资格通知后的 15 分钟内确认并支付。</p>
+              <p class="tm">今天 10:28</p>
+              <a class="b dark tap" style="width:68px" data-toast="候补支付演示版暂未开放">去支付</a>
+            </div>
+            <div class="svc" data-kind="book">
+              <img class="ic" src="assets/icons/svc-wallet.svg" alt="">
+              <p class="t">订单支付失败</p>
+              <span class="st" style="background:#ff2a2a;color:#fff;width:60px">支付失败</span>
+              <p class="l1">牛牛运动中心 · 羽毛球3号场</p>
+              <p class="l2">订单金额 ¥128.00 · 预约尚未生效</p>
+              <p class="tm">今天 10:28</p>
+              <a class="b tap" style="width:82px" data-go="book">重新预约</a>
+            </div>
+            <div class="svc" data-kind="book">
+              <img class="ic" src="assets/icons/svc-cal.svg" alt="">
+              <p class="t">订场成功</p>
+              <span class="st" style="background:#5ef6af">已确认</span>
+              <p class="l1">牛牛运动中心 · 羽毛球3号场</p>
+              <p class="l2">10月28日 周三 19:00–20:00</p>
+              <p class="tm">今天 10:28</p>
+              <a class="b tap" style="width:82px" data-go="trips">查看预约</a>
+            </div>
+          </div>
+          <p class="msg-empty" id="msgFwEmpty">暂时没有新的消息</p>
+        </div>
+      </div>
+    </div>
+    <header class="msg-head">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="abs fs16 w7" style="left:56px;top:53px">消息</p>
+      <button class="msg-cat is-on" data-cat="pm" style="left:59px"><span class="tile" style="background:#edf3ff"><img src="assets/icons/msg-pm.svg" alt=""></span><span class="badge">2</span><span class="lb">私信</span></button>
+      <button class="msg-cat" data-cat="hd" style="left:157.5px"><span class="tile" style="background:#fdedeb"><img src="assets/icons/msg-hd.svg" alt=""></span><span class="badge">2</span><span class="lb">互动</span></button>
+      <button class="msg-cat" data-cat="fw" style="left:256px"><span class="tile" style="background:#e6ff7e"><img src="assets/icons/msg-fw.svg" alt=""></span><span class="badge">2</span><span class="lb">服务</span></button>
+      <i class="msg-ind" id="msgInd"></i>
+      <a class="msg-search tap" data-toast="搜索消息演示版暂未开放"><img src="assets/icons/search-gray-18.svg" alt=""><span>搜索消息</span></a>
+      <a class="msg-read tap" id="msgRead"><img src="assets/icons/check-14.svg" alt=""><span>全部已读</span></a>
+    </header>
+    <div class="msg-toast" id="msgToast" aria-live="polite"><img src="assets/icons/check-16-white.svg" alt=""><span id="msgToastText">聊天消息已全部标为已读</span></div>
+  </section>
+
+  <!-- =================== 选择城市 =================== -->
+  <section class="page sub" id="page-city" data-page="city" data-parent="home">
+    <div class="scroll">
+      <div class="content" id="cityContent" style="height:2357px">
+        <label class="city-search">
+          <img src="assets/icons/search-gray-18.svg" alt="">
+          <input id="citySearch" type="search" placeholder="搜索城市" autocomplete="off" enterkeyhint="search" aria-label="搜索城市">
+        </label>
+        <div id="cityMain">
+          <div class="ccard" style="top:144px;height:237px">
+            <p class="abs fs14 w5" style="left:16px;top:16px">当前定位 · 常用</p>
+            <a class="abs row tap" id="cityLocate" style="left:257px;top:11px;height:30px;padding:0 8px;gap:2px"><span class="fs12 c-sec">重新定位</span><img class="chev" src="assets/icons/chev-12-g6.svg" alt=""></a>
+            <div class="cchips" style="top:48px">
+              <button class="cchip loc" data-city="上海"><img src="assets/icons/mappin-16-dark.svg" alt=""><span>上海</span></button>
+              <button class="cchip" data-city="苏州">苏州</button>
+              <button class="cchip" data-city="南京">南京</button>
+            </div>
+            <i class="abs" style="left:16px;top:96px;width:311px;height:1px;background:var(--divider)"></i>
+            <p class="abs fs14 w5" style="left:16px;top:113px">热门城市</p>
+            <div class="cchips" style="top:145px">
+              <button class="cchip" data-city="北京">北京</button>
+              <button class="cchip" data-city="上海">上海</button>
+              <button class="cchip" data-city="广州">广州</button>
+              <button class="cchip" data-city="深圳">深圳</button>
+              <button class="cchip" data-city="杭州">杭州</button>
+              <button class="cchip" data-city="成都">成都</button>
+            </div>
+          </div>
+          <div class="ccard" style="top:393px;height:1944px">
+            <p class="abs fs14 w5" style="left:16px;top:16px">按省份查找</p>
+            <div class="plist" id="provList" style="top:40px"></div>
+          </div>
+        </div>
+        <div class="ccard" id="cityResults" style="top:144px;display:none"></div>
+      </div>
+    </div>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title">选择城市</p>
+    </header>
+  </section>
+
+  <!-- 省内城市 -->
+  <section class="page sub" id="page-province" data-page="province" data-parent="city">
+    <div class="scroll">
+      <div class="content" id="pvContent" style="height:900px">
+        <div class="ccard" style="top:100px"><div class="plist" id="pvList" style="position:relative"></div></div>
+      </div>
+    </div>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title" id="pvTitle">广东省</p>
+    </header>
+  </section>
+
+  <!-- =================== 全部行程 =================== -->
+  <section class="page sub" id="page-trips" data-page="trips" data-parent="home">
+    <div class="scroll">
+      <div class="content" id="tpContent" style="height:820px">
+        <div class="seg" id="tpSeg">
+          <i class="seg-pill"></i>
+          <button data-seg="all" class="is-on" style="left:4px">全部</button>
+          <button data-seg="up" style="left:115.67px">进行中</button>
+          <button data-seg="end" style="left:227.33px">已结束</button>
+        </div>
+        <div class="tp-list" id="tpList"></div>
+      </div>
+    </div>
+    <header class="nav" style="background:var(--bg-page)">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title">全部行程</p>
+    </header>
+  </section>
+
+  <!-- =================== 我的二维码 =================== -->
+  <section class="page sub" id="page-qrcode" data-page="qrcode" data-parent="mine">
+    <div class="scroll">
+      <div class="content" style="height:812px">
+        <div class="qr-poster" id="qrPoster">
+          <img class="abs" src="assets/icons/qr-wave.svg" style="left:0;top:210px;width:343px;height:342px" alt="">
+          <p class="qr-title">一起<br>上场</p>
+          <p class="abs" style="left:251px;top:24px;width:41px;text-align:center;font-size:12px;line-height:18px;font-weight:700">SCAN<br>&amp; PLAY</p>
+          <img class="abs qr-eye" src="assets/icons/qr-eye.svg" style="left:232.5px;top:71.5px" alt="">
+          <img class="abs qr-eye" src="assets/icons/qr-eye.svg" style="left:270px;top:66px" alt="">
+          <img class="abs qr-pupil" src="assets/icons/qr-pupil.svg" style="left:251.25px;top:84.5px" alt="">
+          <img class="abs qr-pupil" src="assets/icons/qr-pupil.svg" style="left:288.75px;top:79px" alt="">
+          <span class="abs" style="left:24px;top:136px;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#fff"><img src="assets/img/av-mascot.jpg" style="width:36px;height:36px" alt=""></span>
+          <p class="abs fs16 w7" style="left:68px;top:133px">牛牛</p>
+          <p class="abs fs12" style="left:68px;top:157px">ID：10086</p>
+          <a class="abs qr-tip tap" data-toast="扫一扫：用微信扫码就能加我为搭子">扫我</a>
+          <img class="abs" src="assets/icons/qr-arrow.svg" style="left:307px;top:170px;width:26px;height:40px" alt="">
+          <div class="qr-box"><img src="assets/icons/qr-code.svg" alt=""></div>
+          <p class="abs fs16" style="left:24px;top:471px;color:#fff">你的下一场，和我一起</p>
+          <img class="abs qr-star" src="assets/icons/qr-star.svg" style="left:295px;top:471px;width:24px;height:24px" alt="">
+          <img class="abs" src="assets/icons/logo-bull-lime.svg" style="left:24px;top:502px;width:34px;height:32px" alt="">
+          <img class="abs" src="assets/icons/logo-word-lime.svg" style="left:64.5px;top:509px;width:104px;height:19.9px" alt="">
+          <p class="abs fs12 w5" style="left:235px;top:512px;color:rgba(255,255,255,0.6)">运动搭子通行证</p>
+        </div>
+        <p class="abs fs12 w5" style="left:0;top:680px;width:375px;text-align:center">分享给好友</p>
+        <a class="share tap" style="left:37px" data-toast="分享到微信演示版暂未开放"><span class="ci"><img src="assets/icons/share-wechat.svg" alt=""></span><span class="lb">微信</span></a>
+        <a class="share tap" style="left:122.5px" data-toast="分享到 QQ 演示版暂未开放"><span class="ci"><img src="assets/icons/share-qq.svg" alt=""></span><span class="lb">QQ</span></a>
+        <a class="share tap" style="left:208.5px" data-toast="分享到小红书演示版暂未开放"><span class="ci xhs">小红书</span><span class="lb" style="top:48px">小红书</span></a>
+        <a class="share tap" style="left:294px" data-toast="分享到微博演示版暂未开放"><span class="ci"><img src="assets/icons/share-weibo.svg" alt=""></span><span class="lb">微博</span></a>
+      </div>
+    </div>
+    <header class="nav" style="background:var(--bg-page)">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="nav-title">我的二维码</p>
+    </header>
+  </section>
+
+
+  <!-- =================== New友（左右滑卡片） =================== -->
+  <section class="page sub" id="page-newyou" data-page="newyou" data-parent="shequ" data-sb="light" style="background:#2a3133">
+    <div class="ny-bg"><img id="nyBgA" src="assets/img/ny-xiaolin-bg.jpg" alt=""><img id="nyBgB" class="is-off" src="assets/img/ny-xiaolin-bg.jpg" alt=""></div>
+    <div class="ny-shade"></div>
+    <div class="ny-deck" id="nyDeck"></div>
+    <p class="ny-hint" id="nyHint">点按照片中部或上滑，查看完整资料</p>
+    <button class="ny-btn" id="nyPass" aria-label="跳过"><img src="assets/icons/ny-pass.svg" alt=""></button>
+    <button class="ny-btn sm" id="nyUndo" aria-label="撤回"><img src="assets/icons/ny-undo.svg" alt=""></button>
+    <button class="ny-btn" id="nyLike" aria-label="想认识"><img src="assets/icons/ny-like.svg" alt=""></button>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo.svg" style="left:60px" alt="New友">
+      <button class="abs tap ny-me" id="nyMe" data-toast="交友名片演示版暂未开放" aria-label="我的交友名片"><img src="assets/img/av-mascot.jpg" alt=""></button>
+      <button class="abs tap ny-filter" id="nyFilter" data-sheet="nyfilter" aria-label="筛选"><img id="nyFilterIcon" src="assets/icons/ny-filter.svg" alt=""></button>
+    </header>
+
+    <!-- 匹配成功 -->
+    <div class="ny-match" id="nyMatch" aria-hidden="true">
+      <div class="mask" id="nyMatchMask"></div>
+      <div class="modal" role="dialog" aria-label="匹配成功">
+        <p class="eyebrow">IT'S A MATCH</p>
+        <button class="x" id="nyMatchX" aria-label="关闭"><img src="assets/icons/ny-close.svg" alt=""></button>
+        <span class="av a1"><img src="assets/img/ny-mascot.jpg" alt=""></span>
+        <img class="heart" src="assets/icons/ny-heart.svg" alt="">
+        <span class="av a2"><img id="nyMatchAv" src="assets/img/ny-xiaolin-av.jpg" alt=""></span>
+        <p class="t">找到新搭子啦！</p>
+        <p class="d" id="nyMatchText">你和小林都想认识彼此<br>从一句问候，开始下一场运动。</p>
+        <a class="btn btn-primary btn-lg tap b1" id="nyChat">先聊一聊</a>
+        <a class="btn btn-outline btn-lg tap b2" id="nyPlay">一起运动</a>
+      </div>
+    </div>
+
+    <!-- 白底状态：首次加载 / 今天的搭子都见过啦 / 筛选无结果 -->
+    <div class="ny-state" id="nyState" data-kind="" aria-hidden="true">
+      <div class="ny-load">
+        <div class="sk-card"><i class="sk1"></i><i class="sk2"></i></div>
+        <p class="sk-t">正在寻找合拍的运动搭子…</p>
+      </div>
+      <div class="ny-empty">
+        <span class="st-ill"><img id="nyStIcon" src="assets/icons/ny-st-spark.svg" alt=""></span>
+        <p class="st-t" id="nyStTitle">今天的搭子都见过啦</p>
+        <p class="st-d" id="nyStDesc">扩大一点范围，也许下一位合拍的朋友<br>就在附近等你。</p>
+        <div class="st-chips" id="nyStChips"></div>
+        <a class="btn btn-primary st-b1 is-soft tap" id="nyStB1">调整筛选</a>
+        <a class="btn btn-outline btn-lg st-b2 tap" id="nyStB2">去聚牛看看附近活动</a>
+      </div>
+      <header class="nav">
+        <button class="back-btn" data-back aria-label="返回">
+          <img src="assets/icons/back-btn.svg" alt="">
+          <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+        </button>
+        <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:60px" alt="New友">
+        <button class="abs tap ny-filter-load" data-sheet="nyfilter" aria-label="筛选"><img src="assets/icons/ny-filter-load.svg" alt=""></button>
+      </header>
+    </div>
+
+    <!-- 新手引导（6 步） -->
+    <div class="ny-guide" id="nyGuide" aria-hidden="true">
+      <button class="g-spot" id="gSpot" aria-label="下一步"></button>
+      <div class="g-swipe" id="gSwipe"><i class="g-line"></i><svg class="g-arrow" viewBox="0 0 14 28" fill="none"><path d="M0 0l14 14L0 28" stroke="#CFF434" stroke-width="4"/></svg><i class="g-finger"><b></b></i></div>
+      <button class="g-zone l" id="gZoneL" aria-label="上一张"><span class="g-tap"><i></i><b></b></span><span class="g-lab">‹ 上一张</span></button>
+      <button class="g-zone r" id="gZoneR" aria-label="下一张"><span class="g-tap"><i></i><b></b></span><span class="g-lab">下一张 ›</span></button>
+      <div class="g-tip" id="gTip" role="dialog" aria-live="polite">
+        <i class="g-arr" id="gArr"></i>
+        <p class="g-t" id="gT"></p>
+        <p class="g-d" id="gD"></p>
+        <div class="g-foot"><span class="g-n" id="gN">1 / 6</span><button class="g-skip tap" id="gSkip">跳过</button><button class="btn btn-primary g-next tap" id="gNext">下一步</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== New友 · 球友资料 =================== -->
+  <section class="page sub" id="page-nyprofile" data-page="nyprofile" data-parent="newyou" data-sb="light" style="background:#2a3133">
+    <div class="ny-bg"><img id="npBg" src="assets/img/ny-xiaolin-bg.jpg" alt=""></div>
+    <div class="ny-shade"></div>
+    <div class="np-card">
+      <div class="scroll" id="npScroll">
+        <div class="np-in">
+          <div class="np-ph" id="npPh"></div>
+          <div class="np-name"><b id="npName">小林 · 24</b><i class="np-dot"></i><span id="npActive">今天活跃</span></div>
+          <button class="np-more tap" data-go="nymore" aria-label="更多操作"><img src="assets/icons/ny-more32.svg" alt=""></button>
+          <p class="np-sum" id="npSum">跑步 / 约 2 km · 黄浦区</p>
+          <div class="np-box np-common"><p class="lab">你们的共同点</p><div class="chips" id="npCommon"></div></div>
+          <div class="np-box np-intro"><p class="lab">自我介绍</p><p class="txt" id="npIntro"></p></div>
+          <div class="np-box np-info"><img src="assets/icons/ny-ic-cal.svg" alt=""><p class="t">运动与时间</p><p class="d" id="npTime"></p></div>
+          <div class="np-box np-info"><img src="assets/icons/ny-ic-pin.svg" alt=""><p class="t">常去的运动区域</p><p class="d" id="npArea"></p></div>
+        </div>
+      </div>
+    </div>
+    <button class="ny-btn" id="npPass" style="left:57.5px" aria-label="跳过"><img src="assets/icons/ny-pass.svg" alt=""></button>
+    <button class="ny-btn" id="npLike" style="left:237.5px" aria-label="想认识"><img src="assets/icons/ny-like.svg" alt=""></button>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="np-title">球友资料</p>
+    </header>
+    <!-- 资料失效 -->
+    <div class="ny-state is-plain" id="npGone" aria-hidden="true">
+      <div class="ny-empty">
+        <span class="st-ill"><img src="assets/icons/ny-st-user.svg" alt=""></span>
+        <p class="st-t">这位搭子暂时离开了</p>
+        <p class="st-d">对方资料已更新或暂不可见。<br>继续认识下一位新朋友吧。</p>
+        <a class="btn btn-primary btn-lg st-b1 tap" id="npNext">看看下一位</a>
+      </div>
+      <header class="nav">
+        <button class="back-btn" data-back aria-label="返回">
+          <img src="assets/icons/back-btn.svg" alt="">
+          <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+        </button>
+        <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:60px" alt="New友">
+      </header>
+    </div>
+  </section>
+
+  <!-- =================== New友 · 更多操作 =================== -->
+  <section class="page sub ny-white" id="page-nymore" data-page="nymore" data-parent="nyprofile">
+    <p class="nw-h" style="left:22px;top:107px">更多操作</p>
+    <p class="nw-d" style="left:21px;top:152px">选择适合你的方式，保持舒服的社交距离。</p>
+    <a class="btn btn-outline btn-lg nw-row tap" style="top:253px" data-go="nyreport">举报资料</a>
+    <a class="btn btn-outline btn-lg nw-row tap" style="top:321px" data-go="nyblock">不再推荐此人</a>
+    <a class="btn btn-primary btn-lg ny-bottom tap" data-back>返回球友资料</a>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:56px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 举报资料 =================== -->
+  <section class="page sub ny-white" id="page-nyreport" data-page="nyreport" data-parent="nymore">
+    <p class="nw-big" style="top:162px">请选择举报原因</p>
+    <p class="nw-d nw-c" style="top:214px">你的举报将被保密。</p>
+    <div class="nr-opts" id="nrOpts">
+      <button>不实或冒用资料</button>
+      <button>不友善或骚扰内容</button>
+      <button>不合适的照片</button>
+      <button>广告与营销</button>
+      <button>其他原因</button>
+    </div>
+    <a class="btn btn-lg ny-bottom nr-submit tap" id="nrSubmit" aria-disabled="true">提交举报</a>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:56px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 举报成功 =================== -->
+  <section class="page sub ny-white" id="page-nyreported" data-page="nyreported" data-parent="nyprofile">
+    <span class="st-ill is-inset"><svg class="st-check" viewBox="0 0 44 44" fill="none"><path d="M9.17 22l7.33 7.33L34.83 11" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="st-t">已收到你的反馈</p>
+    <p class="st-d">感谢你帮助守护友善的运动社区<br>我们会尽快核实，并通过消息告知处理结果</p>
+    <a class="btn btn-primary btn-lg st-b1 tap" id="nrDone">继续认识新朋友</a>
+    <header class="nav">
+      <button class="back-btn" id="nrBack" aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:56px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 不再推荐 =================== -->
+  <section class="page sub ny-white" id="page-nyblock" data-page="nyblock" data-parent="nymore">
+    <img class="abs" src="assets/icons/ny-user52.svg" style="left:162px;top:232px;width:52px;height:52px" alt="">
+    <p class="st-t" id="nbTitle" style="top:352px">不再向你推荐小林</p>
+    <p class="st-d" style="top:411px">你将不再在 New友推荐中看到此人。<br>此操作不会改变已有会话。</p>
+    <a class="btn btn-primary btn-lg st-b1 tap" id="nbOk" style="top:528px">确认不再推荐</a>
+    <a class="btn btn-outline btn-lg st-b2 tap" data-back>取消</a>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:56px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 邀请一起运动 =================== -->
+  <section class="page sub ny-white" id="page-nyinvite" data-page="nyinvite" data-parent="newyou">
+    <div class="scroll ni-scroll">
+      <div class="ni-in">
+        <p class="ni-h">邀请一起运动</p>
+        <p class="ni-big" id="niBig">和小林，一起出发</p>
+        <p class="ni-d">选择一场活动，开启你们的第一次运动。</p>
+        <div class="ni-acts" id="niActs"></div>
+        <button class="ni-custom tap" data-toast="自定义时间和地点演示版暂未开放"><img src="assets/icons/ny-plus.svg" alt=""><span>自定义时间和地点</span><img class="chev-r" src="assets/icons/ny-chev-r.svg" alt=""></button>
+        <p class="ni-lab">邀请消息</p>
+        <div class="ni-msg">
+          <textarea id="niMsg" rows="1" maxlength="60" aria-label="邀请消息"></textarea>
+          <div class="ni-msg-f">
+            <button class="ni-swap tap" id="niSwap"><svg viewBox="0 0 12 12" fill="none"><path d="M10.2 6a4.2 4.2 0 1 1-1.23-2.97" stroke="#171A16" stroke-width="1.3" stroke-linecap="round"/><path d="M9.4 1.2v2.2H7.2" stroke="#171A16" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>换一句</button>
+            <span class="ni-count" id="niCount">19/60</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-lg ny-bottom tap" id="niSend">发送运动邀请</a>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:56px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 运动邀请已发送 =================== -->
+  <section class="page sub ny-white" id="page-nysent" data-page="nysent" data-parent="newyou">
+    <span class="st-ill"><svg class="st-check" viewBox="0 0 44 44" fill="none"><path d="M9.17 22l7.33 7.33L34.83 11" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="st-t">下一场，期待一起</p>
+    <p class="st-d">运动邀请已发送给当前球友。<br>回到会话可查看邀请卡片。</p>
+    <a class="btn btn-primary btn-lg st-b1 tap" id="nsChat">回到会话</a>
+    <header class="nav">
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:20px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== New友 · 球友会话 =================== -->
+  <section class="page sub ny-white" id="page-nychat" data-page="nychat" data-parent="newyou">
+    <p class="nc-h">球友会话</p>
+    <p class="nc-d" id="ncDesc">你们已互相匹配，都常去黄浦滨江。</p>
+    <div class="scroll nc-list" id="ncList"><div class="nc-msgs" id="ncMsgs"></div></div>
+    <div class="nc-open" id="ncOpen">
+      <p class="nc-ot">试试这样开场</p>
+      <div class="nc-chips" id="ncChips" data-dragscroll></div>
+      <p class="nc-safe"><img src="assets/icons/ny-info.svg" alt="">首次见面请约在公共运动场所，不要提前转账</p>
+    </div>
+    <a class="btn btn-primary btn-lg ny-bottom tap" id="ncInvite">邀请一起运动</a>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <img class="abs ny-logo" src="assets/icons/ny-logo-dark.svg" style="left:51px" alt="New友">
+    </header>
+  </section>
+
+  <!-- =================== 底部胶囊导航 =================== -->
+  <nav class="tabbar" id="tabbar" data-active="home" data-center="map" aria-label="底部导航">
+    <div class="tabbar-bg"></div>
+    <div class="tab-capsule"></div>
+    <button class="tab is-active" data-tab="home" style="left:6px" aria-label="首页">
+      <span class="tab-icon">
+        <img class="i i-gray" src="assets/icons/nav-home-gray.svg" style="left:0;top:0;width:24px;height:24px" alt="">
+        <img class="i i-white" src="assets/icons/nav-home-white.svg" style="left:0;top:0;width:24px;height:24px" alt="">
+      </span>
+      <span class="tab-label">首页</span>
+    </button>
+    <button class="tab" data-tab="shequ" style="left:72px" aria-label="社牛">
+      <span class="tab-icon">
+        <img class="i i-gray" src="assets/icons/nav-shequ-gray.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
+        <img class="i i-white" src="assets/icons/nav-shequ-white.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
+      </span>
+      <span class="tab-label">社牛</span>
+    </button>
+    <button class="tab tab-center" data-tab="map" style="left:138px" aria-label="地图">
+      <span class="center-icon">
+        <img class="map-glyph" src="assets/icons/nav-map.svg" alt="">
+        <img class="publish" src="assets/icons/nav-publish.svg" alt="">
+      </span>
+    </button>
+    <button class="tab" data-tab="juniu" style="left:204px" aria-label="聚牛">
+      <span class="tab-icon">
+        <span class="i i-gray" style="left:0;top:0;width:24px;height:24px">
+          <img class="abs" src="assets/icons/nav-juniu-ring-gray.svg" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-gray.svg" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+        </span>
+        <span class="i i-white" style="left:0;top:0;width:24px;height:24px">
+          <img class="abs" src="assets/icons/nav-juniu-ring-white.svg" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-white.svg" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+        </span>
+      </span>
+      <span class="tab-label">聚牛</span>
+    </button>
+    <button class="tab" data-tab="mine" style="left:270px" aria-label="我的">
+      <span class="tab-icon">
+        <img class="i i-gray" src="assets/icons/nav-mine-gray.svg" style="left:0;top:0;width:24px;height:24px" alt="">
+        <img class="i i-white" src="assets/icons/nav-mine-white.svg" style="left:0;top:0;width:24px;height:24px" alt="">
+      </span>
+      <span class="tab-label">我的</span>
+    </button>
+    <div class="tabbar-inset"></div>
+  </nav>
+
+  <!-- =================== 底部弹层 =================== -->
+  <div class="sheet-mask" id="sheetMask"></div>
+
+  <!-- 选择日期 -->
+  <section class="sheet" id="sheet-date" style="height:562px" aria-hidden="true" aria-label="选择日期">
+    <p class="sheet-title">选择日期</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <p class="sheet-sub">可预约 12月8日 – 1月6日</p>
+    <button class="cal-nav" id="calPrev" style="left:16px" aria-label="上个月"><img src="assets/icons/cal-prev-off.svg" alt=""></button>
+    <p class="abs fs14 w7" id="calTitle" style="left:60px;top:94px;width:255px;text-align:center">2026年12月</p>
+    <button class="cal-nav" id="calNext" style="left:315px" aria-label="下个月"><img src="assets/icons/cal-next.svg" alt=""></button>
+    <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="abs fs14 w5" id="calPicked" style="left:16px;top:448px">已选 12月9日 周三（明天）</p>
+    <a class="btn btn-primary btn-lg abs tap" id="calOk" style="left:16px;top:480px;width:343px">确定</a>
+  </section>
+
+  <!-- 选择时间（开始 + 结束滚轮） -->
+  <section class="sheet" id="sheet-time" style="height:518px" aria-hidden="true" aria-label="选择时间">
+    <p class="sheet-title">选择时间</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <p class="sheet-sub" id="tsSub" style="color:var(--text-secondary)">12月9日 周三（明天） 1 小时起订</p>
+    <div class="tsheet-bars">
+      <div class="bars" id="tsBars" style="left:16px;top:0"></div>
+      <span class="axis" style="left:16px;top:38px;color:var(--text-secondary)">10:00</span>
+      <span class="axis" style="left:104px;top:38px;color:var(--text-secondary)">14:00</span>
+      <span class="axis" style="left:208px;top:38px;color:var(--text-secondary)">18:00</span>
+      <span class="axis" style="left:296px;top:38px;color:var(--text-secondary)">22:00</span>
+    </div>
+    <p class="abs fs12 c-sec" style="left:16px;top:162px;width:160px;text-align:center">开始时间</p>
+    <p class="abs fs12 c-sec" style="left:199px;top:162px;width:160px;text-align:center">结束时间</p>
+    <div class="wheel-band"></div>
+    <div class="wheel" id="wStart" style="left:16px" aria-label="开始时间"></div>
+    <p class="wheel-to">至</p>
+    <div class="wheel" id="wEnd" style="left:199px" aria-label="结束时间"></div>
+    <div class="bottombar bk-bar">
+      <div class="sum"><span class="amt" id="tsAmt">¥100</span></div>
+      <p class="desc" id="tsDesc">¥50 × 2 小时 · 2 片场可订</p>
+      <a class="btn btn-primary btn-lg go tap" id="tsOk">确定</a>
+    </div>
+  </section>
+
+  <!-- 场地平面图 -->
+  <section class="sheet" id="sheet-court" style="height:486px" aria-hidden="true" aria-label="场地平面图">
+    <p class="sheet-title">场地平面图</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <p class="sheet-sub" id="cmSub">12月9日 19:00–21:00 · 2 片场整段空闲</p>
+    <div class="plan">
+      <p class="abs fs12 c-ter" style="left:16px;top:16px;width:311px;text-align:center">窗边</p>
+      <button class="pcourt" data-court="1" style="left:16px;top:46px"><i class="net"></i><span class="n">1 号场</span><span class="s">已选</span></button>
+      <button class="pcourt" data-court="2" style="left:177px;top:46px"><i class="net"></i><span class="n">2 号场</span><span class="s">已占用</span></button>
+      <button class="pcourt" data-court="3" style="left:16px;top:146px"><i class="net"></i><span class="n">3 号场</span><span class="s">已占用</span></button>
+      <button class="pcourt" data-court="4" style="left:177px;top:146px"><i class="net"></i><span class="n">4 号场</span><span class="s">可订</span></button>
+      <img class="abs" src="assets/icons/mappin-16.svg" style="left:149px;top:247px;width:16px;height:16px" alt="">
+      <p class="abs fs12 w5 c-sec" style="left:169px;top:246px">入口</p>
+    </div>
+    <div class="legend" style="left:16px"><i style="background:#eef9c8;box-shadow:inset 0 0 0 2px var(--brand-pressed)"></i>已选</div>
+    <div class="legend" style="left:72px"><i style="background:#fff;box-shadow:inset 0 0 0 1px #e8eaed"></i>可订</div>
+    <div class="legend" style="left:128px"><i style="background:var(--divider)"></i>已占用</div>
+    <p class="abs fs12 c-ter" style="left:239px;top:374px">点可订的场地即可切换</p>
+    <a class="btn btn-primary btn-lg abs tap" id="cmOk" style="left:16px;top:404px;width:343px">确定</a>
+  </section>
+
+  <!-- 价格明细 -->
+  <section class="sheet psheet" id="sheet-price" aria-hidden="true" aria-label="价格明细">
+    <p class="sheet-title">价格明细</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <div id="psRows"></div>
+    <a class="btn btn-primary btn-lg tap" data-sheet-close>确定</a>
+  </section>
+
+  <!-- New友 · 筛选 -->
+  <section class="sheet nf-sheet" id="sheet-nyfilter" aria-hidden="true" aria-label="筛选搭子">
+    <i class="nf-grab"></i>
+    <p class="nf-title">找到更合拍的搭子</p>
+    <button class="nf-close tap" data-sheet-close aria-label="关闭">×</button>
+    <div class="scroll nf-body" id="nfBody">
+      <div class="nf-sec">
+        <p class="nf-lab">运动项目<span>可多选</span></p>
+        <div class="nf-grid" data-key="sport" data-multi>
+          <button data-v="">不限</button><button data-v="羽毛球">羽毛球</button><button data-v="篮球">篮球</button><button data-v="网球">网球</button>
+          <button data-v="跑步">跑步</button><button data-v="游泳">游泳</button><button data-v="足球">足球</button><button class="nf-more" id="nfMore">更多<svg viewBox="0 0 10 10" fill="none"><path d="M2 3.5h6L5 7z" fill="currentColor"/></svg></button>
+          <button class="nf-x" data-v="乒乓球">乒乓球</button><button class="nf-x" data-v="排球">排球</button><button class="nf-x" data-v="飞盘">飞盘</button><button class="nf-x" data-v="匹克球">匹克球</button>
+        </div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">可约时间<span>可多选</span></p>
+        <div class="nf-grid" data-key="time" data-multi>
+          <button data-v="">不限</button><button data-v="工作日">工作日</button><button data-v="周末">周末</button><button data-v="晚间">晚间</button>
+        </div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">距离范围</p>
+        <div class="nf-grid" data-key="dist">
+          <button data-v="0">不限</button><button data-v="3">3 km</button><button data-v="5">5 km</button><button data-v="10">10 km</button>
+        </div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">交友目的</p>
+        <div class="nf-grid" data-key="purpose">
+          <button data-v="">不限</button><button data-v="运动搭子">运动搭子</button><button data-v="拓展社交">拓展社交</button><button data-v="参赛伙伴">参赛伙伴</button>
+        </div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">运动水平</p>
+        <div class="nf-grid" data-key="level">
+          <button data-v="">不限</button><button data-v="新手">新手</button><button data-v="进阶">进阶</button><button data-v="高手">高手</button>
+        </div>
+      </div>
+    </div>
+    <div class="nf-foot">
+      <a class="btn btn-outline btn-lg nf-reset tap" id="nfReset">重置</a>
+      <a class="btn btn-primary btn-lg nf-ok tap" id="nfOk">查看 23 位搭子</a>
+    </div>
+  </section>
+
+  <!-- 微信支付（微信系统弹层样式） -->
+  <section class="sheet wxsheet" id="sheet-wxpay" aria-hidden="true" aria-label="微信支付">
+    <button class="wx-x" data-sheet-close aria-label="关闭"><img src="assets/icons/wx-x.svg" style="width:16px;height:16px" alt=""></button>
+    <a class="wx-pwd tap" data-toast="密码支付演示版暂未开放">使用密码</a>
+    <p class="wx-mch">牛牛运动</p>
+    <p class="wx-amt"><span class="y">¥</span><span class="n" id="wxAmt">90.00</span></p>
+    <i class="wx-line"></i>
+    <p class="wx-k">付款方式</p>
+    <a class="wx-change tap" data-toast="更换付款方式演示版暂未开放">更改<img src="assets/icons/wx-chev-down.svg" style="width:8px;height:5px" alt=""></a>
+    <div class="wx-card">
+      <img class="bk" src="assets/icons/wx-bank.svg" alt="">
+      <p class="b1">农业银行信用卡</p>
+      <p class="b2">**** **** **** 3999</p>
+      <img class="ok" src="assets/icons/wx-check.svg" alt="">
+    </div>
+    <button class="wx-pay" id="wxPay">支付</button>
+  </section>
+
+  <!-- 支付中 -->
+  <div class="wxload" id="wxload" aria-hidden="true">
+    <div class="wxload-card">
+      <img src="assets/img/wxpay-logo.png" alt="">
+      <p>微信支付</p>
+      <div class="wxload-dots"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <!-- =================== 系统层 =================== -->
+  <div class="statusbar">
+    <p class="time">9:41</p>
+    <img class="sb-cell" src="assets/icons/sb-cell.svg" alt="">
+    <img class="sb-wifi" src="assets/icons/sb-wifi.svg" alt="">
+    <img class="sb-battery" src="assets/icons/sb-battery.svg" alt="">
+  </div>
+  <div class="island"></div>
+  <a class="wx-capsule tap" data-toast aria-label="小程序菜单"><img class="cap-dark" src="assets/icons/wechat-capsule.svg" alt=""><img class="cap-light" src="assets/icons/wechat-capsule-light.svg" alt=""></a>
+  <img class="home-indicator" src="assets/icons/home-indicator.svg" alt="">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+</div>
+</div>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/newyou.js"></script>
+<script src="js/newyou-pages.js"></script>
+<script>NN.start();</script>
+</body>
+</html>

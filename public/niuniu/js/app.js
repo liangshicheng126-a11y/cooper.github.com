@@ -1,0 +1,626 @@
+/* =========================================================
+   牛牛运动 · 小程序前端演示 —— 核心：适配、路由、转场、弹层
+   - 底部胶囊导航（首页 / 社牛 / 地图 / 聚牛 / 我的）：淡入淡出 180ms
+   - 二级页面：从右侧推入 / 向右退出 240ms（规范「页面进入」曲线）
+   - 底部弹层：从底部滑出 260ms + 半透明遮罩，点遮罩关闭
+   - 动效时长、曲线全部来自设计规范「05 图标 · 触控 · 动效」
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var app = document.getElementById('app');
+  var tabbar = document.getElementById('tabbar');
+  var toastEl = document.getElementById('toast');
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  var EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  var EASE_STD = 'cubic-bezier(0.2, 0, 0, 1)';
+  var DUR_TAB = 180;        // 底部导航切换：页面淡入淡出
+  var DUR_PAGE = 240;       // 二级页面推入 / 退出
+  var PARALLAX = -112.5;    // 被盖住的页面同时左移 30%
+  var TAB_STEP = 66;        // 胶囊每一格的距离（60 宽 + 6 间距）
+  var TAB_INDEX = { home: 0, shequ: 1, map: 2, juniu: 3, mine: 4 };
+  var DEFAULT_TOAST = '演示版暂未开放';
+
+  var NN = window.NN = {
+    EASE_OUT: EASE_OUT,
+    EASE_STD: EASE_STD,
+    hooks: {},
+    reduced: function () { return reduceMQ.matches; }
+  };
+
+  html.classList.add('no-anim');
+
+  /* ---------- 1. 适配：电脑上显示手机外壳，手机上全屏 ---------- */
+  var scale = 1;
+  function layout() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var H;
+    if (vw <= 500) {
+      html.setAttribute('data-mode', 'full');
+      scale = vw / 375;
+      H = vh / scale;
+    } else {
+      html.setAttribute('data-mode', 'frame');
+      H = 812;
+      scale = Math.min(1, (vh - 40) / (812 + 24), (vw - 40) / (375 + 24));
+    }
+    html.style.setProperty('--s', String(scale));
+    html.style.setProperty('--H', H + 'px');
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  NN.scale = function () { return scale; };
+
+  /* ---------- 2. Toast（规范：淡入 150ms，停留 2 秒后淡出） ---------- */
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg || DEFAULT_TOAST;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 150 + 2000);
+  }
+  NN.toast = toast;
+
+  /* ---------- 3. 页面登记 ---------- */
+  var pages = {};
+  var KIND = {};
+  var PARENT = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.page'), function (p) {
+    var name = p.getAttribute('data-page');
+    pages[name] = p;
+    KIND[name] = name === 'map' ? 'map' : (name in TAB_INDEX ? 'tab' : 'sub');
+    if (p.hasAttribute('data-parent')) PARENT[name] = p.getAttribute('data-parent');
+  });
+  NN.pages = pages;
+
+  var current = null;
+  var stack = [];
+  var navMode = null;
+
+  function hook(name, type, arg) {
+    var h = NN.hooks[name];
+    if (h && typeof h[type] === 'function') h[type](arg);
+  }
+
+  /* 状态栏 / 微信胶囊颜色：照片顶部的页面用白色 */
+  var sbTimer = 0;
+  function pageStatusBar(name) {
+    var p = pages[name];
+    return (p && p.getAttribute('data-sb-now')) || (p && p.getAttribute('data-sb')) || 'dark';
+  }
+  function applyStatusBar(theme) { app.setAttribute('data-sb', theme); }
+  NN.setStatusBar = function (name, theme) {
+    var p = pages[name];
+    if (!p) return;
+    p.setAttribute('data-sb-now', theme);
+    if (current === name) applyStatusBar(theme);
+  };
+
+  /* ---------- 4. 底部导航 ---------- */
+  function setTabbar(name, mapMove) {
+    tabbar.classList.toggle('is-map-move', !!mapMove);
+    tabbar.setAttribute('data-active', name);
+    tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
+    if (name !== 'map') tabbar.style.setProperty('--cx', (TAB_INDEX[name] * TAB_STEP) + 'px');
+    Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
+      t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
+    });
+    tabbar.classList.toggle('is-hidden', name === 'map');
+  }
+
+  /* ---------- 5. 转场（可被打断：新的跳转会让上一段立刻走完） ---------- */
+  var active = null;
+  function endTransition() {
+    var t = active;
+    if (!t) return;
+    active = null;
+    t.anims.forEach(function (a) { a.onfinish = null; try { a.cancel(); } catch (e) { /* 忽略 */ } });
+    t.done();
+  }
+  function run(anims, done) {
+    var t = { anims: anims.filter(Boolean), done: done };
+    active = t;
+    var left = t.anims.length;
+    if (!left) { endTransition(); return; }
+    t.anims.forEach(function (a) {
+      a.onfinish = function () { if (--left === 0 && active === t) endTransition(); };
+    });
+  }
+  function animate(el, frames, dur, ease) {
+    if (!el || typeof el.animate !== 'function') return null;
+    return el.animate(frames, { duration: dur, easing: ease });
+  }
+  var X = function (v) { return { transform: 'translate3d(' + v + 'px,0,0)' }; };
+
+  function resetScroll(el) {
+    Array.prototype.forEach.call(el.querySelectorAll('.scroll'), function (s) { s.scrollTop = 0; s.scrollLeft = 0; });
+  }
+
+  // 底部导航之间、进出地图：淡入淡出（沿用第一版）
+  function fadeSwap(from, to, animate_) {
+    var next = pages[to];
+    var prev = from ? pages[from] : null;
+    var mapMove = from === 'map' || to === 'map';
+    for (var k in pages) pages[k].style.zIndex = '';
+    if (prev) prev.style.zIndex = '1';
+    next.style.zIndex = '2';
+    next.classList.add('is-visible');
+    if (KIND[to] !== 'sub') {
+      tabbar.classList.remove('is-covered');
+      setTabbar(to, mapMove);
+    }
+    applyStatusBar(pageStatusBar(to));
+    var hideOthers = function () {
+      for (var n in pages) if (n !== to) pages[n].classList.remove('is-visible');
+    };
+    if (!animate_ || !prev) { hideOthers(); return; }
+    run([animate(next, [{ opacity: 0 }, { opacity: 1 }], DUR_TAB, EASE_OUT)], hideOthers);
+  }
+
+  // 推入：新页面从右侧滑入，旧页面（和底部导航）左移 30%
+  function slideIn(from, to) {
+    var next = pages[to];
+    var prev = pages[from];
+    var fromTab = KIND[from] === 'tab';
+    for (var k in pages) pages[k].style.zIndex = '';
+    prev.style.zIndex = KIND[from] === 'sub' ? '44' : '1';
+    next.style.zIndex = '45';
+    next.classList.add('is-visible', 'is-moving');
+    clearTimeout(sbTimer);
+    var reduce = reduceMQ.matches;
+    sbTimer = setTimeout(function () { applyStatusBar(pageStatusBar(to)); }, reduce ? 0 : DUR_PAGE / 2);
+    var anims;
+    if (reduce) {
+      anims = [animate(next, [{ opacity: 0 }, { opacity: 1 }], DUR_TAB, EASE_OUT)];
+    } else {
+      anims = [
+        animate(next, [X(375), X(0)], DUR_PAGE, EASE_STD),
+        animate(prev, [X(0), X(PARALLAX)], DUR_PAGE, EASE_STD),
+        fromTab ? animate(tabbar, [X(0), X(PARALLAX)], DUR_PAGE, EASE_STD) : null
+      ];
+    }
+    run(anims, function () {
+      next.classList.remove('is-moving');
+      prev.classList.remove('is-visible');
+      prev.style.zIndex = '';
+      tabbar.classList.add('is-covered');
+    });
+  }
+
+  // 返回：当前页向右滑出，下面的页面从左侧回到原位
+  function slideOut(from, to) {
+    var top = pages[from];
+    var under = pages[to];
+    var toTab = KIND[to] === 'tab';
+    for (var k in pages) pages[k].style.zIndex = '';
+    top.style.zIndex = '45';
+    under.style.zIndex = KIND[to] === 'sub' ? '44' : '1';
+    under.classList.add('is-visible');
+    top.classList.add('is-moving');
+    if (toTab || KIND[to] === 'map') {
+      setTabbar(to, false);
+      tabbar.classList.remove('is-covered');
+    }
+    clearTimeout(sbTimer);
+    var reduce = reduceMQ.matches;
+    sbTimer = setTimeout(function () { applyStatusBar(pageStatusBar(to)); }, reduce ? 0 : DUR_PAGE / 2);
+    var anims;
+    if (reduce) {
+      anims = [animate(top, [{ opacity: 1 }, { opacity: 0 }], DUR_TAB, EASE_OUT)];
+    } else {
+      anims = [
+        animate(top, [X(0), X(375)], DUR_PAGE, EASE_STD),
+        animate(under, [X(PARALLAX), X(0)], DUR_PAGE, EASE_STD),
+        toTab ? animate(tabbar, [X(PARALLAX), X(0)], DUR_PAGE, EASE_STD) : null
+      ];
+    }
+    run(anims, function () {
+      top.classList.remove('is-moving', 'is-visible');
+      top.style.zIndex = '';
+      under.style.zIndex = KIND[to] === 'sub' ? '45' : '';
+      hook(from, 'leave');
+    });
+  }
+
+  function transition(from, to, mode, animate_) {
+    endTransition();
+    if (NN.closeSheet) NN.closeSheet(true);
+    if (NN.hideLoading) NN.hideLoading(true);
+    current = to;
+    var kt = KIND[to], kf = from ? KIND[from] : null;
+    if ((mode === 'push' || mode === 'replace') && kt === 'sub' && from) {
+      resetScroll(pages[to]);
+      hook(to, 'enter', mode);
+      slideIn(from, to);
+      if (mode === 'replace') hook(from, 'leave');
+    } else if (mode === 'pop' && kf === 'sub') {
+      hook(to, 'resume');
+      slideOut(from, to);
+    } else {
+      if (kt === 'sub' && mode !== 'pop') { resetScroll(pages[to]); hook(to, 'enter', 'push'); }
+      fadeSwap(from, to, animate_);
+      if (kt === 'sub') {
+        pages[to].style.zIndex = '45';
+        tabbar.classList.add('is-covered');
+      }
+    }
+    hook(to, 'show', mode);
+  }
+
+  /* ---------- 6. 路由：地址栏 # 记录当前页面，浏览器返回键也能用 ---------- */
+  function nameFromHash() {
+    var h = location.hash.replace(/^#\/?/, '').split('?')[0];
+    return pages[h] ? h : 'home';
+  }
+
+  window.addEventListener('hashchange', function () {
+    var to = nameFromHash();
+    var from = current;
+    var mode = navMode;
+    navMode = null;
+    if (to === from) return;
+    if (!mode) {
+      var i = stack.lastIndexOf(to);
+      mode = (i >= 0 && i < stack.length - 1) ? 'pop' : 'push';
+    }
+    if (mode === 'push') stack.push(to);
+    else if (mode === 'replace') stack[stack.length - 1] = to;
+    else if (mode === 'tab') stack = [to];
+    else if (mode === 'pop') {
+      var j = stack.lastIndexOf(to);
+      if (j >= 0) stack.length = j + 1; else stack = [to];
+    } else if (mode === 'popReplace') { stack = [to]; mode = 'pop'; }
+    transition(from, to, mode, true);
+  });
+
+  // 跳转到新页面（记一条历史）
+  NN.go = function (name, mode) {
+    if (!pages[name] || name === current) return;
+    navMode = mode || 'push';
+    if (navMode === 'push') location.hash = name;
+    else location.replace('#' + name);
+  };
+  // 返回上一页
+  NN.back = function () {
+    if (NN.isSheetOpen && NN.isSheetOpen()) { NN.closeSheet(); return; }
+    if (stack.length > 1) { navMode = 'pop'; history.back(); return; }
+    var p = PARENT[current] || (KIND[current] === 'map' ? 'home' : null);
+    if (p) { navMode = 'popReplace'; location.replace('#' + p); }
+  };
+  // 一路返回首页
+  NN.home = function () {
+    if (current === 'home') return;
+    if (stack[0] === 'home' && stack.length > 1) { navMode = 'pop'; history.go(-(stack.length - 1)); return; }
+    navMode = 'popReplace';
+    location.replace('#home');
+  };
+  // 离开某个页面（连同它上面叠着的页面一起退回去），例如城市选好后回到打开它的那一页
+  NN.leave = function (name) {
+    var i = stack.lastIndexOf(name);
+    if (i > 0) { navMode = 'pop'; history.go(-(stack.length - i)); return; }
+    navMode = 'popReplace';
+    location.replace('#' + (PARENT[name] || 'home'));
+  };
+  NN.current = function () { return current; };
+
+  function goTab(name) {
+    if (name === current) return;
+    if (name === 'map') NN.go('map', 'push');      // 进入地图：记一条历史，方便返回
+    else NN.go(name, 'tab');                      // 底部导航之间切换：不叠加历史（和小程序一样）
+  }
+
+  /* ---------- 7. 底部弹层 ---------- */
+  var mask = document.getElementById('sheetMask');
+  var openSheetEl = null;
+  NN.isSheetOpen = function () { return !!openSheetEl; };
+  NN.openSheet = function (id, arg) {
+    var el = document.getElementById('sheet-' + id);
+    if (!el || openSheetEl === el) return;
+    if (openSheetEl) NN.closeSheet(true);
+    hook('sheet-' + id, 'enter', arg);
+    openSheetEl = el;
+    mask.classList.add('is-on');
+    el.classList.add('is-open');
+    el.setAttribute('aria-hidden', 'false');
+  };
+  NN.closeSheet = function (silent) {
+    var el = openSheetEl;
+    if (!el) return;
+    openSheetEl = null;
+    mask.classList.remove('is-on');
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden', 'true');
+    if (!silent) hook('sheet-' + el.id.replace(/^sheet-/, ''), 'leave');
+  };
+  mask.addEventListener('click', function () { NN.closeSheet(); });
+
+  /* ---------- 8. 点击：导航、返回、弹层、选项切换、未开放提示 ---------- */
+  var suppressClick = false;
+  function suppressNextClick() {
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 50);
+  }
+  NN.suppressNextClick = suppressNextClick;
+
+  // 拖动卡片后松手，不要误触发点击
+  app.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+
+  tabbar.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    var name = t.getAttribute('data-tab');
+    if (name === 'map' && tabbar.getAttribute('data-center') === 'publish') {
+      toast('发布功能' + DEFAULT_TOAST);
+      return;
+    }
+    goTab(name);
+  });
+
+  app.addEventListener('click', function (e) {
+    var el;
+    if ((el = e.target.closest('[data-back]'))) { e.preventDefault(); NN.back(); return; }
+    if ((el = e.target.closest('[data-home]'))) { e.preventDefault(); NN.home(); return; }
+    if ((el = e.target.closest('[data-go]'))) { e.preventDefault(); NN.go(el.getAttribute('data-go')); return; }
+    if ((el = e.target.closest('[data-sheet-close]'))) { e.preventDefault(); NN.closeSheet(); return; }
+    if ((el = e.target.closest('[data-sheet]'))) { e.preventDefault(); NN.openSheet(el.getAttribute('data-sheet'), el); return; }
+
+    var choice = e.target.closest('[data-choice] > button');
+    if (choice) {
+      Array.prototype.forEach.call(choice.parentNode.children, function (c) {
+        c.classList.toggle('is-on', c === choice);
+      });
+      return;
+    }
+
+    var t = e.target.closest('[data-toast]');
+    if (t) {
+      e.preventDefault();
+      toast(t.getAttribute('data-toast') || DEFAULT_TOAST);
+    }
+  });
+
+  // iOS 上让 :active 按压态生效
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  /* ---------- 9. 横滑卡片（规范：卡片横滑 280ms ease-out） ---------- */
+  function readTranslateX(el) {
+    var t = getComputedStyle(el).transform;
+    if (!t || t === 'none') return 0;
+    var m = t.match(/matrix(3d)?\(([^)]+)\)/);
+    if (!m) return 0;
+    var v = m[2].split(',').map(parseFloat);
+    return m[1] ? v[12] : v[4];
+  }
+
+  function Carousel(root) {
+    var track = root.querySelector('.carousel-track');
+    var items = track.children;
+    var dotsBox = root.getAttribute('data-dots') ? document.getElementById(root.getAttribute('data-dots')) : null;
+    var GAP = parseFloat(root.getAttribute('data-gap') || '8');
+    var autoplay = parseInt(root.getAttribute('data-autoplay') || '0', 10);
+    var self = this;
+    var index = 0;
+    var x = 0, base = 0;
+    var startX = 0, startY = 0, lastX = 0, lastT = 0, vx = 0;
+    var pid = null, down = false, decided = false, horizontal = false;
+    var timer = 0;
+
+    function step() { return items[0].offsetWidth + GAP; }
+    function maxIndex() { return items.length - 1; }
+
+    function setX(v, snap) {
+      track.classList.toggle('is-snapping', !!snap);
+      track.style.transform = 'translate3d(' + v + 'px,0,0)';
+      x = v;
+    }
+    function goTo(i) {
+      index = Math.max(0, Math.min(maxIndex(), i));
+      setX(-index * step(), true);
+      if (dotsBox) {
+        Array.prototype.forEach.call(dotsBox.children, function (d, k) { d.classList.toggle('is-on', k === index); });
+      }
+      if (self.onChange) self.onChange(index);
+    }
+    self.goTo = goTo;
+    self.index = function () { return index; };
+
+    // 自动轮播：页面可见、没有按住时，每隔几秒切到下一张；手指按住就暂停
+    function visible() { var pg = root.closest('.page'); return !pg || (pg.classList.contains('is-visible') && !document.hidden); }
+    function schedule() {
+      if (!autoplay || reduceMQ.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!down && visible()) goTo(index >= maxIndex() ? 0 : index + 1);
+        schedule();
+      }, autoplay);
+    }
+    schedule();
+
+    root.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      down = true; decided = false; horizontal = false; pid = e.pointerId;
+      clearTimeout(timer);
+      startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now(); vx = 0;
+      base = readTranslateX(track);   // 动画中途按住：从当前位置接着拖
+      setX(base, false);
+    });
+
+    root.addEventListener('pointermove', function (e) {
+      if (!down || e.pointerId !== pid) return;
+      var dx = (e.clientX - startX) / scale;
+      var dy = (e.clientY - startY) / scale;
+      if (!decided) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        decided = true;
+        horizontal = Math.abs(dx) > Math.abs(dy);
+        if (!horizontal) { down = false; goTo(index); schedule(); return; }
+        try { root.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
+        root.classList.add('is-dragging');
+      }
+      var now = performance.now();
+      vx = ((e.clientX - lastX) / scale) / Math.max(1, now - lastT);
+      lastX = e.clientX; lastT = now;
+      var nx = base + dx;
+      var min = -maxIndex() * step();
+      if (nx > 0) nx = nx * 0.35;                 // 拉到头时有阻尼
+      if (nx < min) nx = min + (nx - min) * 0.35;
+      setX(nx, false);
+    });
+
+    function end() {
+      if (!down) return;
+      down = false;
+      root.classList.remove('is-dragging');
+      schedule();
+      if (!decided) { goTo(index); return; }
+      if (!horizontal) return;
+      suppressNextClick();
+      var target = Math.round(-x / step());
+      if (vx < -0.35) target = Math.max(target, index + 1);
+      else if (vx > 0.35) target = Math.min(target, index - 1);
+      goTo(target);
+    }
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    window.addEventListener('resize', function () { goTo(index); });
+    root._carousel = self;
+  }
+  NN.Carousel = Carousel;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (el) { new Carousel(el); });
+
+  /* ---------- 10. 鼠标拖动横向滚动（运动类型、日期条等） ---------- */
+  function dragScroll(el) {
+    var down = false, moved = false, sx = 0, sl = 0;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = el.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = (e.clientX - sx) / scale;
+      if (Math.abs(dx) > 4) moved = true;
+      el.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (down && moved) suppressNextClick();
+      down = false;
+    });
+  }
+  NN.dragScroll = dragScroll;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dragscroll]'), dragScroll);
+
+  /* ---------- 10b. 电脑上：鼠标按住上下拖动整页滚动，松手带惯性（手机上仍用手指原生滚动） ---------- */
+  function dragScrollY(el) {
+    var down = false, decided = false, vertical = false;
+    var sx = 0, sy = 0, st = 0, lastY = 0, lastT = 0, v = 0, raf = 0;
+    function stopInertia() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function inertia() {
+      if (reduceMQ.matches || Math.abs(v) < 0.05) return;
+      var prev = performance.now();
+      function step(now) {
+        var dt = Math.min(32, now - prev); prev = now;
+        var before = el.scrollTop;
+        el.scrollTop = before - v * dt;
+        v *= Math.pow(0.95, dt / 16);
+        if (Math.abs(v) < 0.02 || el.scrollTop === before) { raf = 0; return; }
+        raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+    el.addEventListener('pointerdown', function (e) {
+      stopInertia();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest('.wheel, .bars, input, textarea, select')) return;
+      down = true; decided = false; vertical = false;
+      sx = e.clientX; sy = lastY = e.clientY; st = el.scrollTop; lastT = performance.now(); v = 0;
+    });
+    el.addEventListener('wheel', stopInertia, { passive: true });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = (e.clientX - sx) / scale, dy = (e.clientY - sy) / scale;
+      if (!decided) {
+        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+        decided = true;
+        vertical = Math.abs(dy) >= Math.abs(dx);   // 横着拖交给轮播 / 横向滑动条
+        if (!vertical) { down = false; return; }
+        el.classList.add('is-dragging-y');
+      }
+      var now = performance.now();
+      var iv = ((e.clientY - lastY) / scale) / Math.max(1, now - lastT);
+      v = v * 0.2 + iv * 0.8;
+      lastY = e.clientY; lastT = now;
+      el.scrollTop = st - dy;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      if (!decided || !vertical) return;
+      el.classList.remove('is-dragging-y');
+      suppressNextClick();                         // 拖完不误触按钮
+      if (performance.now() - lastT > 80) v = 0;   // 停住再松手就不滑
+      inertia();
+    });
+  }
+  NN.dragScrollY = dragScrollY;
+  Array.prototype.forEach.call(document.querySelectorAll('.scroll'), dragScrollY);
+
+  /* ---------- 11. 页内 Tab：下划线滑到选中项（规范：Tab 切换 180ms） ---------- */
+  NN.initTabs = function (root, onChange) {
+    var ind = root.querySelector('.tabs-ind');
+    var btns = root.querySelectorAll('[data-tab-key]');
+    function place(btn) {
+      if (!ind) return;
+      var w = parseFloat(ind.getAttribute('data-w') || '28');
+      var left = btn.offsetLeft + (btn.offsetWidth - w) / 2;
+      ind.style.transform = 'translate3d(' + left + 'px,0,0)';
+    }
+    function select(btn, silent) {
+      Array.prototype.forEach.call(btns, function (b) { b.classList.toggle('is-on', b === btn); });
+      place(btn);
+      if (!silent && onChange) onChange(btn.getAttribute('data-tab-key'), btn);
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () { if (!b.classList.contains('is-on')) select(b); });
+    });
+    var on = root.querySelector('[data-tab-key].is-on') || btns[0];
+    if (on) {
+      ind && ind.classList.add('no-trans');
+      select(on, true);
+      requestAnimationFrame(function () { ind && ind.classList.remove('no-trans'); });
+    }
+    return { select: function (key) { var b = root.querySelector('[data-tab-key="' + key + '"]'); if (b) select(b, true); } };
+  };
+
+  /* ---------- 12. 收藏星标：点一下变实心，带一下弹跳 ---------- */
+  NN.pop = function (el) {
+    if (!el || reduceMQ.matches || typeof el.animate !== 'function') return;
+    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.28)' }, { transform: 'scale(1)' }],
+      { duration: 320, easing: EASE_OUT });
+  };
+  app.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-fav]');
+    if (!f) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = !f.classList.contains('is-on');
+    f.classList.toggle('is-on', on);
+    f.setAttribute('aria-pressed', on ? 'true' : 'false');
+    NN.pop(f.querySelector('.fav-icon') || f);
+    toast(on ? '已收藏' : '已取消收藏');
+  }, true);
+
+  /* ---------- 13. 启动 ---------- */
+  NN.start = function () {
+    var first = nameFromHash();
+    stack = [first];
+    transition(null, first, 'tab', false);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { html.classList.remove('no-anim'); });
+    });
+  };
+})();

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24.328" height="11.3333" viewBox="0 0 24.328 11.3333" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Battery">
+<mask id="stroke0_0_524" fill="white">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H18C20.2091 0 22 1.79086 22 4V7.33334C22 9.54247 20.2091 11.3333 18 11.3333H4C1.79086 11.3333 0 9.54247 0 7.33333V4Z"/>
+</mask>
+<path id="Border" opacity="0.35" d="M4 11.3333H18C20.2091 11.3333 22 9.54247 22 7.33334V4C22 1.79086 20.2091 0 18 0H4C1.79086 0 0 1.79086 0 4V7.33333C0 9.54247 1.79086 11.3333 4 11.3333Z" stroke-width="2" stroke="black" mask="url(#stroke0_0_524)"/>
+<path id="Cap" opacity="0.4" d="M23 3.66667V7.66667C23.8047 7.32789 24.328 6.5398 24.328 5.66667C24.328 4.79353 23.8047 4.00544 23 3.66667" fill="#111111"/>
+<path id="Capacity" d="M2 4C2 2.89543 2.89543 2 4 2H18C19.1046 2 20 2.89543 20 4V7.33333C20 8.4379 19.1046 9.33333 18 9.33333H4C2.89543 9.33333 2 8.4379 2 7.33333V4Z" fill="#111111"/>
+</g>
+</svg>
