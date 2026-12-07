@@ -200,7 +200,7 @@
     var row = e.target.closest('.note-row');
     if (!row) return;
     var id = row.getAttribute('data-u');
-    if (!id) { NN.toast('笔记详情演示版暂未开放'); return; }
+    if (!id) { if (NN.notes) NN.notes.openMessage(row.textContent); else NN.toast('笔记详情演示版暂未开放'); return; }
     var fb = e.target.closest('.fb');
     if (fb && !USERS[id].iFollow) {            // 回关
       followUser(id);
@@ -834,7 +834,15 @@
   function followUser(id) {
     USERS[id].iFollow = true;
     if (FOLLOW_ORDER.indexOf(id) < 0) FOLLOW_ORDER.unshift(id);
+    window.dispatchEvent(new CustomEvent('nn:followchange'));
   }
+  NM.isFollowing = function (id) { return !!(USERS[id] && USERS[id].iFollow); };
+  NM.followingCount = function () { return Object.keys(USERS).filter(function (id) { return USERS[id].iFollow; }).length; };
+  NM.setFollowing = function (id, on) {
+    if (!USERS[id]) return;
+    if (on) followUser(id); else { USERS[id].iFollow = false; window.dispatchEvent(new CustomEvent('nn:followchange')); }
+    renderFl(); renderHd();
+  };
   function openFollow(tab) { NM.flTab = tab; NN.go('follow'); }
   function renderFl() {
     var q = flQuery.trim();
@@ -907,6 +915,7 @@
     if (!flUser) return;
     var id = flUser;
     USERS[id].iFollow = false;
+    window.dispatchEvent(new CustomEvent('nn:followchange'));
     var row = flList.querySelector('.fl-row[data-u="' + id + '"]');
     if (flTab === 'follow' && row) { row.classList.add('is-gone'); setTimeout(renderFl, 230); }
     else renderFl();
@@ -925,10 +934,11 @@
   $('flRemarkIn').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveRemark(); } });
 
   /* ---------- 8. 分享至 ---------- */
-  var shareWho = '';
+  var shareWho = '', shareContext = null;
   var SHARE_TO = ['lin', 'jie', 'zhou', 'akai', 'qiao', 'yu'];
-  function openShare(who) {
+  function openShare(who, context) {
     shareWho = who || '';
+    shareContext = context || null;
     $('shFriends').innerHTML = SHARE_TO.map(function (id) {
       return '<button class="tap" data-f="' + id + '"><img src="' + img(USERS[id].av) + '" alt=""><span>' + esc(uname(id)) + '</span></button>';
     }).join('');
@@ -951,7 +961,11 @@
     NN.toast('分享到' + to + '演示版暂未开放');
   });
   $('shBlock').addEventListener('click', function () { NN.closeSheet(); NN.toast(shareWho ? '已将「' + shareWho + '」加入黑名单' : '已加入黑名单'); });
-  $('shReport').addEventListener('click', function () { NN.closeSheet(); NN.toast('举报演示版暂未开放'); });
+  $('shReport').addEventListener('click', function () {
+    NN.closeSheet();
+    if (shareContext && shareContext.kind === 'note' && NN.notes) { NN.notes.report(shareContext.noteId); return; }
+    NN.toast('举报演示版暂未开放');
+  });
 
   renderHd();
   renderPm(false);

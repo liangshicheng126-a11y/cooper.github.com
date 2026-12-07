@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
 <link rel="stylesheet" href="css/style.css?v=d32e9e5e93c3">
+<link rel="stylesheet" href="css/notes.css?v=7625c41f89c0">
 </head>
 <body>
 <div class="viewport">
@@ -1502,6 +1503,68 @@ Let’s Go.</p>
     </header>
   </section>
 
+  <!-- 笔记模块：沿用 375px 设计坐标，内容区可自然增长 -->
+  <section class="page sub nt-page" id="page-note" data-page="note" data-parent="shequ">
+    <div class="scroll nt-detail-scroll" id="ntDetailScroll">
+      <div class="nt-gallery carousel" id="ntGallery" data-gap="0"><div class="carousel-track" id="ntGalleryTrack"></div></div>
+      <div class="nt-dots" id="ntDots" aria-label="笔记媒体"></div>
+      <div class="nt-detail-body">
+        <div class="nt-author"><button id="ntAuthor" class="nt-author-button"><img id="ntAvatar" alt=""><span id="ntAuthorName"></span></button><button class="nt-follow" id="ntFollow">＋关注</button></div>
+        <h1 id="ntTitle"></h1><p class="nt-body" id="ntBody"></p><div id="ntTopics" class="nt-detail-topics"></div>
+        <button class="nt-place" id="ntPlace"><img src="assets/notes/pin.svg" alt=""><span></span></button>
+        <p class="nt-time" id="ntTime"></p>
+        <section class="nt-comments" aria-labelledby="ntCommentHeading"><h2 id="ntCommentHeading">评论</h2><div id="ntComments"></div></section>
+      </div>
+    </div>
+    <header class="nav nt-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><button class="nt-edit" id="ntEdit">编辑</button></header>
+    <footer class="nt-detail-bar"><button class="nt-say" id="ntSay">说点什么</button><button id="ntLike" class="nt-stat" aria-label="点赞" aria-pressed="false"><img src="assets/notes/heart.svg" alt=""><span></span></button><button id="ntCollect" class="nt-stat" aria-label="收藏笔记" aria-pressed="false"><img src="assets/notes/star.svg" alt=""><span></span></button><button id="ntCommentJump" class="nt-stat" aria-label="查看评论"><img src="assets/notes/comment.svg" alt=""><span></span></button></footer>
+  </section>
+
+  <section class="page sub nt-page nt-compose" id="page-notecompose" data-page="notecompose" data-parent="shequ">
+    <div class="scroll nt-compose-scroll" id="ntComposeScroll"><div class="nt-compose-main">
+      <div class="nt-media-list" id="ntMediaList"></div>
+      <label class="nt-title-field"><span class="nt-sr">笔记标题</span><input id="ntComposeTitle" placeholder="添加笔记标题" autocomplete="off"></label>
+      <label class="nt-body-field"><span class="nt-sr">笔记正文</span><textarea id="ntComposeBody" placeholder="添加正文"></textarea></label>
+      <div class="nt-topic-pills" id="ntComposeTopics"><button data-nt-topic-add>#话题</button><button data-nt-topic="飞盘小白">#飞盘小白</button><button data-nt-topic="飞盘小白局">#飞盘小白局</button><button data-nt-topic="运动日常">#运动日常</button><button data-nt-topic="球场见">#球场见</button></div>
+    </div><div class="nt-compose-settings"><button id="ntChoosePlace"><span class="nt-setting-icon"><img src="assets/notes/location.svg" alt=""></span><span id="ntComposePlace">标记地点</span><img class="nt-chevron" src="assets/notes/chevron.svg" alt=""></button><button data-sheet="noteprivacy"><span class="nt-setting-icon"><img src="assets/notes/lock.svg" alt=""></span><span id="ntComposePrivacy">公开可见</span><img class="nt-chevron" src="assets/notes/chevron.svg" alt=""></button></div></div>
+    <header class="nav nt-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="ntComposeHeading">发布笔记</h1></header>
+    <footer class="nt-compose-bar"><button id="ntSaveDraft" class="nt-save"><img src="assets/notes/draft.svg" alt=""><span>存草稿</span></button><button id="ntPublish" class="btn btn-primary">发布笔记</button></footer>
+    <input type="file" id="ntImageFiles" accept="image/*" multiple hidden><input type="file" id="ntVideoFiles" accept="video/*" multiple hidden>
+  </section>
+
+  <section class="page sub nt-page nt-location" id="page-notelocation" data-page="notelocation" data-parent="notecompose">
+    <div class="nt-map" aria-hidden="true"></div><header class="nav nt-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-photo.svg" alt=""></button></header>
+    <div class="nt-location-panel"><label class="nt-location-search"><img src="assets/icons/search-gray-18.svg" alt=""><input id="ntPlaceSearch" type="search" placeholder="搜索地点" aria-label="搜索地点" autocomplete="off"><button id="ntClearPlaceSearch" aria-label="清空地点搜索"><img src="assets/icons/clear-16.svg" alt=""></button></label><div class="scroll nt-location-results" id="ntPlaces"></div></div>
+    <footer class="nt-location-footer"><button class="btn btn-dark" id="ntPlaceDone">完成</button></footer>
+  </section>
+
+  <section class="page sub nt-page" id="page-notereport" data-page="notereport" data-parent="note">
+    <header class="nav nt-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nt-left-title">举报</h1></header>
+    <div class="scroll nt-report-scroll"><h2>选择笔记举报原因</h2><div class="nt-report-reasons" id="ntReportReasons" role="radiogroup" aria-label="举报原因"><button role="radio" aria-checked="false" data-reason="harm"><span><strong>对他人造成困扰或危害</strong><small>含有违法违规、色情低俗、涉嫌诈骗、违规营销及其他可能导致他人困扰或危害的内容</small></span><i></i></button><button role="radio" aria-checked="false" data-reason="rights"><span><strong>侵犯我/我的组织的权益</strong><small>含有中伤名誉、泄露肖像及隐私、抄袭搬运、假冒商标或专利、冒充身份等对我造成侵权的内容</small></span><i></i></button></div></div>
+    <footer class="nt-report-footer"><button id="ntReportSubmit" class="btn btn-primary" disabled>提交</button></footer>
+  </section>
+
+  <section class="page sub nt-page nt-profile" id="page-noteprofile" data-page="noteprofile" data-parent="shequ" data-sb="light">
+    <div class="scroll" id="ntProfileScroll"><div class="nt-profile-hero"><button class="nt-profile-person" id="ntProfilePerson"><img id="ntProfileAvatar" alt=""><span><strong id="ntProfileName"></strong><small id="ntProfileId"></small></span></button><div class="nt-profile-actions"><button data-nt-footprint><img src="assets/notes/footprint.svg" alt=""><span>足迹</span></button><button id="ntProfileShare"><span class="nt-profile-share-icon"><img src="assets/notes/share-circle.svg" alt=""><img class="nt-profile-share-arrow" src="assets/notes/share-arrow.svg" alt=""></span><span>分享</span></button><button data-go="qrcode"><img src="assets/notes/scan-circle.svg" alt=""><span>扫一扫</span></button></div><div class="nt-profile-counts"><button data-nt-follow-list="follow"><strong id="ntProfileFollowing">233</strong><span>关注</span></button><button data-nt-follow-list="fans"><strong>433</strong><span>粉丝</span></button><button id="ntProfileStats"><strong id="ntProfileReceived">3.6万</strong><span>获赞与收藏</span></button></div><button class="nt-profile-edit" id="ntProfileEdit">编辑资料</button></div>
+      <div class="nt-profile-surface"><div class="nt-profile-tabs" role="tablist" aria-label="个人主页内容"><button role="tab" aria-selected="true" data-nt-profile-tab="notes">笔记</button><button role="tab" aria-selected="false" data-nt-profile-tab="saved">收藏</button><button role="tab" aria-selected="false" data-nt-profile-tab="liked">赞过</button><button role="tab" aria-selected="false" data-nt-profile-tab="played">玩过</button><button id="ntProfileSearchToggle" aria-label="搜索主页笔记"><img src="assets/icons/search-gray-18.svg" alt=""></button></div><label class="nt-profile-search" hidden id="ntProfileSearchLabel"><img src="assets/icons/search-gray-18.svg" alt=""><input type="search" id="ntProfileSearch" placeholder="搜索笔记" aria-label="搜索主页笔记内容"><button id="ntProfileSearchCancel">取消</button></label><div class="nt-profile-grid" id="ntProfileGrid"></div><div class="nt-empty" id="ntProfileEmpty" hidden><div class="nt-empty-art" aria-hidden="true"><img class="outline" src="assets/notes/empty-outline.svg" alt=""><img class="fill" src="assets/notes/empty-fill.svg" alt=""><img class="line1" src="assets/notes/empty-line1.svg" alt=""><img class="line2" src="assets/notes/empty-line2.svg" alt=""><img class="line3" src="assets/notes/empty-line2.svg" alt=""></div><p>没有其他笔记了</p></div></div></div>
+    <header class="nav nt-nav nt-profile-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-photo.svg" alt=""></button><h1 class="nav-title">社交主页</h1></header>
+  </section>
+
+  <section class="page sub nt-page" id="page-notedrafts" data-page="notedrafts" data-parent="noteprofile">
+    <header class="nav nt-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">草稿箱</h1><button class="nt-draft-manage" id="ntDraftManage">管理</button></header>
+    <div class="scroll nt-drafts-scroll"><h2 id="ntDraftHeading">接着上次，继续创作</h2><p class="nt-draft-intro">填写内容自动保存，可随时继续编辑。</p><div class="nt-draft-tabs"><button data-nt-draft-tab="all">全部</button><button data-nt-draft-tab="game">组局</button><button data-nt-draft-tab="match">赛事</button><button data-nt-draft-tab="activity">活动</button><button class="is-on" data-nt-draft-tab="note">笔记</button></div><div class="nt-draft-meta"><span id="ntDraftMeta">未发布的内容，仅自己可见</span><span>最近保存 ↓</span></div><div id="ntDraftList"></div><div class="nt-draft-empty" id="ntDraftEmpty" hidden><img src="assets/notes/draft.svg" alt=""><p>还没有笔记草稿</p><button class="btn btn-primary" id="ntDraftCreate">去写一篇</button></div></div><footer class="nt-draft-footer" id="ntDraftFooter" hidden><button id="ntDraftSelectAll">全选</button><button class="btn btn-primary" id="ntDraftDelete" disabled>删除 (0)</button></footer>
+  </section>
+
+  <section class="sheet nt-upload-sheet" id="sheet-notemedia" aria-hidden="true" aria-label="上传图片视频"><button id="ntPickImages">上传图片</button><button id="ntPickVideos">上传视频</button><button data-sheet-close>取消</button></section>
+  <section class="sheet nt-privacy-sheet" id="sheet-noteprivacy" aria-hidden="true" aria-label="笔记隐私设置"><div><button data-nt-privacy="public"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle.svg" alt=""><img class="nt-unlock" src="assets/notes/unlock.svg" alt=""></span><span>公开可见</span><b></b></button><button data-nt-privacy="mutual"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle.svg" alt=""><img class="nt-mutual-person" src="assets/notes/mutual-person.svg" alt=""><img class="nt-mutual-line1" src="assets/notes/mutual-line1.svg" alt=""><img class="nt-mutual-line2" src="assets/notes/mutual-line2.svg" alt=""></span><span>仅互关好友可见</span><b></b></button><button data-nt-privacy="private"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle-on.svg" alt=""><img class="nt-privacy-lock" src="assets/notes/privacy-lock.svg" alt=""></span><span>仅自己可见</span><b></b></button></div></section>
+
+  <div class="nt-dialog" id="ntCommentDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="关闭评论输入"></button><form class="nt-comment-box" id="ntCommentForm" role="dialog" aria-modal="true" aria-labelledby="ntCommentFormTitle"><div><h2 id="ntCommentFormTitle">说点什么</h2><button type="button" data-nt-dialog-close aria-label="关闭"><img src="assets/icons/clear-16.svg" alt=""></button></div><textarea id="ntCommentInput" aria-label="评论内容" placeholder="友善交流，一起运动" required></textarea><button class="btn btn-primary" type="submit">发送</button></form></div>
+  <div class="nt-dialog" id="ntSuccessDialog" hidden><div class="nt-dialog-mask"></div><div class="nt-success-box" role="dialog" aria-modal="true" aria-labelledby="ntSuccessHeading"><img src="assets/notes/success.svg" alt=""><h2 id="ntSuccessHeading">笔记发布成功</h2><p id="ntSuccessPrivacy"></p><button class="btn btn-primary" id="ntSuccessView">查看笔记</button><button id="ntSuccessHome">返回社牛</button></div></div>
+  <div class="nt-dialog" id="ntReportSuccess" hidden><div class="nt-dialog-mask"></div><div class="nt-success-box" role="dialog" aria-modal="true" aria-labelledby="ntReportSuccessHeading"><img src="assets/notes/success.svg" alt=""><h2 id="ntReportSuccessHeading">举报成功</h2><p>感谢你的反馈，我们会尽快核实处理</p><small>2 秒后自动返回笔记</small><button class="btn btn-primary" id="ntReportBack">返回笔记</button></div></div>
+  <div class="nt-dialog" id="ntDeleteDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="取消删除"></button><div class="nt-delete-box" role="dialog" aria-modal="true" aria-labelledby="ntDeleteHeading"><h2 id="ntDeleteHeading">删除草稿？</h2><p>删除后无法恢复，请确认是否继续。</p><div><button data-nt-dialog-close>取消</button><button class="btn btn-primary" id="ntDeleteConfirm">确认删除</button></div></div></div>
+  <div class="nt-dialog" id="ntTopicDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="取消添加话题"></button><form class="nt-delete-box" id="ntTopicForm" role="dialog" aria-modal="true" aria-labelledby="ntTopicHeading"><h2 id="ntTopicHeading">添加话题</h2><input id="ntTopicInput" aria-label="话题名称" placeholder="输入话题名称" required><div><button type="button" data-nt-dialog-close>取消</button><button class="btn btn-primary" type="submit">添加</button></div></form></div>
+  <div class="nt-dialog" id="ntPreviewDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="关闭媒体预览"></button><div class="nt-preview-box" role="dialog" aria-modal="true" aria-label="媒体预览"><div id="ntPreviewMedia"></div><button data-nt-dialog-close>关闭</button></div></div>
+
   <!-- =================== 底部胶囊导航 =================== -->
   <nav class="tabbar" id="tabbar" data-active="home" data-center="map" aria-label="底部导航">
     <div class="tabbar-bg"></div>
@@ -1745,12 +1808,14 @@ Let’s Go.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=b0f8ce8950bc"></script>
+<script src="js/app.js?v=4d5969a1babf"></script>
 <script src="js/booking.js?v=ba19f83eedfc"></script>
-<script src="js/pages.js?v=8495e1838efa"></script>
-<script src="js/msg.js?v=1f15288c5824"></script>
+<script src="js/pages.js?v=eaf7c24779a9"></script>
+<script src="js/msg.js?v=1b17ab3a813a"></script>
 <script src="js/newyou.js?v=bf5172a780ee"></script>
 <script src="js/newyou-pages.js?v=742222020482"></script>
+<script src="js/notes-data.js?v=15de5be00fae"></script>
+<script src="js/notes.js?v=d2ce571b13c2"></script>
 <script>NN.start();</script>
 </body>
 </html>

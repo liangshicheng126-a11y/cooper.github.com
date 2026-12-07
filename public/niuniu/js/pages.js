@@ -28,6 +28,13 @@
     $('srReco').innerHTML = B.cardHTML(B.VENUES[0]);
   }
   function srUpdate() {
+    if (srTab === 'note' && NN.notes) {
+      var count = NN.notes.search(srInput.value.trim());
+      if (count) srShow('note');
+      else { $('srEmptyText').textContent = '没有找到相关笔记'; srShow('empty'); }
+      $('srClear').classList.toggle('is-hidden', !srInput.value);
+      return;
+    }
     if (srMatched) srShow(srTab);
     else {
       $('srEmptyText').textContent = '没有找到相关' + SR_NAME[srTab];
@@ -253,6 +260,7 @@
   document.getElementById('app').addEventListener('click', function (e) {
     var like = e.target.closest('.note .like');
     if (!like) return;
+    if (like.closest('[data-note-id]') && NN.notes) return;
     e.preventDefault();
     e.stopPropagation();
     var num = like.querySelector('span');

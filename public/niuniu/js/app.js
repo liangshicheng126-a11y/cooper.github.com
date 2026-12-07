@@ -363,6 +363,7 @@
     if (!t) return;
     var name = t.getAttribute('data-tab');
     if (name === 'map' && tabbar.getAttribute('data-center') === 'publish') {
+      if (current === 'shequ' && NN.notes) { NN.notes.compose(); return; }
       toast('发布功能' + DEFAULT_TOAST);
       return;
     }
@@ -371,6 +372,10 @@
 
   app.addEventListener('click', function (e) {
     var el;
+    if (e.target.closest('.wx-capsule') && NN.notes && current === 'note') {
+      NN.msg.openShare(NN.notes.person(NN.notes.current().authorId).name, { kind: 'note', noteId: NN.notes.current().id });
+      return;
+    }
     if ((el = e.target.closest('[data-back]'))) { e.preventDefault(); NN.back(); return; }
     if ((el = e.target.closest('[data-home]'))) { e.preventDefault(); NN.home(); return; }
     if ((el = e.target.closest('[data-go]'))) { e.preventDefault(); NN.go(el.getAttribute('data-go')); return; }
