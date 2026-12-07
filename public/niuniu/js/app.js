@@ -112,6 +112,7 @@
     tabbar.classList.toggle('is-map-move', !!mapMove);
     tabbar.setAttribute('data-active', name);
     tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
+    tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'shequ' ? '发布笔记' : name === 'juniu' ? '发布' : '地图');
     if (name !== 'map') tabbar.style.setProperty('--cx', (TAB_INDEX[name] * TAB_STEP) + 'px');
     Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
       t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
