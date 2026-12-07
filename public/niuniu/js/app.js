@@ -56,8 +56,16 @@
 
   /* ---------- 2. Toast（规范：淡入 150ms，停留 2 秒后淡出） ---------- */
   var toastTimer = 0;
-  function toast(msg) {
+  // icon = 'ok' 时文字前面带一个绿色勾（例如「会话已删除」）
+  function toast(msg, icon) {
     toastEl.textContent = msg || DEFAULT_TOAST;
+    toastEl.classList.toggle('has-icon', icon === 'ok');
+    if (icon === 'ok') {
+      var im = document.createElement('img');
+      im.src = 'assets/icons/m-toast-ok.svg';
+      im.alt = '';
+      toastEl.insertBefore(im, toastEl.firstChild);
+    }
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 150 + 2000);

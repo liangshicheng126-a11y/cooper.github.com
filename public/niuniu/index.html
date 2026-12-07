@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#cff434">
 <title>牛牛运动 · 小程序演示</title>
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
+<link rel="stylesheet" href="css/style.css?v=d32e9e5e93c3">
 </head>
 <body>
 <div class="viewport">
@@ -886,7 +886,16 @@ Let’s Go.</p>
   <section class="page sub" id="page-msg" data-page="msg" data-parent="home" style="background:#fff">
     <div class="scroll">
       <div class="content" id="msgContent" style="height:880px">
-        <div class="msg-pane is-on" data-pane="pm" id="msgPm"></div>
+        <div class="msg-pane is-on" data-pane="pm">
+          <div class="chat-list" id="msgPm"></div>
+          <div class="msg-none" id="msgPmNone">
+            <span class="ic"><img src="assets/icons/m-empty-chat.svg" alt=""></span>
+            <p class="t">还没有聊天消息</p>
+            <p class="d">认识兴趣相投的伙伴，<br>从一句问候开始。</p>
+            <a class="b tap" data-tabgo="shequ">去找运动伙伴</a>
+          </div>
+          <p class="msg-hit" id="msgHit">没有找到相关会话</p>
+        </div>
         <div class="msg-pane" data-pane="hd">
           <div class="tabs msg-sub" id="msgHdTabs" style="left:22px;top:0;width:331px;height:40px;background:#fff">
             <button data-tab-key="like" style="left:9.5px">收到的赞</button>
@@ -895,8 +904,13 @@ Let’s Go.</p>
             <button data-tab-key="fans" style="left:257.5px">新关注</button>
             <i class="tabs-ind" data-w="28" style="top:36px;width:28px"></i>
           </div>
-          <div id="msgHdList"></div>
-          <p class="msg-empty" id="msgHdEmpty">暂时没有新的消息</p>
+          <div class="note-list" id="msgHdList"></div>
+          <div class="msg-none" id="msgHdNone">
+            <span class="ic"><img src="assets/icons/m-empty-hd.svg" alt=""></span>
+            <p class="t">期待你的下一次互动</p>
+            <p class="d">分享运动日常，<br>让热爱与回应在这里相遇。</p>
+            <a class="b tap" data-tabgo="shequ">去逛逛社牛</a>
+          </div>
         </div>
         <div class="msg-pane" data-pane="fw">
           <div class="tabs msg-sub" id="msgFwTabs" style="left:0;top:0;width:375px;height:32px">
@@ -934,7 +948,12 @@ Let’s Go.</p>
               <a class="b tap" style="width:82px" data-go="trips">查看预约</a>
             </div>
           </div>
-          <p class="msg-empty" id="msgFwEmpty">暂时没有新的消息</p>
+          <div class="msg-none" id="msgFwNone">
+            <span class="ic"><img src="assets/icons/m-empty-fw.svg" alt=""></span>
+            <p class="t">暂时没有新的服务通知</p>
+            <p class="d">订场、订单、赛事和候补的最新进展，<br>都会及时出现在这里。</p>
+            <a class="b tap" data-go="book">去看看场地</a>
+          </div>
         </div>
       </div>
     </div>
@@ -948,10 +967,168 @@ Let’s Go.</p>
       <button class="msg-cat" data-cat="hd" style="left:157.5px"><span class="tile" style="background:#fdedeb"><img src="assets/icons/msg-hd.svg" alt=""></span><span class="badge">2</span><span class="lb">互动</span></button>
       <button class="msg-cat" data-cat="fw" style="left:256px"><span class="tile" style="background:#e6ff7e"><img src="assets/icons/msg-fw.svg" alt=""></span><span class="badge">2</span><span class="lb">服务</span></button>
       <i class="msg-ind" id="msgInd"></i>
-      <a class="msg-search tap" data-toast="搜索消息演示版暂未开放"><img src="assets/icons/search-gray-18.svg" alt=""><span>搜索消息</span></a>
+      <label class="msg-search"><img src="assets/icons/search-gray-18.svg" alt=""><input id="msgSearch" type="search" placeholder="搜索消息" autocomplete="off" enterkeyhint="search" aria-label="搜索消息"></label>
       <a class="msg-read tap" id="msgRead"><img src="assets/icons/check-14.svg" alt=""><span>全部已读</span></a>
     </header>
     <div class="msg-toast" id="msgToast" aria-live="polite"><img src="assets/icons/check-16-white.svg" alt=""><span id="msgToastText">聊天消息已全部标为已读</span></div>
+    <!-- 删除会话确认 -->
+    <div class="m-dialog" id="msgDel" aria-hidden="true">
+      <div class="mask" data-close></div>
+      <div class="box" role="dialog" aria-label="删除这条会话">
+        <p class="t">删除这条会话？</p>
+        <p class="d">删除后将清空聊天记录，对方不受影响。</p>
+        <button class="btn btn-outline b1 tap" data-close>取消</button>
+        <button class="btn b2 tap" id="msgDelOk">删除</button>
+      </div>
+    </div>
+  </section>
+  <!-- =================== 消息 · 会话（群聊 / 私信共用） =================== -->
+  <section class="page sub" id="page-chat" data-page="chat" data-parent="msg" style="background:#fafafa">
+    <div class="scroll ch-scroll" id="chScroll">
+      <div class="ch-in">
+        <div class="ch-card tap" id="chCard" data-toast="活动详情演示版暂未开放">
+          <img class="cv" id="chCardCv" src="assets/img/av-court.jpg" alt="">
+          <p class="t" id="chCardT">周末羽毛球友谊局</p>
+          <p class="s" id="chCardS">周六 19:00–21:00 · 唐镇体育公园</p>
+          <span class="tag" id="chCardTag">报名中</span>
+          <span class="x" id="chCardX">已报名 7/8 人</span>
+        </div>
+        <div class="ch-msgs" id="chMsgs"></div>
+      </div>
+    </div>
+    <div class="ch-notice" id="chNotice"><img src="assets/icons/m-notice.svg" alt=""><b>群公告</b><span id="chNoticeT">周六 18:45 集合，先热身再上场</span></div>
+    <div class="ch-bar" id="chBar">
+      <div class="ch-quote" id="chQuote"><span id="chQuoteT"></span><button class="tap" id="chQuoteX" aria-label="取消引用">×</button></div>
+      <button class="ch-mode tap" id="chMode" aria-label="切换语音输入"><img id="chModeIc" src="assets/icons/m-voice.svg" alt=""></button>
+      <label class="ch-input" id="chInputBox"><input id="chInput" type="text" placeholder="发消息…" autocomplete="off" enterkeyhint="send" aria-label="发消息"></label>
+      <button class="ch-hold" id="chHold">按住说话</button>
+      <button class="ch-ic tap" style="left:303px" data-toast="表情演示版暂未开放" aria-label="表情"><img src="assets/icons/m-emoji.svg" alt=""></button>
+      <button class="ch-ic tap" id="chPlus" style="left:335px" data-toast="更多功能演示版暂未开放" aria-label="更多功能"><img src="assets/icons/m-plus.svg" alt=""></button>
+      <button class="ch-send tap" id="chSend">发送</button>
+    </div>
+    <div class="ch-menu" id="chMenu" aria-hidden="true">
+      <button data-m="copy"><img src="assets/icons/m-copy.svg" alt=""><span>复制</span></button>
+      <button data-m="del"><img src="assets/icons/m-del.svg" alt=""><span>删除</span></button>
+      <button data-m="quote"><img src="assets/icons/m-quote.svg" alt=""><span>引用</span></button>
+      <i class="tri"></i>
+    </div>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="ch-title" id="chTitle">周末羽毛球群 (28)</p>
+    </header>
+  </section>
+
+  <!-- =================== 消息 · 牛牛客服 =================== -->
+  <section class="page sub" id="page-kefu" data-page="kefu" data-parent="msg" style="background:#fafafa">
+    <div class="kf-status"><i class="dot"></i><span class="on">官方客服在线</span><span class="tm">服务时间 10:00–21:30</span></div>
+    <div class="kf-order">
+      <div class="kf-card" id="kfCard">
+        <img class="i1" src="assets/icons/k-linked.svg" alt=""><span class="l1">已关联订单</span>
+        <button class="chg tap" data-sheet="kforder">更换订单<img src="assets/icons/k-arrow.svg" alt=""></button>
+        <img class="ty" src="assets/icons/k-court.svg" alt="">
+        <p class="t" id="kfT">妞妞羽毛球馆 · 订场</p>
+        <p class="s" id="kfS">10月24日 21:00–22:00 · 15号场</p>
+        <span class="st" id="kfSt">已退款</span>
+        <span class="pay" id="kfPay">实付 ¥50.00</span>
+        <button class="det tap" data-toast="订单详情演示版暂未开放">订单详情<img src="assets/icons/k-arrow.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="scroll kf-scroll" id="kfScroll"><div class="kf-msgs" id="kfMsgs"></div></div>
+    <div class="kf-bar">
+      <div class="kf-chips" id="kfChips"></div>
+      <label class="kf-input"><input id="kfInput" type="text" placeholder="请输入你想咨询的问题…" autocomplete="off" enterkeyhint="send" aria-label="输入问题"></label>
+      <button class="ch-ic tap" style="left:303px;top:63px" data-toast="表情演示版暂未开放" aria-label="表情"><img src="assets/icons/m-emoji.svg" alt=""></button>
+      <button class="ch-ic tap" id="kfPlus" style="left:335px;top:63px" data-toast="更多功能演示版暂未开放" aria-label="更多功能"><img src="assets/icons/m-plus.svg" alt=""></button>
+      <button class="ch-send tap" id="kfSend" style="top:61px">发送</button>
+    </div>
+    <header class="nav" style="background:#fff">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="kf-title">牛牛客服</p><span class="kf-tag">官方</span>
+    </header>
+  </section>
+
+  <!-- =================== 消息 · 会话操作 =================== -->
+  <section class="page sub" id="page-msgop" data-page="msgop" data-parent="msg" style="background:#fafafa">
+    <img class="abs" src="assets/icons/m-st-info.svg" style="left:161.5px;top:124px;width:52px;height:52px" alt="">
+    <p class="mo-big" style="top:184px">会话操作</p>
+    <p class="mo-sub" style="top:226px" id="moSub">选择对「小林的运动日常」的操作</p>
+    <div class="mo-card" style="top:276px">
+      <p class="h">会话</p>
+      <p class="l" style="top:49px">会话</p><p class="v" style="top:48px" id="moName">小林的运动日常</p>
+      <p class="l" style="top:77px">最近消息</p><p class="v" style="top:76px" id="moLast">周六一起打球吗？</p>
+      <p class="l" style="top:105px">时间</p><p class="v" style="top:104px" id="moTime">昨天 21:08</p>
+    </div>
+    <div class="mo-tip" style="top:432px">
+      <p class="h">隐藏不会删除聊天记录</p>
+      <p class="d">有新消息时，会话会重新出现在列表中。</p>
+    </div>
+    <div class="mo-foot" style="height:150px">
+      <a class="btn btn-primary btn-lg tap" id="moPin" style="top:12px">置顶会话</a>
+      <a class="btn btn-outline btn-lg tap" id="moHide" style="top:68px">从会话列表隐藏</a>
+    </div>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="mo-title">会话操作</p>
+    </header>
+  </section>
+
+  <!-- =================== 消息 · 会话已隐藏 =================== -->
+  <section class="page sub" id="page-msghide" data-page="msghide" data-parent="msg" style="background:#fafafa">
+    <img class="abs mh-ok" src="assets/icons/m-st-ok.svg" style="left:161.5px;top:124px;width:52px;height:52px" alt="">
+    <p class="mo-big" style="top:184px">会话已隐藏</p>
+    <p class="mo-sub" style="top:226px" id="mhSub">「小林的运动日常」已从列表移除</p>
+    <div class="mo-tip" style="top:276px">
+      <p class="h">有新消息时会重新显示</p>
+      <p class="d">也可以通过消息页搜索找到这条会话。</p>
+    </div>
+    <div class="mo-foot" style="height:94px">
+      <a class="btn btn-primary btn-lg tap" data-back style="top:12px">返回消息</a>
+    </div>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="mo-title">消息</p>
+    </header>
+  </section>
+
+  <!-- =================== 社交 · 关注 / 粉丝 =================== -->
+  <section class="page sub" id="page-follow" data-page="follow" data-parent="msg" style="background:#fafafa">
+    <div class="scroll fl-scroll" id="flScroll">
+      <div class="fl-list" id="flList"></div>
+      <p class="fl-none" id="flNone">没有找到相关的人</p>
+    </div>
+    <div class="fl-head">
+      <button class="fl-tab is-on" data-t="follow" style="left:73px">关注</button>
+      <button class="fl-tab" data-t="fans" style="left:238.5px">粉丝</button>
+      <i class="fl-ind" id="flInd"></i>
+    </div>
+    <label class="fl-search"><img src="assets/icons/s-search.svg" alt=""><input id="flSearch" type="search" placeholder="搜索昵称或备注" autocomplete="off" aria-label="搜索昵称或备注"></label>
+    <header class="nav">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+    </header>
+    <!-- 添加备注 -->
+    <div class="m-dialog fl-remark" id="flRemark" aria-hidden="true">
+      <div class="mask" data-close></div>
+      <div class="box" role="dialog" aria-label="添加备注">
+        <p class="t">添加备注</p>
+        <label class="in"><input id="flRemarkIn" type="text" maxlength="16" placeholder="填写备注" autocomplete="off"><button class="clr" id="flRemarkClr" aria-label="清空"><img src="assets/icons/s-clear.svg" alt=""></button></label>
+        <div class="bt"><button class="tap" data-close>取消</button><button class="tap ok" id="flRemarkOk">确认</button></div>
+      </div>
+    </div>
   </section>
 
   <!-- =================== 选择城市 =================== -->
@@ -1443,6 +1620,44 @@ Let’s Go.</p>
     <a class="btn btn-primary btn-lg tap" data-sheet-close>确定</a>
   </section>
 
+  <!-- 消息 · 客服：选择要咨询的订单 -->
+  <section class="sheet kf-sheet" id="sheet-kforder" aria-hidden="true" aria-label="选择要咨询的订单">
+    <i class="kf-grab"></i>
+    <p class="kf-st">选择要咨询的订单</p>
+    <button class="kf-x tap" data-sheet-close aria-label="关闭"><img src="assets/icons/k-close.svg" alt=""></button>
+    <p class="kf-sd">关联后，客服可更快了解你的问题</p>
+    <div class="kf-tabs" id="kfTabs"><button class="is-on" data-k="all">全部订单</button><button data-k="book">订场</button><button data-k="act">活动</button><button data-k="match">赛事</button></div>
+    <div class="kf-opts" id="kfOpts"></div>
+    <p class="kf-none" id="kfNone">最近 30 天没有这类订单</p>
+    <p class="kf-foot">仅展示最近 30 天的订单</p>
+    <a class="btn btn-primary btn-lg kf-ok tap" id="kfOk">确认关联</a>
+  </section>
+
+  <!-- 社交 · 关注列表「···」：更改备注 / 取消关注 -->
+  <section class="sheet fl-sheet" id="sheet-flact" aria-hidden="true" aria-label="关注操作">
+    <button class="fl-card tap" id="flActRemark"><span>更改备注</span><img src="assets/icons/s-right.svg" alt=""></button>
+    <button class="fl-card red tap" id="flActUnf">取消关注</button>
+  </section>
+
+  <!-- 社交 · 分享至 -->
+  <section class="sheet sh-sheet" id="sheet-share" aria-hidden="true" aria-label="分享至">
+    <p class="sh-t">分享至</p>
+    <button class="sh-x tap" data-sheet-close aria-label="关闭"><img src="assets/icons/s-close.svg" alt=""></button>
+    <div class="sh-friends" id="shFriends" data-dragscroll></div>
+    <i class="sh-line" style="top:192px"></i>
+    <div class="sh-row" style="top:212px">
+      <button class="tap" data-share="私信好友"><img src="assets/icons/s-pm.svg" alt=""><span>私信好友</span></button>
+      <button class="tap" data-share="微信好友"><img src="assets/img/sh-wx.png" alt=""><span>微信好友</span></button>
+      <button class="tap" data-share="朋友圈"><img src="assets/img/sh-pyq.png" alt=""><span>朋友圈</span></button>
+      <button class="tap" data-share="微博"><img src="assets/img/sh-wb.png" alt=""><span>微博</span></button>
+    </div>
+    <i class="sh-line" style="top:310px"></i>
+    <div class="sh-row" style="top:330px">
+      <button class="tap" id="shBlock"><img src="assets/icons/sh-block.svg" alt=""><span>添加<br>到黑名单</span></button>
+      <button class="tap" id="shReport"><img src="assets/icons/sh-report.svg" alt=""><span>举报</span></button>
+    </div>
+  </section>
+
   <!-- New友 · 筛选 -->
   <section class="sheet nf-sheet" id="sheet-nyfilter" aria-hidden="true" aria-label="筛选搭子">
     <i class="nf-grab"></i>
@@ -1530,11 +1745,12 @@ Let’s Go.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js"></script>
-<script src="js/booking.js"></script>
-<script src="js/pages.js"></script>
-<script src="js/newyou.js"></script>
-<script src="js/newyou-pages.js"></script>
+<script src="js/app.js?v=b0f8ce8950bc"></script>
+<script src="js/booking.js?v=0be6231bd537"></script>
+<script src="js/pages.js?v=8495e1838efa"></script>
+<script src="js/msg.js?v=1f15288c5824"></script>
+<script src="js/newyou.js?v=bf5172a780ee"></script>
+<script src="js/newyou-pages.js?v=742222020482"></script>
 <script>NN.start();</script>
 </body>
 </html>
