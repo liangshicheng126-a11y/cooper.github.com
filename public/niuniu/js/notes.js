@@ -68,7 +68,7 @@
     $('ntTime').textContent = n.time + (n.privacy !== 'public' ? ' · ' + N.privacyLabels[n.privacy] : '');
     $('ntEdit').hidden = n.authorId !== 'me'; $('ntFollow').hidden = n.authorId === 'me'; $('ntFollow').textContent = followState(person) ? '已关注' : '＋关注'; $('ntFollow').setAttribute('aria-pressed', String(followState(person)));
     [['ntLike', 'liked', 'likes'], ['ntCollect', 'saved', 'saves']].forEach(function (v) { var b = $(v[0]); b.classList.toggle('is-on', n[v[1]]); b.setAttribute('aria-pressed', String(n[v[1]])); b.querySelector('span').textContent = n[v[2]]; });
-    $('ntLike').querySelector('img').src = n.liked ? 'assets/icons/like-16-on.svg' : 'assets/notes/heart.svg';
+    $('ntLike').querySelector('img').src = n.liked ? 'assets/notes/heart-on.svg' : 'assets/notes/heart.svg';
     $('ntCollect').querySelector('img').src = n.saved ? 'assets/icons/star-18-on.svg' : 'assets/notes/star.svg';
     $('ntCommentJump').querySelector('span').textContent = N.commentCount(n);
   }

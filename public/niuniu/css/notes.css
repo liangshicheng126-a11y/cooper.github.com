@@ -55,6 +55,7 @@
 .nt-stat img { flex:none; }
 .nt-stat.is-on { color:var(--brand-emphasis); }
 .nt-stat.is-on img { filter:sepia(1) saturate(8) hue-rotate(10deg); }
+#ntLike.is-on img { filter:none; }
 .nt-stat span { min-width:8px; }
 .nt-compose { background:var(--bg-page); }
 .nt-compose-scroll { top:88px; bottom:92px; }
