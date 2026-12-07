@@ -271,6 +271,7 @@
     $('bkFree').textContent = free.length + ' 片场整段空闲';
   }
   function renderSummary() {
+    $('bkMonth').textContent = S.date.y + '年' + S.date.m + '月';
     $('bkRange').textContent = range(S.s, S.e);
     $('bkAmt').textContent = '¥' + amount();
     $('bkDesc').textContent = md(S.date) + ' ' + range(S.s, S.e) + ' · ' + courtsText(S.courts);
