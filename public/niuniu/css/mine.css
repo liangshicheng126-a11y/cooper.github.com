@@ -247,3 +247,12 @@
 .my-dialog-action.danger { color:#c43224; }
 .my-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 @media (prefers-reduced-motion:reduce) { .my-page *,.my-dialog * { scroll-behavior:auto!important; } }
+/* 通用设置：标题浮动后清除，避免第一个选项被挤到右侧竖排。 */
+.my-general-card legend+div { clear:both; }
+.my-general-card label { white-space:nowrap; }
+/* 系统设置：版本号与更新。 */
+.my-version-meta { margin-left:auto; display:flex; align-items:center; gap:6px; color:#969799; font-size:14px; line-height:20px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.my-version-meta+.my-settings-arrow { margin-left:-12px; }
+.my-version-dot { width:6px; height:6px; border-radius:50%; background:#ee0a24; flex:none; }
+.my-version-notes { margin:8px 0 0; padding-left:18px; }
+.my-version-notes li+li { margin-top:6px; }

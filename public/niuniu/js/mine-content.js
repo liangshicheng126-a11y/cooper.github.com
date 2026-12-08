@@ -44,3 +44,20 @@
   U.hook('mycards',renderCards);
   document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('[data-my-card-filter]');if(!b)return;cardFilter=b.getAttribute('data-my-card-filter');each(document.querySelectorAll('[data-my-card-filter]'),function(tab){tab.classList.toggle('is-on',tab===b);});renderCards();});
 })();
+/* 系统设置：版本号显示 + 检查更新（演示，不真正下载）。 */
+(function(){
+  'use strict';
+  var NN=window.NN,M=NN.mine,U=M.ui,$=U.$;
+  var current='V1.0.0',latest='V1.1.0',status='available',timer=0;
+  var notes=['订场时间改为底部弹层，开始、结束时间一次选好','俱乐部详情页支持背景大图','修复通用设置多语言选项排版错位'];
+  var row=document.querySelector('.my-version-row');
+  if(!row)return;
+  function paint(text){$('myVersionText').textContent=text;$('myVersionDot').hidden=status!=='available';row.classList.toggle('is-latest',status==='latest');}
+  function update(){status='updating';var p=0;paint('更新中 0%');clearInterval(timer);timer=setInterval(function(){p=Math.min(100,p+8+Math.floor(Math.random()*14));paint('更新中 '+p+'%');if(p>=100){clearInterval(timer);current=latest;status='latest';paint(current);NN.toast('已更新到 '+current,'ok');}},120);}
+  M.actions.version=function(){
+    if(status==='updating')return;
+    if(status==='latest'){NN.toast('当前已是最新版本 '+current);return;}
+    U.dialog({title:'发现新版本 '+latest,html:'<p class="my-muted">当前版本 '+current+'</p><ul class="my-version-notes">'+notes.map(function(n){return'<li>'+U.esc(n)+'</li>';}).join('')+'</ul>',confirm:'立即更新',submit:function(){update();return true;}});
+  };
+  paint(current);
+})();
