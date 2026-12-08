@@ -119,9 +119,11 @@
     if (e.target.closest('#page-venue [data-fav]')) S.v.fav = e.target.closest('[data-fav]').classList.contains('is-on');
   }, true);
 
-  NN.hooks.book = {
-    resume: function () { if (tabKey === 'fav') renderList(); else each(list.querySelectorAll('[data-fav-venue]'), function (b) { var on = !!VENUES[+b.getAttribute('data-fav-venue')].fav; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); }); }
-  };
+  function syncListFavorites() {
+    if (tabKey === 'fav') renderList();
+    else each(list.querySelectorAll('[data-fav-venue]'), function (b) { var on = !!VENUES[+b.getAttribute('data-fav-venue')].fav; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  NN.hooks.book = { enter: syncListFavorites, resume: syncListFavorites };
 
   /* ---------- 3. 场馆详情 ---------- */
   var vdHero = $('vdHero');
