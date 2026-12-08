@@ -187,7 +187,7 @@
 .my-service-hours>span:last-child { text-align:right; }
 .my-self-service,.my-faq { margin-top:16px; padding:16px; }
 .my-self-service>div { display:flex; gap:8px; margin-top:12px; }
-.my-self-service button { flex:1; height:44px; background:var(--brand-soft); border-radius:12px; font-size:14px; }
+.my-self-service button { flex:1; min-width:0; height:44px; display:flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap; background:var(--brand-soft); border-radius:12px; font-size:14px; }
 .my-faq>button { display:flex; flex-direction:column; gap:6px; text-align:left; width:100%; margin-top:12px; font-size:12px; line-height:18px; }
 .my-faq>button strong { font-weight:500; color:#171a16; }
 .my-faq>button span { color:#6f756c; }
