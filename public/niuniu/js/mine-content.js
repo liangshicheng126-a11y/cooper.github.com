@@ -3,7 +3,7 @@
   'use strict';
   var NN=window.NN,M=NN.mine,U=M.ui,$=U.$,esc=U.esc,img=U.image,each=U.each;
   var types={note:'笔记',venue:'场馆',activity:'活动',game:'组局',match:'赛事'};
-  var filters={favorites:'all',history:'all',drafts:'all',signups:'all',courses:'available'},managing=false,selected=[],editingId=null,cardFilter='reco';
+  var filters={favorites:'all',history:'all',drafts:'all',signups:'all',courses:'available'},managing=false,selected=[],editingId=null,personEditing=false,cardFilter='reco';
   function rowHTML(row,history){var thumb=history&&row.type==='venue'?img('assets/mine/history-location.svg'):row.cover?img(row.cover,'cover'):img('assets/notes/draft.svg');return'<button class="my-content-row" data-my-action="entry" data-my-type="'+row.type+'" data-my-id="'+esc(row.target)+'"><span class="my-content-thumb">'+thumb+'</span><span class="my-content-text"><strong>'+esc(row.title)+'</strong><small>'+esc(history?types[row.type]+' · '+row.clock:row.sub)+'</small></span>'+img('assets/mine/chevron16.svg','my-content-arrow')+'</button>';}
   function renderFavorites(){var list=M.collections(filters.favorites,$('myFavoritesSearch').value);$('myFavoritesList').innerHTML=list.length?'<div class="my-card my-content-list">'+list.map(function(r){return rowHTML(r,false);}).join('')+'</div>':U.empty('还没有相关收藏，去发现喜欢的内容吧','shequ','去发现');}
   function renderHistory(){var rows=M.history(filters.history,$('myHistorySearch').value),html='',day='';rows.forEach(function(row){if(row.day!==day){if(day)html+='</div>';day=row.day;html+='<h2>'+esc(day)+'</h2><div class="my-card my-content-list">';}html+=rowHTML(row,true);});if(day)html+='</div>';$('myHistoryList').innerHTML=html||U.empty('暂无相关浏览记录','shequ','去发现');$('myClearHistory').disabled=!M.state.history.length;}
@@ -24,13 +24,54 @@
   M.actions['draft-open']=function(button){var id=button.getAttribute('data-my-id'),draft=M.drafts('all').find(function(d){return d.id===id;});if(!draft)return;if(draft.type==='note'){NN.notes.compose(null,id);return;}U.dialog({title:'继续编辑 · '+types[draft.type],html:U.field('title','标题',draft.title)+'<label>内容说明<textarea name="body">'+esc(draft.body)+'</textarea></label><p class="my-muted">修改会保存在本次演示的草稿箱中。</p>',confirm:'保存草稿',submit:function(values){if(!M.updateDraft(id,values))return'请填写草稿标题';NN.toast('草稿已保存');return true;}});};
   function renderInfo(){$('myInfoList').innerHTML=M.state.people.map(function(p){return'<button class="my-info-row" data-my-action="person-edit" data-my-id="'+p.id+'"><span><strong>'+esc(M.maskName(p.name))+'</strong><small>证件号码　'+esc(M.maskIdentity(p.identity))+'</small><small>联系电话　'+esc(M.maskPhone(p.phone))+'</small></span>'+img('assets/mine/info-chevron.svg')+'</button>';}).join('')||U.empty('暂无常用信息，添加后可用于报名');}
   U.hook('myinfo',renderInfo);
-  function personEditor(entering){if(!entering)return;var p=editingId&&M.person(editingId);document.querySelector('#page-myinfoedit .nav-title').textContent=p?'编辑常用信息':'新增常用信息';$('myPersonName').value=p?p.name:'';$('myPersonIdentity').value=p&&p.identity.indexOf('*')<0?p.identity:'';$('myPersonPhone').value=p&&p.phone.indexOf('*')<0?p.phone:'';$('myPersonIdentity').placeholder=p?'尾号 '+p.identity.slice(-4):'请输入证件号码';$('myPersonPhone').placeholder=p?M.maskPhone(p.phone):'请输入联系手机';$('myInfoNotice').innerHTML=p?'已保存的证件号码和电话可留空，保留原有内容。<br>本次演示只检查填写格式，不进行真实身份认证。':'仅用于报名、购买保障时的实名核验。<br>保存前请核对姓名和证件号码是否一致。';$('mySavePerson').textContent=p?'编辑信息':'保存信息';$('myInfoError').hidden=true;$('myDeletePerson').hidden=!p;checkInfoForm();}
+  function paintPersonMode(){
+    var p=editingId&&M.person(editingId),viewOnly=!!p&&!personEditing;
+    document.querySelector('#page-myinfoedit .nav-title').textContent=p?(viewOnly?'常用信息详情':'编辑常用信息'):'新增常用信息';
+    ['myPersonName','myPersonIdentity','myPersonPhone'].forEach(function(id){$(id).readOnly=viewOnly;});
+    $('myEditPerson').hidden=!viewOnly;
+    $('mySavePerson').hidden=viewOnly;
+    $('mySavePerson').textContent=p?'保存修改':'保存信息';
+    checkInfoForm();
+  }
+  function personEditor(entering){
+    if(!entering)return;
+    var p=editingId&&M.person(editingId);
+    personEditing=!p;
+    $('myPersonName').value=p?p.name:'';
+    $('myPersonIdentity').value=p&&p.identity.indexOf('*')<0?p.identity:'';
+    $('myPersonPhone').value=p&&p.phone.indexOf('*')<0?p.phone:'';
+    $('myPersonIdentity').placeholder=p?'尾号 '+p.identity.slice(-4):'请输入证件号码';
+    $('myPersonPhone').placeholder=p?M.maskPhone(p.phone):'请输入联系手机';
+    $('myInfoNotice').innerHTML=p?'已保存的证件号码和电话可留空，保留原有内容。<br>本次演示只检查填写格式，不进行真实身份认证。':'仅用于报名、购买保障时的实名核验。<br>保存前请核对姓名和证件号码是否一致。';
+    $('myInfoError').hidden=true;
+    $('myDeletePerson').hidden=!p;
+    paintPersonMode();
+  }
   function checkInfoForm(){var existing=editingId&&M.person(editingId);$('mySavePerson').disabled=!($('myPersonName').value.trim().length>=2&&(existing||$('myPersonIdentity').value.trim())&&(existing||$('myPersonPhone').value.trim()));}
   U.hook('myinfoedit',personEditor);
   $('myAddPerson').addEventListener('click',function(){editingId=null;NN.go('myinfoedit');});
   M.actions['person-edit']=function(button){editingId=button.getAttribute('data-my-id');NN.go('myinfoedit');};
+  $('myEditPerson').addEventListener('click',function(){
+    if(!editingId||!M.person(editingId))return;
+    personEditing=true;
+    paintPersonMode();
+    $('myPersonName').focus({preventScroll:true});
+  });
+  $('myCancelPerson').addEventListener('click',function(){
+    if(editingId&&personEditing){personEditor(true);$('myEditPerson').focus({preventScroll:true});return;}
+    NN.back();
+  });
   $('myInfoForm').addEventListener('input',function(){$('myInfoError').hidden=true;checkInfoForm();});
-  $('myInfoForm').addEventListener('submit',function(e){e.preventDefault();var values={name:$('myPersonName').value,identity:$('myPersonIdentity').value,phone:$('myPersonPhone').value};var result=M.savePerson(editingId,values);if(result.error){$('myInfoError').textContent=result.error;$('myInfoError').hidden=false;return;}NN.back();NN.toast('常用信息已保存');});
+  $('myInfoForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(editingId&&!personEditing)return;
+    var values={name:$('myPersonName').value,identity:$('myPersonIdentity').value,phone:$('myPersonPhone').value};
+    var result=M.savePerson(editingId,values);
+    if(result.error){$('myInfoError').textContent=result.error;$('myInfoError').hidden=false;return;}
+    if(editingId){personEditor(true);$('myEditPerson').focus({preventScroll:true});NN.toast('常用信息已更新');return;}
+    NN.back();
+    NN.toast('常用信息已保存');
+  });
   $('myDeletePerson').addEventListener('click',function(){U.dialog({title:'删除这条常用信息？',text:'删除后需要重新填写，已有的报名记录不受影响。',confirm:'删除',submit:function(){M.deletePerson(editingId);editingId=null;NN.back();NN.toast('常用信息已删除');return true;}});});
   var statusNames={up:'待参加',ended:'已结束',cancelled:'已取消'};
   function renderSignups(){var rows=M.signupList(filters.signups,$('mySignupSearch').value);$('mySignupList').innerHTML=rows.map(function(a){return'<button class="my-signup-card" data-my-action="signup" data-my-id="'+a.id+'"><header><h2>'+esc(a.title)+'</h2><small>'+statusNames[a.status]+'</small></header><p>'+esc(a.time)+'</p><p class="my-signup-group">'+esc(a.group)+' · '+a.people+'人</p><p>'+esc(a.place)+'</p><footer>'+(a.status==='up'?'已报名 · 查看报名详情 ›':a.status==='ended'?'活动已结束 · 感谢一起运动的你':'报名已取消 · 查看活动信息')+'</footer></button>';}).join('')||U.empty('暂无相关报名记录','juniu','发现活动');}
