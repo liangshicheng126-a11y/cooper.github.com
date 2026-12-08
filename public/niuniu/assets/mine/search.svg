@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#148;&#190;&#229;&#164;&#167;&#233;&#149;&#156;" opacity="0.3">
+<mask id="mask0_0_32" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<path id="&#232;&#183;&#175;&#229;&#190;&#132;" d="M0 0H16V16H0V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#111111"/>
+</mask>
+<g mask="url(#mask0_0_32)">
+<path id="&#232;&#183;&#175;&#229;&#190;&#132; 1" d="M7.00016 12.6663C10.1298 12.6663 12.6668 10.1293 12.6668 6.99967C12.6668 3.87007 10.1298 1.33301 7.00016 1.33301C3.87056 1.33301 1.3335 3.87007 1.3335 6.99967C1.3335 10.1293 3.87056 12.6663 7.00016 12.6663V12.6663Z" stroke-width="1.33333" stroke-linejoin="round" stroke="#323233"/>
+<path id="&#232;&#183;&#175;&#229;&#190;&#132;_2" d="M11.0737 11.0742L13.9022 13.9027" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#323233"/>
+</g>
+</g>
+</svg>

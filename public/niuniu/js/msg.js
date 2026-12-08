@@ -697,6 +697,7 @@
     NN.go('chat');
   }
   NM.chatWith = chatWith;
+  NM.openSupport = function () { openChat(byId('kefu')); };
 
   /* ---------- 6. 牛牛客服 ---------- */
   var ORDERS = [
