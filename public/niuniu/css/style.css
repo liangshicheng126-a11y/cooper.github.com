@@ -383,13 +383,16 @@ html[data-mode="full"] .island { display: none; }
 /* =========================================================
    社牛首页
    ========================================================= */
-.shequ-top { height: 132px; }
+.shequ-top { height: 140px; }
 .row-search { position: absolute; left: 0; top: 44px; width: 375px; height: 44px; }
 .small-search { left: 80px; top: 9px; width: 194px; height: 26px; padding: 0 16px; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25)); }
 .small-search .ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--text-disabled); }
 .small-search .voice { width: 18px; height: 18px; opacity: 0.3; margin-left: 8px; }
-.shequ-tabs { position: absolute; left: 0; top: 88px; width: 375px; height: 44px; }
-.avatar-entry { position: absolute; width: 44px; height: 44px; }
+.shequ-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; }
+/* 社牛 / 聚牛共用：头像与消息按钮（同一位置、同一尺寸，切换页面不跳动） */
+.top-avatar { position: absolute; left: 16px; top: 2px; width: 40px; height: 40px; border-radius: 50%; }
+.top-avatar img { display: block; width: 40px; height: 40px; }
+.top-msg { left: 335px; top: 10px; width: 24px; height: 24px; }
 .top-tab { position: absolute; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; }
 .top-tab .bar { position: absolute; left: 33px; top: 38px; width: 24px; height: 3px; border-radius: var(--r-full); background: var(--bg-inverse); }
 .shequ-notes { --note-r-top: 12px; --note-r-bottom: 20px; --note-title: var(--text-body); --note-author: var(--text-secondary); --note-like: var(--text-primary); --tag-h: 17px; }
@@ -441,7 +444,8 @@ html[data-mode="full"] .island { display: none; }
    聚牛首页
    ========================================================= */
 .juniu-top { height: 140px; }
-.juniu-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; padding: 0 16px; display: flex; align-items: center; }
+.juniu-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; }
+.juniu-tab-group { position: absolute; left: 84px; right: 84px; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .juniu-all-tab { position: relative; width: 64px; }
 .juniu-all-label { display: flex; align-items: center; justify-content: space-between; width: 48px; }
 .juniu-all-tab .bar { left: 12px; }

@@ -285,7 +285,7 @@
     return [[0, y, 343, 170, '20px'], [12, y + 12, 114, 146, '12px'], [138, y + 16, 150, 18], [138, y + 42, 110, 12], [138, y + 74, 170, 12], [138, y + 94, 120, 12], [138, y + 126, 80, 12], [279, y + 122, 52, 32, '999px']];
   }
   var SKEL = {
-    shequ: { sel: '.shequ-notes', top: 147, html: function () { return blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 298), noteSkel(178, 298))); } },
+    shequ: { sel: '.shequ-notes', top: 155, html: function () { return blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 298), noteSkel(178, 298))); } },
     juniu: { sel: '.feed', top: 260, html: function () { return blocks([].concat(actSkel(0), actSkel(182), actSkel(364))); } }
   };
   var seen = {};

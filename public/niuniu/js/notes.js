@@ -48,7 +48,7 @@
       var html = ['', '']; extra.forEach(function (n, i) { html[i % 2] += cardHTML(n, '笔记').replace('note tap', 'note tap nt-created-note'); });
       each(columns, function (col, i) { if (html[i]) col.insertAdjacentHTML('afterbegin', html[i]); });
       var extraHeight = Math.ceil(extra.length / 2) * 310;
-      if (id === 'page-shequ') page.querySelector('.content').style.height = (1197 + extraHeight) + 'px';
+      if (id === 'page-shequ') page.querySelector('.content').style.height = (1205 + extraHeight) + 'px';
       else { page.querySelector('.content').style.height = (1550 + extraHeight) + 'px'; page.querySelector('.home-footer').style.transform = 'translateY(' + extraHeight + 'px)'; var bottom = page.querySelector('.content > .abs:last-child'); if (bottom) bottom.style.top = (1440 + extraHeight) + 'px'; }
     });
     syncCards();
