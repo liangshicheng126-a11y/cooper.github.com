@@ -73,14 +73,15 @@
 .my-balance-card { position:relative; height:276px; width:342px; background:var(--brand); border-radius:20px; box-shadow:0 3px 12px #0000000d; }
 .my-balance-white { position:absolute; left:10.36px; top:12.35px; width:321.283px; height:150px; background:#fff; border-radius:20px; }
 .my-balance-label { position:absolute; left:26.13px; top:26.24px; font-size:12px; line-height:18px; }
-.my-balance-amount { position:absolute; left:26.13px; top:53.72px; display:flex; gap:8px; align-items:baseline; font-weight:700; font-size:16px; line-height:36px; }
+.my-balance-amount { position:absolute; left:26.13px; top:67.72px; display:flex; gap:8px; align-items:baseline; font-weight:700; font-size:16px; line-height:36px; }
 .my-balance-amount strong { font-size:28px; }
-.my-withdraw { position:absolute; left:211.92px; top:52.34px; width:103px; height:40px; display:grid; place-items:center; font-size:14px; font-weight:500; }
+.my-withdraw { position:absolute; left:211.92px; top:66.34px; width:103px; height:40px; display:grid; place-items:center; font-size:14px; font-weight:500; }
 .my-withdraw>img { position:absolute; left:-.5px; top:-.5px; }
 .my-withdraw>span { position:relative; }
 .my-withdraw:disabled { opacity:.45; }
 .my-wallet-line { position:absolute; left:26.13px; top:111.9px; }
-.my-withdraw-records { position:absolute; right:29px; top:100px; height:22px; font-size:12px; background:#fff; padding-left:8px; }
+.my-withdraw-records { position:absolute; right:26.13px; top:13.24px; min-height:44px; display:flex; align-items:center; gap:4px; color:var(--text-secondary); font-size:12px; line-height:18px; white-space:nowrap; }
+.my-withdraw-records>img { width:12px; height:12px; }
 .my-wallet-rules { position:absolute; left:26.13px; top:128px; font-size:12px; line-height:18px; color:#969799; }
 .my-wallet-rules button { font-size:inherit; }
 .my-payee { position:absolute; left:26.13px; top:184px; font-size:12px; line-height:18px; }
