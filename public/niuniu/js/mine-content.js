@@ -57,10 +57,6 @@
     paintPersonMode();
     $('myPersonName').focus({preventScroll:true});
   });
-  $('myCancelPerson').addEventListener('click',function(){
-    if(editingId&&personEditing){personEditor(true);$('myEditPerson').focus({preventScroll:true});return;}
-    NN.back();
-  });
   $('myInfoForm').addEventListener('input',function(){$('myInfoError').hidden=true;checkInfoForm();});
   $('myInfoForm').addEventListener('submit',function(e){
     e.preventDefault();

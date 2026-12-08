@@ -165,7 +165,7 @@
 .my-info-footer button:first-child { width:110px; }
 .my-info-footer .btn { flex:1; }
 .my-info-footer .btn:disabled { background:#e5eaeb; color:#6b7280; }
-.my-delete-person { color:#d23f32; width:100%; height:44px; margin-top:12px; border:1px solid currentColor; border-radius:999px; background:#fff; font-weight:500; transition:background var(--dur-press) var(--ease-standard); }
+.my-delete-person { color:#d23f32; width:110px; flex:none; border:1px solid currentColor; border-radius:999px; background:#fff; transition:background var(--dur-press) var(--ease-standard); }
 .my-delete-person:hover,.my-delete-person:active { background:#fff3f1; }
 .my-error { color:#c43224; font-size:12px; line-height:18px; padding:10px 0; }
 .my-signup-card,.my-course-card { display:block; width:345px; padding:16px; margin-bottom:16px; background:#fff; border-radius:20px; text-align:left; box-shadow:0 4px 4px #0004; }
