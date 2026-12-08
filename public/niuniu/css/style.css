@@ -389,8 +389,9 @@ html[data-mode="full"] .island { display: none; }
 .small-search .ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--text-disabled); }
 .small-search .voice { width: 18px; height: 18px; opacity: 0.3; margin-left: 8px; }
 .shequ-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; }
-/* 社牛 / 聚牛共用：头像与消息按钮（同一位置、同一尺寸，切换页面不跳动） */
-.top-avatar { position: absolute; left: 16px; top: 2px; width: 40px; height: 40px; border-radius: 50%; }
+/* 社牛 / 聚牛共用：头像与消息按钮（同一位置、同一尺寸，切换页面不跳动）
+   头像图片下方带阴影，白色圆在图里偏上，所以 top 用 6px，让圆心与消息图标中心对齐 */
+.top-avatar { position: absolute; left: 16px; top: 6px; width: 40px; height: 40px; border-radius: 50%; }
 .top-avatar img { display: block; width: 40px; height: 40px; }
 .top-msg { left: 335px; top: 10px; width: 24px; height: 24px; }
 .top-tab { position: absolute; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; }
