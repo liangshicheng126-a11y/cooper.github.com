@@ -120,7 +120,7 @@
   }, true);
 
   NN.hooks.book = {
-    resume: function () { if (tabKey === 'fav') renderList(); else each(list.querySelectorAll('[data-fav-venue]'), function (b) { var on = !!VENUES[+b.getAttribute('data-fav-venue')].fav; b.classList.toggle('is-on', on); }); }
+    resume: function () { if (tabKey === 'fav') renderList(); else each(list.querySelectorAll('[data-fav-venue]'), function (b) { var on = !!VENUES[+b.getAttribute('data-fav-venue')].fav; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); }); }
   };
 
   /* ---------- 3. 场馆详情 ---------- */
@@ -142,6 +142,7 @@
     $('vdDist').textContent = v.walk;
     var fav = document.querySelector('#page-venue [data-fav]');
     fav.classList.toggle('is-on', !!v.fav);
+    fav.setAttribute('aria-pressed', String(!!v.fav));
     var btns = $('vdTabs').querySelectorAll('[data-tab-key]');
     each(btns, function (b, i) { b.textContent = v.sports[i] || ''; b.style.display = v.sports[i] ? '' : 'none'; });
     vdTabs.select('0');

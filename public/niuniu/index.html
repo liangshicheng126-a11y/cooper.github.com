@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#cff434">
 <title>牛牛运动 · 小程序演示</title>
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=519564f86338">
-<link rel="stylesheet" href="css/notes.css?v=d4c6d66fb5e8">
-<link rel="stylesheet" href="css/mine.css?v=cf13b0bb0eef">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/notes.css">
+<link rel="stylesheet" href="css/mine.css">
+<link rel="stylesheet" href="css/map.css">
 </head>
 <body>
 <div class="viewport">
@@ -271,80 +272,43 @@ Let’s Go.</p>
 
   <!-- =================== 地图首页 =================== -->
   <section class="page page-map" id="page-map" data-page="map">
-    <img class="map-canvas" src="assets/img/map.jpg" alt="">
-    <span class="map-marker" style="left:187px;top:348px"><img src="assets/icons/map-marker.svg" alt=""></span>
-    <span class="map-marker" style="left:276px;top:320px"><img src="assets/icons/map-marker.svg" alt=""></span>
-    <span class="map-marker" style="left:113px;top:399px"><img src="assets/icons/map-marker-2.svg" alt=""></span>
-    <span class="map-marker" style="left:276px;top:417px"><img src="assets/icons/map-marker.svg" alt=""></span>
-    <div class="map-selected"></div>
-    <img class="abs" src="assets/icons/map-house.svg" style="left:174.85px;top:409.57px;width:24.35px;height:23.13px" alt="">
-    <img class="abs" src="assets/icons/map-label.svg" style="left:129.22px;top:466.71px;width:116.56px;height:43.22px" alt="">
-    <p class="abs fs14 w5 c-body" style="left:152.68px;top:480.43px">牛牛足球场</p>
-
-    <div class="map-top"></div>
-    <button class="back-btn" data-back aria-label="返回">
-      <img src="assets/icons/back-btn.svg" alt="">
-      <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
-    </button>
-    <a class="map-search tap" data-go="search">
-      <p class="abs fs12 c-dis" style="left:16px;top:8px">浦东足球场</p>
-      <img class="abs" src="assets/img/voice-16.png" style="left:174.08px;top:8px;width:16px;height:16px" alt="">
-    </a>
-    <div class="sport-row" data-dragscroll>
-      <div class="sport-track" data-choice>
-        <button class="sport-chip is-on" style="width:61.34px"><img src="assets/icons/sport-football.svg" style="width:11.94px;height:11.94px;transform:scaleX(-1)" alt="">足球</button>
-        <button class="sport-chip" style="width:61.34px"><img src="assets/icons/sport-basketball.svg" style="width:12.44px;height:12.44px;margin:0 0.26px" alt="">篮球</button>
-        <button class="sport-chip" style="width:74px;height:28px"><img src="assets/icons/sport-badminton.svg" style="width:13.54px;height:13.42px" alt="">羽毛球</button>
-        <button class="sport-chip" style="width:61.34px;--chip-gap:4px"><img src="assets/icons/sport-frisbee.svg" style="width:13.64px;height:18.89px" alt="">飞盘</button>
-        <button class="sport-chip" style="width:61.34px;--chip-gap:4px"><img src="assets/icons/sport-tennis.svg" style="width:12.77px;height:12.74px;margin:0 0.43px" alt="">网球</button>
-      </div>
+    <div class="mp-map-main">
+      <img class="map-canvas" src="assets/notes/map.png" alt="上海场馆固定示意地图" draggable="false">
+      <div class="mp-markers" id="mpMarkers" role="group" aria-label="场馆标记"></div>
+      <div class="map-top"></div>
+      <button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button>
+      <form class="map-search mp-search-form" id="mpSearchForm" role="search"><input id="mpSearchInput" type="search" maxlength="80" placeholder="浦东足球场" aria-label="搜索地图场馆" enterkeyhint="search" autocomplete="off"><button class="mp-search-voice" id="mpVoice" type="button" data-mp-action="voice" aria-label="语音搜索"><img src="assets/img/voice-16.png" width="16" height="16" alt=""></button></form>
+      <div class="sport-row" data-dragscroll><div class="sport-track" aria-label="运动分类"><button class="sport-chip" data-mp-sport="足球" aria-pressed="false"><img src="assets/icons/sport-football.svg" alt="">足球</button><button class="sport-chip" data-mp-sport="篮球" aria-pressed="false"><img src="assets/icons/sport-basketball.svg" alt="">篮球</button><button class="sport-chip is-on" data-mp-sport="羽毛球" aria-pressed="true"><img src="assets/icons/sport-badminton.svg" alt="">羽毛球</button><button class="sport-chip" data-mp-sport="飞盘" aria-pressed="false"><img src="assets/icons/sport-frisbee.svg" alt="">飞盘</button><button class="sport-chip" data-mp-sport="网球" aria-pressed="false"><img src="assets/icons/sport-tennis.svg" alt="">网球</button></div></div>
+      <button class="filter-pill tap" style="left:18.66px" data-mp-action="filter" data-mp-group="location" aria-expanded="false" aria-controls="mpFilterPanel"><img class="pbg" src="assets/icons/map-filter-pill.svg" alt=""><p>距离 / 区域</p><img class="arr" src="assets/icons/map-filter-arrow.svg" alt=""></button><button class="filter-pill tap" style="left:128px" data-mp-action="filter" data-mp-group="more" aria-expanded="false" aria-controls="mpFilterPanel"><img class="pbg" src="assets/icons/map-filter-pill.svg" alt=""><p>更多筛选</p><img class="arr" src="assets/icons/map-filter-arrow.svg" alt=""></button>
+      <div id="mpVenueCard"></div>
     </div>
-    <a class="filter-pill tap" style="left:18.66px" data-toast>
-      <img class="pbg" src="assets/icons/map-filter-pill.svg" alt="">
-      <p>距离 / 区域</p>
-      <img class="arr" src="assets/icons/map-filter-arrow.svg" alt="">
-    </a>
-    <a class="filter-pill tap" style="left:128px" data-toast>
-      <img class="pbg" src="assets/icons/map-filter-pill.svg" alt="">
-      <p>更多筛选</p>
-      <img class="arr" src="assets/icons/map-filter-arrow.svg" alt="">
-    </a>
+    <button class="mp-filter-dismiss" id="mpFilterDismiss" type="button" data-mp-action="close-filter" aria-label="关闭筛选" tabindex="-1" hidden></button>
+    <section class="mp-filter-panel" id="mpFilterPanel" role="dialog" aria-label="距离和区域筛选" hidden>
+      <div class="mp-filter-tabs" id="mpFilterTabs" role="tablist" aria-label="距离区域分类"></div>
+      <div class="mp-filter-options" id="mpFilterOptions"></div>
+      <footer class="mp-filter-footer"><img src="assets/map/divider.svg" alt=""><button type="button" data-mp-action="reset-filter">重置</button><button type="button" data-mp-action="apply-filter">确认</button></footer>
+    </section>
+  </section>
 
-    <div class="venue-card">
-      <div style="display:flex;gap:12px">
-        <img src="assets/img/venue.jpg" style="width:88px;height:88px;border-radius:12px;flex:none" alt="">
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <p class="fs16 w7" style="padding-right:28px">羽毛球馆</p>
-            <div style="display:flex;gap:8px">
-              <span class="tagl" style="background:var(--bg-subtle);color:var(--text-secondary)">4.8分</span>
-              <span class="tagl" style="background:var(--brand-soft);color:var(--brand-emphasis)">1.4万人预订过</span>
-            </div>
-          </div>
-          <div style="display:flex;align-items:baseline;gap:4px">
-            <span class="tagl" style="background:var(--brand);color:var(--text-primary)">会员价</span>
-            <span style="display:flex;align-items:baseline;gap:2px"><b class="fs12 w7">¥</b><b class="fs20 w7">14.4</b><span class="fs12 c-ter">起</span></span>
-            <s class="fs10 c-ter">¥16</s>
-          </div>
-        </div>
-      </div>
-      <div style="border-top:0.5px solid var(--divider);padding-top:12px;display:flex;align-items:center;gap:12px">
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-          <p class="fs14 c-body" style="overflow:hidden;text-overflow:ellipsis">浦东新区唐镇唐兴路288号</p>
-          <div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center">
-            <span style="display:flex;align-items:center;gap:4px"><img src="assets/icons/clock-14.svg" style="width:14px;height:14px" alt=""><span class="fs12 c-ter">营业</span><span class="fs12 c-sec">09:00 – 22:00</span></span>
-            <span style="display:flex;align-items:center;gap:4px"><img src="assets/icons/mappin-14.svg" style="width:14px;height:14px" alt=""><span class="fs12 c-sec">距离4.3km</span></span>
-          </div>
-        </div>
-        <div style="display:flex">
-          <a class="quick tap" data-toast><span class="qc"><img src="assets/icons/navigation-14.svg" style="width:14px;height:14px" alt=""></span><span class="fs12 c-sec">导航</span></a>
-          <a class="quick tap" data-toast><span class="qc"><img src="assets/icons/phone-14.svg" style="width:14px;height:14px" alt=""></span><span class="fs12 c-sec">电话</span></a>
-        </div>
-      </div>
-      <a class="abs tap" style="right:4px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center" data-toast aria-label="收藏"><img src="assets/icons/star-20.svg" style="width:20px;height:20px" alt=""></a>
-      <a class="btn btn-primary tap" style="height:40px;padding:0 20px" data-toast><span class="fs14 w7">去预订</span></a>
+  <section class="page sub mp-page" id="page-mapempty" data-page="mapempty" data-parent="map">
+    <header class="nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">地图找场</h1></header>
+    <div class="scroll mp-empty-scroll">
+      <div class="mp-empty-status"><span class="mp-empty-icon"><img src="assets/map/empty.svg" alt=""></span><h2>附近没有符合条件的场馆</h2><p>试试扩大范围或调整筛选条件</p></div>
+      <section class="mp-empty-summary"><h3>当前筛选</h3><dl id="mpEmptySummary"></dl></section>
+      <button class="mp-empty-expand" id="mpEmptyExpand" data-mp-action="expand"><strong id="mpExpandTitle"></strong><span>放宽距离筛选后，可在地图上查看这些场馆。</span></button>
     </div>
-    <div class="venue-badge" style="bottom:248.53px"><span style="position:relative;width:24px;height:24px;transform:rotate(-12.09deg)"><img class="abs" src="assets/icons/venue-badge.svg" style="left:-4px;top:-1px;width:32px;height:33px" alt=""></span></div>
+    <footer class="mp-empty-footer"><button data-mp-action="adjust">调整筛选</button><button data-mp-action="clear">清除筛选</button></footer>
+  </section>
+
+  <section class="page sub mp-page" id="page-maplocation" data-page="maplocation" data-parent="map">
+    <header class="nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">场馆位置</h1></header>
+    <div class="scroll mp-location-scroll">
+      <a class="mp-location-map" id="mpLocationImage" target="_blank" rel="noopener noreferrer" aria-label="在高德地图查看场馆"><img src="assets/map/detailMap.png" alt="场馆位置示意地图"><span class="mp-location-marker"><img src="assets/map/detailHouse.svg" alt=""></span></a>
+      <h2 class="mp-location-name" id="mpLocationName"></h2><p class="mp-location-sports" id="mpLocationSports"></p>
+      <div class="mp-location-address"><img class="mp-rule" src="assets/map/detailDivider.svg" alt=""><p id="mpLocationAddress"></p><small id="mpLocationMeta"></small><a class="mp-external-map" id="mpExternalMap" target="_blank" rel="noopener noreferrer" aria-label="打开高德地图"><img src="assets/map/detailPin.svg" alt=""><span>地图</span></a></div>
+      <p class="mp-map-caption">此处为固定示意图，实际位置请在地图服务中查看。</p>
+      <div class="mp-location-footer"><img src="assets/map/detailLogo.svg" alt=""><p>Get Moving<br>Play Now</p></div>
+    </div>
   </section>
 
   <!-- =================== 聚牛首页 =================== -->
@@ -1824,18 +1788,20 @@ Let’s Go.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=f36c05bd9245"></script>
-<script src="js/booking.js?v=ba19f83eedfc"></script>
-<script src="js/pages.js?v=eaf7c24779a9"></script>
-<script src="js/msg.js?v=6ae31e9552b3"></script>
-<script src="js/newyou.js?v=bf5172a780ee"></script>
-<script src="js/newyou-pages.js?v=742222020482"></script>
-<script src="js/notes-data.js?v=15de5be00fae"></script>
-<script src="js/notes.js?v=c762bcc11165"></script>
-<script src="js/mine-data.js?v=86360060beef"></script>
-<script src="js/mine.js?v=fdd2b6ebb662"></script>
-<script src="js/mine-content.js?v=23d094d2dfdf"></script>
-<script src="js/mine-wallet.js?v=65a3a233b0c3"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/msg.js"></script>
+<script src="js/newyou.js"></script>
+<script src="js/newyou-pages.js"></script>
+<script src="js/notes-data.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/mine-data.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/mine-content.js"></script>
+<script src="js/mine-wallet.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/map.js"></script>
 <script>NN.start();</script>
 </body>
 </html>
