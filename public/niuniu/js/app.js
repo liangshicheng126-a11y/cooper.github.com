@@ -427,19 +427,56 @@
     function step() { return items[0].offsetWidth + GAP; }
     function maxIndex() { return items.length - 1; }
 
+    /* 拉长指示点（.dots.is-stretch）：当前项是短条；拖动、吸附过程中按卡片的实际位置，
+       在相邻两点之间连续过渡宽度和颜色。只写 transform / clip-path / opacity，不触发重排。 */
+    var stretch = !!(dotsBox && dotsBox.classList.contains('is-stretch'));
+    var DOT = 6, BAR = 16, DOT_GAP = 8;
+    var dotsW = 0, follow = 0, followUntil = 0;
+    function paintDots(p) {
+      var dots = dotsBox.children, n = dots.length;
+      if (!n) return;
+      if (!dotsW) dotsW = dotsBox.clientWidth || 375;
+      p = Math.max(0, Math.min(n - 1, p));
+      var i = Math.floor(p), t = p - i;
+      var left = (dotsW - ((n - 1) * (DOT + DOT_GAP) + BAR)) / 2;   // 总宽恒定：一个变短多少，相邻的就变长多少
+      for (var k = 0; k < n; k++) {
+        var on = k === i ? 1 - t : (k === i + 1 ? t : 0);        // 1 = 完全是短条，0 = 普通圆点
+        var w = DOT + (BAR - DOT) * on;
+        var inset = (BAR - w) / 2;
+        var d = dots[k];
+        d.style.transform = 'translate3d(' + (left - inset) + 'px,0,0)';
+        d.style.clipPath = d.style.webkitClipPath = 'inset(0 ' + inset + 'px round 3px)';
+        if (d.firstElementChild) d.firstElementChild.style.opacity = on;
+        left += w + DOT_GAP;
+      }
+    }
+    // 吸附动画（CSS 过渡）期间每帧读卡片当前位置，让指示点和卡片走同一条曲线；结束时落到目标位置
+    function followFrame() {
+      follow = 0;
+      if (performance.now() >= followUntil) { paintDots(-x / step()); return; }
+      paintDots(-(track.classList.contains('is-snapping') ? readTranslateX(track) : x) / step());
+      follow = requestAnimationFrame(followFrame);
+    }
+    function followSnap() {
+      followUntil = performance.now() + (parseFloat(getComputedStyle(track).transitionDuration) || 0) * 1000 + 34;
+      if (!follow) follow = requestAnimationFrame(followFrame);
+    }
+
     function setX(v, snap) {
       track.classList.toggle('is-snapping', !!snap);
       track.style.transform = 'translate3d(' + v + 'px,0,0)';
       x = v;
+      if (stretch) { if (snap) followSnap(); else paintDots(-v / step()); }
     }
     function goTo(i) {
       index = Math.max(0, Math.min(maxIndex(), i));
       setX(-index * step(), true);
-      if (dotsBox) {
+      if (dotsBox && !stretch) {
         Array.prototype.forEach.call(dotsBox.children, function (d, k) { d.classList.toggle('is-on', k === index); });
       }
       if (self.onChange) self.onChange(index);
     }
+    if (stretch) paintDots(0);
     self.goTo = goTo;
     self.index = function () { return index; };
 

@@ -7,7 +7,7 @@
 <title>牛牛运动 · 小程序演示</title>
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=fabplus2">
+<link rel="stylesheet" href="css/style.css?v=1cec0553f6a2">
 <link rel="stylesheet" href="css/notes.css?v=d4c6d66fb5e8">
 <link rel="stylesheet" href="css/mine.css?v=238b0c070db5">
 <link rel="stylesheet" href="css/map.css?v=deddcae612ec">
@@ -56,7 +56,7 @@ Let’s Go.</p>
 
         <a class="btn btn-dark home-book tap" data-go="book"><span>我要订场</span></a>
 
-        <div class="section-head" style="left:16px;top:410px;width:343px;height:28px">
+        <div class="section-head trip-head" style="left:16px;top:410px;width:343px;height:28px">
           <p class="fs18 w7">我的行程</p>
           <a class="more tap" data-go="trips">
             <span class="fs12 c-ter">全部</span>
@@ -64,37 +64,80 @@ Let’s Go.</p>
           </a>
         </div>
 
-        <div class="carousel" style="top:448px;height:98px" data-carousel data-dots="trip-dots">
+        <!-- 我的行程（Figma：首页 / 编组 13 / 底图卡片）。--fill = 进度条长度（两端点之间，满格 204），吉祥物跟着进度条末端走 -->
+        <div class="carousel trip-carousel" style="top:442px;height:154px" data-carousel data-dots="trip-dots">
           <div class="carousel-track">
-            <div class="trip tap" data-toast>
-              <div class="bg"><img src="assets/img/trip-1.jpg" alt=""></div>
-              <p class="name">浦发银行东方体育中心</p>
-              <p class="dist">1.22km</p>
-              <p class="chip date">12.04 周四</p>
-              <p class="chip time">19:00-21:00</p>
-              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            <div class="trip-card tap" data-toast style="--fill:24px">
+              <div class="tc-bg"><img class="tc-crop" src="assets/img/trip-card-bg-1.jpg" alt=""></div>
+              <img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">
+              <p class="tc-chip date">12.04 周四</p>
+              <p class="tc-chip time">19:00-21:00</p>
+              <p class="tc-name">浦发银行东方体育中心</p>
+              <span class="tc-qr tap" data-toast><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>
+              <img class="tc-track" src="assets/icons/trip-track.svg" alt="">
+              <i class="tc-fill"></i>
+              <p class="tc-dist">12.2km</p>
+              <span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>
+              <p class="tc-count">距离活动还剩 3 天</p>
             </div>
-            <div class="trip tap" data-toast>
-              <div class="bg"><img src="assets/img/trip-2.jpg" alt=""></div>
-              <p class="name">三林体育场</p>
-              <p class="dist">2.80km</p>
-              <p class="chip date">12.06 周日</p>
-              <p class="chip time">15:00-17:00</p>
-              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            <div class="trip-card tap" data-toast style="--fill:150px">
+              <div class="tc-bg"><img src="assets/img/trip-2.jpg" alt=""></div>
+              <img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">
+              <p class="tc-chip date">12.06 周日</p>
+              <p class="tc-chip time">15:00-17:00</p>
+              <p class="tc-name">三林体育场</p>
+              <span class="tc-qr tap" data-toast><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>
+              <img class="tc-track" src="assets/icons/trip-track.svg" alt="">
+              <i class="tc-fill"></i>
+              <p class="tc-dist">2.8km</p>
+              <span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>
+              <p class="tc-count">距离活动还剩 5 天</p>
             </div>
-            <div class="trip tap" data-toast>
-              <div class="bg"><img src="assets/img/trip-3.jpg" alt=""></div>
-              <p class="name">源深体育中心</p>
-              <p class="dist">4.50km</p>
-              <p class="chip date">12.09 周三</p>
-              <p class="chip time">20:00-22:00</p>
-              <span class="qr tap" data-toast><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>
+            <div class="trip-card tap" data-toast style="--fill:138px">
+              <div class="tc-bg"><img src="assets/img/trip-3.jpg" alt=""></div>
+              <img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">
+              <p class="tc-chip date">12.09 周三</p>
+              <p class="tc-chip time">20:00-22:00</p>
+              <p class="tc-name">源深体育中心</p>
+              <span class="tc-qr tap" data-toast><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>
+              <img class="tc-track" src="assets/icons/trip-track.svg" alt="">
+              <i class="tc-fill"></i>
+              <p class="tc-dist">4.5km</p>
+              <span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>
+              <p class="tc-count">距离活动还剩 8 天</p>
+            </div>
+            <div class="trip-card tap" data-toast style="--fill:112px">
+              <div class="tc-bg"><img src="assets/img/venue-xingyue.jpg" alt=""></div>
+              <img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">
+              <p class="tc-chip date">12.13 周日</p>
+              <p class="tc-chip time">18:00-20:00</p>
+              <p class="tc-name">星跃篮球馆</p>
+              <span class="tc-qr tap" data-toast><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>
+              <img class="tc-track" src="assets/icons/trip-track.svg" alt="">
+              <i class="tc-fill"></i>
+              <p class="tc-dist">6.3km</p>
+              <span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>
+              <p class="tc-count">距离活动还剩 12 天</p>
+            </div>
+            <div class="trip-card tap" data-toast style="--fill:64px">
+              <div class="tc-bg"><img src="assets/img/act-run.jpg" alt=""></div>
+              <img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">
+              <p class="tc-chip date">12.18 周五</p>
+              <p class="tc-chip time">19:30-21:00</p>
+              <p class="tc-name">徐汇滨江跑道</p>
+              <span class="tc-qr tap" data-toast><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>
+              <img class="tc-track" src="assets/icons/trip-track.svg" alt="">
+              <i class="tc-fill"></i>
+              <p class="tc-dist">9.6km</p>
+              <span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>
+              <p class="tc-count">距离活动还剩 17 天</p>
             </div>
           </div>
         </div>
-        <div class="dots" id="trip-dots" style="left:170.5px;top:548px"><i class="dot is-on"></i><i class="dot"></i><i class="dot"></i></div>
+        <!-- 指示点：当前项拉长成短条，位置由 app.js 按滑动进度逐帧计算 -->
+        <div class="dots is-stretch" id="trip-dots" style="top:592px" aria-hidden="true"><i class="dot"><b></b></i><i class="dot"><b></b></i><i class="dot"><b></b></i><i class="dot"><b></b></i><i class="dot"><b></b></i></div>
 
-        <div class="notes" style="top:584px">
+        <div class="notes" style="top:620.6px">
           <div class="notes-col" style="gap:24px">
             <div class="note tap" data-toast>
               <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
@@ -1788,7 +1831,7 @@ Let’s Go.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=f36c05bd9245"></script>
+<script src="js/app.js?v=0ef4f12ee7d9"></script>
 <script src="js/booking.js?v=96db74be2ee2"></script>
 <script src="js/pages.js?v=eaf7c24779a9"></script>
 <script src="js/msg.js?v=6ae31e9552b3"></script>
