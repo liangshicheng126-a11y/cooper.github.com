@@ -76,7 +76,7 @@
     var i = VENUES.indexOf(v);
     return '<div class="vcard" data-venue="' + i + '" role="button" tabindex="0" aria-label="' + v.name + '">' +
       '<img class="ph" src="' + v.photo + '" alt="">' +
-      (v.badge ? '<div class="badge"><span style="position:relative;width:24px;height:24px;transform:rotate(-12.09deg)"><img class="abs" src="assets/icons/venue-badge.svg" style="left:-4px;top:-1px;width:32px;height:33px" alt=""></span></div>' : '') +
+      (v.badge ? '<div class="badge"><span style="position:relative;width:24px;height:24px;transform:rotate(-12.09deg)"><img class="abs" src="assets/icons/venue-badge-flat.svg" style="left:-4px;top:-1px;width:32px;height:33px" alt=""></span></div>' : '') +
       '<p class="nm">' + v.name + '</p>' +
       '<div class="tags"><span class="tag tag-gray">' + v.score + '</span><span class="tag tag-soft">' + v.booked + '</span></div>' +
       '<div class="price"><span class="tag tag-brand">会员价</span><span class="y">¥</span><span class="n">' + v.price + '</span><span class="q">起</span><span class="o">' + v.orig + '</span></div>' +

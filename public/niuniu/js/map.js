@@ -23,7 +23,7 @@
     var hours=v.registered?'<span class="hours">'+img('assets/icons/clock-14.svg')+'<small>营业</small>'+esc(v.hours)+'</span>':'';
     var quick='<button class="quick"'+action('location',v.id)+'><span class="qc">'+img('assets/icons/navigation-14.svg')+'</span><span class="fs12 c-sec">导航</span></button>'+(v.registered?'<button class="quick"'+action('phone',v.id)+'><span class="qc">'+img('assets/icons/phone-14.svg')+'</span><span class="fs12 c-sec">电话</span></button>':'');
     var favorite=v.registered?'<button class="fav mp-fav'+(v.fav?' is-on':'')+'"'+action('favorite',v.id)+' aria-label="收藏'+esc(v.name)+'" aria-pressed="'+!!v.fav+'"><span class="fav-icon">'+img('assets/icons/star-44.svg','off')+img('assets/icons/star-44-on.svg','on')+'</span></button>':'';
-    var badge=v.badge?'<span class="mp-venue-badge"><span>'+img('assets/icons/venue-badge.svg')+'</span></span>':'';
+    var badge=v.badge?'<span class="mp-venue-badge"><span>'+img('assets/icons/venue-badge-flat.svg')+'</span></span>':'';
     $('mpVenueCard').innerHTML='<article class="venue-card mp-venue-card"><div class="mp-venue-main">'+photo+'<div class="mp-venue-info"><button class="mp-venue-name"'+action(mainAction,v.id)+'>'+esc(v.name)+'</button><div class="mp-venue-tags">'+tags+'</div>'+price+'</div></div><div class="mp-venue-contact"><div class="mp-venue-address"><p>'+esc(v.addr)+'</p><div class="mp-venue-meta">'+hours+'<span>'+img('assets/icons/mappin-14.svg')+'距离'+v.dist+'km</span></div></div><div class="mp-venue-quick">'+quick+'</div></div>'+favorite+'<button class="btn btn-primary mp-book"'+action(v.registered?'venue':'join',v.id)+(v.requested?' disabled':'')+'>'+(v.registered?'去预订':v.requested?'已收到':'期待入驻')+'</button>'+badge+'</article>';
   }
   function renderMap(){

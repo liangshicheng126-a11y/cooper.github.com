@@ -49,7 +49,7 @@
 .mp-book:disabled { background:var(--bg-subtle); color:var(--text-disabled); cursor:default; }
 .mp-fav { position:absolute; right:4px; top:4px; width:44px; height:44px; }
 .mp-fav .fav-icon { width:44px; height:44px; }
-.mp-venue-badge { position:absolute; left:5px; top:5px; display:grid; place-items:center; width:28.49px; height:28.49px; }
+.mp-venue-badge { position:absolute; left:5px; top:5px; display:grid; place-items:center; width:28.49px; height:28.49px; background:none; border:0; border-radius:0; box-shadow:none; pointer-events:none; }
 .mp-venue-badge>span { position:relative; width:24px; height:24px; transform:rotate(-12.09deg); }
 .mp-venue-badge img { position:absolute; left:-4px; top:-1px; }
 .mp-inline-empty { position:absolute; left:16px; bottom:38px; width:343px; padding:24px 16px; border-radius:20px; background:#fff; z-index:3; text-align:center; }
