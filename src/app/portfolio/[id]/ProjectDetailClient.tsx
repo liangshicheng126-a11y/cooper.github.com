@@ -13,6 +13,7 @@ import GalleryLightbox from "@/components/GalleryLightbox";
 import MasonryGallery, { MasonryItem } from "@/components/MasonryGallery";
 import { mapDisplaySources, thumbSrc } from "@/lib/galleryImageUrl";
 import GsapGalleryStagger from "@/components/motion/GsapGalleryStagger";
+import PosterReveal from "@/components/motion/PosterReveal";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
 
@@ -321,12 +322,15 @@ export default function ProjectDetailClient({
               {t.portfolio.projectDetail.posterCount} {shuffledPosters.length}
             </span>
           </div>
-          <GsapGalleryStagger>
+          <PosterReveal>
           <MasonryGallery
             items={shuffledPosters}
             getOriginalSrc={(poster) => poster}
             renderItem={(poster, index) => (
-              <MasonryItem className="gallery-thumb group shadow-[0_2px_16px_rgba(15,23,42,0.08)] transition-shadow duration-300 sm:hover:shadow-[0_12px_32px_rgba(15,23,42,0.14)]">
+              <MasonryItem
+                revealKey={poster}
+                className="gallery-thumb group shadow-[0_2px_16px_rgba(15,23,42,0.08)] transition-shadow duration-300 sm:hover:shadow-[0_12px_32px_rgba(15,23,42,0.14)]"
+              >
                 <LazyInViewImage
                   src={thumbSrc(poster)}
                   fallbackSrc={poster}
@@ -339,7 +343,7 @@ export default function ProjectDetailClient({
               </MasonryItem>
             )}
           />
-          </GsapGalleryStagger>
+          </PosterReveal>
         </section>
       )}
 

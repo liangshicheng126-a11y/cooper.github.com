@@ -110,11 +110,14 @@ export default function MasonryGallery<T>({
 type MasonryItemProps = {
   children: ReactNode;
   className?: string;
+  /** Stable id so entrance animations can tell a re-mounted item apart. */
+  revealKey?: string;
 };
 
-export function MasonryItem({ children, className = "" }: MasonryItemProps) {
+export function MasonryItem({ children, className = "", revealKey }: MasonryItemProps) {
   return (
     <div
+      data-reveal-key={revealKey}
       className={`masonry-item w-full overflow-hidden rounded-2xl leading-[0] [font-size:0] ${className}`.trim()}
     >
       {children}
