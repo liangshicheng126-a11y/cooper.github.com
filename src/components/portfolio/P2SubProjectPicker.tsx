@@ -30,9 +30,9 @@ export default function P2SubProjectPicker({ sectionTitle, projects }: Props) {
           <Link
             key={project.slug}
             href={`/portfolio/p2/${project.slug}`}
-            className="group overflow-visible p-2 sm:p-3 block cursor-pointer"
+            className="group overflow-visible p-2 sm:p-3 flex h-full flex-col cursor-pointer"
           >
-            <div data-scroll-batch-item data-batch-index={index} className="text-center">
+            <div data-scroll-batch-item data-batch-index={index} className="flex flex-1 flex-col text-center">
               <GsapProjectCardHover
                 accent={project.accent}
                 image={project.image}
@@ -47,7 +47,7 @@ export default function P2SubProjectPicker({ sectionTitle, projects }: Props) {
               <p className="mx-auto mt-4 max-w-[34rem] px-4 text-sm leading-relaxed text-foreground/60 sm:text-base">
                 {project.desc}
               </p>
-              <span className="mt-3 inline-flex items-center justify-center gap-2 px-4 text-sm font-semibold text-indigo-500 transition-all group-hover:gap-3">
+              <span className="mt-auto self-center pt-3 inline-flex items-center justify-center gap-2 px-4 text-sm font-semibold text-indigo-500 transition-all group-hover:gap-3">
                 {project.viewLabel}
                 <ArrowRight className="w-4 h-4" aria-hidden />
               </span>
