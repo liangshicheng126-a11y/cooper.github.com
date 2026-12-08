@@ -33,6 +33,8 @@ export default function P2SubProjectPicker({ sectionTitle, projects }: Props) {
             className="group overflow-visible p-2 sm:p-3 flex h-full flex-col cursor-pointer"
           >
             <div data-scroll-batch-item data-batch-index={index} className="flex flex-1 flex-col text-center">
+              {/* Plain wrapper keeps the cover at its own 4:3 size; the card's h-full would otherwise absorb the row's spare height */}
+              <div className="shrink-0">
               <GsapProjectCardHover
                 accent={project.accent}
                 image={project.image}
@@ -44,6 +46,7 @@ export default function P2SubProjectPicker({ sectionTitle, projects }: Props) {
                 imageOverlay="gradient"
                 className={`project-card-responsive rounded-3xl ${project.coverClassName ?? ""}`}
               />
+              </div>
               <p className="mx-auto mt-4 max-w-[34rem] px-4 text-sm leading-relaxed text-foreground/60 sm:text-base">
                 {project.desc}
               </p>
