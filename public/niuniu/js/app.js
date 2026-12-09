@@ -1,6 +1,6 @@
 /* =========================================================
    牛牛运动 · 小程序前端演示 —— 核心：适配、路由、转场、弹层
-   - 底部胶囊导航（首页 / 社牛 / 地图 / 聚牛 / 我的）：淡入淡出 180ms
+   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：淡入淡出 360ms，进出地图 420ms
    - 二级页面：从右侧推入 / 向右退出 240ms（规范「页面进入」曲线）
    - 底部弹层：从底部滑出 260ms + 半透明遮罩，点遮罩关闭
    - 动效时长、曲线全部来自设计规范「05 图标 · 触控 · 动效」
@@ -16,7 +16,7 @@
 
   var EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
   var EASE_STD = 'cubic-bezier(0.2, 0, 0, 1)';
-  var DUR_TAB = 180;        // 底部导航切换：页面淡入淡出
+  var DUR_TAB = 180;        // 减少动态效果时的短淡入淡出
   var DUR_PAGE = 240;       // 二级页面推入 / 退出
   var PARALLAX = -112.5;    // 被盖住的页面同时左移 30%
   var TAB_STEP = 66;        // 胶囊每一格的距离（60 宽 + 6 间距）
@@ -166,7 +166,8 @@
       for (var n in pages) if (n !== to) pages[n].classList.remove('is-visible');
     };
     if (!animate_ || !prev) { hideOthers(); return; }
-    run([animate(next, [{ opacity: 0 }, { opacity: 1 }], DUR_TAB, EASE_OUT)], hideOthers);
+    var duration = reduceMQ.matches ? DUR_TAB : (parseFloat(getComputedStyle(html).getPropertyValue(mapMove ? '--dur-map' : '--dur-nav')) || 360);
+    run([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)], hideOthers);
   }
 
   // 推入：新页面从右侧滑入，旧页面（和底部导航）左移 30%

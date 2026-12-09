@@ -40,9 +40,10 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* 组件里的 Ease In And Out */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);       /* 规范：页面进入 / 底部弹层 */
   --dur-press: 120ms;    /* 按钮按下 */
-  --dur-tab: 180ms;      /* Tab 切换、同页状态切换、底部导航页面淡入淡出 */
-  --dur-capsule: 240ms;  /* 胶囊导航：四个模块之间切换 */
-  --dur-map: 320ms;      /* 胶囊导航：进入 / 离开地图 */
+  --dur-tab: 180ms;      /* 同页状态切换与减少动态效果时的淡入淡出 */
+  --dur-nav: 360ms;      /* 底部导航页面淡入淡出 */
+  --dur-capsule: var(--dur-nav);  /* 胶囊导航：四个模块之间切换 */
+  --dur-map: 420ms;      /* 胶囊导航：进入 / 离开地图 */
   --dur-swipe: 280ms;    /* 卡片横滑 250–300ms */
   --dur-toast: 150ms;    /* Toast 淡入淡出，停留 2 秒 */
 
@@ -192,9 +193,9 @@ html[data-mode="full"] .island { display: none; }
   z-index: 40;
   border-radius: var(--r-full);
   filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
-  transition: opacity var(--dur-tab) var(--ease-out), visibility 0s linear 0s;
+  transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear 0s;
 }
-.tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-tab) var(--ease-out), visibility 0s linear var(--dur-tab); }
+.tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tabbar-inset { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
 .tab-capsule {
@@ -247,7 +248,7 @@ html[data-mode="full"] .island { display: none; }
 }
 .tabbar[data-center="publish"] .map-glyph { opacity: 0; transform: scale(0.5652); } /* 46 → 26 */
 .tabbar[data-center="publish"] .publish { opacity: 1; transform: none; }
-/* 进入 / 离开地图：单段 320ms Ease In And Out */
+/* 进入 / 离开地图：单段 420ms Ease In And Out */
 .tabbar.is-map-move .tab-capsule,
 .tabbar.is-map-move .tab-icon,
 .tabbar.is-map-move .tab-icon .i,
