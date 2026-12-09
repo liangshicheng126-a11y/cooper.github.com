@@ -144,7 +144,7 @@ export const baseTranslations = {
           },
           daeguAquarium: {
             title: "大邱水族馆网站改版",
-            desc: "独立完成的大邱水族馆网站改版：购票按钮从首页第 4 屏提到首屏，营业时间、票价和交通一步可达，网站从只有韩文扩展为韩、中、英三语，原有购票链接一个没改。",
+            desc: "独立完成的大邱水族馆网站改版：购票按钮从首页第 4 屏提到首屏，营业时间、票价和交通一步可达，网站从只有韩文扩展为韩、中、英三语。",
             category: "网站改版 · 转化体验",
             liveDemo: "在线体验",
           },
@@ -290,7 +290,6 @@ export const baseTranslations = {
           },
           metrics: {
             sectionTitle: "改版带来的变化",
-            note: "数字来自同一页面内容、同一屏幕尺寸（电脑 1440×900）下的实测对比。",
             items: [
               {
                 value: "第 4 屏 → 第 1 屏",
@@ -326,7 +325,6 @@ export const baseTranslations = {
           },
           compare: {
             sectionTitle: "改版前后对比",
-            note: "两张截图使用同一页面内容、同一屏幕尺寸（电脑 1440×900）；左侧为去掉改版层后的原站首页。",
             openImage: "查看大图",
             before: {
               label: "改版前",
@@ -505,7 +503,6 @@ export const baseTranslations = {
               up: "上升",
               down: "下降",
             },
-            note: "新版目前部署在独立的在线地址，还没有接入水族馆的真实流量，以上是待验证的预期方向。若替换正式官网，可以用 GA4 或 Cloudflare Web Analytics 记录这些数据，并用 A/B 测试同时对比新旧首页。",
           },
         },
         p2ResultsModules: "作品模块",
@@ -816,7 +813,7 @@ export const baseTranslations = {
           },
           daeguAquarium: {
             title: "Daegu Aquarium Website Redesign",
-            desc: "Independent redesign of the Daegu Aquarium site: tickets moved from screen 4 to screen 1, visit info one click away, Korean-only content expanded to three languages, and every original ticket link kept.",
+            desc: "Independent redesign of the Daegu Aquarium site: tickets moved from screen 4 to screen 1, visit info one click away, Korean-only content expanded to three languages.",
             category: "Conversion UX Redesign",
             liveDemo: "View Live Experience",
           },
@@ -962,7 +959,6 @@ export const baseTranslations = {
           },
           metrics: {
             sectionTitle: "What changed",
-            note: "Measured on the same page content at the same screen size (desktop, 1440×900).",
             items: [
               {
                 value: "Screen 4 → Screen 1",
@@ -998,7 +994,6 @@ export const baseTranslations = {
           },
           compare: {
             sectionTitle: "Before and after",
-            note: "Both screenshots use the same page content and screen size (desktop, 1440×900). Left: the original homepage with the redesign layer removed.",
             openImage: "Open full image",
             before: {
               label: "Before",
@@ -1177,7 +1172,6 @@ export const baseTranslations = {
               up: "Increase",
               down: "Decrease",
             },
-            note: "The new version runs at its own online address and does not yet receive the aquarium's real traffic, so these are expected directions still to be validated. If it replaced the official site, GA4 or Cloudflare Web Analytics could record these metrics, with an A/B test comparing the old and new homepages.",
           },
         },
         p2ResultsModules: "Work Modules",

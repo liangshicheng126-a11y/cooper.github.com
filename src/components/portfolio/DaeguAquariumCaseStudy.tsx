@@ -23,10 +23,9 @@ type MeasureRow = { metric: string; formula: string; change: string; direction: 
 
 export type DaeguAquariumCaseCopy = {
   overview: { sectionTitle: string; items: Fact[] };
-  metrics: { sectionTitle: string; note: string; items: Metric[] };
+  metrics: { sectionTitle: string; items: Metric[] };
   compare: {
     sectionTitle: string;
-    note: string;
     openImage: string;
     before: Shot;
     after: Shot;
@@ -46,7 +45,6 @@ export type DaeguAquariumCaseCopy = {
     columns: { metric: string; formula: string; change: string; direction: string };
     rows: MeasureRow[];
     directionLabels: { up: string; down: string };
-    note: string;
   };
 };
 
@@ -204,7 +202,6 @@ export default function DaeguAquariumCaseStudy({
             ))}
           </ul>
         </div>
-        <p className="case-note mt-5">{metrics.note}</p>
       </section>
 
       <section aria-labelledby="daegu-case-compare" className="mb-16 lg:mb-24">
@@ -215,7 +212,6 @@ export default function DaeguAquariumCaseStudy({
           <CompareFigure kind="before" shot={compare.before} openImage={compare.openImage} />
           <CompareFigure kind="after" shot={compare.after} openImage={compare.openImage} />
         </div>
-        <p className="case-note mt-6">{compare.note}</p>
       </section>
 
       <section aria-labelledby="daegu-case-problems" className="mb-16 lg:mb-24">
@@ -339,7 +335,6 @@ export default function DaeguAquariumCaseStudy({
             </tbody>
           </table>
         </div>
-        <p className="case-note mt-6">{impact.note}</p>
       </section>
     </>
   );

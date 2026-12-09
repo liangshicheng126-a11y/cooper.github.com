@@ -145,7 +145,7 @@ export const ko: TranslationType = {
         },
         daeguAquarium: {
           title: "대구아쿠아리움 웹사이트 리디자인",
-          desc: "대구아쿠아리움 웹사이트를 단독으로 리디자인했습니다. 예매 버튼을 홈 4번째 화면에서 첫 화면으로 올리고, 운영시간·요금·오시는 길을 한 번에 볼 수 있게 했으며, 3개 언어로 넓혔습니다. 기존 예매 링크는 그대로입니다.",
+          desc: "대구아쿠아리움 웹사이트를 단독으로 리디자인했습니다. 예매 버튼을 홈 4번째 화면에서 첫 화면으로 올리고, 운영시간·요금·오시는 길을 한 번에 볼 수 있게 했으며, 3개 언어로 넓혔습니다.",
           category: "웹사이트 리디자인 · 전환 경험",
           liveDemo: "온라인 체험 보기",
         }
@@ -285,7 +285,6 @@ export const ko: TranslationType = {
         },
         metrics: {
           sectionTitle: "리디자인 후 달라진 점",
-          note: "같은 페이지 내용, 같은 화면 크기(데스크톱 1440×900)에서 직접 측정한 비교입니다.",
           items: [
             {
               value: "4번째 화면 → 첫 화면",
@@ -321,7 +320,6 @@ export const ko: TranslationType = {
         },
         compare: {
           sectionTitle: "리디자인 전후 비교",
-          note: "두 스크린샷은 같은 페이지 내용과 같은 화면 크기(데스크톱 1440×900)를 사용했습니다. 왼쪽은 리디자인 레이어를 걷어 낸 기존 홈입니다.",
           openImage: "크게 보기",
           before: {
             label: "리디자인 전",
@@ -500,7 +498,6 @@ export const ko: TranslationType = {
             up: "증가",
             down: "감소",
           },
-          note: "새 버전은 현재 별도의 온라인 주소에서 운영 중이며 아쿠아리움의 실제 트래픽은 아직 받지 않습니다. 따라서 위 내용은 검증이 필요한 예상 방향입니다. 공식 사이트를 대체한다면 GA4나 Cloudflare Web Analytics로 이 지표를 기록하고, A/B 테스트로 기존 홈과 새 홈을 함께 비교할 수 있습니다.",
         },
       },
       p2ResultsModules: "작업 모듈",
