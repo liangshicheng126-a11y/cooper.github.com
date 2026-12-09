@@ -85,18 +85,20 @@
   function byId(id) { for (var i = 0; i < CHATS.length; i++) if (CHATS[i].id === id) return CHATS[i]; return null; }
   function lastMsg(c) {
     if (!c.msgs) return null;
-    for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].text || c.msgs[i].pic) return c.msgs[i];
+    for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].text || c.msgs[i].pic || c.msgs[i].share) return c.msgs[i];
     return null;
   }
+  // 消息的文字形式（预览、复制、引用共用）
+  function msgText(m) { return m.pic ? '[图片]' : m.share ? (m.share.kind === 'note' ? '[笔记] ' : '[主页] ') + m.share.title : m.text; }
   function preview(c) {
     if (c.kind === 'kefu') return c.last;
     var m = lastMsg(c);
     if (!m) return '';
-    var body = m.pic ? '[图片]' : m.text;
+    var body = msgText(m);
     return (c.kind === 'group' && !m.me ? m.who + '：' : '') + body;
   }
 
-  var NM = NN.msg = { cur: null, op: null, flTab: 'follow' };
+  var NM = NN.msg = { cur: null, op: null, flTab: 'follow', users: USERS, uname: uname };
 
   /* ---------- 2. 消息列表：三个分类 ---------- */
   var msgCat = 'pm';
@@ -470,7 +472,7 @@
   }
   function chRow(c, m, i, fresh) {
     if (m.t || m.s) return '<p class="ch-time">' + esc(m.t || m.s) + '</p>';
-    var bub = '<p class="ch-bub' + (m.pic ? ' pic' : '') + '" data-i="' + i + '">' + (m.q ? '<span class="q">' + esc(m.q) + '</span>' : '') +
+    var bub = m.share ? shareBubble(m.share, i) : '<p class="ch-bub' + (m.pic ? ' pic' : '') + '" data-i="' + i + '">' + (m.q ? '<span class="q">' + esc(m.q) + '</span>' : '') +
       (m.pic ? '<img src="' + img(m.pic) + '" alt="图片">' : esc(m.text)) + '</p>';
     if (m.me) return '<div class="ch-row me' + (fresh ? ' is-in' : '') + '" data-i="' + i + '"><div class="ch-body">' + bub + '</div><img class="ch-av" src="assets/img/av-mascot.jpg" alt=""></div>';
     var name = c.kind === 'group' ? '<p class="ch-name">' + esc(m.who) + (m.role ? '<span class="ch-role">' + esc(m.role) + '</span>' : '') + '</p>' : '';
@@ -660,8 +662,8 @@
     var row = menuTarget.closest('.ch-row');
     closeMenu();
     if (!m) return;
-    if (act === 'copy') { copyText(m.pic ? '[图片]' : m.text); NN.toast('已复制'); }
-    else if (act === 'quote') { setQuote((m.me ? '我' : m.who) + '：' + (m.pic ? '[图片]' : m.text)); if (!chPage.classList.contains('is-voice')) chInput.focus(); }
+    if (act === 'copy') { copyText(msgText(m)); NN.toast('已复制'); }
+    else if (act === 'quote') { setQuote((m.me ? '我' : m.who) + '：' + msgText(m)); if (!chPage.classList.contains('is-voice')) chInput.focus(); }
     else if (act === 'del') {
       m.removed = true;
       row.classList.add('is-out');
@@ -678,6 +680,8 @@
   }
   // 点别人的头像：分享至 / 加入黑名单 / 举报
   chMsgs.addEventListener('click', function (e) {
+    var sh = e.target.closest('[data-share-open]');
+    if (sh) { openShared(sh.getAttribute('data-share-kind'), sh.getAttribute('data-share-open')); return; }
     var av = e.target.closest('.ch-av[data-who]');
     if (av) openShare(NM.cur.kind === 'pm' && NM.cur.user ? uname(NM.cur.user) : av.getAttribute('data-who'));
   });
@@ -891,7 +895,7 @@
     var row = e.target.closest('.fl-row');
     if (!row) return;
     var id = row.getAttribute('data-u'), b = e.target.closest('.fl-b, .fl-more');
-    if (!b) { chatWith(id); return; }                     // 点人：发私信
+    if (!b) { if (NM.openProfile) NM.openProfile(id); else chatWith(id); return; }   // 点人：进对方的社交主页
     if (b.classList.contains('back')) {                    // 回关
       followUser(id);
       b.classList.remove('back');
@@ -935,6 +939,43 @@
   $('flRemarkIn').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveRemark(); } });
 
   /* ---------- 8. 分享至 ---------- */
+  // 分享内容 → 私信里的卡片（笔记 / 社交主页）；其他场景（群里点头像）只提示，不发卡片
+  function shareCard(ctx) {
+    var N = NN.notes;
+    if (!ctx || !N) return null;
+    if (ctx.kind === 'note') {
+      var n = N.find(ctx.noteId);
+      if (!n) return null;
+      var cover = '';
+      for (var i = 0; i < n.media.length; i++) if (n.media[i].type !== 'video') { cover = n.media[i].src; break; }
+      return { kind: 'note', id: n.id, title: n.title, sub: '笔记 · ' + N.person(n.authorId).name, cover: cover };
+    }
+    if (ctx.kind === 'profile') {
+      var p = N.person(ctx.profileId || N.state.profileId);
+      return { kind: 'profile', id: p.id, title: p.name, sub: '社交主页 · ' + p.handle, cover: p.profileAvatar };
+    }
+    return null;
+  }
+  function shareBubble(card, i) {
+    return '<div class="ch-bub ch-share" data-i="' + i + '"><button class="ch-share-card" data-share-open="' + esc(card.id) + '" data-share-kind="' + card.kind + '">' +
+      (card.cover ? '<img class="' + (card.kind === 'profile' ? 'is-avatar' : '') + '" src="' + esc(card.cover) + '" alt="">' : '') +
+      '<span><strong>' + esc(card.title) + '</strong><small>' + esc(card.sub) + '</small></span></button></div>';
+  }
+  function openShared(kind, id) {
+    var N = NN.notes;
+    if (!N) return;
+    if (kind === 'note') { if (N.find(id)) N.open(id); else NN.toast('这篇笔记已不可见'); return; }
+    if (kind === 'profile') N.profile(id);
+  }
+  // 找到（或新建）和某人的私信会话，不跳转
+  function pmWith(uid) {
+    var c = null;
+    CHATS.forEach(function (x) { if (x.kind === 'pm' && x.user === uid && !c) c = x; });
+    if (!c) c = { id: 'u-' + uid, name: uname(uid), av: USERS[uid].av, kind: 'pm', user: uid, time: '', msgs: [] };
+    if (c.deleted) { c.deleted = false; c.msgs = []; }
+    c.msgs = c.msgs || [];
+    return c;
+  }
   var shareWho = '', shareContext = null;
   var SHARE_TO = ['lin', 'jie', 'zhou', 'akai', 'qiao', 'yu'];
   function openShare(who, context) {
@@ -950,8 +991,10 @@
   $('shFriends').addEventListener('click', function (e) {
     var b = e.target.closest('[data-f]');
     if (!b) return;
+    var uid = b.getAttribute('data-f'), card = shareCard(shareContext);
     NN.closeSheet();
-    NN.toast('已分享给 ' + uname(b.getAttribute('data-f')));
+    if (card) pushMsg(pmWith(uid), { me: 1, share: card });
+    NN.toast('已分享给 ' + uname(uid));
   });
   document.querySelector('#sheet-share').addEventListener('click', function (e) {
     var b = e.target.closest('[data-share]');

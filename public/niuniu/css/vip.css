@@ -1,0 +1,130 @@
+/* 会员中心 / 历史记录 / 权益卡（2026-12-09）
+   尺寸与颜色取自 Figma「08 / 我的、个人主页与收藏 · 会员中心（新版 1610）」与「权益页 · 权益卡页面」。 */
+
+/* ---------- 1. 会员中心：顶部分类 ---------- */
+.vip-tabs { position:absolute; left:0; top:94px; width:375px; height:44px; z-index:2; }
+.vip-tabs button { position:absolute; top:0; height:44px; font-size:16px; line-height:24px; color:#969696; transition:color var(--dur-tab) var(--ease-out); }
+.vip-tabs button:nth-child(1) { left:38px; }
+.vip-tabs button:nth-child(2) { left:120px; }
+.vip-tabs button:nth-child(3) { left:198px; }
+.vip-tabs button.is-on { color:var(--text-primary); font-weight:700; }
+.vip-tab-line { position:absolute; left:0; top:36px; width:28px; height:3px; border-radius:2px; background:var(--brand); transform:translateX(48px); transition:transform var(--dur-capsule) var(--ease-out); pointer-events:none; }
+.vip-scroll { top:136px; bottom:0; }
+#vipBody { min-height:100%; }
+
+/* ---------- 2. 会员卡 ---------- */
+.vip-card-pane { position:relative; height:340px; }
+.vip-card { position:absolute; left:38px; top:19px; width:298px; height:178px; border-radius:12px; box-shadow:0 4px 4px rgba(178,178,178,.25); background:#fff url('../assets/vip/card-niugo.webp') center/cover no-repeat; text-align:left; }
+.vip-card-no { position:absolute; left:15px; top:9px; font-size:12px; line-height:18px; color:#fff; letter-spacing:.2px; font-variant-numeric:tabular-nums; }
+.vip-card-tag { position:absolute; left:238px; top:-3px; width:60px; height:17px; }
+.vip-card-tag img { width:60px; height:17px; }
+.vip-card-tag span { position:absolute; left:0; right:0; top:-1px; text-align:center; font-size:12px; line-height:18px; font-weight:500; color:#fff; }
+.vip-card-mascot { position:absolute; left:132px; top:12px; width:136px; height:153px; }
+.vip-card-exp { position:absolute; left:10px; top:155px; font-size:12px; line-height:18px; font-weight:500; color:rgba(112,112,112,.73); }
+.vip-card-flow { position:absolute; left:218px; top:152px; height:24px; display:flex; align-items:center; gap:4px; font-size:12px; line-height:18px; font-weight:500; color:var(--text-tertiary); }
+.vip-card-flow::after { content:''; position:absolute; inset:-6px -8px; }
+.vip-help { position:relative; width:11px; height:11px; flex:none; }
+.vip-help img { position:absolute; left:0; top:0; width:11px; height:11px; }
+.vip-help img.mark { left:3.83px; top:2.82px; width:3.35px; height:5.36px; }
+.vip-balance { position:absolute; left:16px; top:217px; display:flex; width:343px; height:100px; border-radius:16px; background:#fff; }
+.vip-balance button { position:relative; width:171.5px; height:100px; }
+.vip-balance .num { position:absolute; left:0; right:0; top:20px; display:flex; align-items:center; justify-content:center; gap:5px; height:45px; }
+.vip-balance .num small { font-size:12px; line-height:18px; font-weight:500; color:var(--text-body); }
+.vip-balance .num b { font-size:20px; line-height:45px; font-weight:600; color:var(--text-primary); font-variant-numeric:tabular-nums; }
+.vip-balance .lab { position:absolute; left:0; right:0; top:64px; text-align:center; font-size:12px; line-height:18px; color:var(--text-body); }
+
+/* ---------- 3. 优惠券 ---------- */
+.vip-coupon-pane { display:flex; flex-direction:column; min-height:calc(var(--H) - 136px); padding:11px 17.5px 0; }
+.vip-coupon-pane .my-coupon { flex:none; }
+.vip-coupon-pane .my-coupon-value b { font-weight:700; }
+.vip-coupon-pane .my-empty { flex:none; }
+.vip-history-link { display:flex; align-items:center; gap:2px; align-self:center; margin:auto 0 54px; padding-top:24px; font-size:12px; line-height:18px; color:var(--text-body); position:relative; }
+.vip-history-link::after { content:''; position:absolute; inset:14px -10px -10px; }
+.vip-history-link img { width:12px; height:14px; transform:scale(.86); }
+.vip-history-link[hidden] { display:none; }
+
+/* ---------- 4. 权益卡 ---------- */
+.vip-benefit-pane { display:flex; flex-direction:column; gap:18px; padding:11px 15px 40px; }
+.vip-benefit { position:relative; display:block; width:345px; height:138px; border-radius:12px; overflow:hidden; background:#dfe6ee; transition:transform var(--dur-press) var(--ease-out); }
+.vip-benefit:active { transform:scale(.985); }
+.vip-benefit img { width:100%; height:100%; object-fit:cover; }
+.vip-benefit .owned { position:absolute; right:10px; bottom:9px; height:20px; padding:0 8px; border-radius:999px; background:var(--brand); font-size:12px; line-height:20px; font-weight:700; color:var(--text-primary); }
+
+/* 分类切换：内容轻微上移淡入（与「我的」各列表一致，180ms） */
+.vip-pane-in { animation:vip-pane-in 180ms var(--ease-out); }
+@keyframes vip-pane-in { from { opacity:0; transform:translate3d(0,6px,0); } to { opacity:1; transform:none; } }
+
+/* ---------- 5. 历史记录（已使用 / 已失效） ---------- */
+.vip-history-scroll { top:88px; bottom:0; padding:26px 17.5px 40px; }
+.vip-hc { position:relative; width:340px; height:147.421px; margin-bottom:16px; }
+.vip-hc>.ticket,.vip-hc>.ticket-value-bg { position:absolute; left:0; top:0; }
+.vip-hc .my-coupon-pattern { opacity:.7; }
+.vip-hc-yen { position:absolute; left:20.5px; top:16.83px; font-size:14px; line-height:20px; color:var(--text-tertiary); }
+.vip-hc-value { position:absolute; left:31.08px; top:11.69px; font-size:40px; line-height:normal; font-weight:700; color:var(--text-tertiary); }
+.vip-hc-min { position:absolute; left:20.5px; top:56px; font-size:12px; line-height:18px; color:var(--text-tertiary); }
+.vip-hc-title { position:absolute; left:117.29px; top:18.69px; font-size:14px; line-height:20px; font-weight:500; color:var(--text-tertiary); }
+.vip-hc-expires { position:absolute; left:117.29px; top:55px; font-size:12px; line-height:18px; color:var(--text-tertiary); }
+.vip-hc-note { position:absolute; left:21px; top:109px; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.vip-hc-tag { position:absolute; left:272px; top:16.69px; padding:2px 8px; border-radius:8px; background:#d8d8d8; font-size:12px; line-height:18px; font-weight:700; color:var(--text-primary); }
+.vip-history-note { margin-top:9px; text-align:center; font-size:12px; line-height:18px; font-weight:700; color:var(--text-tertiary); }
+
+/* ---------- 6. 权益卡详情：牛牛雪怪权益卡 ---------- */
+.vip-benefit-page { background:#fafafa; }
+.vb-nav { background:#fff; }
+.vb-scroll { top:88px; bottom:0; }
+.vb-poster { position:relative; width:375px; height:1901px; overflow:hidden; color:#fff; }
+.vb-poster-bg { position:absolute; left:0; top:0; width:375px; height:1901px; object-fit:cover; }
+.vb-mascot { position:absolute; left:76px; top:213px; width:282.53px; height:270.88px; display:flex; align-items:center; justify-content:center; }
+.vb-mascot img { flex:none; width:251.78px; height:239.41px; object-fit:contain; transform:rotate(7.71deg) scaleX(-1); }
+.vb-card { position:absolute; left:32px; top:468px; width:312px; height:154px; overflow:hidden; border-radius:12px; background:#f8f7f4; box-shadow:1.3px 1.3px 13px rgba(0,0,0,.3); }
+.vb-card-top { position:relative; width:312.5px; height:108.07px; overflow:hidden; background:linear-gradient(90deg,#536f9b,#344b74); }
+.vb-card-arc { position:absolute; left:0; top:-.5px; width:312.5px; height:108.07px; }
+.vb-card-top h2 { position:absolute; left:15.63px; top:15.78px; margin:0; font-size:18px; line-height:22.79px; font-weight:700; color:#fff; white-space:nowrap; }
+.vb-mini { position:absolute; left:13.02px; top:54.51px; display:flex; justify-content:space-between; width:286.46px; height:42.32px; list-style:none; }
+.vb-mini li { display:flex; flex-direction:column; align-items:center; gap:2.6px; width:57.29px; font-size:8.46px; line-height:11.72px; font-weight:700; color:#fff; white-space:nowrap; }
+.vb-mini span { width:14.97px; height:14.97px; display:grid; place-items:center; }
+.vb-card-divider { position:absolute; left:0; top:99.11px; width:312.5px; height:9.77px; }
+.vb-card-price { display:flex; align-items:center; justify-content:space-between; height:48.18px; padding:0 15.63px; }
+.vb-card-price span { font-size:10.42px; line-height:14.65px; font-weight:700; color:#2d4268; }
+.vb-card-price strong { display:flex; align-items:baseline; gap:.65px; color:#3a527c; font-family:Inter, var(--font-din); font-size:32.55px; line-height:38.41px; font-weight:700; }
+.vb-card-price small { font-family:var(--font); font-size:11.07px; line-height:15.63px; font-weight:700; }
+.vb-card-price em { font-style:normal; font-size:21.48px; }
+.vb-section { position:absolute; left:16px; width:343px; display:flex; flex-direction:column; gap:14.89px; }
+.vb-section>header { display:flex; align-items:center; gap:9.3px; }
+.vb-section>header i { flex:none; width:4.65px; height:16.75px; border-radius:3.72px; background:#033078; }
+.vb-section>header h2 { margin:0; font-size:17.68px; line-height:normal; font-weight:900; color:#033078; }
+.vb-core { top:638px; }
+.vb-core>header i { background:#0f3674; }
+.vb-core ul { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:103.26px 103.26px; gap:5.58px; height:231px; padding:9.3px 5.58px; border-radius:18.6px; list-style:none; background:linear-gradient(102.78deg,#516d99 9.63%,#3e5680 113.12%); filter:drop-shadow(0 9.3px 13.96px rgba(27,42,58,.1)); }
+.vb-core li { display:flex; flex-direction:column; align-items:center; gap:7.44px; padding:14.89px 5.58px; font-size:14px; line-height:normal; font-weight:500; color:#fff; white-space:nowrap; }
+.vb-core span { width:48.38px; height:48.38px; border-radius:16.75px; background:#fff; display:grid; place-items:center; }
+.vb-core span img { width:24.19px; height:24.19px; }
+.vb-core span img.ski { width:24px; height:23px; }
+.vb-detail { top:930px; left:15.5px; width:344px; }
+.vb-acc { overflow:hidden; border-radius:18.52px; background:linear-gradient(-37.97deg,#1b2a3a 7.74%,#4a74a0 90.49%); box-shadow:0 9.26px 27.78px rgba(27,42,58,.1); }
+.vb-acc-head { display:flex; align-items:center; gap:12.97px; width:100%; padding:16.67px; text-align:left; }
+.vb-acc-meta { flex:1; min-width:0; display:flex; flex-direction:column; gap:2.78px; }
+.vb-acc-title { display:flex; align-items:center; gap:9px; height:22.23px; font-size:15px; line-height:normal; font-weight:700; color:#fff; }
+.vb-acc-title b { padding:2.78px 8.34px; border-radius:999px; background:#fff; font-size:10.19px; line-height:normal; font-weight:700; color:#5bb82e; }
+.vb-acc-desc { font-size:12px; line-height:normal; color:#a6beda; }
+.vb-acc-chev { flex:none; transition:transform var(--dur-tab) var(--ease-out); }
+.vb-acc:not(.is-open) .vb-acc-chev { transform:rotate(180deg); }
+.vb-acc-list { display:flex; flex-direction:column; gap:21px; padding:0 33px 22px; list-style:none; }
+.vb-acc:not(.is-open) .vb-acc-list { display:none; }
+.vb-acc-list li { position:relative; max-width:250px; padding-left:34px; font-size:13px; line-height:21.25px; font-weight:400; color:#fff; text-align:justify; }
+.vb-acc-list li::before { content:''; position:absolute; left:9.22px; top:50%; width:5.56px; height:5.56px; margin-top:-2.78px; border-radius:2.78px; background:#d9ff44; }
+.vb-acc-list b { font-weight:700; }
+.vb-notice { top:1464.16px; left:17px; }
+.vb-notice>header h2 { color:#1b2a3a; font-size:17.49px; }
+.vb-notice ol { display:flex; flex-direction:column; gap:12.89px; padding:18.41px; border-radius:18.41px; list-style:none; background:#fff; filter:drop-shadow(0 9.2px 13.8px rgba(27,42,58,.1)); }
+.vb-notice li { display:flex; align-items:flex-start; gap:9.2px; padding-right:20px; font-size:12px; line-height:20.34px; color:#51637a; }
+.vb-notice li span { flex:none; width:18.41px; height:18.41px; margin-top:.92px; border-radius:6.44px; background:#eaf6ff; text-align:center; font-size:11.05px; line-height:18.41px; font-weight:700; color:#3e7ba6; }
+.vb-buy { position:absolute; left:46.6px; bottom:34px; z-index:7; width:281.75px; height:41.7px; border-radius:16.93px; background:#cff434; text-align:center; font-size:14.97px; line-height:20.83px; font-weight:700; color:#000; filter:drop-shadow(0 5.86px 6.19px rgba(16,63,124,.19)); transition:background-color var(--dur-press) var(--ease-out); }
+.vb-buy:active { background:var(--brand-pressed); }
+.vb-buy.is-bought { background:#e8eaed; color:var(--text-secondary); filter:none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-pane-in { animation:vip-fade 180ms linear; }
+  @keyframes vip-fade { from { opacity:0; } to { opacity:1; } }
+  .vip-benefit:active { transform:none; }
+}

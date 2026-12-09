@@ -29,7 +29,7 @@
   // 捕获阶段接管菜单，避免旧的收藏/草稿监听重复跳转。
   app.addEventListener('click',function(e){var item=e.target.closest('[data-my-menu]');if(!item)return;e.preventDefault();e.stopImmediatePropagation();if(item.getAttribute('data-my-menu')==='mywallet')M.walletTab='wallet';M.openPage(item.getAttribute('data-my-menu'));},true);
   var mineName=document.querySelector('#page-mine .fs20.w7'),originalName=mineName.textContent;
-  function refresh(){mineName.textContent=M.state.signedIn?originalName:'点击登录';if(M.state.signedIn){mineName.removeAttribute('role');mineName.removeAttribute('tabindex');}else{mineName.setAttribute('role','button');mineName.tabIndex=0;}$('myLogout').textContent=M.state.signedIn?'退出登陆':'使用演示账号登录';var name=NN.current();if(name==='mygeneral')return;if(M.renderers[name])M.renderers[name](false);}
+  function refresh(){mineName.textContent=M.state.signedIn?(M.state.profileName||originalName):'点击登录';if(M.state.signedIn){mineName.removeAttribute('role');mineName.removeAttribute('tabindex');}else{mineName.setAttribute('role','button');mineName.tabIndex=0;}$('myLogout').textContent=M.state.signedIn?'退出登陆':'使用演示账号登录';var name=NN.current();if(name==='mygeneral')return;if(M.renderers[name])M.renderers[name](false);}
   M.subscribe(refresh);NN.notes.subscribe(M.notify);
   mineName.addEventListener('click',function(){if(!M.state.signedIn)signIn();});
   mineName.addEventListener('keydown',function(e){if(!M.state.signedIn&&(e.key==='Enter'||e.key===' ')){e.preventDefault();signIn();}});

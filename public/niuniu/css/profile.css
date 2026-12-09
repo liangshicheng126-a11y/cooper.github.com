@@ -1,0 +1,205 @@
+/* 个人主页相关页面（2026-12-09）：社交主页补充、扫一扫、修改资料。
+   尺寸与颜色取自 Figma「03 / 社牛 笔记 · 个人主页」「08 / 我的、个人主页与收藏」。 */
+
+/* ---------- 1. 社交主页：足迹 / 扫一扫 图标补齐 ---------- */
+.nt-profile .nt-profile-actions>button>img.pf-glyph { position:absolute; top:0; left:3px; width:33px; height:33px; }
+.nt-profile .nt-profile-actions>button.pf-scan-btn>img:first-child { top:-11px; left:-12px; }
+
+/* 他人主页：关注 / 私信（放在「编辑资料」的位置） */
+.pf-other-actions { position:absolute; right:16px; top:212px; display:flex; gap:8px; }
+.pf-other-actions[hidden] { display:none; }
+.pf-other-actions button { position:relative; height:31px; min-width:58px; padding:0 14px; border-radius:8px; background:#0003; color:#fff; font-size:12px; line-height:18px; font-weight:500; transition:background-color var(--dur-press) var(--ease-out), color var(--dur-press) var(--ease-out); }
+.pf-other-actions button::after { content:''; position:absolute; inset:-7px -4px; }
+.pf-other-actions button:active { background:#0005; }
+.pf-other-actions .pf-follow.is-cta { background:var(--brand); color:var(--text-primary); }
+.pf-other-actions .pf-follow.is-cta:active { background:var(--brand-pressed); }
+
+/* 标签下划线居中（搜索时标签带数量，宽度会变） */
+.nt-profile .nt-profile-tabs>button[aria-selected="true"]::after { left:50%; margin-left:-14px; }
+.pf-count { display:none; }
+
+/* 搜索时导航中间的小头像 */
+.pf-nav-avatar { position:absolute; left:167px; top:49px; width:40px; height:40px; border-radius:50%; object-fit:cover; background:#fff; opacity:0; pointer-events:none; transition:opacity var(--dur-tab) var(--ease-out); }
+
+/* ---------- 2. 社交主页：搜索态（Figma 个人页面搜索 / 向下滑动） ---------- */
+.nt-profile .nt-profile-search { display:flex; align-items:center; gap:15px; height:auto; margin:0; padding:21px 0 0 20px; background:none; border-radius:0; }
+.nt-profile .nt-profile-search[hidden] { display:none!important; }
+.pf-search-field { display:flex; align-items:center; gap:6px; flex:none; width:291px; height:44px; padding:0 11px 0 15px; border-radius:999px; background:#f4f4f6; cursor:text; }
+.pf-search-field>img { flex:none; width:16px; height:16px; }
+.nt-profile .pf-search-field input { flex:1; min-width:0; width:auto; height:44px; border:0; background:none; font:400 14px/20px var(--font); color:var(--text-body); outline:none; -webkit-appearance:none; appearance:none; }
+.nt-profile .pf-search-field input::placeholder { color:#c8c9cc; }
+.nt-profile .pf-search-field input::-webkit-search-cancel-button { display:none; -webkit-appearance:none; }
+.nt-profile .pf-search-clear { flex:none; width:24px; height:24px; display:grid; place-items:center; font-size:0; }
+.nt-profile .pf-search-clear[hidden] { display:none; }
+.nt-profile .pf-search-clear img { width:16px; height:16px; }
+.nt-profile #ntProfileSearchCancel { flex:none; position:relative; font-size:14px; line-height:20px; color:var(--text-body); }
+.nt-profile #ntProfileSearchCancel::after { content:''; position:absolute; inset:-12px -10px; }
+
+.nt-profile.is-searching .scroll { background:#464644; }
+.nt-profile.is-searching .nt-profile-hero { display:none; }
+.nt-profile.is-searching .nt-profile-surface { margin-top:114px; min-height:calc(var(--H) - 114px); background:#fff; }
+.nt-profile.is-searching .nt-profile-nav .back-btn,
+.nt-profile.is-searching .nt-profile-nav .nav-title { opacity:0; pointer-events:none; }
+.nt-profile.is-searching .pf-nav-avatar { opacity:1; }
+.nt-profile.is-searching .nt-profile-tabs { display:grid; grid-template-columns:repeat(4, 93px); gap:0; height:44px; margin-top:18px; padding:0 0 0 27px; }
+.nt-profile.is-searching .nt-profile-tabs>button { justify-self:start; }
+.nt-profile.is-searching .nt-profile-tabs>button[aria-selected="true"] { color:var(--text-body); font-weight:500; }
+.nt-profile.is-searching .nt-profile-tabs>button[aria-selected="true"]::after { bottom:3px; }
+.nt-profile.is-searching #ntProfileSearchToggle { display:none; }
+.nt-profile.is-searching .pf-count { display:inline; }
+.nt-profile.is-searching .nt-profile-grid { padding-top:17px; }
+.nt-profile.is-searching .pf-played { padding-top:17px; }
+.nt-profile.pf-search-blank .nt-profile-tabs,
+.nt-profile.pf-search-blank .nt-profile-grid,
+.nt-profile.pf-search-blank .pf-played,
+.nt-profile.pf-search-blank .nt-empty { display:none!important; }
+
+/* ---------- 3. 社交主页：玩过（Figma 内容列表 / 玩过） ---------- */
+.pf-played { display:flex; flex-direction:column; gap:15px; padding:14px 22px 60px 17px; }
+.pf-played[hidden] { display:none; }
+.pf-played-card { position:relative; display:block; flex:none; width:336px; height:159px; text-align:left; background:#fff; border-radius:20px; box-shadow:0 4px 4px rgba(0,0,0,.25); transition:transform var(--dur-press) var(--ease-out); }
+.pf-played-card:active { transform:scale(.98); }
+.pf-played-photo { position:absolute; left:0; top:0; width:150px; height:159px; overflow:hidden; border-radius:12px 0 0 12px; background:#e8eaed; }
+.pf-played-photo img { width:100%; height:100%; object-fit:cover; }
+.pf-played-card h3 { position:absolute; left:168px; top:20px; width:160px; margin:0; font-size:16px; line-height:24px; font-weight:700; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pf-played-time,.pf-played-place { position:absolute; left:168px; width:160px; margin:0; font-size:12px; line-height:18px; color:rgba(0,0,0,.6); white-space:pre; overflow:hidden; text-overflow:ellipsis; }
+.pf-played-time { top:44px; }
+.pf-played-place { top:62px; }
+.pf-privacy { position:absolute; left:167.6px; top:85.7px; display:inline-flex; align-items:center; gap:2.4px; height:17.9px; padding:0 6px 0 5.9px; border-radius:999px; background:var(--bg-subtle); font-size:12px; line-height:18px; font-weight:500; color:var(--text-body); white-space:nowrap; }
+.pf-privacy img { width:10px; height:10px; object-fit:contain; }
+.pf-together { position:absolute; left:168px; top:116.1px; display:flex; align-items:center; }
+.pf-avatars { position:relative; width:46.6px; height:25.72px; flex:none; }
+.pf-avatars img { position:absolute; top:-1.6px; width:36.94px; height:36.94px; }
+.pf-avatars img:nth-child(1) { left:-5.6px; }
+.pf-avatars img:nth-child(2) { left:5.65px; }
+.pf-avatars img:nth-child(3) { left:15.3px; }
+.pf-together span:last-child { margin-left:11.4px; font-size:12px; line-height:18px; color:var(--text-secondary); white-space:nowrap; }
+.pf-played-empty { padding:92px 20px 80px; text-align:center; color:var(--text-secondary); font-size:12px; }
+
+/* ---------- 4. 扫一扫（Figma 08 / 扫一扫） ---------- */
+.pf-scan-page { background:var(--bg-page); }
+.pf-scan-scroll { top:96px; bottom:28px; padding:16px 16px 32px; display:flex; flex-direction:column; gap:16px; }
+.pf-scan-scroll h2 { margin:0; font-size:20px; line-height:28px; font-weight:700; color:var(--text-primary); }
+.pf-scan-sub { margin:0; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.pf-scan-box { position:relative; flex:none; width:343px; height:430px; border-radius:20px; background:var(--bg-inverse); overflow:hidden; }
+.pf-scan-window { position:absolute; left:40px; top:61px; width:263px; height:263px; border-radius:20px; background:#11140f; }
+.pf-scan-corners { position:absolute; left:40px; top:61px; width:263px; height:263px; }
+.pf-scan-line { position:absolute; left:56px; top:192.5px; width:231px; height:2px; border-radius:2px; background:var(--brand); box-shadow:0 0 10px rgba(207,244,52,.55); animation:pf-scan 2.4s var(--ease-in-out) infinite alternate; }
+.pf-scan-box p { position:absolute; left:0; right:0; top:348px; margin:0; text-align:center; font-size:14px; line-height:20px; color:#fff; }
+@keyframes pf-scan { from { transform:translate3d(0,-112px,0); } to { transform:translate3d(0,112px,0); } }
+.pf-scan-actions { display:flex; gap:12px; flex:none; }
+.pf-btn { flex:none; display:flex; align-items:center; justify-content:center; width:165.5px; height:48px; border-radius:999px; font-size:16px; line-height:24px; font-weight:700; color:var(--text-primary); transition:background-color var(--dur-press) var(--ease-out); }
+.pf-btn-outline { background:#fff; box-shadow:inset 0 0 0 1px #dcdee0; }
+.pf-btn-outline:active { background:var(--bg-subtle); }
+.pf-btn-primary { background:var(--brand); }
+.pf-btn-primary:active { background:var(--brand-pressed); }
+
+/* ---------- 5. 修改资料（Figma 08 / 修改new友资料） ---------- */
+.pf-edit-scroll { top:88px; bottom:0; padding:0 15px 48px; }
+.pf-edit-head { position:relative; height:119.5px; }
+.pf-edit-avatar { position:absolute; left:130px; top:18.5px; width:88.6px; height:88.6px; border-radius:50%; }
+.pf-edit-avatar-img { position:absolute; left:-4px; top:-4px; width:96.7px; height:96.7px; }
+.pf-edit-pen { position:absolute; left:66.1px; top:68.6px; width:20px; height:20px; }
+.pf-edit-pen img { position:absolute; left:0; top:0; width:20px; height:20px; }
+.pf-edit-pen img.pen { left:6.19px; top:4.5px; width:7.47px; height:7.74px; }
+.pf-edit-pen i { position:absolute; left:6.19px; top:12.98px; width:7.62px; height:1.45px; background:#fff; }
+.pf-preview { position:absolute; left:290px; top:18.5px; width:54px; height:32px; border-radius:16px; background:#fff; box-shadow:0 4px 15px rgba(0,0,0,.12); font-size:14px; line-height:20px; color:var(--text-primary); }
+.pf-preview::after { content:''; position:absolute; inset:-6px -4px; }
+.pf-photo-head { display:flex; align-items:center; justify-content:space-between; height:30px; margin-top:-3px; }
+.pf-photo-head h2.pf-photo-title,.pf-photo-head h2 { margin:0 0 0 6px; font-size:12px; line-height:17px; font-weight:500; color:#969799; }
+.pf-photo-edit { position:relative; height:19px; min-width:41px; padding:0 8px; margin-right:-2px; border-radius:10px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.12); font-size:12px; line-height:17px; color:var(--text-body); }
+.pf-photo-edit::after { content:''; position:absolute; inset:-12px -6px; }
+.pf-photo-edit[aria-pressed="true"] { background:var(--brand); box-shadow:none; font-weight:500; }
+.pf-photos { display:grid; grid-template-columns:repeat(3, 106.13px); gap:13.3px; margin-top:3px; }
+.pf-photo { position:relative; width:106.13px; height:145.42px; border-radius:12px; overflow:hidden; background:#e8eaed; }
+.pf-photo>img { width:100%; height:100%; object-fit:cover; }
+.pf-photo-tag { position:absolute; left:9px; top:8.85px; height:18px; padding:0 5.5px; border-radius:5px; background:rgba(0,0,0,.45); font-size:12px; line-height:18px; color:#fff; }
+.pf-photo-del { position:absolute; right:6px; top:6px; width:24px; height:24px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:16px; line-height:24px; text-align:center; }
+.pf-photo-del::after { content:''; position:absolute; inset:-8px; }
+.pf-photo-add { position:relative; width:106.13px; height:145.42px; border-radius:12px; background:#f0f0f0; box-shadow:0 2px 6px rgba(0,0,0,.08); display:grid; place-items:center; transition:background-color var(--dur-press) var(--ease-out); }
+.pf-photo-add:active { background:#e6e6e6; }
+.pf-photo-add img { width:19.5px; height:19.5px; }
+.pf-info-card { margin-top:24.1px; padding:3px 14px 0; border-radius:20px; background:#fff; box-shadow:0 4px 4px rgba(0,0,0,.25); overflow:hidden; }
+.pf-info-row { position:relative; display:flex; align-items:center; width:100%; height:59px; text-align:left; }
+.pf-info-row:nth-child(-n+3) { height:65px; }
+.pf-info-row+.pf-info-row::before { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:#f2f2f2; }
+.pf-info-row:active { background:#fafafa; }
+.pf-info-row .k { flex:none; width:83.7px; padding-left:4.7px; font-size:12px; line-height:18px; font-weight:500; color:#b5b5b5; }
+.pf-info-row .v { flex:1; min-width:0; font-size:12px; line-height:18px; font-weight:500; color:var(--text-body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pf-info-row .v.is-empty { color:#b5b5b5; }
+.pf-info-row .arrow { flex:none; width:12px; height:14px; margin:0 -1px 0 12px; }
+.pf-edit-note { white-space:normal; margin:18px 4px 0; font-size:12px; line-height:18px; color:var(--text-tertiary); text-align:center; }
+
+/* ---------- 6. 修改资料子页：名字 / ID / 多选 / 单选 / 生日 / 地区 ---------- */
+.pf-field-scroll { top:88px; bottom:104px; padding:24px 16px 24px; }
+.pf-save-bar { position:absolute; left:16px; right:16px; bottom:44px; }
+.pf-page .pf-save { width:343px; font-size:16px; line-height:24px; font-weight:700; }
+.pf-page .pf-save:disabled { background:#e8eaed; color:var(--text-disabled); }
+.pf-card { background:#fff; border-radius:20px; padding:16px; }
+.pf-label { display:block; margin:0; font-size:14px; line-height:20px; font-weight:500; color:var(--text-primary); }
+.pf-input { display:flex; align-items:center; height:52px; margin-top:12px; padding:0 6px 0 13px; border-radius:12px; background:#f5f6f7; box-shadow:inset 0 0 0 1px #e8eaed; }
+.pf-input:focus-within { box-shadow:inset 0 0 0 1px var(--brand-emphasis); }
+.pf-input input { flex:1; min-width:0; height:50px; border:0; background:none; outline:none; font:400 16px/24px var(--font); color:var(--text-primary); }
+.pf-input button { flex:none; width:40px; height:40px; font-size:20px; line-height:28px; font-weight:700; color:var(--text-secondary); }
+.pf-hint { margin:12px 0 0; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.pf-hint.is-error { color:#e5484d; }
+.pf-lead { margin:0 0 16px; font-size:14px; line-height:20px; color:var(--text-secondary); }
+.pf-chips { display:grid; grid-template-columns:repeat(3, 80px); justify-content:space-between; row-gap:16px; padding:18px 16px; }
+.pf-chip { position:relative; text-align:center; width:80px; height:32px; border-radius:999px; background:var(--bg-subtle); font-size:14px; line-height:20px; color:var(--text-body); white-space:nowrap; transition:background-color var(--dur-press) var(--ease-out); }
+.pf-chip[aria-pressed="true"] { background:var(--brand); color:var(--text-primary); font-weight:700; }
+.pf-chip::after { content:''; position:absolute; inset:-6px -4px; }
+.pf-radio-list { padding:0 16px; }
+.pf-radio { position:relative; display:flex; align-items:center; justify-content:space-between; width:100%; height:53px; font-size:14px; line-height:20px; color:var(--text-primary); text-align:left; }
+.pf-radio:first-child { margin-top:16px; }
+.pf-radio:last-child { margin-bottom:16px; }
+.pf-radio+.pf-radio::before { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:var(--divider); }
+.pf-radio[aria-checked="true"] { font-weight:500; }
+.pf-radio i { flex:none; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1px #dcdee0; display:grid; place-items:center; transition:background-color var(--dur-press) var(--ease-out); }
+.pf-radio[aria-checked="true"] i { background:var(--brand); box-shadow:none; }
+.pf-radio[aria-checked="true"] i::after { content:''; width:8px; height:4.5px; margin-top:-2px; border:solid #111; border-width:0 0 1.6px 1.6px; transform:rotate(-45deg); }
+.pf-wheel-card { padding:16px; }
+.pf-wheel { position:relative; display:grid; grid-template-columns:111px 100px 100px; height:188px; margin-top:12px; }
+.pf-wheel-band { position:absolute; left:0; right:0; top:73px; height:40px; border-radius:12px; background:var(--brand-soft); pointer-events:none; }
+.pf-wheel-col { position:relative; height:188px; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; overscroll-behavior:contain; -webkit-mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.pf-wheel-col::-webkit-scrollbar { display:none; }
+.pf-wheel-col::before,.pf-wheel-col::after { content:''; display:block; height:76px; }
+.pf-wheel-col button { display:block; width:100%; text-align:center; height:38px; scroll-snap-align:center; font-size:14px; line-height:20px; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.pf-wheel-col button.is-on { font-size:16px; line-height:24px; font-weight:700; color:var(--text-primary); }
+.pf-wheel-col button .unit { display:none; }
+.pf-wheel-col button.is-on .unit { display:inline; }
+.pf-region-search { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; border-radius:12px; background:#fff; }
+.pf-region-search input { flex:1; min-width:0; height:46px; border:0; background:none; outline:none; font:400 14px/20px var(--font); color:var(--text-primary); }
+.pf-region-search input::placeholder { color:var(--text-secondary); }
+.pf-region-search input::-webkit-search-cancel-button { display:none; -webkit-appearance:none; }
+.pf-region-card { margin-top:16px; padding:16px; border-radius:20px; background:#fff; }
+.pf-region-card h3 { margin:0; font-size:14px; line-height:20px; font-weight:500; color:var(--text-primary); }
+.pf-region-card h3+.pf-city-grid { margin-top:12px; }
+.pf-region-card .pf-city-grid+h3 { margin-top:25px; }
+.pf-city-grid { display:grid; grid-template-columns:repeat(3, 97px); justify-content:space-between; row-gap:12px; }
+.pf-city { position:relative; text-align:center; height:36px; border-radius:8px; background:var(--bg-subtle); font-size:14px; line-height:20px; font-weight:500; color:var(--text-primary); transition:background-color var(--dur-press) var(--ease-out); }
+.pf-city[aria-pressed="true"] { background:var(--brand); font-weight:700; }
+.pf-province-list { margin-top:6px; }
+.pf-province { display:flex; align-items:center; justify-content:space-between; width:100%; height:44px; font-size:14px; line-height:20px; color:var(--text-primary); text-align:left; }
+.pf-province b { font-size:20px; line-height:28px; font-weight:700; color:var(--text-secondary); transition:transform var(--dur-tab) var(--ease-out); }
+.pf-province[aria-expanded="true"] b { transform:rotate(90deg); }
+.pf-province-cities { padding:4px 0 12px; }
+.pf-region-empty { margin:12px 0 0; font-size:12px; line-height:18px; color:var(--text-tertiary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-scan-line { animation:none; }
+  .pf-played-card:active { transform:none; }
+}
+
+/* ---------- 7. 笔记分享：私信里的分享卡片 ---------- */
+.ch-bub.ch-share,.ch-row.me .ch-bub.ch-share { padding:0; overflow:hidden; background:#fff; }
+.ch-share-card { display:flex; align-items:center; gap:10px; width:224px; padding:10px; text-align:left; }
+.ch-share-card img { flex:none; width:56px; height:56px; border-radius:8px; object-fit:cover; background:var(--bg-subtle); }
+.ch-share-card img.is-avatar { border-radius:50%; object-fit:contain; }
+.ch-share-card span { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.ch-share-card strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:20px; font-weight:500; color:var(--text-primary); }
+.ch-share-card small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; line-height:18px; color:var(--text-tertiary); }
+
+/* 他人主页头像：照片裁成圆形（自己的头像图片自带圆底） */
+.nt-profile .nt-profile-person>img.is-photo { width:60px; height:60px; margin:0; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px #fff, 0 4px 8px rgba(0,0,0,.18); }
+/* 「我的」昵称改长后不压住后面的徽章 */
+.mine-name-fit { max-width:180px; overflow:hidden; text-overflow:ellipsis; }
