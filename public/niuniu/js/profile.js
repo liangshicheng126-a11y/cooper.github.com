@@ -32,7 +32,7 @@
 
   /* ---------- 1. 我的资料（本次页面内有效） ---------- */
   var data = {
-    name: '牛牛', id: '10086', sports: ['足球', '篮球', '飞盘'], tags: ['运动牛人', '飞牌小白'], gender: '男', birthday: '1991-01-01',
+    name: 'niuniu', id: '10086', sports: ['足球', '篮球', '飞盘'], tags: ['运动牛人', '飞牌小白'], gender: '男', birthday: '1991-01-01',
     region: '', freq: '', interests: [], photos: ['assets/profile/photo-1.jpg', 'assets/profile/photo-2.jpg']
   };
   var FIELDS = {
@@ -67,7 +67,7 @@
   function applyProfile() {
     var me = N.people.me;
     me.name = data.name;
-    me.handle = 'niuniu · ' + data.id;
+    me.handle = data.id;
     if (nameEdited) M.state.profileName = data.name;
     $('mineIdText').textContent = 'ID ' + data.id;
     $('mineRegion').textContent = data.region || '上海';
@@ -492,3 +492,4 @@
 
   window.addEventListener('beforeunload', function () { objectURLs.forEach(function (u) { URL.revokeObjectURL(u); }); });
 })();
+

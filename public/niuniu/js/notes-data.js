@@ -4,7 +4,7 @@
   var NN = window.NN;
   var serial = 0, listeners = [], temporaryURLs = new Set();
   var people = {
-    me: { id: 'me', name: '牛牛', avatar: 'assets/notes/author.png', profileAvatar: 'assets/notes/profile-avatar.png', handle: 'niuniu · 10086' },
+    me: { id: 'me', name: 'niuniu', avatar: 'assets/notes/author.png', profileAvatar: 'assets/notes/profile-avatar.png', handle: '10086' },
     akai: { id: 'akai', name: '阿凯爱运动', avatar: 'assets/notes/comment-avatar.png', profileAvatar: 'assets/img/av-boy.jpg', handle: 'akai · 10082', msgId: 'akai' },
     lin: { id: 'lin', name: '小林的运动日常', avatar: 'assets/img/av-man.jpg', profileAvatar: 'assets/img/av-man.jpg', handle: 'xiaolin · 10083', msgId: 'lin' },
     zhou: { id: 'zhou', name: '网球舟舟', avatar: 'assets/notes/author.png', profileAvatar: 'assets/notes/profile-avatar.png', handle: 'zhouzhou · 10084', msgId: 'zhou' }
@@ -108,3 +108,4 @@
     dispose: function () { temporaryURLs.forEach(function (u) { URL.revokeObjectURL(u); }); temporaryURLs.clear(); }
   };
 })();
+
