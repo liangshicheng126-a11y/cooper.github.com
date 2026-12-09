@@ -382,6 +382,22 @@
       "description": "Open two-column detail-page chapter organized by hairlines instead of stacked cards.",
       "html": "<article class=\"ds-chapter\"><div class=\"ds-chapter-heading\"><span>&lt;/&gt;</span><h2>IMPLEMENTATION</h2></div><div class=\"ds-chapter-copy\"><p>Long-form analysis remains readable and visually subordinate to the work.</p><ul><li>Semantic structure</li><li>Responsive grid</li><li>Motion tiers</li><li>Keyboard access</li></ul></div></article>",
       "css": ".ds-chapter{display:grid;grid-template-columns:minmax(12rem,.58fr) minmax(0,1.42fr);gap:clamp(2rem,6vw,6rem);padding:clamp(2rem,5vw,4.5rem) 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.12);color:#f4f4f5;font-family:var(--font-archivo,Arial),var(--font-noto-sans-sc,'Microsoft YaHei'),sans-serif}.ds-chapter-heading{display:flex;align-items:flex-start;gap:1rem}.ds-chapter-heading span{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid rgba(165,180,252,.24);border-radius:10px;background:rgba(129,140,248,.08);color:#a5b4fc}.ds-chapter h2{margin:.45rem 0 0;font:700 1.5rem/1.333 var(--font-archivo,Arial),var(--font-noto-sans-sc,'Microsoft YaHei'),sans-serif}.ds-chapter-copy{max-width:72ch}.ds-chapter-copy p{margin:0;color:rgba(244,244,245,.82);line-height:1.6}.ds-chapter ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.75rem 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12);list-style:none}.ds-chapter li{padding:.9rem 1rem .9rem 0;border-bottom:1px solid rgba(255,255,255,.12)}.ds-chapter li:nth-child(even){padding-left:1rem;border-left:1px solid rgba(255,255,255,.12)}@media(max-width:900px){.ds-chapter{grid-template-columns:1fr;gap:1.5rem}}@media(max-width:640px){.ds-chapter ul{grid-template-columns:1fr}.ds-chapter li:nth-child(even){padding-left:0;border-left:0}}"
+    },
+    {
+      "name": "Case Evidence Strip",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Resume-case evidence: one 16px obsidian frame with zinc hairlines between equal columns for facts, measured before/after metrics and funnel steps; the before value is muted and only the arrow is indigo.",
+      "html": "<div class=\"ds-evidence\"><div><p class=\"ds-evidence-value\"><span>Screen 4</span> <b>→</b> Screen 1</p><h3>Main ticket button</h3><p>Measured at 1440×900.</p></div><div><p class=\"ds-evidence-value\"><span>3</span> <b>→</b> 1</p><h3>Clicks to tickets</h3><p>From the first screen.</p></div></div>",
+      "css": ".ds-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(180deg,rgba(15,15,19,.82),rgba(9,9,12,.74));color:#f4f4f5}.ds-evidence>div{padding:1.5rem;border-left:1px solid rgba(255,255,255,.12)}.ds-evidence>div:first-child{border-left:0}.ds-evidence-value{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}.ds-evidence-value span{color:rgba(244,244,245,.42)}.ds-evidence-value b{color:#a5b4fc;font-weight:600}.ds-evidence h3{margin:.6rem 0 .3rem;font-size:1rem}.ds-evidence p:last-child{color:rgba(244,244,245,.68);font-size:.875rem}"
+    },
+    {
+      "name": "Annotated Before/After Pair",
+      "kind": "custom",
+      "refersTo": "media",
+      "description": "Two real first-screen captures side by side (stacked below 1024px) in 16px media frames; numbered pins placed in percentages match numbered notes below each image. Before pins are graphite, after pins use indigo-action.",
+      "html": "<figure class=\"ds-pair\"><div class=\"ds-pair-frame\"><span style=\"left:8%;top:55%\">1</span></div><ol><li><b>1</b> Primary ticket button in the first screen</li></ol></figure>",
+      "css": ".ds-pair{margin:0;color:#f4f4f5}.ds-pair-frame{position:relative;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0b1a2e;box-shadow:0 18px 52px rgba(0,0,0,.25)}.ds-pair-frame span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1.5px solid #fff;border-radius:999px;background:#4f46e5;font-size:.85rem;font-weight:800}.ds-pair ol{list-style:none;padding:0;margin:1rem 0 0}.ds-pair li b{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;margin-right:.6rem;border-radius:999px;background:#4f46e5;font-size:.72rem}"
     }
   ],
   "narrative": {

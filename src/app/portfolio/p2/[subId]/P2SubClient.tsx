@@ -4,15 +4,12 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Code2,
   Cpu,
   ExternalLink,
   Layout,
   Lightbulb,
   Monitor,
-  Palette,
   Target,
-  Waves,
   Zap,
 } from "lucide-react";
 import { useTranslation } from "@/locales/LanguageProvider";
@@ -22,6 +19,7 @@ import GroupedDesignGallerySection from "@/components/portfolio/GroupedDesignGal
 import DesignAnalysisSection from "@/components/portfolio/DesignAnalysisSection";
 import DesignChallengesSection from "@/components/portfolio/DesignChallengesSection";
 import SiteDesignAnalysis from "@/components/portfolio/SiteDesignAnalysis";
+import DaeguAquariumCaseStudy from "@/components/portfolio/DaeguAquariumCaseStudy";
 import type { PersonalWebsiteScreenshotGroupsByLanguage } from "@/lib/p2PersonalWebsiteScreenshots";
 import type { SmartGlassesScreenshotGroup } from "@/lib/p2SmartGlassesScreenshots";
 import type { DaeguAquariumScreenshotGroup } from "@/lib/p2DaeguAquariumScreenshots";
@@ -140,20 +138,6 @@ export default function P2SubClient({
         }))
       : [];
 
-  const daeguAquariumAnalysisDimensions =
-    subId === "daegu-aquarium"
-      ? ([
-          { key: "strategy", icon: Target },
-          { key: "visual", icon: Palette },
-          { key: "interaction", icon: Waves },
-          { key: "technical", icon: Code2 },
-        ] as const).map(({ key, icon }) => ({
-          key,
-          icon,
-          ...t.portfolio.projectDetail.p2DaeguAquariumAnalysis[key],
-        }))
-      : [];
-
   if (!mounted) {
     return (
       <div className="pb-8 animate-pulse w-full">
@@ -247,6 +231,9 @@ export default function P2SubClient({
         </>
       ) : (
         <>
+          <DaeguAquariumCaseStudy
+            copy={t.portfolio.projectDetail.p2DaeguAquariumCase}
+          />
           <GroupedDesignGallerySection
             groups={daeguAquariumGalleryGroups}
             labels={{
@@ -256,12 +243,6 @@ export default function P2SubClient({
               lightboxBack: galleryLabels.lightboxBack,
               lightboxClose: galleryLabels.lightboxClose,
             }}
-          />
-          <DesignAnalysisSection
-            sectionTitle={
-              t.portfolio.projectDetail.p2DaeguAquariumAnalysis.sectionTitle
-            }
-            dimensions={daeguAquariumAnalysisDimensions}
           />
         </>
       )}

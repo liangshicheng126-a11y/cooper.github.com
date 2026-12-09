@@ -143,9 +143,9 @@ export const baseTranslations = {
             category: "App 设计",
           },
           daeguAquarium: {
-            title: "大邱水族馆体验网站",
-            desc: "在保留原站内容与业务入口的基础上，以深海视觉、流体动效和三语体验重构水族馆的数字参观旅程。",
-            category: "体验式 Web 设计",
+            title: "大邱水族馆网站改版",
+            desc: "独立完成的大邱水族馆网站改版：把购票按钮从首页第 4 屏提到首屏，把营业时间、票价和交通放到购票按钮旁边，并把只有韩文的网站扩展为韩、中、英三语；原有的购票与年卡链接一个都没改。",
+            category: "网站改版 · 转化体验",
             liveDemo: "在线体验",
           },
         },
@@ -186,18 +186,15 @@ export const baseTranslations = {
         p2DaeguAquariumGroups: {
           overview: {
             title: "核心界面",
-            caption:
-              "首页以海底实景、海牛主视觉和清晰的购票/参观入口建立第一印象；活动轮播与故事卡片在保留原内容关系的同时，重新组织信息层级与阅读节奏。",
+            caption: "首页把「购买门票」主按钮、「参观指南」和营业时间、票价、交通三个入口集中在首屏；活动轮播与故事卡片保留原有内容，只重新整理阅读顺序。",
           },
           interactions: {
             title: "动效与交互系统",
-            caption:
-              "卡片导航、三语选择器、可拖拽快捷参观面板与圆弧 SNS 画廊构成统一交互系统。反馈以水波、漂浮和渐进揭示为主，并保留键盘操作与静态回退。",
+            caption: "卡片式导航、三语切换、可拖动的「购票与参观」面板和圆弧 SNS 画廊。动效以水波、漂浮和渐进出现为主，支持键盘操作，也可以一键关闭。",
           },
           responsive: {
             title: "响应式体验",
-            caption:
-              "移动端将首屏、快捷入口和内容卡片重排为单手可读的纵向路径，控制标题尺度、按钮触达区和媒体裁切，同时保留品牌氛围与主要功能。",
+            caption: "手机首屏依次是标题、购票按钮和三个信息入口，按钮触达区不小于 44px，单手就能从查看信息走到购票。",
           },
         },
         p2SmartGlassesChallenges: {
@@ -269,52 +266,247 @@ export const baseTranslations = {
             ]
           }
         },
-        p2DaeguAquariumAnalysis: {
-          sectionTitle: "体验网站设计分析",
-          strategy: {
-            title: "设计目标与内容策略",
-            body: "项目不是替换水族馆的票务和内容系统，而是在既有公开页面上建立可评审的体验层。核心目标是让访客快速理解品牌、营业信息与参观路径，并让活动、动物故事和交通信息更容易发现。",
-            body2: "原有链接、日历、公告和业务入口继续工作；新的视觉与交互以渐进增强方式叠加。三语内容覆盖韩文、中文和英文，使本地访客与国际游客共享同一套信息结构。",
-            points: [
-              "保留业务链路：购票、订单、日历与原内容入口不被改写",
-              "参观任务优先：营业时间、价格、路线和活动快速可达",
-              "内容层级重组：首屏、事件、故事、SNS 与地图形成连续旅程",
-              "三语一致：韩文、中文、英文共享页面关系与交互"
-            ]
+        p2DaeguAquariumCase: {
+          overview: {
+            sectionTitle: "项目概览",
+            items: [
+              {
+                label: "我的角色",
+                value: "独立完成问题诊断、体验策略、UI 与动效设计，并借助 AI 编程工具完成前端实现与上线",
+              },
+              {
+                label: "项目性质",
+                value: "自主发起的网站改版，已部署为可访问的在线版本",
+              },
+              {
+                label: "改版范围",
+                value: "首页、参观指南、票价、交通、动物故事、公告等页面；韩 / 中 / 英三语",
+              },
+              {
+                label: "技术与上线",
+                value: "HTML / CSS / JavaScript、GSAP、WebGL；Cloudflare Pages",
+              },
+            ],
           },
-          visual: {
-            title: "深海视觉语言",
-            body: "视觉系统从原站蓝色品牌和海底照片出发，以深海蓝、冷青高光、半透明面板与大面积留白构建沉浸感。主标题使用按语言匹配的展示字体，正文保持高对比无衬线排版。",
-            body2: "WebGL 水波只作用于背景纹理，文字、按钮和动物主体保持清晰。海牛以轻微漂浮取代夸张位移，圆形涟漪、柔和阴影和水色强调共同维持克制的水下空间感。",
-            points: [
-              "品牌延续：深海蓝与冷青来自既有水族馆识别",
-              "前后景分离：水波背景不扭曲文字和操作控件",
-              "脚本适配字体：韩文、中文、英文标题分别优化",
-              "真实素材优先：原动物与场馆照片始终是视觉主体"
-            ]
+          metrics: {
+            sectionTitle: "改版带来的变化",
+            note: "数字来自同一页面内容、同一屏幕尺寸（电脑 1440×900）下的实测对比。",
+            items: [
+              {
+                value: "第 4 屏 → 第 1 屏",
+                label: "购票主按钮的位置",
+                detail: "原站唯一的大号购票按钮在首页底部，要先滚过活动横幅和 SNS 动态；新版放进首屏主视觉。",
+              },
+              {
+                value: "3 次 → 1 次",
+                label: "首屏进入购票页的点击",
+                detail: "原站要先点开「QUICK」侧栏、再展开下拉菜单才看到购票链接；新版首屏一次点击直达。",
+              },
+              {
+                value: "1 → 0",
+                label: "进站弹窗",
+                detail: "原站一打开就弹出活动海报，遮住页面左上角和 Logo；新版首页不再弹窗。",
+              },
+              {
+                value: "1 → 3 种",
+                label: "页面语言",
+                detail: "新增中文和英文，约 2,800 条对照文本，覆盖公告、动物故事、交通和常见问题。",
+              },
+              {
+                value: "0 → 6 种",
+                label: "可点开的优惠说明",
+                detail: "孕妇、老人、国家有功者、残障人士、军警消防和生日优惠原来只是图片，现在都能直接打开官方说明。",
+              },
+              {
+                value: "4 个 · 0 改动",
+                label: "购票、订单与年卡链接",
+                detail: "通往购票商城、订单查询和年卡购买的地址全部保持原样，改版不打断原有的成交流程。",
+              },
+            ],
           },
-          interaction: {
-            title: "动态交互系统",
-            body: "GSAP 负责品牌开场、标题揭示、滚动入场与菜单编排；导航和语言选项以卡片序列展开。快捷参观入口支持拖拽、吸边、键盘移动和内容标签切换，降低高频信息的查找成本。",
-            body2: "SNS 区域使用 WebGL 圆弧画廊呈现原有图片，支持鼠标、触摸、滚轮和方向键。所有增强都不拦截真实链接，并在关闭动效、离开视口或 WebGL 不可用时回到可操作的静态内容。",
-            points: [
-              "统一运动语汇：涟漪、漂浮、揭示与卡片序列",
-              "多输入支持：鼠标、触摸、键盘与横向滚轮",
-              "不阻断导航：反馈不延迟真实链接和业务跳转",
-              "状态可控：动效开关、离屏暂停和静态回退完整"
-            ]
+          compare: {
+            sectionTitle: "改版前后对比",
+            note: "两张截图使用同一页面内容、同一屏幕尺寸（电脑 1440×900）；左侧为去掉改版层后的原站首页。",
+            openImage: "查看大图",
+            before: {
+              label: "改版前",
+              alt: "改版前的大邱水族馆首页首屏：左上角被活动弹窗遮住，主视觉是带字的图片，右侧是 QUICK 侧栏",
+              notes: [
+                "进站弹窗遮住左上角和 Logo",
+                "主视觉是一张带字的图片，没有按钮",
+                "购票藏在「QUICK」侧栏里，要点 3 次",
+              ],
+            },
+            after: {
+              label: "改版后",
+              alt: "改版后的大邱水族馆首页首屏：标题下方是购买门票和参观指南按钮，再下面是营业时间、票价与入馆须知、交通指南三个入口",
+              notes: [
+                "「입장권 구매하기」（购买门票）成为首屏主按钮",
+                "营业时间、票价、交通，一步可达",
+                "侧栏改名「예매·이용안내」（购票与参观），固定在右下角",
+                "右上角切换韩 / 中 / 英",
+              ],
+            },
           },
-          technical: {
-            title: "技术实现与可访问性",
-            body: "体验层以原生 HTML、CSS 和 JavaScript 注入公开页面，避免为了视觉升级重写既有后台。GSAP、ScrollTrigger、SplitText 与自定义 WebGL 模块相互独立，单个模块失败不会阻止正文显示。",
-            body2: "语义标题、可见焦点、Escape 关闭、键盘画廊和 44px 触达区构成基础可访问性。动画在页面隐藏或离屏时暂停，WebGL 限制 DPR 与总像素，兼顾移动设备的性能和电量。",
-            points: [
-              "渐进增强：原页面和业务接口保持可用",
-              "模块隔离：动效、翻译、导航与画廊可独立回退",
-              "性能预算：DPR/像素上限、离屏暂停与资源清理",
-              "可访问操作：语义结构、焦点、键盘与触摸目标"
-            ]
-          }
+          problems: {
+            sectionTitle: "原站的问题：从「想去」到「买票」卡在哪里",
+            items: [
+              {
+                title: "想买票，先得找按钮",
+                body: "首屏没有购票按钮。页面里唯一的大号购票按钮在第 4 屏；侧栏入口标着含义不明的「QUICK」，要点 3 次才能进入购票页。",
+              },
+              {
+                title: "买票前的问题要到处找",
+                body: "首页没有票价页的入口；营业时间藏在侧栏的第二个标签里，交通信息在页面底部；6 种优惠只是图片，点不开详情。",
+              },
+              {
+                title: "一进站就被打断",
+                body: "活动弹窗遮住页面左上角和 Logo，要先关掉才能看清页面；主视觉的标题是图片，既不能翻译，也不能被搜索引擎读取。",
+              },
+              {
+                title: "只服务韩文用户",
+                body: "全站只有韩文。看不懂韩文的游客无法自己确认营业时间、票价和优惠，只能放弃，或者求助别人。",
+              },
+            ],
+          },
+          actions: {
+            sectionTitle: "我做了什么，为什么这样做",
+            whatLabel: "做了什么",
+            whyLabel: "为什么",
+            items: [
+              {
+                title: "把购票放到第一眼",
+                what: "首屏主视觉改为可选中的文字标题，并加入「购买门票」主按钮和「参观指南」次按钮，主按钮沿用原站的购票地址。原来的「QUICK」侧栏改名为「购票与参观」，配上购物车图标，固定在右下角，还能拖到顺手的位置。页面底部重复的购票按钮去掉，入口不再分散。",
+                why: "购票是这个网站最重要的商业动作，原站却把它放在离访客最远的地方。放到首屏，并用「购买门票」直接说明用途，访客不用找、也不用猜，一有意向就能一次点击进入购票页。",
+                points: [
+                  "首屏主次按钮：购买门票 / 参观指南",
+                  "侧栏改名：QUICK → 购票与参观",
+                  "沿用原购票地址，不改支付流程",
+                  "手机 390px 宽度下同样在首屏",
+                ],
+              },
+              {
+                title: "买票前的问题，一步回答",
+                what: "首屏下方加入「营业时间 / 票价与入馆须知 / 交通指南」三个入口；侧栏默认先显示营业时间、月历和电话，月历用颜色区分常规营业、21:00 延长营业和闭馆日。票价页的 6 种优惠图片改为可点击，直达官方说明；交通页按交通方式重新整理，展馆地图可以放大查看。",
+                why: "游客下单前通常要先确认三件事：哪天开门、多少钱、怎么去。答案离购票按钮越近，访客越不容易在查信息的途中离开；优惠一眼看懂，也能减少「我能不能打折」的犹豫和电话咨询。",
+                points: [
+                  "三个高频问题：营业时间、票价、交通",
+                  "月历区分常规 / 延长营业 / 闭馆",
+                  "6 种优惠直达官方说明",
+                  "交通按方式整理，地图可放大",
+                ],
+              },
+              {
+                title: "清掉打断购票的障碍",
+                what: "首页不再弹出进站海报；内页公告合并到一个对话框，可以一次全部关闭，也支持 Esc 键。自动轮播加上暂停按钮；按钮、链接和图片补上读屏软件能读的说明文字，触控目标不小于 44px。",
+                why: "访客还没看到任何有用信息就被弹窗挡住，很容易直接离开；看不清、点不准的按钮会让手机用户放弃。每少一个障碍，就有更多访客能走到购票按钮。",
+                points: [
+                  "首页进站弹窗：1 → 0",
+                  "内页公告一次关闭全部",
+                  "自动轮播可暂停",
+                  "触控目标不小于 44px",
+                ],
+              },
+              {
+                title: "三语，让外国游客也能看懂",
+                what: "右上角加入韩 / 中 / 英切换，并记住访客的选择。翻译覆盖导航、公告存档、动物故事、交通路线和常见问题，约 2,800 条对照文本；标题字体按语言分别匹配。",
+                why: "看不懂韩文，就没法自己判断要不要来、哪天来、要花多少钱。把信息完整翻译出来，外国游客也能自己完成购票前的决定。",
+                points: [
+                  "韩 / 中 / 英，记住访客选择",
+                  "约 2,800 条对照文本",
+                  "覆盖公告、故事、交通、常见问题",
+                  "标题字体按语言匹配",
+                ],
+              },
+              {
+                title: "用氛围让人想去，但不拖慢购票",
+                what: "品牌开场动画每次访问只播放一次，最长 5 秒自动结束；背景是 WebGL 水波，海牛随水流轻轻漂浮，SNS 图片改为可拖动的圆弧画廊。所有效果都叠加在原页面之上，不改原有链接和内容；任何一个效果出错，页面依然可以正常浏览和购票。",
+                why: "水族馆卖的是体验，网站越能让人提前感受到海底的氛围，越容易让人产生「想去」的念头。但氛围不能挡在购票前面，所以动画有时长上限、可以一键关闭，也从不拦截按钮和链接。",
+                points: [
+                  "开场动画：每次访问 1 次，最长 5 秒",
+                  "动效可一键关闭",
+                  "任一效果出错，不影响浏览和购票",
+                  "原有 4 个购票与年卡链接，地址不变",
+                ],
+              },
+            ],
+          },
+          impact: {
+            sectionTitle: "对成交的影响",
+            intro: "把访客从「想去」到「买票」的过程拆成四步，每一步都有对应的改动：",
+            funnel: [
+              {
+                stage: "想去",
+                changes: "海底氛围、海牛主视觉、动物故事",
+                effect: "停留更久，产生兴趣",
+              },
+              {
+                stage: "了解",
+                changes: "营业时间 / 票价 / 交通入口、营业月历、三语",
+                effect: "少跑几个页面就能确认信息",
+              },
+              {
+                stage: "决定",
+                changes: "6 种优惠说明、闭馆日提示、交通路线",
+                effect: "减少犹豫和电话咨询",
+              },
+              {
+                stage: "购买",
+                changes: "首屏购票按钮、「购票与参观」面板",
+                effect: "进入购票页从 3 次点击变为 1 次",
+              },
+            ],
+            metricsTitle: "上线后用这些数据验证",
+            columns: {
+              metric: "指标",
+              formula: "怎么算",
+              change: "对应改动",
+              direction: "预期变化",
+            },
+            rows: [
+              {
+                metric: "购票按钮点击率",
+                formula: "点击「购买门票」的访客 ÷ 首页访客",
+                change: "首屏主按钮、侧栏改名",
+                direction: "up",
+              },
+              {
+                metric: "购票页到达率",
+                formula: "进入购票商城的访客 ÷ 全部访客",
+                change: "购票入口前置",
+                direction: "up",
+              },
+              {
+                metric: "首页跳出率",
+                formula: "只看首页就离开的访客 ÷ 首页访客",
+                change: "去掉进站弹窗、首屏信息入口",
+                direction: "down",
+              },
+              {
+                metric: "查信息后的购票率",
+                formula: "看过营业时间、票价或交通后进入购票页的比例",
+                change: "三个信息入口、月历、优惠说明",
+                direction: "up",
+              },
+              {
+                metric: "外语访客购票页到达率",
+                formula: "中文、英文访客中进入购票页的比例",
+                change: "三语",
+                direction: "up",
+              },
+              {
+                metric: "信息类电话咨询",
+                formula: "询问营业时间、票价和优惠的来电数量",
+                change: "营业月历、优惠说明",
+                direction: "down",
+              },
+            ],
+            directionLabels: {
+              up: "上升",
+              down: "下降",
+            },
+            note: "新版目前部署在独立的在线地址，还没有接入水族馆的真实流量，以上是待验证的预期方向。若替换正式官网，可以用 GA4 或 Cloudflare Web Analytics 记录这些数据，并用 A/B 测试同时对比新旧首页。",
+          },
         },
         p2ResultsModules: "作品模块",
         p2ResultsLanguages: "语言支持",
@@ -623,9 +815,9 @@ export const baseTranslations = {
             category: "App Design",
           },
           daeguAquarium: {
-            title: "Daegu Aquarium Experience",
-            desc: "A deep-sea, motion-led, trilingual visitor journey layered onto the aquarium’s existing content and service links.",
-            category: "Experiential Web Design",
+            title: "Daegu Aquarium Website Redesign",
+            desc: "An independent redesign of the Daegu Aquarium website: the ticket button moves from the fourth screen of the homepage to the first, opening hours, prices and directions sit beside it, and the Korean-only site now works in Korean, Chinese and English, without changing a single existing ticket or annual-pass link.",
+            category: "Website Redesign · Conversion UX",
             liveDemo: "View Live Experience",
           },
         },
@@ -665,19 +857,16 @@ export const baseTranslations = {
         },
         p2DaeguAquariumGroups: {
           overview: {
-            title: "Core Experience",
-            caption:
-              "An underwater hero, the manatee visual, and clear ticket/visit actions set the first impression. Event rails and story cards preserve the original content relationships while rebuilding hierarchy and reading rhythm.",
+            title: "Core screens",
+            caption: "The homepage gathers the Buy tickets button, Plan your visit and three information links (hours, prices, directions) in the first screen. Event slides and story cards keep their original content in a clearer reading order.",
           },
           interactions: {
-            title: "Motion & Interaction System",
-            caption:
-              "Card navigation, a trilingual selector, draggable quick-visit panel, and curved social gallery share one interaction language of ripples, buoyancy, and progressive reveals—with keyboard and static fallbacks intact.",
+            title: "Motion and interaction system",
+            caption: "Card navigation, a three-language switcher, a draggable Tickets & visits panel and a curved SNS gallery. Motion stays with water ripples, gentle floating and gradual reveals; everything works by keyboard and can be switched off in one tap.",
           },
           responsive: {
-            title: "Responsive Experience",
-            caption:
-              "Mobile reorganizes the hero, shortcuts, and content cards into a one-hand vertical journey, controlling title scale, tap targets, and media crops without losing the aquatic atmosphere or essential tasks.",
+            title: "Responsive experience",
+            caption: "On phones the first screen shows the title, the ticket button and the three information links in order. Touch targets are at least 44px, so a visitor can go from checking details to buying with one hand.",
           },
         },
         p2SmartGlassesChallenges: {
@@ -749,52 +938,247 @@ export const baseTranslations = {
             ]
           }
         },
-        p2DaeguAquariumAnalysis: {
-          sectionTitle: "Experience Website Analysis",
-          strategy: {
-            title: "Experience Strategy",
-            body: "This project does not replace the aquarium’s ticketing or content platform. It adds a reviewable experience layer over the public site so visitors can understand the brand, hours, and visit path quickly while discovering events, animal stories, and directions.",
-            body2: "Existing links, calendars, notices, and service entry points continue to work. Visual and interaction upgrades are progressive enhancements, while Korean, Chinese, and English share the same information architecture.",
-            points: [
-              "Service continuity: ticket, order, calendar, and content links stay intact",
-              "Visit tasks first: hours, pricing, directions, and events remain close",
-              "Reframed hierarchy: hero, events, stories, social, and map form one journey",
-              "Trilingual parity: Korean, Chinese, and English share page relationships"
-            ]
+        p2DaeguAquariumCase: {
+          overview: {
+            sectionTitle: "Project overview",
+            items: [
+              {
+                label: "My role",
+                value: "Sole designer for problem diagnosis, experience strategy, UI and motion design; built and shipped the front end with AI coding tools",
+              },
+              {
+                label: "Project type",
+                value: "Self-initiated website redesign, deployed as a live online version",
+              },
+              {
+                label: "Scope",
+                value: "Home, visitor guide, prices, directions, animal stories and notices; Korean, Chinese and English",
+              },
+              {
+                label: "Build & hosting",
+                value: "HTML / CSS / JavaScript, GSAP, WebGL; Cloudflare Pages",
+              },
+            ],
           },
-          visual: {
-            title: "Deep-Sea Visual Language",
-            body: "The system grows from the original blue identity and underwater photography, using deep navy, cool-cyan highlights, translucent panels, and generous negative space. Display type adapts by language while body copy keeps a high-contrast sans-serif rhythm.",
-            body2: "WebGL refraction affects only the background texture, leaving text, controls, and the animal subject sharp. Subtle buoyancy replaces exaggerated movement; circular ripples, soft shadows, and aquatic accents sustain an immersive but restrained scene.",
-            points: [
-              "Brand continuity: deep navy and cyan extend the aquarium identity",
-              "Layer separation: water distortion never compromises controls or copy",
-              "Script-aware display type: Korean, Chinese, and English tuned separately",
-              "Real media first: original animals and venue photography remain central"
-            ]
+          metrics: {
+            sectionTitle: "What changed",
+            note: "Measured on the same page content at the same screen size (desktop, 1440×900).",
+            items: [
+              {
+                value: "Screen 4 → Screen 1",
+                label: "Position of the main ticket button",
+                detail: "The site's only large ticket button sat at the bottom of the homepage, below the event banners and SNS feed. It now sits in the first-screen hero.",
+              },
+              {
+                value: "3 clicks → 1",
+                label: "Clicks from the first screen to the ticket page",
+                detail: "Visitors had to open the 'QUICK' sidebar and then a dropdown before the ticket link appeared. Now it is one click from the first screen.",
+              },
+              {
+                value: "1 → 0",
+                label: "Entry pop-ups",
+                detail: "An event poster popped up on arrival and covered the top left and the logo. The new homepage opens without a pop-up.",
+              },
+              {
+                value: "1 → 3",
+                label: "Languages",
+                detail: "Chinese and English added: about 2,800 translated text entries covering notices, animal stories, directions and FAQs.",
+              },
+              {
+                value: "0 → 6",
+                label: "Discount details you can open",
+                detail: "Discounts for expectant mothers, seniors, national merit recipients, people with disabilities, military, police and firefighters, and birthdays were only images. Each now links to the official notice.",
+              },
+              {
+                value: "4 links · 0 changed",
+                label: "Ticket, order and annual-pass links",
+                detail: "Every address leading to the ticket mall, order lookup and annual-pass purchase stays exactly as before, so the existing sales flow is never interrupted.",
+              },
+            ],
           },
-          interaction: {
-            title: "Dynamic Interaction System",
-            body: "GSAP orchestrates the brand intro, type reveals, scroll entrances, and menu sequences. Navigation and language choices unfold as card stacks, while the quick-visit control supports dragging, edge docking, keyboard movement, and tabbed content.",
-            body2: "The social section uses a WebGL curved gallery for original posts with mouse, touch, wheel, and arrow-key input. Enhancements never block real links and return to usable static content when motion is disabled, content is offscreen, or WebGL is unavailable.",
-            points: [
-              "One motion vocabulary: ripples, buoyancy, reveals, and card sequences",
-              "Multiple inputs: mouse, touch, keyboard, and horizontal wheel",
-              "Navigation stays immediate: feedback never delays real destinations",
-              "Controllable state: motion toggle, offscreen pause, and static fallback"
-            ]
+          compare: {
+            sectionTitle: "Before and after",
+            note: "Both screenshots use the same page content and screen size (desktop, 1440×900). Left: the original homepage with the redesign layer removed.",
+            openImage: "Open full image",
+            before: {
+              label: "Before",
+              alt: "The original Daegu Aquarium homepage first screen: an event pop-up covers the top left, the hero is an image with text, and a QUICK sidebar sits on the right",
+              notes: [
+                "An entry pop-up covers the top left and the logo",
+                "The hero is an image with text and no buttons",
+                "Tickets hide in the 'QUICK' sidebar, three clicks away",
+              ],
+            },
+            after: {
+              label: "After",
+              alt: "The redesigned first screen: Buy tickets and Plan your visit buttons under the title, with links to opening hours, tickets and admission, and getting here below",
+              notes: [
+                "'입장권 구매하기' (Buy tickets) is the main first-screen button",
+                "Hours, prices and directions are one click away",
+                "The sidebar, renamed '예매·이용안내' (Tickets & visits), stays at the bottom right",
+                "Switch between Korean, Chinese and English at the top right",
+              ],
+            },
           },
-          technical: {
-            title: "Engineering & Accessibility",
-            body: "The experience layer augments public pages with native HTML, CSS, and JavaScript instead of rewriting the existing backend. GSAP, ScrollTrigger, SplitText, and custom WebGL modules remain isolated so one enhancement cannot prevent core content from rendering.",
-            body2: "Semantic headings, visible focus, Escape-to-close, keyboard galleries, and 44px targets form the accessibility baseline. Animation pauses when hidden or offscreen, while WebGL caps DPR and total pixels to respect mobile performance and battery.",
-            points: [
-              "Progressive enhancement: source pages and service APIs remain usable",
-              "Module isolation: motion, language, navigation, and gallery fail safely",
-              "Performance budget: DPR caps, offscreen pause, and resource cleanup",
-              "Accessible input: semantics, focus, keyboard, and touch targets"
-            ]
-          }
+          problems: {
+            sectionTitle: "Where the original site got in the way between 'I want to go' and 'I bought a ticket'",
+            items: [
+              {
+                title: "Buying started with a search for the button",
+                body: "There was no ticket button on the first screen. The only large one was on the fourth screen, and the sidebar entry, labelled with a vague 'QUICK', took three clicks to reach the ticket page.",
+              },
+              {
+                title: "Pre-visit questions were scattered",
+                body: "The homepage had no link to prices. Opening hours sat in the second tab of the sidebar, directions near the bottom of the page, and the six discounts were images with no details.",
+              },
+              {
+                title: "Interrupted on arrival",
+                body: "An event pop-up covered the top left and the logo until it was closed. The hero title was an image, so it could not be translated or read by search engines.",
+              },
+              {
+                title: "Korean speakers only",
+                body: "The whole site was in Korean. Visitors who don't read Korean couldn't check hours, prices or discounts on their own; they had to give up or ask someone else.",
+              },
+            ],
+          },
+          actions: {
+            sectionTitle: "What I did and why",
+            whatLabel: "What I did",
+            whyLabel: "Why",
+            items: [
+              {
+                title: "Put tickets in the first glance",
+                what: "I turned the hero into a selectable text title and added a primary Buy tickets button and a secondary Plan your visit button; the primary button keeps the original ticket address. The 'QUICK' sidebar became Tickets & visits, gained a cart icon, stays fixed at the bottom right and can be dragged out of the way. The duplicate ticket button at the bottom was removed so entry points no longer compete.",
+                why: "Buying tickets is the site's most important business action, yet the original placed it furthest from visitors. In the first screen, with a label that says exactly what it does, the button needs no searching or guessing: once someone is interested, one click takes them to the ticket page.",
+                points: [
+                  "First-screen buttons: Buy tickets / Plan your visit",
+                  "Sidebar renamed: QUICK → Tickets & visits",
+                  "Original ticket address kept; checkout untouched",
+                  "Also in the first screen at 390px phone width",
+                ],
+              },
+              {
+                title: "Answer pre-visit questions in one step",
+                what: "Three links sit under the hero: Opening hours, Tickets & admission and Getting here. The sidebar now opens on hours, a monthly calendar and phone numbers, and the calendar colour-codes regular days, 21:00 late openings and closures. On the prices page, the six discount images link to the official details; directions are regrouped by transport type, and the floor map can be zoomed.",
+                why: "Before buying, visitors usually check three things: when it's open, how much it costs and how to get there. The closer those answers sit to the ticket button, the less likely people are to leave while looking for them. Clear discounts also cut hesitation ('do I qualify?') and phone enquiries.",
+                points: [
+                  "Three top questions: hours, prices, directions",
+                  "Calendar: regular / late opening / closed",
+                  "Six discounts link to official details",
+                  "Directions by transport type; zoomable map",
+                ],
+              },
+              {
+                title: "Remove what interrupts buying",
+                what: "The homepage no longer opens with a pop-up poster. Notices on inner pages are gathered in one dialog that closes all at once or with Esc. Auto-playing carousels got a pause button; buttons, links and images gained labels screen readers can announce, and touch targets are at least 44px.",
+                why: "A pop-up before any useful information is an easy reason to leave, and buttons that are hard to read or tap make phone users give up. Every obstacle removed lets more visitors reach the ticket button.",
+                points: [
+                  "Homepage entry pop-ups: 1 → 0",
+                  "Close all notices at once",
+                  "Pause control for carousels",
+                  "Touch targets of 44px or more",
+                ],
+              },
+              {
+                title: "Three languages so international visitors can follow",
+                what: "A Korean / Chinese / English switcher at the top right remembers each visitor's choice. Translation covers navigation, the notice archive, animal stories, directions and FAQs, about 2,800 text entries, and titles use a display font matched to each language.",
+                why: "If you can't read Korean, you can't decide for yourself whether to go, when to go or what it costs. Complete translations let international visitors make that decision on their own before buying.",
+                points: [
+                  "Korean / Chinese / English, choice remembered",
+                  "About 2,800 translated entries",
+                  "Notices, stories, directions and FAQs",
+                  "Title fonts matched to each language",
+                ],
+              },
+              {
+                title: "Atmosphere that makes people want to go, without slowing purchase",
+                what: "The brand intro plays once per visit and ends automatically within 5 seconds. A WebGL water surface fills the background, the manatee drifts with the current, and SNS images became a draggable curved gallery. Every effect is layered on top of the original page: links and content stay as they were, and if any effect fails the page still works for browsing and buying.",
+                why: "An aquarium sells an experience. The more the site lets people feel the underwater mood in advance, the more likely they are to want to visit. But atmosphere must never stand between visitors and tickets, so animation has a time limit, can be switched off in one tap and never blocks buttons or links.",
+                points: [
+                  "Intro: once per visit, 5 seconds max",
+                  "Motion can be switched off in one tap",
+                  "If an effect fails, browsing and buying still work",
+                  "4 original ticket and annual-pass links unchanged",
+                ],
+              },
+            ],
+          },
+          impact: {
+            sectionTitle: "Impact on ticket sales",
+            intro: "I broke the journey from 'I want to go' to 'I bought a ticket' into four steps, each with matching changes:",
+            funnel: [
+              {
+                stage: "Want to go",
+                changes: "Underwater mood, manatee hero, animal stories",
+                effect: "Visitors stay longer and get interested",
+              },
+              {
+                stage: "Check details",
+                changes: "Hours, prices and directions links, opening calendar, three languages",
+                effect: "Details confirmed with fewer page visits",
+              },
+              {
+                stage: "Decide",
+                changes: "Six discount details, closure dates, directions",
+                effect: "Less hesitation and fewer phone enquiries",
+              },
+              {
+                stage: "Buy",
+                changes: "First-screen ticket button, Tickets & visits panel",
+                effect: "Reaching the ticket page drops from 3 clicks to 1",
+              },
+            ],
+            metricsTitle: "Data to validate after launch",
+            columns: {
+              metric: "Metric",
+              formula: "How it's measured",
+              change: "Related change",
+              direction: "Expected",
+            },
+            rows: [
+              {
+                metric: "Ticket button click rate",
+                formula: "Visitors who click Buy tickets ÷ homepage visitors",
+                change: "First-screen primary button, renamed sidebar",
+                direction: "up",
+              },
+              {
+                metric: "Ticket page reach rate",
+                formula: "Visitors who reach the ticket mall ÷ all visitors",
+                change: "Ticket entry moved up",
+                direction: "up",
+              },
+              {
+                metric: "Homepage bounce rate",
+                formula: "Visitors who leave after the homepage only ÷ homepage visitors",
+                change: "No entry pop-up, first-screen information links",
+                direction: "down",
+              },
+              {
+                metric: "Purchase rate after checking details",
+                formula: "Share of visitors who view hours, prices or directions and then reach the ticket page",
+                change: "Three information links, calendar, discount details",
+                direction: "up",
+              },
+              {
+                metric: "Ticket page reach rate of foreign-language visitors",
+                formula: "Share of Chinese and English visitors who reach the ticket page",
+                change: "Three languages",
+                direction: "up",
+              },
+              {
+                metric: "Information phone enquiries",
+                formula: "Calls asking about hours, prices or discounts",
+                change: "Opening calendar, discount details",
+                direction: "down",
+              },
+            ],
+            directionLabels: {
+              up: "Increase",
+              down: "Decrease",
+            },
+            note: "The new version runs at its own online address and does not yet receive the aquarium's real traffic, so these are expected directions still to be validated. If it replaced the official site, GA4 or Cloudflare Web Analytics could record these metrics, with an A/B test comparing the old and new homepages.",
+          },
         },
         p2ResultsModules: "Work Modules",
         p2ResultsLanguages: "Languages",

@@ -321,6 +321,14 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 
 **The Concept-Cover Boundary Rule.** public/photos/portfolio/p2/covers/personal-website-studio.webp is a text-free studio concept background for the P2 personal-website card, not an actual website screenshot. A bottom readability mask protects its title and action; the case gallery supplies the real screen evidence.
 
+### Daegu Aquarium resume case
+
+- **Order:** header and live link, project overview strip, measured change metrics, annotated before/after, problem grid, "what I did / why" chapters, impact funnel with a validation-metrics table, then the existing screenshot gallery. Copy lives in `p2DaeguAquariumCase` in all four languages; the component is `src/components/portfolio/DaeguAquariumCaseStudy.tsx`.
+- **Evidence strips:** overview facts, metrics and funnel share one `16px` obsidian frame each with zinc hairlines between equal columns (4 / 3 / 4 on desktop, 2 below `1024px`, 1 below `640px`). A metric written as `before → after` mutes the before value and colours only the arrow indigo.
+- **Before/after:** two real `1440 × 900` captures under `public/photos/portfolio/p2/daegu-aquarium/compare/`. Numbered pins are positioned in percentages and match the numbered notes below each image; before pins are graphite, after pins use `indigo-action`. Each image opens full size in a new tab.
+- **Measurement table:** a semantic table on desktop; below `768px` each row stacks into labelled lines from `data-label`.
+- **The Measured-Evidence Rule.** Numbers in this case are measured before/after facts (button position, clicks, pop-ups, languages, linked discounts, unchanged links). Business results such as conversion lift stay in the validation table as expected directions until real data exists; do not add invented outcome figures.
+
 ### About photo stack
 
 - **Role:** the existing About avatar region becomes a tactile personal gallery without changing biography copy or the experience badge.
