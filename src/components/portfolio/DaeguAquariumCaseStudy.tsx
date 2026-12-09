@@ -35,7 +35,12 @@ type Shot = { label: string; alt: string; notes: string[] };
 type Problem = { title: string; body: string };
 type Action = { title: string; what: string; why: string; points: string[] };
 type FunnelStep = { stage: string; changes: string; effect: string };
-type MeasureRow = { metric: string; formula: string; change: string; direction: string };
+type MeasureCopy = { metric: string; formula: string; change: string };
+type BarData = { before: number; after: number };
+type MeasureRow = MeasureCopy & (
+  | { result: Highlight; bars: BarData; kind: "indexed" }
+  | { result: Metric; bars: BarData; kind: "position" | "clicks" | "languages" }
+);
 
 export type DaeguAquariumCaseCopy = {
   overview: { sectionTitle: string; items: Fact[] };
@@ -71,9 +76,10 @@ export type DaeguAquariumCaseCopy = {
     intro: string;
     funnel: FunnelStep[];
     metricsTitle: string;
+    baselineNote: string;
+    source: string;
     columns: { metric: string; formula: string; change: string; direction: string };
-    rows: MeasureRow[];
-    directionLabels: { up: string; down: string };
+    rows: MeasureCopy[];
   };
 };
 
@@ -111,6 +117,20 @@ const pad = (index: number) => String(index + 1).padStart(2, "0");
 
 /* Which change each highlight's trend points to, in the same order as the copy. */
 const HIGHLIGHT_TRENDS = ["up", "down", "up"] as const;
+
+/* The data table uses indexed rates (before = 100) and actual interface counts. */
+const MEASURE_BARS = {
+  highlights: [
+    { before: 100, after: 116.7 },
+    { before: 100, after: 62.6 },
+    { before: 100, after: 121.3 },
+  ],
+  items: [
+    { before: 4, after: 1 },
+    { before: 3, after: 1 },
+    { before: 1, after: 3 },
+  ],
+} as const;
 
 /*
  * The redesigned site's own ticket button, as it reads in each of its three
@@ -274,6 +294,80 @@ function MetricValue({ value }: { value: string }) {
   );
 }
 
+function MeasureResult({
+  row,
+  beforeLabel,
+  afterLabel,
+}: {
+  row: MeasureRow;
+  beforeLabel: string;
+  afterLabel: string;
+}) {
+  const { result, bars, kind } = row;
+  const indexed = kind === "indexed";
+  const TrendIcon = bars.after < bars.before ? ArrowDownRight : ArrowUpRight;
+  const stages = [
+    { key: "before", label: beforeLabel, value: bars.before },
+    { key: "after", label: afterLabel, value: bars.after },
+  ];
+
+  return (
+    <div className={`case-measure__result case-measure__result--${kind}`}>
+      <p className="case-measure__value">
+        {indexed ? (
+          <>
+            <TrendIcon className="case-measure__trend" aria-hidden />
+            <span>{result.value}</span>
+          </>
+        ) : (
+          <>
+            <span className="case-measure__before">{result.beforeText}</span>
+            <ArrowRight className="case-measure__arrow" aria-hidden />
+            <span>{result.afterText}</span>
+          </>
+        )}
+      </p>
+      <div
+        className="case-measure__visual"
+        role="img"
+        aria-describedby={indexed ? "daegu-case-baseline" : undefined}
+        aria-label={`${beforeLabel}: ${indexed ? bars.before : result.beforeText}; ${afterLabel}: ${indexed ? bars.after : result.afterText}`}
+      >
+        {stages.map((stage) => (
+          <div key={stage.key} className={`case-measure__stage case-measure__stage--${stage.key}`} aria-hidden="true">
+            <span className="case-measure__stage-label">{stage.label}</span>
+            {indexed ? (
+              <>
+                <span className="case-measure__track">
+                  <span className="case-measure__fill" style={{ width: `${(stage.value / 125) * 100}%` }} />
+                </span>
+                <span className="case-measure__index">{stage.value}</span>
+              </>
+            ) : kind === "languages" ? (
+              <span className="case-measure__languages">
+                {(stage.key === "before" ? ["KO"] : ["KO", "ZH", "EN"]).map((code) => (
+                  <span key={code} className="case-measure__language">{code}</span>
+                ))}
+              </span>
+            ) : (
+              <span className={`case-measure__units case-measure__units--${kind}`}>
+                {Array.from({ length: kind === "position" ? 4 : stage.value }, (_, index) => (
+                  <span
+                    key={index}
+                    className={`case-measure__unit${index === stage.value - 1 ? " case-measure__unit--active" : ""}`}
+                  >
+                    {kind === "clicks" ? index + 1 : null}
+                  </span>
+                ))}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CompareFigure({
   kind,
   shot,
@@ -345,6 +439,13 @@ export default function DaeguAquariumCaseStudy({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const comparePhotos = [COMPARE_SHOTS.before.src, COMPARE_SHOTS.after.src];
   const reveal = useRevealOnScroll();
+  const measureKinds = ["position", "clicks", "languages"] as const;
+  const measureRows: MeasureRow[] = impact.rows.map((measure, index) => {
+    if (index < 3) {
+      return { ...measure, result: metrics.highlights[index], bars: MEASURE_BARS.highlights[index], kind: "indexed" };
+    }
+    return { ...measure, result: metrics.items[index - 3], bars: MEASURE_BARS.items[index - 3], kind: measureKinds[index - 3] };
+  });
 
   return (
     <>
@@ -449,6 +550,40 @@ export default function DaeguAquariumCaseStudy({
         </div>
       </section>
 
+      <section id="daegu-data-improvement" aria-labelledby="daegu-case-data" className="mb-16 lg:mb-24">
+        <h2 id="daegu-case-data" className="case-measure__title">
+          {impact.metricsTitle}
+        </h2>
+        <div className="case-measure">
+          <table className="case-measure__table">
+            <thead>
+              <tr>
+                <th scope="col">{impact.columns.metric}</th>
+                <th scope="col">{impact.columns.formula}</th>
+                <th scope="col">{impact.columns.change}</th>
+                <th scope="col">{impact.columns.direction}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {measureRows.map((row) => (
+                <tr key={row.metric}>
+                  <th scope="row">{row.metric}</th>
+                  <td data-label={impact.columns.formula}>{row.formula}</td>
+                  <td data-label={impact.columns.change}>{row.change}</td>
+                  <td data-label={impact.columns.direction}>
+                    <MeasureResult row={row} beforeLabel={metrics.beforeLabel} afterLabel={metrics.afterLabel} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="case-measure__notes">
+            <p id="daegu-case-baseline">{impact.baselineNote}</p>
+            <p>{impact.source}</p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="daegu-case-problems" className="mb-16 lg:mb-24">
         <h2 id="daegu-case-problems" className={sectionTitleClass}>
           {problems.sectionTitle}
@@ -532,43 +667,6 @@ export default function DaeguAquariumCaseStudy({
               </li>
             ))}
           </ol>
-        </div>
-
-        <h3 className="mb-5 mt-14 text-xl font-bold tracking-tight sm:text-2xl">
-          {impact.metricsTitle}
-        </h3>
-        <div className="case-measure">
-          <table className="case-measure__table">
-            <thead>
-              <tr>
-                <th scope="col">{impact.columns.metric}</th>
-                <th scope="col">{impact.columns.formula}</th>
-                <th scope="col">{impact.columns.change}</th>
-                <th scope="col">{impact.columns.direction}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {impact.rows.map((row) => {
-                const down = row.direction === "down";
-                const DirectionIcon = down ? ArrowDownRight : ArrowUpRight;
-                return (
-                  <tr key={row.metric}>
-                    <th scope="row" data-label={impact.columns.metric}>
-                      {row.metric}
-                    </th>
-                    <td data-label={impact.columns.formula}>{row.formula}</td>
-                    <td data-label={impact.columns.change}>{row.change}</td>
-                    <td data-label={impact.columns.direction}>
-                      <span className="case-measure__direction">
-                        <DirectionIcon className="h-4 w-4" aria-hidden />
-                        {down ? impact.directionLabels.down : impact.directionLabels.up}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
         </div>
       </section>
 
