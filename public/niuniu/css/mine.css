@@ -269,3 +269,28 @@
 .my-version-dot { width:6px; height:6px; border-radius:50%; background:#ee0a24; flex:none; }
 .my-version-notes { margin:8px 0 0; padding-left:18px; }
 .my-version-notes li+li { margin-top:6px; }
+
+/* 提现记录列表与详情。 */
+.my-withdraw-demo { margin-bottom:12px; }
+.my-withdraw-record { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:100px; padding:16px 0; border-bottom:1px solid var(--divider); text-align:left; }
+.my-withdraw-record:last-child { border-bottom:0; }
+.my-withdraw-record-main,.my-withdraw-record-side { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.my-withdraw-record-main strong { font-size:20px; line-height:28px; font-variant-numeric:tabular-nums; }
+.my-withdraw-record-main time,.my-withdraw-record-main small { font-size:12px; line-height:18px; color:var(--text-secondary); }
+.my-withdraw-record-side { align-items:flex-end; flex:none; }
+.my-withdraw-record-link { display:flex; align-items:center; gap:2px; color:var(--text-secondary); font-size:12px; }
+.my-withdraw-record-link img { width:12px; height:12px; }
+.my-withdraw-status { display:inline-block; width:fit-content; padding:2px 8px; border-radius:var(--r-tag); font-size:12px; line-height:20px; white-space:nowrap; }
+.my-withdraw-status.is-processing { color:#785916; background:#fff5d6; }
+.my-withdraw-status.is-success { color:#365c16; background:var(--brand-soft); }
+.my-withdraw-status.is-failed { color:#b33128; background:#fff0ee; }
+.my-withdraw-record:hover { background:var(--bg-subtle); }
+.my-withdraw-back { display:flex; align-items:center; min-height:44px; color:var(--text-secondary); font-size:12px; }
+.my-withdraw-detail-amount { display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 0 24px; }
+.my-withdraw-detail-amount strong { font-size:28px; line-height:36px; font-variant-numeric:tabular-nums; }
+.my-withdraw-detail-fields { margin:0; padding:12px 0; border-top:1px solid var(--divider); border-bottom:1px solid var(--divider); }
+.my-withdraw-detail-fields>div { display:flex; align-items:flex-start; gap:12px; padding:6px 0; font-size:12px; line-height:18px; }
+.my-withdraw-detail-fields dt { color:var(--text-secondary); flex:none; width:60px; }
+.my-withdraw-detail-fields dd { flex:1; min-width:0; text-align:right; overflow-wrap:anywhere; }
+.my-dialog .my-withdraw-detail-note { margin-top:16px; color:var(--text-body); font-size:12px; line-height:20px; }
+.my-dialog .my-withdraw-detail-note+.my-withdraw-demo { margin-top:12px; margin-bottom:0; }

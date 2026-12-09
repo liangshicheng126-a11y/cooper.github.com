@@ -20,7 +20,7 @@
       {id:'person-zhou',name:'周悦',identity:'****************1268',phone:'136****0789'}
     ],
     activities:activities,
-    wallet:{available:8000,total:811000,month:2034,bank:'牛牛运动馆',receiver:'牛牛',account:'3221 **** **** 4562',withdrawals:[]},
+    wallet:{available:8000,total:811000,month:2034,bank:'牛牛运动馆',receiver:'牛牛',account:'3221 **** **** 4562',withdrawals:[{"id":"withdraw-demo-001","number":"DEMO202612080001","amount":12000,"fee":0,"status":"处理中","statusCode":"processing","date":"2026-12-08 22:10:08","updatedAt":"2026-12-08 22:12:16","completedAt":"","bank":"示例银行","receiver":"牛牛","account":"3221 **** **** 4562","method":"银行卡提现","note":"模拟申请已受理，正在等待银行处理。"},{"id":"withdraw-demo-002","number":"DEMO202612070002","amount":26000,"fee":0,"status":"已到账","statusCode":"success","date":"2026-12-07 10:24:36","updatedAt":"2026-12-07 14:08:12","completedAt":"2026-12-07 14:08:12","bank":"示例银行","receiver":"牛牛","account":"3221 **** **** 4562","method":"银行卡提现","note":"本次模拟提现已完成，款项已到账。"},{"id":"withdraw-demo-003","number":"DEMO202612060003","amount":18000,"fee":0,"status":"提现失败","statusCode":"failed","date":"2026-12-06 16:42:05","updatedAt":"2026-12-06 16:44:31","completedAt":"2026-12-06 16:44:31","bank":"示例银行","receiver":"牛牛","account":"3221 **** **** 4562","method":"银行卡提现","note":"模拟收款账户状态异常，提现失败；金额已退回钱包，未收取手续费。"},{"id":"withdraw-demo-004","number":"DEMO202612040004","amount":9550,"fee":0,"status":"已到账","statusCode":"success","date":"2026-12-04 09:18:22","updatedAt":"2026-12-04 10:06:40","completedAt":"2026-12-04 10:06:40","bank":"示例银行","receiver":"牛牛","account":"6222 **** **** 1088","method":"银行卡提现","note":"本次模拟提现已完成，款项已到账。"},{"id":"withdraw-demo-005","number":"DEMO202612020005","amount":38000,"fee":0,"status":"已到账","statusCode":"success","date":"2026-12-02 20:06:15","updatedAt":"2026-12-03 09:12:08","completedAt":"2026-12-03 09:12:08","bank":"示例银行","receiver":"牛牛","account":"6222 **** **** 1088","method":"银行卡提现","note":"本次模拟提现已完成，款项已到账。"}]},
     coupons:[{id:'coupon-a',value:10,min:100,title:'场馆预定10元券',expires:'2025.04.11至2026.01.01（仅剩1天）',expired:false},{id:'coupon-b',value:10,min:100,title:'场馆预定10元券',expires:'2025.04.11至2026.01.01（仅剩1天）',expired:false}],
     invoiceOrders:[{id:'234523245213',amount:8000,name:'牛牛运动馆',date:'2025-12-12',time:'09:00-10:00',court:'2号场'},{id:'234523245214',amount:8000,name:'牛牛运动馆',date:'2025-12-12',time:'10:00-11:00',court:'2号场'}],
     invoices:[], selectedCoupon:null,
@@ -56,7 +56,15 @@
     deletePerson:function(id){state.people=state.people.filter(function(p){return p.id!==id;});notify();},
     signupList:function(status,q){return activities.filter(function(a){return(!status||status==='all'||a.status===status)&&match(a.title+' '+a.group+' '+a.place,q);});},
     cancelSignup:function(id){var a=activities.find(function(x){return x.id===id;});if(!a||a.status!=='up')return false;a.status='cancelled';notify();return true;},
-    withdraw:function(){if(state.wallet.available<=0)return{error:'暂无可提现余额'};var row={id:uid('withdraw'),amount:state.wallet.available,status:'处理中',date:new Date().toLocaleString('zh-CN')};state.wallet.available=0;state.wallet.withdrawals.unshift(row);notify();return{record:row};},
+    withdraw:function(){
+      if(state.wallet.available<=0)return{error:'暂无可提现余额'};
+      var wallet=state.wallet,date=new Date().toLocaleString('zh-CN');
+      var row={id:uid('withdraw'),number:'DEMO'+Date.now()+serial,amount:wallet.available,fee:0,status:'处理中',statusCode:'processing',date:date,updatedAt:date,completedAt:'',bank:wallet.bank,receiver:wallet.receiver,account:wallet.account,method:'银行卡提现',note:'模拟申请已受理，正在等待银行处理。'};
+      wallet.available=0;
+      wallet.withdrawals.unshift(row);
+      notify();
+      return{record:row};
+    },
     setPayout:function(values){var last=String(values.last||'').trim(),bank=String(values.bank||'').trim(),receiver=String(values.receiver||'').trim();if(!bank||!receiver||!/^\d{4}$/.test(last))return{error:'请填写收款银行、姓名和账户末四位'};Object.assign(state.wallet,{bank:bank,receiver:receiver,account:'3221 **** **** '+last});notify();return{ok:true};},
     bindCoupon:function(code){code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{6,20}$/.test(code))return{error:'请输入6至20位字母或数字卡券码'};if(state.coupons.some(function(c){return c.code===code;}))return{error:'这张卡券已绑定'};state.coupons.unshift({id:uid('coupon'),code:code,value:10,min:100,title:'场馆预定10元券',expires:'本次演示有效',expired:false});notify();return{ok:true};},
     invoice:function(ids,title,email){var rows=state.invoiceOrders.filter(function(o){return ids.indexOf(o.id)>=0&&!o.invoiced;});if(!rows.length)return{error:'请先选择可开票订单'};if(!String(title||'').trim())return{error:'请填写发票抬头'};if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email||'')))return{error:'请填写正确的电子邮箱'};var row={id:uid('invoice'),title:title.trim(),email:email,amount:rows.reduce(function(sum,o){o.invoiced=true;return sum+o.amount;},0),status:'开具中',date:new Date().toLocaleDateString('zh-CN')};state.invoices.unshift(row);notify();return{record:row};},

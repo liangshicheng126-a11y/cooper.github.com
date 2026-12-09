@@ -13,7 +13,32 @@
   U.hook('mywallet',renderWallet);
   document.getElementById('app').addEventListener('click',function(e){var tab=e.target.closest('[data-my-wallet-tab]');if(!tab)return;M.walletTab=tab.getAttribute('data-my-wallet-tab');renderWallet();document.querySelector('#page-mywallet .my-scroll').scrollTop=0;});
   M.actions.withdraw=function(){U.dialog({title:'模拟提现',html:'<p>可提现金额：<strong>¥ '+M.money(M.state.wallet.available)+'</strong></p><p>收款人：'+esc(M.state.wallet.receiver)+'</p><p>账户：'+esc(M.state.wallet.account)+'</p><p class="my-muted">此操作只生成本次演示记录，不会真实转账，不需要验证码或账号授权。</p>',confirm:'确认模拟提现',submit:function(){var result=M.withdraw();if(result.error)return result.error;NN.toast('已生成演示提现记录');return true;}});};
-  M.actions['withdraw-records']=function(){var rows=M.state.wallet.withdrawals;U.dialog({title:'提现记录',html:rows.length?rows.map(function(w){return'<p><strong>¥ '+M.money(w.amount)+' · '+esc(w.status)+'</strong><br>'+esc(w.date)+'<br><small>演示记录，不发生真实转账</small></p>';}).join(''):'<p>暂无提现记录</p>'});};
+  function withdrawalStatus(record){return ['processing','success','failed'].indexOf(record.statusCode)>=0?record.statusCode:'processing';}
+  function withdrawalListHTML(){
+    var rows=M.state.wallet.withdrawals;
+    return '<p class="my-muted my-withdraw-demo">以下为模拟记录，不发生真实转账。</p>'+(!rows.length?'<p>暂无提现记录</p>':'<div class="my-withdraw-list">'+rows.map(function(record){
+      return '<button type="button" class="my-withdraw-record" data-my-action="withdraw-record" data-my-id="'+esc(record.id)+'"><span class="my-withdraw-record-main"><strong>¥ '+M.money(record.amount)+'</strong><time>'+esc(record.date)+'</time><small>银行卡 · 尾号 '+esc(record.account.slice(-4))+'</small></span><span class="my-withdraw-record-side"><span class="my-withdraw-status is-'+withdrawalStatus(record)+'">'+esc(record.status)+'</span><span class="my-withdraw-record-link">查看详情 '+img('assets/mine/chevron16.svg')+'</span></span></button>';
+    }).join('')+'</div>');
+  }
+  function withdrawalDetailHTML(record){
+    var status=withdrawalStatus(record),fee=record.fee||0;
+    var fields=[['提现单号',record.number],['申请时间',record.date],[status==='processing'?'更新时间':status==='success'?'到账时间':'失败时间',record.completedAt||record.updatedAt],['提现方式',record.method],['收款银行',record.bank],['收款人',record.receiver],['收款账户',record.account],['手续费','¥ '+M.money(fee)],[status==='processing'?'预计到账':'实际到账',status==='failed'?'未到账':'¥ '+M.money(record.amount-fee)]];
+    return '<button type="button" class="my-withdraw-back" data-my-action="withdraw-list">‹ 返回提现记录</button><div class="my-withdraw-detail-amount"><strong>¥ '+M.money(record.amount)+'</strong><span class="my-withdraw-status is-'+status+'">'+esc(record.status)+'</span></div><dl class="my-withdraw-detail-fields">'+fields.map(function(field){return '<div><dt>'+esc(field[0])+'</dt><dd>'+esc(field[1])+'</dd></div>';}).join('')+'</dl><p class="my-withdraw-detail-note">'+esc(record.note)+'</p><p class="my-muted my-withdraw-demo">模拟记录，仅用于展示提现流程。</p>';
+  }
+  M.actions['withdraw-records']=function(){U.dialog({title:'提现记录',html:withdrawalListHTML()});};
+  M.actions['withdraw-record']=function(button){
+    var record=M.state.wallet.withdrawals.find(function(row){return row.id===button.getAttribute('data-my-id');});
+    if(!record)return;
+    $('myDialogTitle').textContent='提现详情';
+    $('myDialogBody').innerHTML=withdrawalDetailHTML(record);
+    $('myDialogBody').querySelector('button').focus({preventScroll:true});
+  };
+  M.actions['withdraw-list']=function(){
+    $('myDialogTitle').textContent='提现记录';
+    $('myDialogBody').innerHTML=withdrawalListHTML();
+    var first=$('myDialogBody').querySelector('button');
+    if(first)first.focus({preventScroll:true});
+  };
   M.actions.payee=function(){var w=M.state.wallet;U.dialog({title:'编辑收款人',html:U.field('bank','收款银行',w.bank)+U.field('receiver','姓名',w.receiver)+U.field('last','账户末四位',w.account.slice(-4),'仅填写末四位','text')+'<p class="my-muted">本演示不收集完整银行卡号。</p>',confirm:'保存收款人',submit:function(values){var result=M.setPayout(values);if(result.error)return result.error;NN.toast('演示收款人已保存');return true;}});};
   M.actions['wallet-rules']=function(){U.dialog({title:'收款与支付服务 · 演示说明',text:'此钱包用于展示余额、收入、支出和提现流程。所有金额和交易均为示例，点击提现不向银行或第三方支付服务提交请求，也不产生正式合同。'});};
   M.actions.ledger=function(button){var income=button.getAttribute('data-my-id')==='income';U.dialog({title:income?'收入明细':'支付明细',html:'<p>周二东体1号场进阶局</p><p><strong>'+(income?'+12.15':'-70.10')+'</strong></p><p>2025.12.12　12:09</p><p class="my-muted">活动'+(income?'收入':'支出')+' · 演示账单</p>'});};
