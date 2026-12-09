@@ -177,7 +177,7 @@
 
   function renderProfile() {
     var person = N.person(S.profileId), tab = S.profileTab;
-    $('ntProfileAvatar').src = person.profileAvatar; $('ntProfileName').textContent = person.name; $('ntProfileId').textContent = person.handle; $('ntProfileEdit').hidden = person.id !== 'me';
+    $('ntProfileAvatar').src = person.profileAvatar; $('ntProfileName').textContent = person.name; var profileId = String(person.handle || '').split('·').pop().trim(); $('ntProfileId').textContent = 'ID：' + profileId; $('pfProfileCopyId').setAttribute('aria-label', '复制 ID：' + profileId); $('ntProfileEdit').hidden = person.id !== 'me';
     $('ntProfileFollowing').textContent = person.id === 'me' && NN.msg ? NN.msg.followingCount() : '233';
     var received = S.notes.filter(function (n) { return n.authorId === person.id; }).reduce(function (sum, n) { return sum + n.likes + n.saves; }, 0); $('ntProfileReceived').textContent = received;
     each(document.querySelectorAll('[data-nt-profile-tab]'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-nt-profile-tab') === tab)); });
@@ -191,7 +191,7 @@
   $('ntProfileSearchToggle').addEventListener('click', function () { $('ntProfileSearchLabel').hidden = false; $('ntProfileSearch').focus({ preventScroll: true }); });
   $('ntProfileSearchCancel').addEventListener('click', function () { $('ntProfileSearch').value = ''; $('ntProfileSearchLabel').hidden = true; renderProfile(); }); $('ntProfileSearch').addEventListener('input', renderProfile);
   $('ntProfileShare').addEventListener('click', function () { NN.msg.openShare(N.person(S.profileId).name, { kind: 'profile' }); });
-  $('ntProfilePerson').addEventListener('click', function () { NN.toast(N.person(S.profileId).handle); }); $('ntProfileEdit').addEventListener('click', function () { NN.toast('个人资料编辑演示版暂未开放'); });
+  $('ntProfileEdit').addEventListener('click', function () { NN.toast('个人资料编辑演示版暂未开放'); });
   $('ntProfileStats').addEventListener('click', function () { NN.toast('获赞与收藏共 ' + $('ntProfileReceived').textContent); });
 
   function renderDrafts() {
@@ -267,3 +267,4 @@
   homeHooks.show = function (mode) { syncFeeds(); if (originalHomeShow) originalHomeShow(mode); }; NN.hooks.home = homeHooks;
   decorateCards(document); syncFeeds(); renderDetail(true); renderDrafts();
 })();
+

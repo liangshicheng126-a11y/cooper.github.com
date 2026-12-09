@@ -69,7 +69,7 @@
     me.name = data.name;
     me.handle = data.id;
     if (nameEdited) M.state.profileName = data.name;
-    $('mineIdText').textContent = 'ID ' + data.id;
+    $('mineIdText').textContent = 'ID：' + data.id;
     $('mineRegion').textContent = data.region || '上海';
     M.notify();
   }
@@ -98,15 +98,29 @@
   $('mineAvatar').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMyProfile(); } });
   mineName.classList.add('tap');
   mineName.addEventListener('click', function () { if (M.state.signedIn) N.profile('me'); });
-  function copyText(t) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t); return; }
-      var ta = document.createElement('textarea');
-      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    } catch (err) { /* 复制失败不影响演示 */ }
+  async function copyText(t) {
+    t = String(t || '').trim();
+    if (!t) return false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(t); return true; } catch (err) { /* 使用兼容方式重试。 */ }
+    }
+    var previous = document.activeElement, ta = document.createElement('textarea'), copied = false;
+    ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.pointerEvents = 'none';
+    try { document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); copied = document.execCommand('copy'); }
+    catch (err) { copied = false; }
+    finally { ta.remove(); if (previous && previous.isConnected) previous.focus({ preventScroll: true }); }
+    return copied;
   }
-  $('mineCopyId').addEventListener('click', function () { copyText(data.id); NN.toast('ID 已复制', 'ok'); });
+  async function copyId(value) {
+    if (await copyText(value)) NN.toast('ID 已复制', 'ok');
+    else NN.toast('复制失败，请重试');
+  }
+  $('mineCopyId').addEventListener('click', function () { copyId(data.id); });
+  $('pfProfileCopyId').addEventListener('click', function () {
+    var person = N.person(S.profileId);
+    copyId(String(person.handle || '').split('·').pop().trim());
+  });
 
   /* ---------- 3. 社交主页：多个人的主页叠在一起时，返回能回到上一个人 ---------- */
   var pstack = [];
@@ -492,4 +506,5 @@
 
   window.addEventListener('beforeunload', function () { objectURLs.forEach(function (u) { URL.revokeObjectURL(u); }); });
 })();
+
 
