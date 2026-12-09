@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowDownRight,
@@ -17,7 +17,13 @@ import GalleryLightbox from "@/components/GalleryLightbox";
 import { useTranslation } from "@/locales/LanguageProvider";
 
 type Fact = { label: string; value: string };
-type Metric = { value: string; label: string; detail: string };
+type Metric = {
+  value: string;
+  label: string;
+  detail: string;
+  beforeText: string;
+  afterText: string;
+};
 type Shot = { label: string; alt: string; notes: string[] };
 type Problem = { title: string; body: string };
 type Action = { title: string; what: string; why: string; points: string[] };
@@ -26,7 +32,14 @@ type MeasureRow = { metric: string; formula: string; change: string; direction: 
 
 export type DaeguAquariumCaseCopy = {
   overview: { sectionTitle: string; items: Fact[] };
-  metrics: { sectionTitle: string; items: Metric[] };
+  metrics: {
+    sectionTitle: string;
+    beforeLabel: string;
+    afterLabel: string;
+    source: string;
+    highlights: Metric[];
+    items: Metric[];
+  };
   compare: {
     sectionTitle: string;
     openImage: string;
@@ -82,6 +95,94 @@ const sectionTitleClass =
   "text-3xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-10";
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
+
+/*
+ * Bar lengths for the before/after comparison, in the same order as the copy.
+ * Highlights are indexed to "before = 100"; items use the raw counts.
+ */
+const METRIC_BARS = {
+  highlights: [
+    { before: 100, after: 116.7, trend: "up" },
+    { before: 100, after: 62.6, trend: "down" },
+    { before: 100, after: 121.3, trend: "up" },
+  ],
+  items: [
+    { before: 4, after: 1 },
+    { before: 3, after: 1 },
+    { before: 1, after: 3 },
+  ],
+} as const;
+
+type BarData = { before: number; after: number };
+
+function MetricBars({
+  bars,
+  item,
+  beforeLabel,
+  afterLabel,
+}: {
+  bars: BarData;
+  item: Metric;
+  beforeLabel: string;
+  afterLabel: string;
+}) {
+  const max = Math.max(bars.before, bars.after);
+  const rows = [
+    { key: "before", label: beforeLabel, ratio: bars.before / max, text: item.beforeText },
+    { key: "after", label: afterLabel, ratio: bars.after / max, text: item.afterText },
+  ];
+  return (
+    <div
+      className="case-bars"
+      role="img"
+      aria-label={`${beforeLabel} ${item.beforeText}, ${afterLabel} ${item.afterText}`}
+    >
+      {rows.map((row) => (
+        <div key={row.key} className={`case-bars__row case-bars__row--${row.key}`} aria-hidden="true">
+          <span className="case-bars__label">{row.label}</span>
+          <span className="case-bars__track">
+            <span
+              className="case-bars__fill"
+              style={{ width: `${Math.max(row.ratio * 100, 4)}%` }}
+            />
+          </span>
+          <span className="case-bars__value">{row.text}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* Grow the bars once when the block scrolls into view; skipped for reduced motion. */
+function useBarsReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"static" | "pending" | "shown">("static");
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const tier = document.documentElement.dataset.motionTier;
+    const reduce =
+      tier === "reduced" ||
+      tier === "minimal" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85) return;
+    setState("pending");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setState("shown");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, state };
+}
 
 function MetricValue({ value }: { value: string }) {
   const parts = value.split("→").map((part) => part.trim());
@@ -167,6 +268,7 @@ export default function DaeguAquariumCaseStudy({
   const { t } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const comparePhotos = [COMPARE_SHOTS.before.src, COMPARE_SHOTS.after.src];
+  const barsReveal = useBarsReveal();
 
   return (
     <>
@@ -197,18 +299,49 @@ export default function DaeguAquariumCaseStudy({
         <h2 id="daegu-case-metrics" className={sectionTitleClass}>
           {metrics.sectionTitle}
         </h2>
-        <div className="case-frame">
+        <div ref={barsReveal.ref} className="case-frame" data-bars={barsReveal.state}>
+          <ul className="case-metrics case-metrics--highlights">
+            {metrics.highlights.map((item, index) => {
+              const bars = METRIC_BARS.highlights[index] ?? { before: 1, after: 1, trend: "up" };
+              const TrendIcon = bars.trend === "down" ? ArrowDownRight : ArrowUpRight;
+              return (
+                <li key={item.label} className="case-metric case-metric--highlight">
+                  <p className="case-metric__value case-metric__value--big">
+                    <span className="case-metric__trend" aria-hidden="true">
+                      <TrendIcon size={22} strokeWidth={2.4} />
+                    </span>
+                    <span className="case-metric__to">{item.value}</span>
+                  </p>
+                  <h3 className="case-metric__label">{item.label}</h3>
+                  <p className="case-metric__detail">{item.detail}</p>
+                  <MetricBars
+                    bars={bars}
+                    item={item}
+                    beforeLabel={metrics.beforeLabel}
+                    afterLabel={metrics.afterLabel}
+                  />
+                </li>
+              );
+            })}
+          </ul>
           <ul className="case-metrics">
-            {metrics.items.map((item) => (
+            {metrics.items.map((item, index) => (
               <li key={item.label} className="case-metric">
                 <p className="case-metric__value">
                   <MetricValue value={item.value} />
                 </p>
                 <h3 className="case-metric__label">{item.label}</h3>
                 <p className="case-metric__detail">{item.detail}</p>
+                <MetricBars
+                  bars={METRIC_BARS.items[index] ?? { before: 1, after: 1 }}
+                  item={item}
+                  beforeLabel={metrics.beforeLabel}
+                  afterLabel={metrics.afterLabel}
+                />
               </li>
             ))}
           </ul>
+          <p className="case-metrics__source">{metrics.source}</p>
         </div>
       </section>
 
