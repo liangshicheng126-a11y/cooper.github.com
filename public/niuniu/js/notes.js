@@ -120,6 +120,8 @@
   function renderEditorSettings() {
     var e = S.editor; if (!e) return;
     var place = N.place(e.placeId); $('ntComposePlace').textContent = place ? place.name : '标记地点'; $('ntComposePrivacy').textContent = N.privacyLabels[e.privacy];
+    var privacyIcon = document.querySelector('[data-nt-privacy="' + e.privacy + '"] .nt-privacy-icon');
+    if (privacyIcon) $('ntComposePrivacyIcon').innerHTML = privacyIcon.innerHTML;
     each($('ntComposeTopics').querySelectorAll('[data-nt-topic]'), function (b) { b.classList.toggle('is-on', e.topics.indexOf(b.getAttribute('data-nt-topic')) >= 0); });
     each($('ntComposeTopics').querySelectorAll('.nt-custom-topic'), function (b) { b.remove(); });
     e.topics.filter(function (t) { return ['飞盘小白','飞盘小白局','运动日常','球场见'].indexOf(t) < 0; }).forEach(function (t) { $('ntComposeTopics').insertAdjacentHTML('beforeend', '<button class="nt-custom-topic is-on" data-nt-topic="' + esc(t) + '">#' + esc(t) + '</button>'); });

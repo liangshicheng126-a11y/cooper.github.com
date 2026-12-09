@@ -88,8 +88,8 @@
 .nt-setting-icon { display:flex; justify-content:center; align-items:center; width:20px; height:20px; flex:none; }
 #ntComposePlace,#ntComposePrivacy { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .nt-chevron { margin-left:auto; }
-.nt-compose-bar { position:absolute; bottom:0; left:0; width:375px; height:92px; background:#fff; display:flex; padding:16px 18px 28px 23px; gap:23px; z-index:6; }
-.nt-save { width:32px; display:flex; align-items:center; flex-direction:column; gap:0; font-size:12px; line-height:18px; }
+.nt-compose-bar { position:absolute; bottom:0; left:0; width:375px; height:92px; background:#fff; display:flex; padding:16px 18px 28px 23px; gap:15px; z-index:6; }
+.nt-save { width:40px; flex:none; white-space:nowrap; display:flex; align-items:center; flex-direction:column; gap:0; font-size:12px; line-height:18px; }
 .nt-save img { margin:6px 0 0; }
 .nt-compose-bar>.btn { flex:1; height:48px; font-size:16px; font-weight:700; }
 .nt-upload-sheet { height:170px; padding:0 0 30px; border-radius:12px 12px 0 0; }
