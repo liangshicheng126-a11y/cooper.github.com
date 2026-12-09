@@ -298,13 +298,16 @@ function MeasureResult({
   row,
   beforeLabel,
   afterLabel,
+  visuals,
 }: {
   row: MeasureRow;
   beforeLabel: string;
   afterLabel: string;
+  visuals: DaeguAquariumCaseCopy["metrics"]["visuals"];
 }) {
   const { result, bars, kind } = row;
   const indexed = kind === "indexed";
+  const DetailViz = kind === "position" ? ScreensViz : kind === "clicks" ? ClicksViz : LanguagesViz;
   const TrendIcon = bars.after < bars.before ? ArrowDownRight : ArrowUpRight;
   const stages = [
     { key: "before", label: beforeLabel, value: bars.before },
@@ -327,43 +330,28 @@ function MeasureResult({
           </>
         )}
       </p>
-      <div
-        className="case-measure__visual"
-        role="img"
-        aria-describedby={indexed ? "daegu-case-baseline" : undefined}
-        aria-label={`${beforeLabel}: ${indexed ? bars.before : result.beforeText}; ${afterLabel}: ${indexed ? bars.after : result.afterText}`}
-      >
-        {stages.map((stage) => (
-          <div key={stage.key} className={`case-measure__stage case-measure__stage--${stage.key}`} aria-hidden="true">
-            <span className="case-measure__stage-label">{stage.label}</span>
-            {indexed ? (
-              <>
-                <span className="case-measure__track">
-                  <span className="case-measure__fill" style={{ width: `${(stage.value / 125) * 100}%` }} />
-                </span>
-                <span className="case-measure__index">{stage.value}</span>
-              </>
-            ) : kind === "languages" ? (
-              <span className="case-measure__languages">
-                {(stage.key === "before" ? ["KO"] : ["KO", "ZH", "EN"]).map((code) => (
-                  <span key={code} className="case-measure__language">{code}</span>
-                ))}
+      {indexed ? (
+        <div
+          className="case-measure__visual"
+          role="img"
+          aria-describedby="daegu-case-baseline"
+          aria-label={`${beforeLabel}: ${bars.before}; ${afterLabel}: ${bars.after}`}
+        >
+          {stages.map((stage) => (
+            <div key={stage.key} className={`case-measure__stage case-measure__stage--${stage.key}`} aria-hidden="true">
+              <span className="case-measure__stage-label">{stage.label}</span>
+              <span className="case-measure__track">
+                <span className="case-measure__fill" style={{ width: `${(stage.value / 125) * 100}%` }} />
               </span>
-            ) : (
-              <span className={`case-measure__units case-measure__units--${kind}`}>
-                {Array.from({ length: kind === "position" ? 4 : stage.value }, (_, index) => (
-                  <span
-                    key={index}
-                    className={`case-measure__unit${index === stage.value - 1 ? " case-measure__unit--active" : ""}`}
-                  >
-                    {kind === "clicks" ? index + 1 : null}
-                  </span>
-                ))}
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
+              <span className="case-measure__index">{stage.value}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="case-measure__illustration">
+          <DetailViz item={result} beforeLabel={beforeLabel} afterLabel={afterLabel} visuals={visuals} />
+        </div>
+      )}
     </div>
   );
 }
@@ -571,7 +559,7 @@ export default function DaeguAquariumCaseStudy({
                   <td data-label={impact.columns.formula}>{row.formula}</td>
                   <td data-label={impact.columns.change}>{row.change}</td>
                   <td data-label={impact.columns.direction}>
-                    <MeasureResult row={row} beforeLabel={metrics.beforeLabel} afterLabel={metrics.afterLabel} />
+                    <MeasureResult row={row} beforeLabel={metrics.beforeLabel} afterLabel={metrics.afterLabel} visuals={metrics.visuals} />
                   </td>
                 </tr>
               ))}
