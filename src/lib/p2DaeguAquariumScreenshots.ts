@@ -34,10 +34,6 @@ const GROUP_FILES: Array<{
       "sns-gallery.webp",
     ],
   },
-  {
-    groupId: "responsive",
-    files: ["home-mobile.webp"],
-  },
 ];
 
 const joinWebPath = (fileName: string) =>
