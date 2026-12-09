@@ -2944,6 +2944,9 @@ select option {
   .case-metrics,
   .case-funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+  /* Three cards in two columns: the odd one out fills the row instead of leaving a gap. */
+  .case-metrics > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
   .case-compare { grid-template-columns: 1fr; }
   .case-measure__title { font-size: 2.5rem; }
 
