@@ -294,3 +294,15 @@
 .my-withdraw-detail-fields dd { flex:1; min-width:0; text-align:right; overflow-wrap:anywhere; }
 .my-dialog .my-withdraw-detail-note { margin-top:16px; color:var(--text-body); font-size:12px; line-height:20px; }
 .my-dialog .my-withdraw-detail-note+.my-withdraw-demo { margin-top:12px; margin-bottom:0; }
+
+/* 提现记录：细滚动条，保持内容与滑块之间的间距。 */
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields) { padding-right:8px; scrollbar-gutter:stable; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#d0d6d9 transparent; }
+@supports selector(::-webkit-scrollbar) {
+  .my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields) { scrollbar-width:auto; scrollbar-color:auto; }
+}
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar { width:4px; height:4px; }
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar-track { background:transparent; }
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar-thumb { background:#d0d6d9; border-radius:999px; }
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar-thumb:hover { background:#a7b1b6; }
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar-button { display:none; width:0; height:0; }
+.my-dialog-body:has(.my-withdraw-list,.my-withdraw-detail-fields)::-webkit-scrollbar-corner { background:transparent; }
