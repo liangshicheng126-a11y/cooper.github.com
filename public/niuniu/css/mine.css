@@ -152,7 +152,7 @@
 .my-invoice-footer { position:absolute; bottom:0; left:0; right:0; height:92px; background:#fff; padding:18px 21px 28px 26px; display:flex; justify-content:space-between; align-items:center; z-index:6; }
 .my-invoice-footer p { color:#6b7280; font-size:12px; }
 .my-invoice-footer strong { font-size:24px; color:#111; }
-.my-invoice-footer button { border-radius:999px; width:103px; height:40px; background:var(--brand); font-size:14px; }
+.my-invoice-footer button { display:flex; align-items:center; justify-content:center; flex:none; border-radius:999px; width:103px; height:40px; background:var(--brand); font-size:14px; text-align:center; white-space:nowrap; }
 .my-invoice-footer button { position:relative; }
 .my-invoice-footer button>img { position:absolute; left:0; top:0; }
 .my-invoice-footer button>span { position:relative; }
