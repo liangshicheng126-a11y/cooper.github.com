@@ -65,6 +65,9 @@ jobs:
           rm -rf .next-static-cache
           mv .current-next-static .next-static-cache
 
+      - name: Check Pages output size and required files
+        run: node scripts/check-pages-output.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
