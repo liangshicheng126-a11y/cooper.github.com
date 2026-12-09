@@ -144,7 +144,7 @@ export const baseTranslations = {
           },
           daeguAquarium: {
             title: "大邱水族馆网站改版",
-            desc: "独立完成的大邱水族馆网站改版：把购票按钮从首页第 4 屏提到首屏，把营业时间、票价和交通放到购票按钮旁边，并把只有韩文的网站扩展为韩、中、英三语；原有的购票与年卡链接一个都没改。",
+            desc: "独立完成的大邱水族馆网站改版：购票按钮从首页第 4 屏提到首屏，营业时间、票价和交通一步可达，网站从只有韩文扩展为韩、中、英三语，原有购票链接一个没改。",
             category: "网站改版 · 转化体验",
             liveDemo: "在线体验",
           },
@@ -816,8 +816,8 @@ export const baseTranslations = {
           },
           daeguAquarium: {
             title: "Daegu Aquarium Website Redesign",
-            desc: "An independent redesign of the Daegu Aquarium website: the ticket button moves from the fourth screen of the homepage to the first, opening hours, prices and directions sit beside it, and the Korean-only site now works in Korean, Chinese and English, without changing a single existing ticket or annual-pass link.",
-            category: "Website Redesign · Conversion UX",
+            desc: "Independent redesign of the Daegu Aquarium site: tickets moved from screen 4 to screen 1, visit info one click away, Korean-only content expanded to three languages, and every original ticket link kept.",
+            category: "Conversion UX Redesign",
             liveDemo: "View Live Experience",
           },
         },
