@@ -17,8 +17,44 @@
 
   /* ---------- 球友资料 ---------- */
   var npPh = $('npPh');
+  // 「修改new友资料」右上角的预览：用自己的资料打开这一页，看看别人看到的样子
+  var npPage = $('page-nyprofile');
+  var npCommonLab = npPage.querySelector('.np-common .lab'), npIntroLab = npPage.querySelector('.np-intro .lab');
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function setSelfMode(on) {
+    npPage.classList.toggle('is-self', on);
+    [npPage.querySelector('.np-more'), $('npPass'), $('npLike')].forEach(function (el) { el.style.display = on ? 'none' : ''; });
+    npPage.querySelector('.np-title').textContent = on ? '资料预览' : '球友资料';
+    npCommonLab.textContent = on ? '个人标签' : '你们的共同点';
+    npIntroLab.textContent = on ? '兴趣' : '自我介绍';
+    npPage.querySelector('.np-common').style.display = '';
+    npPage.querySelector('.np-intro').style.display = '';
+  }
+  function renderSelf(me) {
+    $('npBg').src = me.photos[0];
+    npPh.innerHTML = '<div class="ph">' + me.photos.map(function (src, k) {
+      return '<img' + (k === 0 ? ' class="is-on"' : '') + ' src="' + esc(src) + '" alt="' + (k === 0 ? esc(me.name) : '') + '" draggable="false">';
+    }).join('') + '</div><div class="pbar">' + me.photos.map(function (s, k) { return '<i' + (k === 0 ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>';
+    ny.setPhoto(npPh, 0);
+    $('npName').textContent = me.name + (me.age ? ' · ' + me.age : '');
+    $('npActive').textContent = '今天活跃';
+    $('npSum').textContent = me.sum;
+    $('npCommon').innerHTML = me.tags.map(function (c) { return '<span class="np-chip"><img src="assets/icons/ny-spark.svg" alt="">' + esc(c) + '</span>'; }).join('');
+    npPage.querySelector('.np-common').style.display = me.tags.length ? '' : 'none';
+    $('npIntro').textContent = me.interests.join('、');
+    npPage.querySelector('.np-intro').style.display = me.interests.length ? '' : 'none';
+    $('npTime').innerHTML = me.time;
+    $('npArea').innerHTML = me.area;
+    var gone = $('npGone');
+    gone.classList.remove('is-on');
+    gone.setAttribute('aria-hidden', 'true');
+    NN.setStatusBar('nyprofile', 'light');
+    $('npScroll').scrollTop = 0;
+  }
   NN.hooks.nyprofile = {
     enter: function () {
+      setSelfMode(!!ny.self);
+      if (ny.self) { renderSelf(ny.self); return; }
       var p = ny.cur;
       if (!p) return;
       $('npBg').src = 'assets/img/' + p.img + '-bg.jpg';

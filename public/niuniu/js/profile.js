@@ -295,7 +295,32 @@
     renderPhotos();
   }
   NN.hooks.myprofile = { enter: function () { photoEditing = false; renderEdit(); }, resume: renderEdit };
-  $('pfPreview').addEventListener('click', function () { N.profile('me'); });
+  // 预览：打开 New友「球友资料」页，用自己的资料显示，看看别人刷到你时的样子
+  function ageOf(b) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(b || '');
+    if (!m) return 0;
+    var now = new Date(), age = now.getFullYear() - (+m[1]);
+    if (now.getMonth() + 1 < +m[2] || (now.getMonth() + 1 === +m[2] && now.getDate() < +m[3])) age--;
+    return age > 0 ? age : 0;
+  }
+  function selfCard() {
+    var region = data.region || '';
+    var sports = data.sports.length ? data.sports.join('、') : '运动偏好未填写';
+    return {
+      name: data.name || 'niuniu',
+      age: ageOf(data.birthday),
+      photos: data.photos.length ? data.photos.slice() : ['assets/profile/edit-avatar.png'],
+      sum: sports + ' / ' + (region || '地区未填写'),
+      tags: data.tags.slice(),
+      interests: data.interests.slice(),
+      time: esc(sports) + '<br>' + esc(data.freq || '运动频率未填写'),
+      area: esc(region || '地区未填写') + '<br>性别：' + esc(data.gender || '未填写')
+    };
+  }
+  $('pfPreview').addEventListener('click', function () {
+    NN.ny.self = selfCard();
+    NN.go('nyprofile');
+  });
   $('pfEditAvatar').addEventListener('click', function () { NN.toast('更换头像演示版暂未开放'); });
   $('pfPhotoEdit').addEventListener('click', function () {
     if (!photoEditing && !data.photos.length) { NN.toast('还没有照片，先添加一张吧'); return; }

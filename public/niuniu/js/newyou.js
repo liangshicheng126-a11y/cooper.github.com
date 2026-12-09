@@ -251,6 +251,7 @@
   }
 
   function openProfile(card) {
+    ny.self = null;
     ny.cur = card._p;
     ny.photo = card._k || 0;
     if (!hintDone) { hintDone = true; page.classList.remove('show-hint'); }
