@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowDownRight,
@@ -12,6 +13,8 @@ import {
   Ticket,
   Waves,
 } from "lucide-react";
+import GalleryLightbox from "@/components/GalleryLightbox";
+import { useTranslation } from "@/locales/LanguageProvider";
 
 type Fact = { label: string; value: string };
 type Metric = { value: string; label: string; detail: string };
@@ -98,20 +101,22 @@ function CompareFigure({
   kind,
   shot,
   openImage,
+  onOpen,
 }: {
   kind: "before" | "after";
   shot: Shot;
   openImage: string;
+  onOpen: () => void;
 }) {
   const { src, pins } = COMPARE_SHOTS[kind];
   return (
     <figure className={`case-compare__figure case-compare__figure--${kind}`}>
       <p className="case-compare__label">{shot.label}</p>
-      <a
+      <button
+        type="button"
         className="case-compare__frame"
-        href={src}
-        target="_blank"
-        rel="noopener"
+        onClick={onOpen}
+        aria-haspopup="dialog"
         aria-label={`${shot.label} · ${openImage}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -136,7 +141,7 @@ function CompareFigure({
         <span className="case-compare__zoom" aria-hidden>
           <Maximize2 className="h-4 w-4" />
         </span>
-      </a>
+      </button>
       <figcaption>
         <ol className="case-compare__notes">
           {shot.notes.map((note, index) => (
@@ -159,6 +164,9 @@ export default function DaeguAquariumCaseStudy({
   copy: DaeguAquariumCaseCopy;
 }) {
   const { overview, metrics, compare, problems, actions, impact } = copy;
+  const { t } = useTranslation();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const comparePhotos = [COMPARE_SHOTS.before.src, COMPARE_SHOTS.after.src];
 
   return (
     <>
@@ -209,8 +217,18 @@ export default function DaeguAquariumCaseStudy({
           {compare.sectionTitle}
         </h2>
         <div className="case-compare">
-          <CompareFigure kind="before" shot={compare.before} openImage={compare.openImage} />
-          <CompareFigure kind="after" shot={compare.after} openImage={compare.openImage} />
+          <CompareFigure
+            kind="before"
+            shot={compare.before}
+            openImage={compare.openImage}
+            onOpen={() => setLightboxIndex(0)}
+          />
+          <CompareFigure
+            kind="after"
+            shot={compare.after}
+            openImage={compare.openImage}
+            onOpen={() => setLightboxIndex(1)}
+          />
         </div>
       </section>
 
@@ -336,6 +354,19 @@ export default function DaeguAquariumCaseStudy({
           </table>
         </div>
       </section>
+
+      {lightboxIndex !== null && (
+        <GalleryLightbox
+          photos={comparePhotos}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onIndexChange={setLightboxIndex}
+          backLabel={t.portfolio.projectDetail.lightboxBack}
+          closeLabel={t.portfolio.projectDetail.lightboxClose}
+          altPrefix={compare.sectionTitle}
+          galleryLabel={compare.sectionTitle}
+        />
+      )}
     </>
   );
 }

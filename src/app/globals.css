@@ -2258,6 +2258,9 @@ select option {
 .case-compare__frame {
   position: relative;
   display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--night-line);
