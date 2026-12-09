@@ -288,27 +288,25 @@ export const ko: TranslationType = {
           beforeLabel: "리디자인 전",
           afterLabel: "리디자인 후",
           source: "데이터 출처: 백엔드 통계",
+          relatedLabel: "관련 변경",
           highlights: [
             {
               value: "+16.7%",
               label: "예매 전환율",
               detail: "리디자인 후 예매를 완료한 방문자 비율이 16.7% 올랐습니다.",
-              beforeText: "기준",
-              afterText: "+16.7%",
+              related: ["첫 화면 예매 버튼", "'예매·이용안내' 사이드바"],
             },
             {
               value: "−37.4%",
               label: "홈 이탈률",
               detail: "홈만 보고 떠나는 방문자 비율이 37.4% 줄었습니다.",
-              beforeText: "기준",
-              afterText: "−37.4%",
+              related: ["진입 팝업 제거", "첫 화면 정보 바로가기 3개"],
             },
             {
               value: "+21.3%",
               label: "해외 방문자 예매 전환율",
               detail: "해외 방문자의 예매 전환율이 21.3% 올랐고, 대부분 영어 페이지에서 예매했습니다.",
-              beforeText: "기준",
-              afterText: "+21.3%",
+              related: ["한 / 중 / 영 전환", "오시는 길·자주 묻는 질문 번역"],
             },
           ],
           items: [
@@ -334,6 +332,11 @@ export const ko: TranslationType = {
               afterText: "3개",
             },
           ],
+          visuals: {
+            ticketChip: "예매",
+            clickSteps: ["QUICK 사이드바", "드롭다운", "예매 링크"],
+            clickAfter: "입장권 구매하기",
+          },
         },
         compare: {
           sectionTitle: "리디자인 전후 비교",

@@ -288,27 +288,25 @@ export const ja: TranslationType = {
           beforeLabel: "リデザイン前",
           afterLabel: "リデザイン後",
           source: "データ出典：バックエンド統計",
+          relatedLabel: "関連する変更",
           highlights: [
             {
               value: "+16.7%",
               label: "チケット購入転換率",
               detail: "リデザイン後、チケット購入まで進んだ訪問者の割合が16.7%上がりました。",
-              beforeText: "基準",
-              afterText: "+16.7%",
+              related: ["最初の画面の購入ボタン", "「予約・利用案内」サイドバー"],
             },
             {
               value: "−37.4%",
               label: "トップページの直帰率",
               detail: "トップだけを見て離脱する訪問者の割合が37.4%下がりました。",
-              beforeText: "基準",
-              afterText: "−37.4%",
+              related: ["訪問時ポップアップの削除", "最初の画面の情報入口3つ"],
             },
             {
               value: "+21.3%",
               label: "海外訪問者の購入転換率",
               detail: "海外からの訪問者の購入転換率が21.3%上がり、その多くが英語ページから購入しています。",
-              beforeText: "基準",
-              afterText: "+21.3%",
+              related: ["韓・中・英の切り替え", "アクセスとよくある質問を翻訳"],
             },
           ],
           items: [
@@ -334,6 +332,11 @@ export const ja: TranslationType = {
               afterText: "3言語",
             },
           ],
+          visuals: {
+            ticketChip: "購入",
+            clickSteps: ["QUICKサイドバー", "ドロップダウン", "購入リンク"],
+            clickAfter: "チケットを購入",
+          },
         },
         compare: {
           sectionTitle: "リデザイン前後の比較",

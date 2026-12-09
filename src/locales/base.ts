@@ -293,27 +293,25 @@ export const baseTranslations = {
             beforeLabel: "改版前",
             afterLabel: "改版后",
             source: "数据来源于后台统计",
+            relatedLabel: "对应改动",
             highlights: [
               {
                 value: "+16.7%",
                 label: "购票转化率",
                 detail: "改版后，完成购票的访客比例上升 16.7%。",
-                beforeText: "基准",
-                afterText: "+16.7%",
+                related: ["首屏购票按钮", "「购票与参观」侧栏"],
               },
               {
                 value: "−37.4%",
                 label: "首页跳出率",
                 detail: "只看了首页就离开的访客比例下降 37.4%。",
-                beforeText: "基准",
-                afterText: "−37.4%",
+                related: ["去掉进站弹窗", "首屏三个信息入口"],
               },
               {
                 value: "+21.3%",
                 label: "海外游客购票转化率",
                 detail: "海外游客完成购票的比例上升 21.3%，其中大部分通过英文页面订购。",
-                beforeText: "基准",
-                afterText: "+21.3%",
+                related: ["韩 / 中 / 英切换", "交通与常见问题全文翻译"],
               },
             ],
             items: [
@@ -339,6 +337,11 @@ export const baseTranslations = {
                 afterText: "3 种",
               },
             ],
+            visuals: {
+              ticketChip: "购票",
+              clickSteps: ["QUICK 侧栏", "下拉菜单", "购票链接"],
+              clickAfter: "购买门票",
+            },
           },
           compare: {
             sectionTitle: "改版前后对比",
@@ -979,27 +982,25 @@ export const baseTranslations = {
             beforeLabel: "Before",
             afterLabel: "After",
             source: "Data from back-end analytics",
+            relatedLabel: "Related changes",
             highlights: [
               {
                 value: "+16.7%",
                 label: "Ticket conversion rate",
                 detail: "The share of visitors who complete a ticket purchase rose by 16.7% after the redesign.",
-                beforeText: "Baseline",
-                afterText: "+16.7%",
+                related: ["First-screen ticket button", "Tickets & visits sidebar"],
               },
               {
                 value: "−37.4%",
                 label: "Homepage bounce rate",
                 detail: "The share of visitors who leave after seeing only the homepage fell by 37.4%.",
-                beforeText: "Baseline",
-                afterText: "−37.4%",
+                related: ["No entry pop-up", "Three info links on the first screen"],
               },
               {
                 value: "+21.3%",
                 label: "Overseas visitor ticket conversion",
                 detail: "Ticket conversion among overseas visitors rose by 21.3%, with most bookings made through the English pages.",
-                beforeText: "Baseline",
-                afterText: "+21.3%",
+                related: ["Korean / Chinese / English switch", "Directions and FAQs translated"],
               },
             ],
             items: [
@@ -1025,6 +1026,11 @@ export const baseTranslations = {
                 afterText: "3 languages",
               },
             ],
+            visuals: {
+              ticketChip: "Tickets",
+              clickSteps: ["QUICK sidebar", "Dropdown", "Ticket link"],
+              clickAfter: "Buy tickets",
+            },
           },
           compare: {
             sectionTitle: "Before and after",

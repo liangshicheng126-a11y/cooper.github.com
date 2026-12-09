@@ -2243,67 +2243,261 @@ select option {
   color: var(--night-accent);
 }
 
-.case-bars {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  align-items: center;
-  gap: 0.55rem 0.75rem;
-  font-size: 0.75rem;
-  line-height: 1.2;
+/* Highlights: which changes each result points to. */
+.case-related {
   margin-top: auto;
   padding-top: 1.35rem;
 }
 
-.case-bars__row {
-  display: contents;
+.case-related__label {
+  margin: 0 0 0.55rem;
+  color: rgba(244, 244, 245, 0.5);
+  font-size: 0.75rem;
 }
 
-.case-bars__label {
+.case-related__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-related__chip {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  border-radius: 999px;
+  background: rgba(165, 180, 252, 0.08);
+  color: rgba(244, 244, 245, 0.88);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* Items: small drawings of the change itself, in place of bars. */
+.case-viz {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.case-viz__tag {
   color: rgba(244, 244, 245, 0.5);
   white-space: nowrap;
 }
 
-.case-bars__track {
-  position: relative;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  overflow: hidden;
-}
-
-.case-bars__fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.case-bars__row--before .case-bars__fill {
-  background: rgba(244, 244, 245, 0.26);
-}
-
-.case-bars__row--after .case-bars__fill {
-  background: linear-gradient(90deg, #818cf8, var(--night-accent));
-  box-shadow: 0 0 12px rgba(165, 180, 252, 0.35);
-  transition-delay: 0.15s;
-}
-
-.case-bars__value {
-  color: rgba(244, 244, 245, 0.6);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.case-bars__row--after .case-bars__label,
-.case-bars__row--after .case-bars__value {
+.case-viz__page--after .case-viz__tag,
+.case-viz__row--after .case-viz__tag {
   color: #f4f4f5;
   font-weight: 700;
 }
 
-[data-bars="pending"] .case-bars__fill {
-  transform: scaleX(0);
+/* Four stacked screens of the homepage. */
+.case-viz--screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.case-viz__page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.case-viz__page .case-viz__tag {
+  padding-top: 0.3rem;
+}
+
+.case-viz__screens {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-viz__screen {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 1.45rem;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.case-viz__screen-no {
+  color: rgba(244, 244, 245, 0.32);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-viz__ticket {
+  margin-left: auto;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(244, 244, 245, 0.16);
+  color: rgba(244, 244, 245, 0.72);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.case-viz__page--after .case-viz__screen--target {
+  border-color: rgba(165, 180, 252, 0.45);
+  background: rgba(165, 180, 252, 0.1);
+}
+
+.case-viz__page--after .case-viz__ticket {
+  background: linear-gradient(90deg, #818cf8, var(--night-accent));
+  color: #0b0b12;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    opacity 0.4s ease 0.2s;
+}
+
+/* Rows with a before / after label, like the click path and languages. */
+.case-viz--rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem 0.75rem;
+}
+
+.case-viz__row {
+  display: contents;
+}
+
+.case-viz__row .case-viz__tag {
+  padding-top: 0.3rem;
+}
+
+.case-viz__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0;
+  min-width: 0;
+}
+
+.case-viz__step-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.case-viz__chevron {
+  flex: none;
+  margin: 0 0.2rem;
+  color: rgba(244, 244, 245, 0.3);
+}
+
+.case-viz__step,
+.case-viz__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.case-viz__step {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(244, 244, 245, 0.6);
+}
+
+.case-viz__button {
+  background: linear-gradient(90deg, #818cf8, var(--night-accent));
+  color: #0b0b12;
+  font-weight: 700;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    opacity 0.4s ease 0.2s;
+}
+
+.case-viz__step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-viz__button .case-viz__step-no {
+  background: rgba(11, 11, 18, 0.16);
+}
+
+.case-viz__langs {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.case-viz__lang {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.25rem 0;
+  color: rgba(244, 244, 245, 0.6);
+}
+
+.case-viz__row--after .case-viz__lang {
+  color: #f4f4f5;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.12s);
+}
+
+.case-viz__lang-code {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.15rem;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 244, 245, 0.55);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.case-viz__row--after .case-viz__lang-code {
+  border-color: rgba(165, 180, 252, 0.45);
+  color: var(--night-accent);
+}
+
+/* Same height for the three drawings in a row, so their before / after labels line up. */
+@media (min-width: 640px) {
+  .case-metrics:not(.case-metrics--highlights) .case-viz {
+    min-height: 9.65rem;
+    align-content: start;
+  }
+}
+
+/* Before the block scrolls in: the button waits on screen 4, the new parts are hidden. */
+[data-reveal="pending"] .case-viz__page--after .case-viz__ticket {
+  transform: translateY(calc(3 * (1.45rem + 0.3rem)));
+  opacity: 0.35;
+}
+
+[data-reveal="pending"] .case-viz__button {
+  transform: scale(0.85);
+  opacity: 0;
+}
+
+[data-reveal="pending"] .case-viz__row--after .case-viz__lang {
+  transform: translateY(0.35rem);
+  opacity: 0;
 }
 
 .case-metrics__source {
@@ -2315,8 +2509,10 @@ select option {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-bars__fill {
-    transition: none;
+  .case-viz__ticket,
+  .case-viz__button,
+  .case-viz__lang {
+    transition: none !important;
   }
 }
 

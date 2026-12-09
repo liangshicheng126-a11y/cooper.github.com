@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   CalendarClock,
+  ChevronRight,
   Eraser,
   Languages,
   Maximize2,
@@ -17,6 +18,12 @@ import GalleryLightbox from "@/components/GalleryLightbox";
 import { useTranslation } from "@/locales/LanguageProvider";
 
 type Fact = { label: string; value: string };
+type Highlight = {
+  value: string;
+  label: string;
+  detail: string;
+  related: string[];
+};
 type Metric = {
   value: string;
   label: string;
@@ -37,8 +44,14 @@ export type DaeguAquariumCaseCopy = {
     beforeLabel: string;
     afterLabel: string;
     source: string;
-    highlights: Metric[];
+    relatedLabel: string;
+    highlights: Highlight[];
     items: Metric[];
+    visuals: {
+      ticketChip: string;
+      clickSteps: string[];
+      clickAfter: string;
+    };
   };
   compare: {
     sectionTitle: string;
@@ -96,65 +109,128 @@ const sectionTitleClass =
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
+/* Which change each highlight's trend points to, in the same order as the copy. */
+const HIGHLIGHT_TRENDS = ["up", "down", "up"] as const;
+
 /*
- * Bar lengths for the before/after comparison, in the same order as the copy.
- * Highlights are indexed to "before = 100"; items use the raw counts.
+ * The redesigned site's own ticket button, as it reads in each of its three
+ * languages. These are real UI strings, so they stay the same in every locale.
  */
-const METRIC_BARS = {
-  highlights: [
-    { before: 100, after: 116.7, trend: "up" },
-    { before: 100, after: 62.6, trend: "down" },
-    { before: 100, after: 121.3, trend: "up" },
-  ],
-  items: [
-    { before: 4, after: 1 },
-    { before: 3, after: 1 },
-    { before: 1, after: 3 },
-  ],
-} as const;
+const SITE_LANGUAGES = [
+  { code: "한", text: "입장권 구매하기" },
+  { code: "中", text: "购买门票" },
+  { code: "EN", text: "Buy tickets" },
+] as const;
 
-type BarData = { before: number; after: number };
-
-function MetricBars({
-  bars,
-  item,
-  beforeLabel,
-  afterLabel,
-}: {
-  bars: BarData;
+type VizProps = {
   item: Metric;
   beforeLabel: string;
   afterLabel: string;
-}) {
-  const max = Math.max(bars.before, bars.after);
-  const rows = [
-    { key: "before", label: beforeLabel, ratio: bars.before / max, text: item.beforeText },
-    { key: "after", label: afterLabel, ratio: bars.after / max, text: item.afterText },
+  visuals: DaeguAquariumCaseCopy["metrics"]["visuals"];
+};
+
+const vizLabel = ({ item, beforeLabel, afterLabel }: VizProps) =>
+  `${beforeLabel} ${item.beforeText}, ${afterLabel} ${item.afterText}`;
+
+/* A homepage drawn as four stacked screens; the ticket button moves from the 4th to the 1st. */
+function ScreensViz(props: VizProps) {
+  const { beforeLabel, afterLabel, visuals } = props;
+  const columns = [
+    { key: "before", label: beforeLabel, at: 3 },
+    { key: "after", label: afterLabel, at: 0 },
   ];
   return (
-    <div
-      className="case-bars"
-      role="img"
-      aria-label={`${beforeLabel} ${item.beforeText}, ${afterLabel} ${item.afterText}`}
-    >
-      {rows.map((row) => (
-        <div key={row.key} className={`case-bars__row case-bars__row--${row.key}`} aria-hidden="true">
-          <span className="case-bars__label">{row.label}</span>
-          <span className="case-bars__track">
-            <span
-              className="case-bars__fill"
-              style={{ width: `${Math.max(row.ratio * 100, 4)}%` }}
-            />
-          </span>
-          <span className="case-bars__value">{row.text}</span>
+    <div className="case-viz case-viz--screens" role="img" aria-label={vizLabel(props)}>
+      {columns.map((column) => (
+        <div key={column.key} className={`case-viz__page case-viz__page--${column.key}`} aria-hidden="true">
+          <span className="case-viz__tag">{column.label}</span>
+          <ol className="case-viz__screens">
+            {[0, 1, 2, 3].map((screen) => (
+              <li
+                key={screen}
+                className={`case-viz__screen${screen === column.at ? " case-viz__screen--target" : ""}`}
+              >
+                <span className="case-viz__screen-no">{screen + 1}</span>
+                {screen === column.at && (
+                  <span className="case-viz__ticket">{visuals.ticketChip}</span>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       ))}
     </div>
   );
 }
 
-/* Grow the bars once when the block scrolls into view; skipped for reduced motion. */
-function useBarsReveal() {
+/* The click path to the ticket page: three steps before, one button after. */
+function ClicksViz(props: VizProps) {
+  const { beforeLabel, afterLabel, visuals } = props;
+  return (
+    <div className="case-viz case-viz--rows" role="img" aria-label={vizLabel(props)}>
+      <div className="case-viz__row case-viz__row--before" aria-hidden="true">
+        <span className="case-viz__tag">{beforeLabel}</span>
+        <span className="case-viz__path">
+          {visuals.clickSteps.map((step, index) => (
+            <span key={step} className="case-viz__step-wrap">
+              <span className="case-viz__step">
+                <span className="case-viz__step-no">{index + 1}</span>
+                {step}
+              </span>
+              {index < visuals.clickSteps.length - 1 && (
+                <ChevronRight className="case-viz__chevron" size={12} strokeWidth={2.2} />
+              )}
+            </span>
+          ))}
+        </span>
+      </div>
+      <div className="case-viz__row case-viz__row--after" aria-hidden="true">
+        <span className="case-viz__tag">{afterLabel}</span>
+        <span className="case-viz__path">
+          <span className="case-viz__button">
+            <span className="case-viz__step-no">1</span>
+            {visuals.clickAfter}
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* The same ticket button in the site's languages: Korean only before, three after. */
+function LanguagesViz(props: VizProps) {
+  const { beforeLabel, afterLabel } = props;
+  const rows = [
+    { key: "before", label: beforeLabel, langs: SITE_LANGUAGES.slice(0, 1) },
+    { key: "after", label: afterLabel, langs: SITE_LANGUAGES },
+  ];
+  return (
+    <div className="case-viz case-viz--rows" role="img" aria-label={vizLabel(props)}>
+      {rows.map((row) => (
+        <div key={row.key} className={`case-viz__row case-viz__row--${row.key}`} aria-hidden="true">
+          <span className="case-viz__tag">{row.label}</span>
+          <span className="case-viz__langs">
+            {row.langs.map((lang, index) => (
+              <span
+                key={lang.code}
+                className="case-viz__lang"
+                style={{ "--i": index } as CSSProperties}
+              >
+                <span className="case-viz__lang-code">{lang.code}</span>
+                <span lang={lang.code === "한" ? "ko" : lang.code === "中" ? "zh" : "en"}>{lang.text}</span>
+              </span>
+            ))}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const ITEM_VIZ = [ScreensViz, ClicksViz, LanguagesViz];
+
+/* Play the illustrations once when the block scrolls into view; skipped for reduced motion. */
+function useRevealOnScroll() {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"static" | "pending" | "shown">("static");
   useEffect(() => {
@@ -268,7 +344,7 @@ export default function DaeguAquariumCaseStudy({
   const { t } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const comparePhotos = [COMPARE_SHOTS.before.src, COMPARE_SHOTS.after.src];
-  const barsReveal = useBarsReveal();
+  const reveal = useRevealOnScroll();
 
   return (
     <>
@@ -299,11 +375,10 @@ export default function DaeguAquariumCaseStudy({
         <h2 id="daegu-case-metrics" className={sectionTitleClass}>
           {metrics.sectionTitle}
         </h2>
-        <div ref={barsReveal.ref} className="case-frame" data-bars={barsReveal.state}>
+        <div ref={reveal.ref} className="case-frame" data-reveal={reveal.state}>
           <ul className="case-metrics case-metrics--highlights">
             {metrics.highlights.map((item, index) => {
-              const bars = METRIC_BARS.highlights[index] ?? { before: 1, after: 1, trend: "up" };
-              const TrendIcon = bars.trend === "down" ? ArrowDownRight : ArrowUpRight;
+              const TrendIcon = HIGHLIGHT_TRENDS[index] === "down" ? ArrowDownRight : ArrowUpRight;
               return (
                 <li key={item.label} className="case-metric case-metric--highlight">
                   <p className="case-metric__value case-metric__value--big">
@@ -314,32 +389,41 @@ export default function DaeguAquariumCaseStudy({
                   </p>
                   <h3 className="case-metric__label">{item.label}</h3>
                   <p className="case-metric__detail">{item.detail}</p>
-                  <MetricBars
-                    bars={bars}
-                    item={item}
-                    beforeLabel={metrics.beforeLabel}
-                    afterLabel={metrics.afterLabel}
-                  />
+                  <div className="case-related">
+                    <p className="case-related__label">{metrics.relatedLabel}</p>
+                    <ul className="case-related__list">
+                      {item.related.map((change) => (
+                        <li key={change} className="case-related__chip">
+                          {change}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               );
             })}
           </ul>
           <ul className="case-metrics">
-            {metrics.items.map((item, index) => (
-              <li key={item.label} className="case-metric">
-                <p className="case-metric__value">
-                  <MetricValue value={item.value} />
-                </p>
-                <h3 className="case-metric__label">{item.label}</h3>
-                <p className="case-metric__detail">{item.detail}</p>
-                <MetricBars
-                  bars={METRIC_BARS.items[index] ?? { before: 1, after: 1 }}
-                  item={item}
-                  beforeLabel={metrics.beforeLabel}
-                  afterLabel={metrics.afterLabel}
-                />
-              </li>
-            ))}
+            {metrics.items.map((item, index) => {
+              const Viz = ITEM_VIZ[index];
+              return (
+                <li key={item.label} className="case-metric">
+                  <p className="case-metric__value">
+                    <MetricValue value={item.value} />
+                  </p>
+                  <h3 className="case-metric__label">{item.label}</h3>
+                  <p className="case-metric__detail">{item.detail}</p>
+                  {Viz && (
+                    <Viz
+                      item={item}
+                      beforeLabel={metrics.beforeLabel}
+                      afterLabel={metrics.afterLabel}
+                      visuals={metrics.visuals}
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="case-metrics__source">{metrics.source}</p>
         </div>
