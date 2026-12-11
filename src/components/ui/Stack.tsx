@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,8 @@ type CardRotateProps = {
   disableDrag: boolean;
   enableClick: boolean;
   isTop: boolean;
+  zIndex: number;
+  animationConfig: AnimationConfig;
 };
 
 function CardRotate({
@@ -42,6 +44,8 @@ function CardRotate({
   disableDrag,
   enableClick,
   isTop,
+  zIndex,
+  animationConfig,
 }: CardRotateProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -49,20 +53,38 @@ function CardRotate({
   const rotateY = useTransform(x, [-100, 100], [-12, 12]);
   const didDrag = useRef(false);
 
+  const resetDrag = () => {
+    // Drag coordinates belong to the active gesture, never to a stack layer.
+    x.stop();
+    y.stop();
+    x.set(0);
+    y.set(0);
+  };
+
+  useEffect(() => {
+    if (!isTop) {
+      x.stop();
+      y.stop();
+      x.set(0);
+      y.set(0);
+    }
+  }, [isTop, x, y]);
+
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
     const passedThreshold =
       Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity;
 
+    // Settle before reordering: otherwise the newly hidden card keeps its
+    // drag offset/tilt while its constraint animation is still springing back.
     if (passedThreshold) {
+      resetDrag();
       onSendToBack();
     } else {
-      x.set(0);
-      y.set(0);
+      x.stop();
+      y.stop();
+      animate(x, 0, { type: "spring", ...animationConfig });
+      animate(y, 0, { type: "spring", ...animationConfig });
     }
-
-    window.setTimeout(() => {
-      didDrag.current = false;
-    }, 0);
   };
 
   const commonStyle = {
@@ -70,7 +92,7 @@ function CardRotate({
     y,
     rotateX,
     rotateY,
-    zIndex: isTop ? 2 : 1,
+    zIndex,
     pointerEvents: isTop ? ("auto" as const) : ("none" as const),
   };
 
@@ -90,10 +112,14 @@ function CardRotate({
     <motion.div
       className={styles.rotate}
       style={commonStyle}
-      drag
+      drag={isTop}
+      dragMomentum={false}
       dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
       dragElastic={0.58}
       whileTap={{ cursor: "grabbing" }}
+      onPointerDownCapture={() => {
+        didDrag.current = false;
+      }}
       onDrag={() => {
         didDrag.current = true;
       }}
@@ -184,28 +210,21 @@ export default function Stack({
             disableDrag={reduced}
             enableClick={sendToBackOnClick || reduced}
             isTop={isTop}
+            zIndex={index + 1}
+            animationConfig={animationConfig}
           >
-            <motion.div
+            <div
               className={styles.card}
-              initial={false}
-              animate={{
-                rotateZ: reduced ? 0 : (stack.length - index - 1) * 2.6 + rotations[card.id - 1],
-                scale: 1 + index * 0.048 - stack.length * 0.048,
+              style={{
+                // Layout belongs to the slot, not the photo that occupies it.
+                // Keep the front photo upright as identities cycle through.
+                transform: `rotate(${reduced || isTop ? 0 : (stack.length - index - 1) * 2.6 + rotations[index]}deg) scale(${1 + index * 0.048 - stack.length * 0.048})`,
                 transformOrigin: "88% 88%",
               }}
-              transition={
-                reduced
-                  ? { duration: 0.01 }
-                  : {
-                      type: "spring",
-                      stiffness: animationConfig.stiffness,
-                      damping: animationConfig.damping,
-                    }
-              }
               aria-hidden={!isTop}
             >
               {card.content}
-            </motion.div>
+            </div>
           </CardRotate>
         );
       })}
