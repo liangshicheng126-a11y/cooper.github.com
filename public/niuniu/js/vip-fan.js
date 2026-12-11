@@ -11,7 +11,9 @@
    · 场馆多了以后（2026-12-12）：整叠卡改为从屏幕底部往上叠，往上滑 = 弹性扇形向上展开
      （参考里是顶部往下拉；方向整体倒过来，弹簧/阻尼/错开系数不变，按「离底部第几张」计算）；
      卡多时往下拖可以翻看上面的卡（带惯性），翻到头再往下拖 = 收紧；权益明细统一用牛牛品牌色。
-   · 两种摆放：show('tab') 占满「权益卡」标签页；show('embed') 放在「会员卡」页余额卡片下方。
+   · 两种摆放：show('tab') 占满「权益卡」标签页（底部往上叠，往上滑展开）；
+     show('embed') 放在「会员卡」页余额卡片下方（和参考一样从上往下叠，在顶部往下拉展开），
+     整页（会员卡 + 余额 + 叠卡）跟着手指一起滑，往上滑可以看到更多的卡。
    · 新场馆卡面：img 为空时用代码画的占位卡面；拿到正式卡面图后，
      放到 assets/vip/ 并把对应卡片的 img 改成图片路径即可。
    ========================================================= */
@@ -140,14 +142,20 @@
   var PEEK = 58;
   var mode = 'tab', EMBED_TOP = 469; // 嵌入「会员卡」页时，叠卡区从余额卡片下方 16px 开始（136 + 217 + 100 + 16）
   function stackTop() { return mode === 'embed' ? EMBED_TOP : m.top + 56; }
+  function fadeTop() { return m.top + 56; }   // 卡片滑到标签栏下沿（y≈147）以上时淡出
+  function down() { return mode === 'embed'; } // 会员卡页：从上往下叠（与参考一致）
+  function screenY(x) { return down() ? x - m.scroll : x + m.scroll; }
   function selY() { return m.top + 54; }
   function sheetTop() { return selY() + cardHi(m.lastSelected) + 22; }
   var BOTTOM_GAP = 70; // 最下面一张卡离屏幕底的距离（下面放提示文字 + 底部横条）
   function rj(i) { return N - 1 - i; } // 离底部第几张：最下面一张 = 0
   function bottomTop() { return m.H - BOTTOM_GAP - cardHi(N - 1); }
-  function baseY(i) { return bottomTop() - rj(i) * PEEK; }
+  function baseY(i) { return down() ? EMBED_TOP + i * PEEK : bottomTop() - rj(i) * PEEK; }
   // 往下翻看上面的卡最多能翻多少（最上面一张露到标签栏下方为止）
-  function maxScroll() { return Math.max(0, stackTop() - baseY(0)); }
+  function maxScroll() {
+    if (down()) return Math.max(0, baseY(N - 1) + cardHi(N - 1) + 48 - (m.H - 30)); // 往上滑到最后一张卡完整露出
+    return Math.max(0, stackTop() - baseY(0));
+  }
 
   function target(i) {
     var s = m.selected;
@@ -157,6 +165,10 @@
       return m.H + 30 + j * 26;
     }
     // 往上滑（pull > 0）向上弹开；越往上的卡走得越多 → 扇形
+    if (down()) { // 参考原样：往下拉（pull > 0）向下弹开
+      var fd = m.pull >= 0 ? (0.25 + 0.2 * i) : (0.12 + 0.06 * i);
+      return baseY(i) + m.pull * fd;
+    }
     var j = rj(i), f = m.pull >= 0 ? (0.25 + 0.2 * j) : (0.12 + 0.06 * j);
     return baseY(i) - m.pull * f;
   }
@@ -172,7 +184,7 @@
 
   function select(i) {
     // 换算到屏幕坐标：选中期间不滚动，收起时还原到原来的滚动位置（屏幕上位置不跳）
-    for (var k = 0; k < N; k++) m.ys[k].x += m.scroll;
+    for (var k = 0; k < N; k++) m.ys[k].x = screenY(m.ys[k].x);
     m.saved = m.scroll; m.scroll = 0; m.scrollV = 0;
     m.selected = i; m.lastSelected = i; m.pull = 0;
     m.scales[i].v -= 1.6;
@@ -182,7 +194,7 @@
   function deselect() {
     if (m.selected === null) return;
     m.scales[m.selected].v -= 0.9;
-    for (var k = 0; k < N; k++) m.ys[k].x -= m.saved;
+    for (var k = 0; k < N; k++) m.ys[k].x += down() ? m.saved : -m.saved;
     m.scroll = m.saved; m.saved = 0;
     m.selected = null; m.pull = 0;
     syncA11y();
@@ -191,8 +203,8 @@
   function hitCard(p) {
     if (!(p.x > 16 && p.x < m.W - 16)) return null;
     for (var i = N - 1; i >= 0; i--) {
-      var y = m.ys[i].x + m.scroll;
-      if (i !== m.selected && y < stackTop() - 12) continue; // 叠卡区上沿外（已淡出）的卡不响应
+      var y = screenY(m.ys[i].x);
+      if (i !== m.selected && y < fadeTop() - 12) continue; // 叠卡区上沿外（已淡出）的卡不响应
       if (p.y >= y && p.y <= y + cardHi(i)) return i;
     }
     return null;
@@ -202,7 +214,7 @@
   function userDrag(t) {
     if (m.selected !== null) { m.pull = rubber(t.y); return; }
     // 往上滑 = 弹性扇形向上展开；卡多时往下拖先翻看上面的卡，翻到头再往下拖 = 收紧
-    var want = scroll0 + t.y, max = maxScroll();
+    var want = down() ? scroll0 - t.y : scroll0 + t.y, max = maxScroll();
     if (want < 0) { m.scroll = 0; m.pull = rubber(-want); }
     else if (want > max) { m.scroll = max; m.pull = rubber(max - want); }
     else { m.scroll = want; m.pull = 0; }
@@ -220,7 +232,7 @@
     } else if (m.selected !== null && t.y > 70) {
       deselect();
     } else if (m.selected === null && m.pull === 0) {
-      m.scrollV = flingV;    // 松手后惯性滚动
+      m.scrollV = down() ? -flingV : flingV;    // 松手后惯性滚动
     }
     m.pull = 0;
   }
@@ -257,8 +269,9 @@
         var isSel = m.selected === i;
         // 逐张错开的刚度：越往下的卡越「懒」→ 弹性扇形展开
         // 收起状态按「离底部第几张」错开（方向倒过来后，离手指越远越「懒」）
-        var k = isSel ? 210 : (m.selected !== null ? 150 - i * 8 : 230 - rj(i) * 16);
-        var c = isSel ? 21 : (m.selected !== null ? 21 : 23 - rj(i) * 0.8);
+        var o = down() ? i : rj(i);
+        var k = isSel ? 210 : (m.selected !== null ? 150 - i * 8 : 230 - o * 16);
+        var c = isSel ? 21 : (m.selected !== null ? 21 : 23 - o * 0.8);
         m.ys[i].step(target(i), k, c, dt);
         m.scales[i].step(1, 320, 20, dt);
       }
@@ -293,7 +306,7 @@
   page.appendChild(stage); page.appendChild(closeBar);
   var stackEl = $('vfStack'), sheetEl = $('vfSheet'), sheetBody = $('vfSheetBody');
   var glowEl = $('vfGlow'), hintEl = $('vfHint'), tabsEl = page.querySelector('.vip-tabs'), headEl = tabsEl;
-  var closeTitle = $('vfCloseTitle'), moreBtn = $('vfMore'), scrollEl = $('vipScroll');
+  var closeTitle = $('vfCloseTitle'), moreBtn = $('vfMore'), scrollEl = $('vipScroll'), bodyEl = $('vipBody');
   var cardEls = [], sheenEls = [];
 
   function buildCards() {
@@ -369,12 +382,12 @@
     var cw = cardW(), ch = cardH();
     var persp = Math.max(cw, ch) / 0.55; // SwiftUI rotation3DEffect perspective 0.55
     for (var i = 0; i < N; i++) {
-      var y = m.ys[i].x + m.scroll;
+      var y = screenY(m.ys[i].x);
       var tilt = clamp(-m.ys[i].v * 0.011, -16, 16);
       var el = cardEls[i];
       el.style.width = cw + 'px'; el.style.height = cardHi(i) + 'px';
       // 滑到叠卡区上沿外的卡淡出（选中的那张除外）
-      var op = i === m.selected ? 1 : clamp01((y - (stackTop() - 21)) / 18);
+      var op = i === m.selected ? 1 : clamp01((y - (fadeTop() - 21)) / 18);
       el.style.opacity = op.toFixed(3);
       el.style.pointerEvents = op < 0.5 ? 'none' : ''; // 淡出的卡不挡住上面的会员卡、余额
       el.style.transform = 'translate3d(16px,' + y.toFixed(2) + 'px,0) perspective(' + persp.toFixed(0) + 'px) rotateX(' + tilt.toFixed(3) + 'deg) scale(' + m.scales[i].x.toFixed(4) + ')';
@@ -386,7 +399,7 @@
     glowEl.style.opacity = (1 - pc).toFixed(3);
     // 提示文字跟着最后一张卡走
     // 提示文字始终贴在最下面一张卡的下方，跟着它一起滑动、弹开、收回
-    var last = N - 1, lastY = m.ys[last].x + m.scroll;
+    var last = N - 1, lastY = screenY(m.ys[last].x);
     hintEl.style.transform = 'translate3d(0,' + (lastY + cardHi(last) + 14).toFixed(1) + 'px,0)';
     hintEl.style.opacity = (1 - pc).toFixed(3);
     // 权益明细面板（在卡片下面）
@@ -414,7 +427,8 @@
     closeBar.style.transform = 'scale(' + (0.8 + 0.2 * pc).toFixed(4) + ')';
     tabsEl.style.pointerEvents = pc < 0.5 ? 'auto' : 'none';
     closeBar.style.pointerEvents = pc >= 0.5 ? 'auto' : 'none';
-    if (mode === 'embed' && scrollEl) { // 会员卡页：选中一张权益卡时，上面的会员卡和余额淡出
+    if (mode === 'embed' && scrollEl) { // 会员卡页：会员卡和余额跟着叠卡一起滑；选中一张权益卡时淡出
+      bodyEl.style.transform = 'translate3d(0,' + (-(m.selected !== null ? m.saved : m.scroll)).toFixed(2) + 'px,0)';
       scrollEl.style.opacity = (1 - pc).toFixed(3);
       scrollEl.style.pointerEvents = m.selected !== null ? 'none' : '';
     }
@@ -440,35 +454,47 @@
     var s = r.width / (page.offsetWidth || 375);
     return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
   }
-  stage.addEventListener('pointerdown', function (e) {
+  // 手势挂在整页上：会员卡页里从会员卡、余额上开始滑也能带动叠卡；
+  // 只有移动超过 9px 才接管指针，所以单纯点余额、积分等按钮照常生效
+  var captured = false;
+  page.addEventListener('pointerdown', function (e) {
     if (!shown || dragging) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (e.target.closest('.vf-sheet-body, .vf-sheet-more')) return; // 明细列表自己滚动
-    dragging = true; pid = e.pointerId; start = local(e); lastTrans = { x: 0, y: 0 };
+    if (e.target.closest('.nav, .vip-tabs, .vf-closebar, .vf-sheet-body, .vf-sheet-more, .my-dialog')) return; // 明细列表自己滚动
+    if (!stage.contains(e.target) && !(mode === 'embed' && scrollEl && scrollEl.contains(e.target))) return;
+    dragging = true; captured = false; pid = e.pointerId; start = local(e); lastTrans = { x: 0, y: 0 };
     stopOnly = Math.abs(m.scrollV) > 60; m.scrollV = 0; scroll0 = m.scroll;
     samples = [{ t: e.timeStamp, y: start.y }]; flingV = 0;
-    try { stage.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
     kick();
   });
-  stage.addEventListener('pointermove', function (e) {
+  page.addEventListener('pointermove', function (e) {
     if (!dragging || e.pointerId !== pid) return;
     var p = local(e);
     lastTrans = { x: p.x - start.x, y: p.y - start.y };
     samples.push({ t: e.timeStamp, y: p.y });
     while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
-    if (Math.hypot(lastTrans.x, lastTrans.y) > 9) userDrag(lastTrans);
+    if (Math.hypot(lastTrans.x, lastTrans.y) > 9) {
+      if (!captured) { captured = true; try { page.setPointerCapture(pid); } catch (err) { /* 忽略 */ } }
+      userDrag(lastTrans);
+    }
     kick();
   });
+  // 拖动过的手势不再触发按钮点击（比如从余额上开始往上滑）
+  page.addEventListener('click', function (e) {
+    if (swallowClick) { swallowClick = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  var swallowClick = false;
   function endDrag(e, cancel) {
     if (!dragging || e.pointerId !== pid) return;
     dragging = false;
+    if (Math.hypot(lastTrans.x, lastTrans.y) > 9) { swallowClick = true; setTimeout(function () { swallowClick = false; }, 0); }
     var s0 = samples[0], s1 = samples[samples.length - 1];
     flingV = (s1 && s0 && s1.t - s0.t > 10 && e.timeStamp - s1.t < 80) ? (s1.y - s0.y) / ((s1.t - s0.t) / 1000) : 0;
     if (cancel) m.pull = 0; else userEnd(start, lastTrans);
     kick();
   }
-  stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
-  stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+  page.addEventListener('pointerup', function (e) { endDrag(e, false); });
+  page.addEventListener('pointercancel', function (e) { endDrag(e, true); });
   // 卡片本身是按钮：键盘回车/空格也能打开（鼠标/手指点击已由手势处理）
   stackEl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-vf-card]');
@@ -477,19 +503,22 @@
     if (m.selected === i) deselect(); else if (m.selected === null) select(i);
     kick();
   });
-  stage.addEventListener('wheel', function (e) {
-    if (!shown || m.selected !== null || e.target.closest('.vf-sheet-body')) return;
+  page.addEventListener('wheel', function (e) {
+    if (!shown || m.selected !== null || e.target.closest('.vf-sheet-body, .my-dialog')) return;
     e.preventDefault();
     m.scrollV = 0;
-    m.scroll = clamp(m.scroll - e.deltaY, 0, maxScroll());
+    m.scroll = clamp(m.scroll + (down() ? e.deltaY : -e.deltaY), 0, maxScroll());
     kick();
   }, { passive: false });
   // 用键盘 Tab 走到下面的卡时，自动把它滚进可见范围
   stackEl.addEventListener('focusin', function (e) {
     var b = e.target.closest('[data-vf-card]');
     if (!b || m.selected !== null) return;
-    var i = +b.getAttribute('data-vf-card'), y = baseY(i) + m.scroll;
-    if (y < stackTop()) m.scroll = Math.min(maxScroll(), stackTop() - baseY(i));
+    var i = +b.getAttribute('data-vf-card'), y = screenY(baseY(i));
+    if (down()) {
+      if (y < fadeTop()) m.scroll = clamp(baseY(i) - fadeTop(), 0, maxScroll());
+      else if (y + PEEK > m.H - 40) m.scroll = clamp(baseY(i) + PEEK - (m.H - 40), 0, maxScroll());
+    } else if (y < stackTop()) m.scroll = Math.min(maxScroll(), stackTop() - baseY(i));
     else if (y + PEEK > m.H - BOTTOM_GAP) m.scroll = Math.max(0, m.H - BOTTOM_GAP - PEEK - baseY(i));
     stackEl.scrollTop = 0;
     kick();
@@ -524,7 +553,10 @@
     if (shown && where !== mode) { mode = where; snapClosed(); }
     mode = where;
     stage.classList.toggle('is-embed', mode === 'embed');
-    $('vfHit').style.top = (mode === 'embed' ? EMBED_TOP - 8 : 136) + 'px';
+    $('vfHit').style.top = '136px';
+    page.classList.toggle('vf-embed', mode === 'embed');
+    hintEl.textContent = mode === 'embed' ? '轻点卡片查看权益明细 · 在顶部往下拉可展开' : '轻点卡片查看权益明细 · 向上滑可展开';
+    if (mode !== 'embed') bodyEl.style.transform = '';
     if (scrollEl) { scrollEl.hidden = mode === 'tab'; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
     stage.hidden = false; closeBar.hidden = false;
     if (!shown) { shown = true; snapClosed(); }
@@ -536,6 +568,7 @@
     snapClosed();
     stage.hidden = true; closeBar.hidden = true;
     if (scrollEl) { scrollEl.hidden = false; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
+    bodyEl.style.transform = ''; page.classList.remove('vf-embed');
     tabsEl.style.opacity = ''; tabsEl.style.transform = ''; tabsEl.style.pointerEvents = '';
     tabsEl.removeAttribute('aria-hidden');
   }

@@ -18,7 +18,12 @@
 .vf-hit { position: absolute; left: 0; right: 0; bottom: 0; } /* 叠卡区空白处也能滑 */
 /* 嵌在「会员卡」页：只有叠卡区接收手势，上面的会员卡、余额照常可点；打开一张卡后整页接收 */
 .vf-stage.is-embed { pointer-events: none; }
-.vf-stage.is-embed .vf-hit, .vf-stage.is-embed .vf-card { pointer-events: auto; }
+.vf-stage.is-embed .vf-card { pointer-events: auto; }
+.vf-stage.is-embed .vf-hit { display: none; }
+/* 会员卡页：整页由脚本带着滑动，不让浏览器自己滚动或回弹 */
+.vf-embed .vip-scroll { overflow: hidden; touch-action: none; }
+.vf-embed #vipBody { will-change: transform; }
+.vf-stage { touch-action: none; }
 .vf-open .vf-stage.is-embed { pointer-events: auto; }
 .vf-stage.is-embed .vf-sheet { pointer-events: auto; }
 .vf-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: #e9eef3; border-radius: 12px; overflow: hidden; transform-origin: 50% 50%; will-change: transform; box-shadow: 0 -3px 18px rgba(0, 0, 0, .22); cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent; }
