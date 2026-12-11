@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
@@ -52,32 +52,58 @@ function CardRotate({
   const rotateX = useTransform(y, [-100, 100], [12, -12]);
   const rotateY = useTransform(x, [-100, 100], [-12, 12]);
   const didDrag = useRef(false);
+  const [returning, setReturning] = useState(false);
 
-  const resetDrag = () => {
-    // Drag coordinates belong to the active gesture, never to a stack layer.
+  const resetDrag = useCallback(() => {
+    // Finalize a return without leaving drag offsets on its stack slot.
     x.stop();
     y.stop();
     x.set(0);
     y.set(0);
-  };
+  }, [x, y]);
 
   useEffect(() => {
-    if (!isTop) {
-      x.stop();
-      y.stop();
-      x.set(0);
-      y.set(0);
+    if (isTop) {
+      // A very fast full cycle can expose a photo before its return finishes.
+      if (returning) {
+        resetDrag();
+        setReturning(false);
+      }
+      return;
     }
-  }, [isTop, x, y]);
+
+    if (!returning || disableDrag) {
+      resetDrag();
+      if (returning) setReturning(false);
+      return;
+    }
+
+    // Reorder first, then return the outgoing photo behind the fixed slots.
+    // Starting here also avoids competing with Framer's drag-end animation.
+    const transition = { type: "spring" as const, stiffness: animationConfig.stiffness, damping: animationConfig.damping };
+    const returnX = animate(x, 0, transition);
+    const returnY = animate(y, 0, transition);
+    let active = true;
+    void Promise.all([returnX, returnY]).then(() => {
+      if (!active) return;
+      resetDrag();
+      setReturning(false);
+    });
+    return () => {
+      active = false;
+      returnX.stop();
+      returnY.stop();
+    };
+  }, [isTop, returning, disableDrag, animationConfig.stiffness, animationConfig.damping, resetDrag, x, y]);
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
     const passedThreshold =
       Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity;
 
-    // Settle before reordering: otherwise the newly hidden card keeps its
-    // drag offset/tilt while its constraint animation is still springing back.
     if (passedThreshold) {
-      resetDrag();
+      x.stop();
+      y.stop();
+      setReturning(true);
       onSendToBack();
     } else {
       x.stop();
@@ -93,7 +119,7 @@ function CardRotate({
     rotateX,
     rotateY,
     zIndex,
-    pointerEvents: isTop ? ("auto" as const) : ("none" as const),
+    pointerEvents: isTop && !returning ? ("auto" as const) : ("none" as const),
   };
 
   if (disableDrag) {
@@ -112,7 +138,7 @@ function CardRotate({
     <motion.div
       className={styles.rotate}
       style={commonStyle}
-      drag={isTop}
+      drag={isTop && !returning}
       dragMomentum={false}
       dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
       dragElastic={0.58}
@@ -127,6 +153,7 @@ function CardRotate({
       onClick={() => {
         if (enableClick && !didDrag.current) onSendToBack();
       }}
+      data-stack-returning={returning || undefined}
     >
       {children}
     </motion.div>
