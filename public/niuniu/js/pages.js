@@ -206,9 +206,9 @@
 
   /* ---------- 4. 全部行程 ---------- */
   var TRIPS = [
-    { name: '浦发银行东方体育中心', dist: '1.22km', date: '12.04 周四', time: '19:00-21:00', img: 'assets/img/trip-1.jpg' },
-    { name: '三林体育场', dist: '2.80km', date: '12.06 周日', time: '15:00-17:00', img: 'assets/img/trip-2.jpg' },
-    { name: '源深体育中心', dist: '4.50km', date: '12.09 周三', time: '20:00-22:00', img: 'assets/img/trip-3.jpg' },
+    { name: '浦发银行东方体育中心', dist: '1.22km', date: '12.09 周三', time: '19:00-21:00', img: 'assets/img/trip-1.jpg' },
+    { name: '三林体育场', dist: '2.80km', date: '12.11 周五', time: '15:00-17:00', img: 'assets/img/trip-2.jpg' },
+    { name: '源深体育中心', dist: '4.50km', date: '12.13 周日', time: '20:00-22:00', img: 'assets/img/trip-3.jpg' },
     { name: '世纪公园网球场', dist: '6.10km', date: '11.21 周六', time: '09:00-11:00', img: 'assets/img/trip-2.jpg', ended: true },
     { name: '前滩体育公园', dist: '3.30km', date: '11.15 周日', time: '18:00-20:00', img: 'assets/img/trip-1.jpg', ended: true }
   ];
@@ -310,6 +310,9 @@
       setTimeout(function () { sk.remove(); }, 220);
     }, 700);
   }
-  NN.hooks.shequ = { show: function () { showSkeleton('shequ'); } };
-  NN.hooks.juniu = { show: function () { showSkeleton('juniu'); } };
+  // 骨架屏只在第一次打开时出现，之后来回切换直接显示内容
+  var skelShown = {};
+  function firstSkeleton(name) { if (skelShown[name]) return; skelShown[name] = true; showSkeleton(name); }
+  NN.hooks.shequ = { show: function () { firstSkeleton('shequ'); } };
+  NN.hooks.juniu = { show: function () { firstSkeleton('juniu'); } };
 })();

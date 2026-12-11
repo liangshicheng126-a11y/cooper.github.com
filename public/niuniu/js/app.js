@@ -1,6 +1,6 @@
 /* =========================================================
    牛牛运动 · 小程序前端演示 —— 核心：适配、路由、转场、弹层
-   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：页面淡入淡出 360ms，选中块弹簧滑动，进出地图 420ms
+   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：页面顺着方向淡入轻移 360ms，选中块弹簧滑动，进出地图 420ms
    - 二级页面：从右侧推入 / 向右退出 240ms（规范「页面进入」曲线）
    - 底部弹层：从底部滑出 260ms + 半透明遮罩，点遮罩关闭
    - 动效时长、曲线全部来自设计规范「05 图标 · 触控 · 动效」
@@ -19,6 +19,7 @@
   var DUR_TAB = 180;        // 减少动态效果时的短淡入淡出
   var DUR_PAGE = 240;       // 二级页面推入 / 退出
   var PARALLAX = -112.5;    // 被盖住的页面同时左移 30%
+  var TAB_SHIFT = 28;      // 底部导航切换时页面横移的距离
   var TAB_STEP = 66;        // 胶囊每一格的距离（60 宽 + 6 间距）
   var TAB_INDEX = { home: 0, shequ: 1, map: 2, juniu: 3, mine: 4 };
   var DEFAULT_TOAST = '演示版暂未开放';
@@ -270,6 +271,15 @@
     };
     if (!animate_ || !prev) { hideOthers(); return; }
     var duration = reduceMQ.matches ? DUR_TAB : (parseFloat(getComputedStyle(html).getPropertyValue(mapMove ? '--dur-map' : '--dur-nav')) || 360);
+    // 底部导航之间切换：新页面顺着选中块滑动的方向轻轻移入（往右点就从右边进来），旧页面反方向退一点
+    var dir = (!reduceMQ.matches && !mapMove && KIND[from] === 'tab' && KIND[to] === 'tab') ? (TAB_INDEX[to] > TAB_INDEX[from] ? 1 : -1) : 0;
+    if (dir) {
+      run([
+        animate(next, [{ opacity: 0, transform: 'translate3d(' + (dir * TAB_SHIFT) + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], duration, EASE_OUT),
+        animate(prev, [X(0), X(-dir * TAB_SHIFT / 2)], duration, EASE_OUT)
+      ], hideOthers);
+      return;
+    }
     run([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)], hideOthers);
   }
 
