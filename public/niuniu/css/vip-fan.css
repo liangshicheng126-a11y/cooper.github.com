@@ -1,0 +1,56 @@
+/* =========================================================
+   会员中心 ·「权益卡」栏：卡包彩虹叠卡弹性展开（js/vip-fan.js）
+   ========================================================= */
+/* 选中一张权益卡后：标签栏淡出，换成「收起」栏 */
+.vf-closebar { position: absolute; left: 0; top: 94px; width: 375px; height: 44px; z-index: 3; opacity: 0; pointer-events: none; transform-origin: center; }
+.vf-close { position: absolute; left: 16px; top: 4px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); display: flex; align-items: center; justify-content: center; }
+.vf-close::before { content: ''; position: absolute; inset: -4px; } /* 热区 44×44 */
+.vf-close svg { width: 14px; height: 14px; stroke: #262633; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.vf-close:active { opacity: .8; }
+.vf-close:focus-visible { outline: 2px solid var(--brand-emphasis); outline-offset: 2px; }
+.vf-close-title { position: absolute; left: 64px; right: 64px; top: 10px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 权益卡：叠卡舞台 ---------- */
+.vf-stage { position: absolute; inset: 0; z-index: 1; touch-action: none; -webkit-user-select: none; user-select: none; }
+.vf-glow { position: absolute; inset: 0; pointer-events: none; --vf-glow-r: 168px; } /* 参考：直径 = min(W,H)*0.9 → 半径 ≈ 169 */
+.vf-stack { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.vf-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: #e9eef3; border-radius: 12px; overflow: hidden; transform-origin: 50% 50%; will-change: transform; box-shadow: 0 -3px 18px rgba(0, 0, 0, .22); cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.vf-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vf-card::after { /* 顶亮底暗的细描边（参考：白 55% → 5%，1px） */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .05));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.vf-sheen { position: absolute; inset: 0; mix-blend-mode: plus-lighter; pointer-events: none; }
+.vf-card:focus-visible { outline: 3px solid var(--brand-emphasis); outline-offset: 2px; }
+.vf-hint { position: absolute; left: 0; top: 0; width: 375px; text-align: center; font-size: 12px; line-height: 18px; color: var(--text-secondary); pointer-events: none; }
+
+/* 权益明细面板（在卡片下层，从底部弹上来） */
+.vf-sheet { position: absolute; left: 0; top: 0; width: 375px; border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -4px 28px rgba(0, 0, 0, .10); will-change: transform; display: flex; flex-direction: column; transition: opacity 200ms var(--ease-out); }
+.vf-sheet-head { position: relative; flex: none; padding: 8px 20px 4px; }
+.vf-sheet-more { position: absolute; right: 12px; top: 22px; height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 2px; font-size: 14px; color: var(--text-body); }
+.vf-sheet-more img { width: 12px; height: 12px; }
+.vf-sheet-more:active { opacity: .6; }
+.vf-sheet-more:focus-visible { outline: 2px solid var(--brand-emphasis); outline-offset: -2px; border-radius: 8px; }
+.vf-sheet-handle { width: 38px; height: 5px; border-radius: 3px; background: rgba(0, 0, 0, .14); margin: 0 auto; }
+.vf-sheet-head h2 { margin: 14px 0 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); }
+.vf-sheet-head p { margin: 2px 0 0; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.vf-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 20px; scrollbar-width: none; }
+.vf-sheet-body::-webkit-scrollbar { display: none; }
+.vf-rows { list-style: none; margin: 0; padding: 0; }
+.vf-row { position: relative; display: flex; align-items: center; gap: 12px; height: 58px; will-change: transform, opacity; }
+.vf-row::after { content: ''; position: absolute; left: 52px; right: 0; bottom: 0; height: 1px; background: #e8eaed; }
+.vf-row-icon { flex: none; width: 40px; height: 40px; border-radius: 11px; background: var(--tint-soft); display: flex; align-items: center; justify-content: center; }
+.vf-row-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--tint); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.vf-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.vf-row-text strong { font-size: 16px; line-height: 22px; font-weight: 600; color: #1f1f26; }
+.vf-row-text small { font-size: 12px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vf-row-val { flex: none; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tint); font-family: var(--font-din); }
+.vf-notes { padding-top: 20px; will-change: transform, opacity; }
+.vf-notes h3 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.vf-notes ol { margin: 0; padding-left: 18px; }
+.vf-notes ol li { font-size: 12px; line-height: 18px; color: var(--text-secondary); margin-bottom: 6px; }
+
+
+.vip-page [hidden] { display: none !important; }

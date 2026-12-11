@@ -52,6 +52,9 @@
     });
     $('vipTabLine').style.transform = 'translateX(' + LINE_X[tab] + 'px)';
     var body = $('vipBody');
+    // 权益卡栏改为叠卡弹性展开（js/vip-fan.js）；没加载到时退回原来的列表
+    if (tab === 'benefit' && NN.vipFan) { body.innerHTML = ''; NN.vipFan.show(); return; }
+    if (NN.vipFan) NN.vipFan.hide();
     body.innerHTML = tab === 'card' ? cardPane() : tab === 'coupon' ? couponPane() : benefitPane();
     if (animate) { body.classList.remove('vip-pane-in'); void body.offsetWidth; body.classList.add('vip-pane-in'); }
   }
