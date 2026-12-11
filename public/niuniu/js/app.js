@@ -1,6 +1,6 @@
 /* =========================================================
    牛牛运动 · 小程序前端演示 —— 核心：适配、路由、转场、弹层
-   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：淡入淡出 360ms，进出地图 420ms
+   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：页面淡入淡出 360ms，选中块弹簧滑动，进出地图 420ms
    - 二级页面：从右侧推入 / 向右退出 240ms（规范「页面进入」曲线）
    - 底部弹层：从底部滑出 260ms + 半透明遮罩，点遮罩关闭
    - 动效时长、曲线全部来自设计规范「05 图标 · 触控 · 动效」
@@ -150,12 +150,73 @@
   };
 
   /* ---------- 4. 底部导航 ---------- */
+  /* 选中块滑动：参考 Claude Duet 的导航栏，用弹簧算出每一帧，
+     跑得快时块会被「拉长」一点，到站时轻轻回弹；中途再点别的标签，会从当前位置接着滑。 */
+  var capsule = tabbar.querySelector('.tab-capsule');
+  var CAP_MAX = 4 * TAB_STEP;                 // 最右（我的）的位置
+  var SPRING_K = 420, SPRING_ZETA = 0.72;     // 弹簧硬度、阻尼（0.72：到站轻轻回弹一下）
+  var cap = { x: 0, anim: null, frames: null, dur: 0 };
+  function capPose(x, v) {
+    var sx = 1 + Math.min(0.28, Math.abs(v) * 0.00013);   // 越快越长
+    var sy = 1 - (sx - 1) * 0.35;                          // 同时略微变扁
+    if (x < 0 || x > CAP_MAX) {                            // 撞到两头：不出界，改成轻轻压扁
+      var over = x < 0 ? -x : x - CAP_MAX;
+      x = x < 0 ? 0 : CAP_MAX;
+      sx = Math.max(0.9, 1 - over / 60); sy = 1 + over / 120;
+    }
+    return { transform: 'translate3d(' + x.toFixed(2) + 'px,0,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' };
+  }
+  function capNow() {
+    // 正在滑动时，取当前这一帧的位置和速度
+    if (cap.anim && cap.frames && cap.anim.playState === 'running') {
+      var t = (cap.anim.currentTime || 0) / 1000;
+      var f = cap.frames[Math.min(cap.frames.length - 1, Math.round(t * 60))];
+      return { x: f.x, v: f.v };
+    }
+    return { x: cap.x, v: 0 };
+  }
+  function moveCapsule(toX, animateIt) {
+    var from = capNow();
+    if (cap.anim) { cap.anim.onfinish = null; cap.anim.cancel(); cap.anim = null; }
+    cap.x = toX;
+    tabbar.style.setProperty('--cx', toX + 'px');
+    var canAnimate = animateIt && typeof capsule.animate === 'function' &&
+      !html.classList.contains('no-anim') && !tabbar.classList.contains('is-covered') &&
+      Math.abs(from.x - toX) > 0.5;
+    tabbar.style.setProperty('--arrive-delay', '0ms');
+    if (!canAnimate) return;
+    if (reduceMQ.matches) {
+      // 减少动态效果：不滑动，在新位置淡入
+      cap.frames = null;
+      cap.anim = capsule.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR_TAB, easing: EASE_OUT });
+      return;
+    }
+    // 弹簧逐帧计算（每秒 60 帧）
+    var c = 2 * SPRING_ZETA * Math.sqrt(SPRING_K);
+    var x = from.x, v = from.v, dt = 1 / 240, frames = [], arrive = 0, dist = toX - from.x;
+    for (var i = 0; i <= 240 * 1.2; i++) {
+      if (i % 4 === 0) {
+        frames.push({ x: x, v: v });
+        if (!arrive && Math.abs(x - from.x) >= Math.abs(dist) * 0.7) arrive = i * dt;
+        if (Math.abs(x - toX) < 0.25 && Math.abs(v) < 8) break;
+      }
+      var a = -SPRING_K * (x - toX) - c * v;
+      v += a * dt; x += v * dt;
+    }
+    frames.push({ x: toX, v: 0 });
+    // 图标、文字跟着块「到站」再变白、上移，节奏和滑动对齐
+    tabbar.style.setProperty('--arrive-delay', Math.max(0, Math.round(arrive * 1000) - 60) + 'ms');
+    cap.frames = frames;
+    var dur = (frames.length - 1) * 1000 / 60;
+    cap.anim = capsule.animate(frames.map(function (f) { return capPose(f.x, f.v); }), { duration: dur, easing: 'linear' });
+    cap.anim.onfinish = function () { cap.anim = null; };
+  }
   function setTabbar(name, mapMove) {
     tabbar.classList.toggle('is-map-move', !!mapMove);
     tabbar.setAttribute('data-active', name);
     tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
     tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'shequ' ? '发布笔记' : name === 'juniu' ? '发布' : '地图');
-    if (name !== 'map') tabbar.style.setProperty('--cx', (TAB_INDEX[name] * TAB_STEP) + 'px');
+    if (name !== 'map') moveCapsule(TAB_INDEX[name] * TAB_STEP, !mapMove);
     Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
       t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
     });

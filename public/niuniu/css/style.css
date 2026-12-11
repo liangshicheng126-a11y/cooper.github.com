@@ -212,8 +212,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   border-radius: var(--r-full);
   background: var(--ink-900);
   transform: translateX(var(--cx, 0px));
+  transform-origin: 50% 50%;
+  will-change: transform;
+  /* 位置由 app.js 用弹簧逐帧驱动（滑动 + 拉长 + 轻微回弹），这里只过渡透明度和缩放 */
   transition:
-    transform var(--dur-capsule) var(--ease-out),
     opacity var(--dur-capsule) var(--ease-out),
     scale var(--dur-capsule) var(--ease-out);
 }
@@ -221,8 +223,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tab { position: absolute; top: 6px; width: 60px; height: 52px; border-radius: var(--r-full); }
 .tab-icon {
   position: absolute; left: 18px; top: 14px; width: 24px; height: 24px;
-  transition: transform var(--dur-capsule) var(--ease-out);
+  transition: transform var(--dur-capsule) var(--ease-out), scale var(--dur-press) var(--ease-out);
 }
+.tab:active .tab-icon { scale: 0.9; } /* 按下时图标轻轻缩一下 */
 .tab-icon .i { position: absolute; transition: opacity var(--dur-capsule) var(--ease-out); }
 .tab-icon .i-white { opacity: 0; }
 .tab-label {
@@ -235,6 +238,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tab.is-active .i-white { opacity: 1; }
 .tab.is-active .i-gray { opacity: 0; }
 .tab.is-active .tab-label { opacity: 1; transform: none; }
+/* 选中块滑到这一格时，图标再变白上移、文字再出现（延迟由 app.js 按滑动距离算出） */
+.tab.is-active .tab-icon { transition-delay: var(--arrive-delay, 0ms), 0ms; } /* 第二项是按下缩放，不延迟 */
+.tab.is-active .tab-icon .i,
+.tab.is-active .tab-label { transition-delay: var(--arrive-delay, 0ms); }
 /* 中间：绿色地图 ↔ 发布按钮 */
 .center-icon { position: absolute; left: 6px; top: 6px; width: 48px; height: 40px; }
 .center-icon .map-glyph {
