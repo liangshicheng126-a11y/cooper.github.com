@@ -100,12 +100,6 @@
     var p = progress();
     if (liftT) npCard.style.transform = tilt(p);
     npHint.style.opacity = Math.max(0, 1 - p * 2).toFixed(3);
-    // 跳过 / 想认识：卡片倒着时先藏起来（不挡名字），立起来的过程中出现
-    var b = Math.max(0, Math.min(1, (p - 0.2) / 0.6));
-    [$('npPass'), $('npLike')].forEach(function (el) {
-      el.style.opacity = b.toFixed(3);
-      el.style.pointerEvents = b < 0.5 ? 'none' : '';
-    });
   }
   npScroll.addEventListener('scroll', paintTilt, { passive: true });
   // 卡片「之后」的内容（名字以下）：打开时淡入，收起时淡出，和推荐卡片上的文字交接
@@ -126,11 +120,11 @@
       document.getElementById('app').classList.add('is-lift-bg');
       if (card) { ny.setPhoto(npPh, card._k || 0); card.style.visibility = 'hidden'; }
       npCard.style.transform = liftT ? tilt(0) : '';
-      paintTilt();
+      npHint.style.opacity = '1';
       under.style.transformOrigin = '50% 40%';
       under.style.borderRadius = '24px';
       under.style.transform = reduce ? '' : 'scale(0.94)';
-      var btns = liftT ? [npX] : [$('npPass'), $('npLike'), npX];
+      var btns = [$('npPass'), $('npLike'), npX];
       if (reduce) {
         return [npDim, npCard, npHint].concat(btns).map(function (el) { return el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: EASE_OUT }); });
       }
@@ -151,7 +145,7 @@
         // 浮起的卡片回到原位时，原卡片再露出来（不然中途会看到两张）
         setTimeout(function () { if (ny.liftCard === card || !ny.liftCard) card.style.visibility = ''; }, reduce ? 0 : 290);
       }
-      var btns = [$('npPass'), $('npLike'), npX].filter(function (el) { return el.style.opacity !== '0' && el.style.opacity !== '0.000'; });
+      var btns = [$('npPass'), $('npLike'), npX];
       under.style.transform = '';
       under.style.borderRadius = '';
       if (reduce) {
@@ -172,9 +166,7 @@
         under.animate([{ transform: 'scale(0.94)', borderRadius: '24px' }, { transform: 'scale(1)', borderRadius: '0px' }], { duration: 360, easing: EASE_DRAWER }),
         npDim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: EASE_OUT, fill: 'forwards' }),
         npHint.animate([{ opacity: npHint.style.opacity || 1 }, { opacity: 0 }], { duration: 120, easing: EASE_OUT, fill: 'forwards' })
-      ].concat(fadeEach(rest(), 1, 0, 200, 0, 'forwards'), btns.map(function (el) {
-        return el.animate([{ opacity: el.style.opacity || 1 }, { opacity: 0 }], { duration: 200, easing: EASE_OUT, fill: 'forwards' });
-      }));
+      ].concat(fadeEach(rest(), 1, 0, 200, 0, 'forwards'), fadeEach(btns, 1, 0, 200, 0, 'forwards'));
     },
     // 收尾：浮起相关的样式全部还原（正常收起、或举报 / 不再推荐后直接回到推荐页时都会走这里）
     reset: function (pg, under) {
@@ -185,7 +177,6 @@
       pg.style.removeProperty('--lift-t');
       npCard.style.transform = '';
       npHint.style.opacity = '';
-      [$('npPass'), $('npLike')].forEach(function (el) { el.style.opacity = ''; el.style.pointerEvents = ''; });
       [npCard, npDim, npHint, npX, $('npPass'), $('npLike')].concat(rest()).forEach(function (el) {
         if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); });
       });
