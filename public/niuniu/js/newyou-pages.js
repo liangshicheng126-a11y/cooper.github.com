@@ -80,6 +80,131 @@
     else if (rel > 0.7) ny.stepPhoto(npPh, 1);
     ny.photo = npPh._k || 0;
   });
+  /* ---------- 球友资料 · 从推荐卡片浮起 ----------
+     点开：卡片离开原位，往下沉一点并向后倾倒（上边远、下边近），后面的推荐页缩小变暗。
+     往上滑：前 LIFT_T 的距离里卡片跟着手慢慢立正；之后就是普通滚动，看完整照片和资料。
+     收起：点右上角 ✕、点卡片上方的暗处、在顶部往下拉，卡片回到推荐页原来的位置。 */
+  var npScroll = $('npScroll'), npCard = npPage.querySelector('.np-card'), npIn = npPage.querySelector('.np-in');
+  var npDim = $('npDim'), npHint = $('npHint'), npX = $('npX');
+  var LIFT_T = 150, LIFT_A = 20, LIFT_S = 0.94;        // 下沉距离、倾倒角度、倾倒时的缩放
+  var EASE_DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';  // 像 iOS 抽屉的曲线
+  var DECK_TOP = 108;                                  // 推荐卡片在页面里的上边位置（.ny-deck top）
+  var liftT = 0, lifted = false;
+  function tilt(p, y) {
+    var k = 1 - p;
+    return 'translate3d(0,' + (y || 0).toFixed(1) + 'px,0) perspective(1000px) rotateX(' + (LIFT_A * k).toFixed(2) + 'deg) scale(' + (1 - (1 - LIFT_S) * k).toFixed(4) + ')';
+  }
+  function progress() { return liftT ? Math.max(0, Math.min(1, npScroll.scrollTop / liftT)) : 1; }
+  function paintTilt() {
+    if (!lifted) return;
+    var p = progress();
+    if (liftT) npCard.style.transform = tilt(p);
+    npHint.style.opacity = Math.max(0, 1 - p * 2).toFixed(3);
+  }
+  npScroll.addEventListener('scroll', paintTilt, { passive: true });
+  // 卡片「之后」的内容（名字以下）：打开时淡入，收起时淡出，和推荐卡片上的文字交接
+  function rest() { return Array.prototype.filter.call(npIn.children, function (el) { return !el.classList.contains('np-ph'); }); }
+  function fadeEach(els, from, to, dur, delay, fill) {
+    return els.map(function (el) { return el.animate([{ opacity: from }, { opacity: to }], { duration: dur, delay: delay || 0, easing: EASE_OUT, fill: fill || 'backwards' }); });
+  }
+  NN.lift = {
+    open: function (pg, under) {
+      var reduce = NN.reduced();
+      var card = ny.liftCard;
+      liftT = reduce ? 0 : LIFT_T;
+      lifted = true;
+      var ph = parseFloat(getComputedStyle($('page-newyou')).getPropertyValue('--ny-ph')) || 318;
+      pg.style.setProperty('--np-ph', ph + 'px');
+      pg.style.setProperty('--lift-t', liftT + 'px');
+      npScroll.scrollTop = 0;
+      document.getElementById('app').classList.add('is-lift-bg');
+      if (card) { ny.setPhoto(npPh, card._k || 0); card.style.visibility = 'hidden'; }
+      npCard.style.transform = liftT ? tilt(0) : '';
+      npHint.style.opacity = '1';
+      under.style.transformOrigin = '50% 40%';
+      under.style.borderRadius = '24px';
+      under.style.transform = reduce ? '' : 'scale(0.94)';
+      var btns = [$('npPass'), $('npLike'), npX];
+      if (reduce) {
+        return [npDim, npCard, npHint].concat(btns).map(function (el) { return el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: EASE_OUT }); });
+      }
+      // 卡片在推荐页上的位置 → 浮起后的位置：先完全对齐原卡片，再往下沉、向后倒
+      var y0 = DECK_TOP - (102 + liftT);
+      return [
+        npCard.animate([{ transform: tilt(1, y0) }, { transform: tilt(0) }], { duration: 520, easing: EASE_DRAWER }),
+        under.animate([{ transform: 'scale(1)', borderRadius: '0px' }, { transform: 'scale(0.94)', borderRadius: '24px' }], { duration: 520, easing: EASE_DRAWER }),
+        npDim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: EASE_OUT }),
+        npHint.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 260, easing: EASE_OUT, fill: 'backwards' })
+      ].concat(fadeEach(rest(), 0, 1, 220, 60), fadeEach(btns, 0, 1, 220, 120));
+    },
+    close: function (pg, under) {
+      var reduce = NN.reduced();
+      var card = ny.liftCard;
+      if (card) {
+        ny.setPhoto(card, npPh._k || 0);
+        // 浮起的卡片回到原位时，原卡片再露出来（不然中途会看到两张）
+        setTimeout(function () { if (ny.liftCard === card || !ny.liftCard) card.style.visibility = ''; }, reduce ? 0 : 290);
+      }
+      var btns = [$('npPass'), $('npLike'), npX];
+      under.style.transform = '';
+      under.style.borderRadius = '';
+      if (reduce) {
+        return [npDim, npCard, npHint].concat(btns).map(function (el) { return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: EASE_OUT, fill: 'forwards' }); });
+      }
+      // 回到推荐页原来的位置：下面多出来的资料部分裁掉，最后淡出，露出原卡片
+      var st = npScroll.scrollTop;
+      var y = DECK_TOP - (102 + liftT - st);
+      var deckH = card ? card.offsetHeight : 0;
+      var cut = Math.max(0, npCard.offsetHeight - deckH);
+      var from = npCard.style.transform || tilt(1);
+      return [
+        npCard.animate([
+          { transform: from, clipPath: 'inset(0px 0px 0px 0px round 20px)', opacity: 1 },
+          { transform: tilt(1, y), clipPath: 'inset(0px 0px ' + cut + 'px 0px round 20px)', opacity: 1, offset: 0.7 },
+          { transform: tilt(1, y), clipPath: 'inset(0px 0px ' + cut + 'px 0px round 20px)', opacity: 0 }
+        ], { duration: 420, easing: EASE_OUT, fill: 'forwards' }),
+        under.animate([{ transform: 'scale(0.94)', borderRadius: '24px' }, { transform: 'scale(1)', borderRadius: '0px' }], { duration: 360, easing: EASE_DRAWER }),
+        npDim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: EASE_OUT, fill: 'forwards' }),
+        npHint.animate([{ opacity: npHint.style.opacity || 1 }, { opacity: 0 }], { duration: 120, easing: EASE_OUT, fill: 'forwards' })
+      ].concat(fadeEach(rest(), 1, 0, 200, 0, 'forwards'), fadeEach(btns, 1, 0, 200, 0, 'forwards'));
+    },
+    // 收尾：浮起相关的样式全部还原（正常收起、或举报 / 不再推荐后直接回到推荐页时都会走这里）
+    reset: function (pg, under) {
+      lifted = false;
+      liftT = 0;
+      pg.classList.remove('is-lift');
+      pg.style.removeProperty('--np-ph');
+      pg.style.removeProperty('--lift-t');
+      npCard.style.transform = '';
+      npHint.style.opacity = '';
+      [npCard, npDim, npHint, npX, $('npPass'), $('npLike')].concat(rest()).forEach(function (el) {
+        if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); });
+      });
+      if (under) { under.style.transform = ''; under.style.borderRadius = ''; under.style.transformOrigin = ''; }
+      document.getElementById('app').classList.remove('is-lift-bg');
+      if (ny.liftCard) ny.liftCard.style.visibility = '';
+      ny.liftCard = null;
+    }
+  };
+  npX.addEventListener('click', function () { ny.photo = npPh._k || 0; NN.back(); });
+  $('npPad').addEventListener('click', function () { if (lifted) { ny.photo = npPh._k || 0; NN.back(); } });
+  npDim.addEventListener('click', function () { if (lifted) NN.back(); });
+  // 在最顶上继续往下拉，松手就收起
+  var pullY = null, pullD = 0;
+  npScroll.addEventListener('touchstart', function (e) {
+    pullY = lifted && npScroll.scrollTop <= 0 ? e.touches[0].clientY : null;
+    pullD = 0;
+  }, { passive: true });
+  npScroll.addEventListener('touchmove', function (e) {
+    if (pullY === null) return;
+    if (npScroll.scrollTop > 0) { pullY = null; return; }
+    pullD = (e.touches[0].clientY - pullY) / NN.scale();
+  }, { passive: true });
+  npScroll.addEventListener('touchend', function () {
+    if (pullY !== null && pullD > 80 && lifted && NN.current() === 'nyprofile') { ny.photo = npPh._k || 0; NN.back(); }
+    pullY = null;
+  });
+
   // ✕ / ♥：回到推荐页，卡片随即飞出
   function backWith(action) { ny.photo = npPh._k || 0; ny.pending = action; NN.back(); }
   $('npPass').addEventListener('click', function () { backWith('pass'); });

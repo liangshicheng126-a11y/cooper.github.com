@@ -348,20 +348,56 @@
     });
   }
 
+  // 浮起：新页面盖在原页面上（原页面不离开、只是缩小变暗），比如 New友 卡片点开资料。
+  // 具体画面由 NN.lift（newyou-pages.js）给出；这里只管层级和收尾。
+  var lift = null;            // { top: 浮起的页面, under: 下面那一页 }
+  NN.liftNext = null;         // 下一次跳到这个页面时用浮起
+  function liftIn(from, to) {
+    var next = pages[to], under = pages[from];
+    for (var k in pages) pages[k].style.zIndex = '';
+    under.style.zIndex = '44';
+    next.style.zIndex = '45';
+    next.classList.add('is-visible', 'is-lift');
+    lift = { top: to, under: from };
+    clearTimeout(sbTimer);
+    applyStatusBar(pageStatusBar(to));
+    run(NN.lift.open(next, under), function () { tabbar.classList.add('is-covered'); });
+  }
+  function liftOut(from, to) {
+    var top = pages[from], under = pages[to];
+    for (var k in pages) pages[k].style.zIndex = '';
+    top.style.zIndex = '45';
+    under.style.zIndex = '44';
+    under.classList.add('is-visible');
+    lift = null;
+    clearTimeout(sbTimer);
+    sbTimer = setTimeout(function () { applyStatusBar(pageStatusBar(to)); }, 160);
+    run(NN.lift.close(top, under), function () {
+      NN.lift.reset(top, under);
+      top.classList.remove('is-visible');
+      top.style.zIndex = '';
+      under.style.zIndex = '45';
+      hook(from, 'leave');
+    });
+  }
+
   function transition(from, to, mode, animate_) {
     endTransition();
     if (NN.closeSheet) NN.closeSheet(true);
     if (NN.hideLoading) NN.hideLoading(true);
     current = to;
     var kt = KIND[to], kf = from ? KIND[from] : null;
+    var useLift = mode === 'push' && NN.liftNext === to && !!NN.lift;
+    NN.liftNext = null;
     if ((mode === 'push' || mode === 'replace') && kt === 'sub' && from) {
       resetScroll(pages[to]);
-      hook(to, 'enter', mode);
-      slideIn(from, to);
+      hook(to, 'enter', useLift ? 'lift' : mode);
+      if (useLift) liftIn(from, to); else slideIn(from, to);
       if (mode === 'replace') hook(from, 'leave');
     } else if (mode === 'pop' && kf === 'sub') {
       hook(to, 'resume');
-      slideOut(from, to);
+      if (lift && lift.top === from && lift.under === to) liftOut(from, to);
+      else slideOut(from, to);
     } else {
       if (kt === 'sub' && mode !== 'pop') { resetScroll(pages[to]); hook(to, 'enter', 'push'); }
       fadeSwap(from, to, animate_);
@@ -371,6 +407,10 @@
       }
     }
     hook(to, 'show', mode);
+    if (lift && current !== lift.top && stack.indexOf(lift.top) < 0) {
+      NN.lift.reset(pages[lift.top], pages[lift.under]);
+      lift = null;
+    }
   }
 
   /* ---------- 6. 路由：地址栏 # 记录当前页面，浏览器返回键也能用 ---------- */
