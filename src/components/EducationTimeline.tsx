@@ -6,12 +6,12 @@ import { useTranslation } from "@/locales/LanguageProvider";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
-// One picture per stage, oldest first. These are blank placeholders for now:
-// replace each file in public/photos/about-timeline/ with an image of the same name (4:3, e.g. 960×720).
+// Conceptual learning scenes, oldest first, in the cards' 4:3 aspect ratio.
+// Version the URLs so visitors immediately receive the approved images.
 const STAGE_IMAGES = [
-  "/photos/about-timeline/high-school.webp",
-  "/photos/about-timeline/bachelor.webp",
-  "/photos/about-timeline/master.webp",
+  "/photos/about-timeline/high-school.webp?v=20261211",
+  "/photos/about-timeline/bachelor.webp?v=20261211",
+  "/photos/about-timeline/master.webp?v=20261211",
 ] as const;
 
 export default function EducationTimeline() {
