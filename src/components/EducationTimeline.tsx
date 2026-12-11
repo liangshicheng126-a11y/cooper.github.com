@@ -1,17 +1,35 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import EducationImageGallery from "@/components/EducationImageGallery";
 import { useTranslation } from "@/locales/LanguageProvider";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
 // Conceptual learning scenes, oldest first, in the cards' 4:3 aspect ratio.
 // Version the URLs so visitors immediately receive the approved images.
-const STAGE_IMAGES = [
-  "/photos/about-timeline/high-school.webp?v=20261211",
-  "/photos/about-timeline/bachelor.webp?v=20261211",
-  "/photos/about-timeline/master.webp?v=20261211-ui-e",
+const STAGE_GALLERIES = [
+  [
+    "/photos/about-timeline/high-school.webp?v=20261211",
+    "/photos/about-timeline/high-school-02.webp",
+    "/photos/about-timeline/high-school-03.webp",
+    "/photos/about-timeline/high-school-04.webp",
+    "/photos/about-timeline/high-school-05.webp",
+  ],
+  [
+    "/photos/about-timeline/bachelor.webp?v=20261211",
+    "/photos/about-timeline/bachelor-02.webp",
+    "/photos/about-timeline/bachelor-03.webp",
+    "/photos/about-timeline/bachelor-04.webp",
+    "/photos/about-timeline/bachelor-05.webp",
+  ],
+  [
+    "/photos/about-timeline/master.webp?v=20261211-ui-e",
+    "/photos/about-timeline/master-02.webp",
+    "/photos/about-timeline/master-03.webp",
+    "/photos/about-timeline/master-04.webp",
+    "/photos/about-timeline/master-05.webp",
+  ],
 ] as const;
 
 export default function EducationTimeline() {
@@ -43,7 +61,7 @@ export default function EducationTimeline() {
         />
 
         {items.map((item, index) => {
-          const image = STAGE_IMAGES[index] ?? STAGE_IMAGES[0];
+          const images = STAGE_GALLERIES[index] ?? STAGE_GALLERIES[0];
           const isLatest = index === lastIndex;
 
           return (
@@ -69,20 +87,12 @@ export default function EducationTimeline() {
               </span>
 
               <article className="glass h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={image}
-                    alt={`${item.school} · ${item.degree}`}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                    draggable={false}
-                  />
-                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-                  <span className="absolute left-4 bottom-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold tracking-wider text-white backdrop-blur-sm">
-                    {item.degree}
-                  </span>
-                </div>
+                <EducationImageGallery
+                  images={images}
+                  label={`${item.school} · ${item.degree}`}
+                  degree={item.degree}
+                  autoplayDelay={6000 + index * 700}
+                />
 
                 <div className="p-6 sm:p-7">
                   <p className="text-sm font-semibold text-indigo-400 tabular-nums">{item.period}</p>

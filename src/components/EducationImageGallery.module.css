@@ -1,0 +1,78 @@
+.gallery {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #17171d;
+  isolation: isolate;
+}
+.gallery:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.dragSurface, .slide { position: absolute; inset: 0; }
+.dragSurface { touch-action: pan-y; cursor: grab; }
+.dragSurface:active { cursor: grabbing; }
+.image { object-fit: cover; user-select: none; }
+.wash {
+  position: absolute;
+  inset: 50% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(0 0 0 / 48%));
+}
+.degree {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgb(0 0 0 / 55%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.position {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  pointer-events: none;
+}
+.separator { margin: 0 4px; opacity: .6; }
+.progress { display: flex; gap: 3px; }
+.progress i { width: 9px; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 40%); }
+.progress i[data-active="true"] { background: white; }
+.control {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+  color: white;
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(10px);
+  transition: opacity 160ms ease, background-color 160ms ease, scale 160ms ease;
+}
+.control:active { scale: .95; }
+.control:focus-visible { opacity: 1; outline: 2px solid white; outline-offset: 3px; }
+.previous, .next { top: calc(50% - 22px); }
+.previous { left: 10px; }
+.next { right: 10px; }
+.rotation { top: 10px; right: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .control { opacity: 0; }
+  .gallery:hover .control, .gallery:focus-within .control { opacity: 1; }
+  .control:hover { background: rgb(0 0 0 / 65%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control { transition: none; }
+  .control:active { scale: 1; }
+}
