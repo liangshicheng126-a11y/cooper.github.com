@@ -43,7 +43,7 @@
 .my-clear-btn svg { flex:none; color:var(--text-secondary); }
 .my-clear-btn::after { content:''; position:absolute; inset:-8px -4px; }
 .my-clear-btn:active { background:#f2f3f5; }
-.my-empty { padding:62px 15px; text-align:center; color:#969799; font-size:12px; }
+.my-empty { padding:62px 15px; text-align:center; color:var(--text-tertiary); font-size:12px; }
 .my-empty>img { display:block; margin:0 auto 18px; }
 .my-empty p { margin-bottom:18px; }
 .my-empty .my-outline { min-width:130px; padding:0 18px; }
@@ -72,7 +72,7 @@
 .my-action-footer>button:first-child { width:65px; height:48px; font-size:14px; }
 .my-action-footer>.btn { height:48px; flex:1; font-weight:700; }
 .my-wallet-tabs { position:absolute; left:34px; top:96px; display:flex; gap:40px; height:36px; align-items:center; z-index:7; font-size:14px; }
-.my-wallet-tabs button { color:#969799; height:36px; position:relative; }
+.my-wallet-tabs button { color:var(--text-tertiary); height:36px; position:relative; }
 .my-wallet-tabs button.is-on { color:#323233; font-weight:500; }
 .my-wallet-tabs .is-on::after { content:''; position:absolute; left:6px; right:6px; bottom:0; height:3px; border-radius:3px; background:#111; }
 .my-wallet-scroll { top:147px; padding:0 16px 30px; }
@@ -93,7 +93,7 @@
 .my-wallet-line { position:absolute; left:26.13px; top:111.9px; }
 .my-withdraw-records { position:absolute; right:26.13px; top:13.24px; min-height:44px; display:flex; align-items:center; gap:4px; color:var(--text-secondary); font-size:12px; line-height:18px; white-space:nowrap; }
 .my-withdraw-records>img { width:12px; height:12px; }
-.my-wallet-rules { position:absolute; left:26.13px; top:128px; font-size:12px; line-height:18px; color:#969799; }
+.my-wallet-rules { position:absolute; left:26.13px; top:128px; font-size:12px; line-height:18px; color:var(--text-tertiary); }
 .my-wallet-rules button { font-size:inherit; }
 .my-payee { position:absolute; left:26.13px; top:184px; font-size:12px; line-height:18px; }
 .my-payee p { margin-bottom:8px; }
@@ -110,13 +110,13 @@
 .my-ledger-text { display:flex; flex-direction:column; gap:1px; font-size:12px; line-height:18px; }
 .my-ledger-text strong { font-weight:500; }
 .my-ledger-text small { color:#6b7280; font-size:12px; }
-.my-ledger-text time { color:#969799; margin-top:8px; }
+.my-ledger-text time { color:var(--text-tertiary); margin-top:8px; }
 .my-ledger-value { position:absolute; right:20px; top:0; font-size:16px; line-height:24px; }
 .my-ledger-row>.arrow { position:absolute; right:0; top:1px; }
 .my-coupon-shortcuts { display:flex; gap:10px; margin-top:7px; }
 .my-coupon-shortcut { width:166px; height:73px; background:#fff; border-radius:20px; box-shadow:0 3px 12px #0000000d; position:relative; text-align:left; padding:11px 15px; overflow:hidden; }
 .my-coupon-shortcut strong { display:block; font-size:14px; font-weight:500; }
-.my-coupon-shortcut small { display:block; font-size:12px; color:#969799; margin-top:3px; }
+.my-coupon-shortcut small { display:block; font-size:12px; color:var(--text-tertiary); margin-top:3px; }
 .my-coupon-shortcut .tile { position:absolute; left:0; bottom:0; }
 .my-coupon-shortcut .shortcut-icon { position:absolute; right:14px; top:10px; }
 .my-coupon-states { display:flex; gap:8px; margin-top:41px; height:32px; }
@@ -129,10 +129,10 @@
 .my-coupon-pattern>img { position:absolute; left:0; top:-1.815px; }
 .my-coupon-value { position:absolute; left:20.5px; top:11.7px; font-size:12px; line-height:48px; }
 .my-coupon-value b { font-size:40px; font-weight:400; }
-.my-coupon-min { position:absolute; left:20px; top:58px; color:#969799; font-size:12px; }
+.my-coupon-min { position:absolute; left:20px; top:58px; color:var(--text-tertiary); font-size:12px; }
 .my-coupon-title { position:absolute; left:117px; top:17px; font-size:14px; font-weight:500; }
 .my-coupon-tag { position:absolute; right:16px; top:16.7px; background:var(--brand); border-radius:8px; font-size:12px; line-height:22px; padding:0 8px; font-weight:700; }
-.my-coupon-expires { position:absolute; left:117px; top:55px; font-size:12px; line-height:18px; color:#969799; white-space:nowrap!important; }
+.my-coupon-expires { position:absolute; left:117px; top:55px; font-size:12px; line-height:18px; color:var(--text-tertiary); white-space:nowrap!important; }
 .my-coupon-note { position:absolute; left:21px; top:111px; font-size:12px; line-height:18px; color:#6b7280; }
 .my-coupon-use { position:absolute; right:18px; top:105px; min-height:28px; padding:3px 12px; background:#fff; border:1px solid #dcdee0; border-radius:999px; font-size:12px; font-weight:700; }
 .my-invoice-states { display:flex; gap:10px; height:32px; }
@@ -236,7 +236,7 @@
 .my-card-banner>img { position:absolute; height:259.5%; width:104.69%; left:0; top:-73.94%; object-fit:cover; }
 .my-card-banner>span { position:absolute; left:23px; top:18px; color:#fff; line-height:20px; font-size:14px; font-weight:500; }
 .my-card-banner b { font-size:28px; }
-.my-card-tabs { display:flex; gap:48px; height:64px; align-items:center; padding-left:18px; color:#969799; font-size:14px; }
+.my-card-tabs { display:flex; gap:48px; height:64px; align-items:center; padding-left:18px; color:var(--text-tertiary); font-size:14px; }
 .my-card-tabs button { position:relative; min-height:44px; }
 .my-card-tabs .is-on { color:#323233; font-weight:500; }
 .my-card-tabs .is-on::after { content:''; position:absolute; bottom:5px; left:0; right:0; height:3px; border-radius:2px; background:#111; }
@@ -264,7 +264,7 @@
 .my-general-card legend+div { clear:both; }
 .my-general-card label { white-space:nowrap; }
 /* 系统设置：版本号与更新。 */
-.my-version-meta { margin-left:auto; display:flex; align-items:center; gap:6px; color:#969799; font-size:14px; line-height:20px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.my-version-meta { margin-left:auto; display:flex; align-items:center; gap:6px; color:var(--text-tertiary); font-size:14px; line-height:20px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .my-version-meta+.my-settings-arrow { margin-left:-12px; }
 .my-version-dot { width:6px; height:6px; border-radius:50%; background:#ee0a24; flex:none; }
 .my-version-notes { margin:8px 0 0; padding-left:18px; }

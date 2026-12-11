@@ -140,7 +140,7 @@
     $('vdCount').textContent = '1/' + v.hero.length;
     $('vdName').textContent = v.name;
     $('vdHeadTitle').textContent = v.name;
-    $('vdArea').innerHTML = v.area + ' <span style="color:#999">丨</span> ' + v.road;
+    $('vdArea').innerHTML = v.area + ' <span style="color:var(--text-tertiary)">丨</span> ' + v.road;
     $('vdDist').textContent = v.walk;
     var fav = document.querySelector('#page-venue [data-fav]');
     fav.classList.toggle('is-on', !!v.fav);

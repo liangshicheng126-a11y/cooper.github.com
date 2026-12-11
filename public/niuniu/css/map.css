@@ -35,7 +35,7 @@
 .mp-venue-price b:first-child { font-size:12px; line-height:18px; }
 .mp-venue-price b:last-of-type { font-size:20px; line-height:28px; }
 .mp-venue-price small { font-size:12px; line-height:18px; color:var(--text-tertiary); font-weight:400; }
-.mp-venue-price s { font-size:10px; line-height:14px; color:var(--text-tertiary); }
+.mp-venue-price s { font-size:12px; line-height:16px; color:var(--text-tertiary); }
 .mp-venue-contact { display:flex; align-items:center; gap:12px; flex:1; min-height:0; padding-top:12px; border-top:.5px solid var(--divider); }
 .mp-venue-address { flex:1; min-width:0; }
 .mp-venue-address>p { font-size:14px; line-height:20px; color:var(--text-body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }

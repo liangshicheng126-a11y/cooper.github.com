@@ -20,7 +20,7 @@
   --text-primary: #111111;
   --text-body: #323233;
   --text-secondary: #6b7280;
-  --text-tertiary: #969799;
+  --text-tertiary: #707173;   /* 原 #969799 对白底只有 2.9:1，调深到 4.5:1 以上 */
   --text-disabled: #c8c9cc;
   --text-inverse: #ffffff;
   --overlay-strong: rgba(0, 0, 0, 0.6);
@@ -391,7 +391,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .note .author { position: absolute; left: 30px; top: 3.5px; font-size: 12px; line-height: 18px; color: var(--note-author, var(--text-tertiary)); }
 .note .like { position: absolute; left: 101px; top: 3.9px; display: flex; align-items: center; gap: 3px; }
 .note .like img { width: 16px; height: 16px; transform: rotate(180deg); }
-.note .like span { font-size: 12px; line-height: 18px; color: var(--note-like, var(--text-tertiary)); opacity: 0.5; }
+.note .like span { font-size: 12px; line-height: 18px; color: var(--note-like, var(--text-tertiary)); }
+.note .like::before { content: ""; position: absolute; inset: -13px -8px; }   /* 点赞的点击范围扩到 44px 高 */
 
 .home-footer { position: absolute; left: 126.68px; top: 1254px; width: 120px; height: 90.24px; }
 .home-footer img { position: absolute; left: 44.82px; top: 0; width: 32px; height: 31px; }
@@ -413,7 +414,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .top-msg { left: 335px; top: 10px; width: 24px; height: 24px; }
 .top-tab { position: absolute; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; }
 .top-tab .bar { position: absolute; left: 33px; top: 38px; width: 24px; height: 3px; border-radius: var(--r-full); background: var(--bg-inverse); }
-.shequ-notes { --note-r-top: 12px; --note-r-bottom: 20px; --note-title: var(--text-body); --note-author: var(--text-secondary); --note-like: var(--text-primary); --tag-h: 17px; }
+.shequ-notes { --note-r-top: 12px; --note-r-bottom: 20px; --note-title: var(--text-body); --note-author: var(--text-secondary); --note-like: var(--text-secondary); --tag-h: 17px; }
 .shequ-notes .notes-col { gap: 20px; }
 .shequ-notes .like span { font-weight: 500; }
 
@@ -638,7 +639,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .vcard .price .y { margin-left: 4px; font-size: 12px; line-height: 18px; font-weight: 700; margin-bottom: 2px; }
 .vcard .price .n { margin-left: 2px; font-size: 20px; line-height: 28px; font-weight: 700; }
 .vcard .price .q { margin-left: 2px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); margin-bottom: 2px; }
-.vcard .price .o { margin-left: 4px; font-size: 10px; line-height: 14px; color: var(--text-tertiary); text-decoration: line-through; margin-bottom: 3px; }
+.vcard .price .o { margin-left: 4px; font-size: 12px; line-height: 16px; color: var(--text-tertiary); text-decoration: line-through; margin-bottom: 3px; }
 .vcard .info { position: absolute; left: 16px; top: 116px; width: 311px; height: 60px; border-top: 0.5px solid var(--divider); }
 .vcard .addr { position: absolute; left: 0; top: 15px; width: 211px; font-size: 14px; line-height: 20px; color: var(--text-body); overflow: hidden; text-overflow: ellipsis; }
 .vcard .meta { position: absolute; left: 0; top: 39px; display: flex; align-items: center; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
@@ -672,9 +673,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .vd-tabs .tabs-ind { background: var(--brand); height: 3.5px; }
 .vd-day { position: absolute; top: 61px; width: 44.5px; height: 76.5px; border-radius: 9.69px; background: #f9ffed; overflow: hidden; transition: transform var(--dur-press) var(--ease-out); }
 .vd-day:active { transform: scale(0.96); }
-.vd-day .w { position: absolute; left: 0; top: 8px; width: 100%; text-align: center; font-size: 13.57px; line-height: 19.5px; font-weight: 500; color: var(--text-body); }
-.vd-day .d { position: absolute; left: 0; top: 27.5px; width: 100%; text-align: center; font-size: 11.63px; line-height: 17.5px; font-weight: 500; color: var(--text-body); }
-.vd-day .b { position: absolute; left: 0; bottom: 0; width: 100%; height: 26px; border-radius: 0 0 9.69px 9.69px; background: var(--brand); text-align: center; font-size: 11.63px; line-height: 26px; font-weight: 500; color: var(--text-primary); }
+.vd-day .w { position: absolute; left: 0; top: 8px; width: 100%; text-align: center; font-size: 14px; line-height: 19.5px; font-weight: 500; color: var(--text-body); }
+.vd-day .d { position: absolute; left: 0; top: 27.5px; width: 100%; text-align: center; font-size: 12px; line-height: 17.5px; font-weight: 500; color: var(--text-body); }
+.vd-day .b { position: absolute; left: 0; bottom: 0; width: 100%; height: 26px; border-radius: 0 0 9.69px 9.69px; background: var(--brand); text-align: center; font-size: 12px; line-height: 26px; font-weight: 500; color: var(--text-primary); }
 .vd-deals { position: absolute; left: 0; top: 736px; width: 375px; height: 313px; background: #fff; border-radius: var(--r-12); }
 .vd-mtabs [data-tab-key] { width: 64px; font-size: 14px; line-height: 24px; font-weight: 300; color: var(--text-primary); }
 .vd-mtabs [data-tab-key].is-on { font-weight: 500; color: var(--text-primary); }
@@ -683,8 +684,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .deal .im { position: absolute; left: 0; top: 0; width: 70px; height: 70px; border-radius: 8px; object-fit: cover; }
 .deal .t { position: absolute; left: 80px; top: 0; font-size: 14px; line-height: 20px; font-weight: 700; }
 .deal .tg { position: absolute; left: 80px; top: 24px; display: flex; gap: 4px; }
-.tag-line { display: inline-flex; align-items: center; height: 20px; padding: 0 6.5px; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 0.5px #dcdee0; font-size: 10px; line-height: 14px; font-weight: 500; color: var(--text-secondary); }
-.tag-mini { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--brand); font-size: 10px; line-height: 14px; font-weight: 500; }
+.tag-line { display: inline-flex; align-items: center; height: 20px; padding: 0 6.5px; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 0.5px #dcdee0; font-size: 12px; line-height: 14px; font-weight: 500; color: var(--text-secondary); }
+.tag-mini { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--brand); font-size: 12px; line-height: 14px; font-weight: 500; }
 .deal .pr { position: absolute; left: 80px; top: 48px; display: flex; align-items: center; }
 .deal .pr .y { font-size: 12px; line-height: 18px; font-weight: 700; margin-right: 2px; }
 .deal .pr .n { font-size: 16px; line-height: 20px; font-weight: 700; margin-right: 4px; }
@@ -937,7 +938,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .chat-in .tm { position: absolute; right: 22px; top: 14px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
 .chat-in .badge { position: absolute; left: 336.5px; top: 40px; min-width: 16.5px; height: 18px; padding: 0 4px; border-radius: 9px; background: #e34d59; color: #fff; font-size: 11px; line-height: 18px; text-align: center; transition: opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out); }
 .chat.is-mute .badge { background: #c8c9cc; }
-.chat-in .tag-hid { margin-left: 6px; padding: 0 4px; border-radius: 4px; background: var(--bg-subtle); font-size: 11px; line-height: 16px; font-weight: 400; color: var(--text-tertiary); vertical-align: 1px; }
+.chat-in .tag-hid { margin-left: 6px; padding: 0 4px; border-radius: 4px; background: var(--bg-subtle); font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-tertiary); vertical-align: 1px; }
 .chat.is-open .nm, .chat.is-open .pv { max-width: 107px; width: 107px; }
 .chat-act { position: absolute; right: 0; top: 0; height: 76px; z-index: 2; display: flex; transform: translate3d(100%, 0, 0); transition: transform 260ms var(--ease-out); }
 .chat.is-open .chat-act { transform: none; }
@@ -1608,3 +1609,5 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 @media (prefers-reduced-motion: reduce) {
   .skel i::after { animation: none; display: none; }
 }
+/* 「我的」复制 ID：图标只有 12px，点击范围扩到 44px 高 */
+#mineCopyId::before { content: ""; position: absolute; inset: -13px -6px; }
