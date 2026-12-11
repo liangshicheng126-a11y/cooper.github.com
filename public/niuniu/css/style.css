@@ -1291,7 +1291,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .ny-card.is-top { background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 12px 30px rgba(0, 0, 0, 0.2); transform: none; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); touch-action: none; cursor: grab; }
 .ny-card.is-top:active { cursor: grabbing; }
 .ny-card.is-promote { transition: transform var(--dur-swipe) var(--ease-out), background-color var(--dur-swipe) var(--ease-out), box-shadow var(--dur-swipe) var(--ease-out); }
-.ny-card .in { opacity: 0; transition: opacity 240ms var(--ease-out); }
+.ny-card .in { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 240ms var(--ease-out); scrollbar-width: none; }
+.ny-card .in::-webkit-scrollbar { display: none; }
 .ny-card.is-top .in { opacity: 1; }
 .ny-card .ph { position: absolute; left: 12px; top: 12px; width: 319px; height: var(--ny-ph); border-radius: 14px; overflow: hidden; background: #333; }
 /* 多张照片叠在一起，当前这张显示；顶部进度条显示第几张 */
@@ -1308,7 +1309,19 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .ny-card .tags { position: absolute; left: 20px; top: calc(var(--ny-ph) + 103px); display: flex; gap: 8px; }
 .ny-card .tags span { height: 26px; padding: 0 16px; border-radius: 14px; background: #f7f8f4; font-size: 12px; line-height: 26px; color: #171a16; white-space: nowrap; }
 .ny-card .tags span.lv { background: var(--brand); font-weight: 500; }
-.ny-card .more { position: absolute; left: 307px; top: calc(var(--ny-ph) + 108px); width: 16px; height: 16px; }
+.ny-card .more { position: absolute; left: 307px; top: calc(var(--ny-ph) + 108px); width: 16px; height: 16px; transition: transform 280ms var(--ease-out); }
+.ny-card .more img { display: block; width: 16px; height: 16px; }
+.ny-card .more::before { content: ""; position: absolute; inset: -14px; }
+/* 原地展开：卡片往下变长，照片留在顶部，资料接在下面，在卡片里上下滑动；箭头转向上，点它或在顶部往下拉就收回 */
+.ny-card.is-open { height: var(--ny-open-h); }
+.ny-card.is-top.is-open { touch-action: pan-y; cursor: auto; }
+.ny-card.is-open .in { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.ny-card.is-open .more { transform: rotate(180deg); }
+.ny-det { position: absolute; left: 12px; top: calc(var(--ny-ph) + 150px); width: 319px; padding-bottom: 116px; opacity: 0; transition: opacity 200ms var(--ease-out); }
+.ny-card.is-open .ny-det { opacity: 1; transition-delay: 80ms; }
+.ny-det .np-box:first-child { margin-top: 0; }
+.ny-det-more { display: block; margin: 14px auto 0; height: 32px; padding: 0 14px; border-radius: var(--r-full); font-size: 12px; line-height: 32px; color: rgba(255, 255, 255, 0.62); }
+#page-newyou.is-open-card #nyUndo { opacity: 0; pointer-events: none; }
 /* 第一次来：卡片下方提示怎么看完整资料（小屏放不下就不显示） */
 .ny-hint { position: absolute; left: 0; top: calc(var(--ny-ph) + 270px); width: 375px; text-align: center; font-size: 12px; line-height: 18px; color: #fff; opacity: 0; transition: opacity 240ms var(--ease-out); pointer-events: none; }
 #page-newyou.show-hint .ny-hint { opacity: 1; }

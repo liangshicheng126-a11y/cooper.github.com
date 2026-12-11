@@ -2,7 +2,7 @@
    New友：推荐卡片
    - 手指按住卡片可以拖动，卡片跟着手指走并轻微倾斜
    - 拖得够远或甩得够快就飞出去（右边 = 想认识，左边 = 跳过），否则弹回原位
-   - 点照片左右两侧切换照片；点照片中部、点信息区或往上滑，打开完整资料
+   - 点照片左右两侧切换照片；点照片中部、点信息区、点箭头或往上滑，卡片原地往下展开完整资料
    - 互相想认识时弹出匹配成功：两个头像靠拢、爱心弹出
    - 筛选弹层、首次加载、今天的搭子都见过啦、筛选无结果、6 步新手引导
    ========================================================= */
@@ -131,10 +131,22 @@
       '<p class="nm">' + p.name + ' · ' + p.age + '</p><p class="loc">' + p.loc + '</p>' +
       '<p class="bio">' + p.bio + '</p>' +
       '<div class="tags">' + p.tags.map(function (t, k) { return '<span' + (k === 0 ? ' class="lv"' : '') + '>' + t + '</span>'; }).join('') + '</div>' +
-      '<img class="more" src="assets/icons/ny-chev.svg" alt=""></div>';
+      '<span class="more" role="button" aria-label="展开资料"><img src="assets/icons/ny-chev.svg" alt=""></span>' +
+      detHTML(p) + '</div>';
     el._p = p;
     el._k = 0;
     return el;
+  }
+
+  // 展开后接在卡片下面的完整资料（和「球友资料」页同样的内容）
+  function detHTML(p) {
+    if (p.gone || !p.commons) return '';
+    return '<div class="ny-det">' +
+      '<div class="np-box np-common"><p class="lab">你们的共同点</p><div class="chips">' +
+        p.commons.map(function (c) { return '<span class="np-chip"><img src="assets/icons/ny-spark.svg" alt="">' + c + '</span>'; }).join('') + '</div></div>' +
+      '<div class="np-box np-info"><img src="assets/icons/ny-ic-cal.svg" alt=""><p class="t">运动与时间</p><p class="d">' + p.time + '</p></div>' +
+      '<div class="np-box np-info"><img src="assets/icons/ny-ic-pin.svg" alt=""><p class="t">常去的运动区域</p><p class="d">' + p.area + '</p></div>' +
+      '<button class="ny-det-more tap" type="button">举报或不再推荐</button></div>';
   }
 
   // 背景：当前这个人的照片，高斯模糊；换人时淡入淡出
@@ -164,6 +176,7 @@
   }
   function render() {
     deck.innerHTML = '';
+    page.classList.remove('is-open-card');
     var a = list[idx], b = list[idx + 1];
     if (b) deck.appendChild(cardEl(b));
     if (a) { var t = cardEl(a); t.classList.add('is-top'); deck.appendChild(t); bind(t); }
@@ -238,6 +251,7 @@
     ], { duration: NN.reduced() ? 160 : DUR_FLY, easing: EASE_OUT, fill: 'forwards' });
     card.classList.remove('is-top');
     card.classList.add('is-gone');
+    page.classList.remove('is-open-card');
     btnLike.style.transform = btnPass.style.transform = '';
     promote(remove);
     a.onfinish = function () {
@@ -258,7 +272,44 @@
     NN.go('nyprofile');
   }
 
-  // 只是点了一下：照片左右 30% 切换照片，其余位置打开完整资料
+  /* 原地展开 / 收回：卡片高度在原来大小和「到底部」之间变化，照片始终在最上面 */
+  var DUR_OPEN = 360;
+  function openH() { return Math.max(ph + 154, (page.clientHeight || 812) - 108 - 14); }
+  function expand(card) {
+    if (card._p.gone) { openProfile(card); return; }      // 资料失效那位：还是整页提示「暂时离开了」
+    if (card.classList.contains('is-open')) return;
+    ny.self = null; ny.cur = card._p;
+    if (!hintDone) { hintDone = true; page.classList.remove('show-hint'); }
+    var h0 = card.offsetHeight, h1 = openH();
+    page.style.setProperty('--ny-open-h', h1 + 'px');
+    card.classList.add('is-open');
+    card._openAt = performance.now();
+    page.classList.add('is-open-card');
+    if (card.animate && !NN.reduced()) card.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: DUR_OPEN, easing: EASE_OUT });
+  }
+  function collapse(card) {
+    if (!card || !card.classList.contains('is-open')) return;
+    var inn = card.querySelector('.in');
+    var shrink = function () {
+      var h0 = card.offsetHeight;
+      card.classList.remove('is-open');
+      page.classList.remove('is-open-card');
+      var h1 = card.offsetHeight;
+      if (card.animate && !NN.reduced()) card.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 300, easing: EASE_OUT });
+    };
+    // 先滑回顶部再收起，不然收起时资料会突然跳走
+    if (inn.scrollTop > 2 && !NN.reduced() && inn.scrollTo) {
+      inn.scrollTo({ top: 0, behavior: 'smooth' });
+      var t0 = performance.now();
+      (function wait() {
+        if (inn.scrollTop <= 1 || performance.now() - t0 > 450) { inn.scrollTop = 0; shrink(); return; }
+        requestAnimationFrame(wait);
+      })();
+    } else { inn.scrollTop = 0; shrink(); }
+  }
+  function isOpen() { var t = top(); return !!(t && t.classList.contains('is-open')); }
+
+  // 只是点了一下：照片左右 30% 切换照片，其余位置原地展开完整资料
   function tapCard(card, e) {
     var r = card.getBoundingClientRect(), s = NN.scale();
     var x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
@@ -267,14 +318,37 @@
       if (rel < 0.3) { stepPhoto(card, -1); return; }
       if (rel > 0.7) { stepPhoto(card, 1); return; }
     }
-    openProfile(card);
+    expand(card);
   }
 
   // 拖动
   function bind(card) {
     var down = false, sx = 0, sy = 0, dx = 0, dy = 0, lx = 0, lt = 0, ly = 0, vx = 0, vy = 0, moved = false, pid = null;
+    // 展开后：卡片里正常上下滑动；点照片两侧换照片，点箭头收回，「举报或不再推荐」进更多操作
+    var inn = card.querySelector('.in'), pullY = null, pullD = 0;
+    card.addEventListener('click', function (e) {
+      if (!card.classList.contains('is-open') || busy) return;
+      if (performance.now() - (card._openAt || 0) < 400) return;   // 刚展开那一下的点击不算
+      if (e.target.closest('.more')) { collapse(card); return; }
+      if (e.target.closest('.ny-det-more')) { ny.cur = card._p; ny.photo = card._k || 0; NN.go('nymore'); return; }
+      var ph_ = e.target.closest('.ph');
+      if (ph_) {
+        var r = ph_.getBoundingClientRect(), rel = (e.clientX - r.left) / r.width;
+        if (rel < 0.3) stepPhoto(card, -1); else if (rel > 0.7) stepPhoto(card, 1);
+      }
+    });
+    // 在最顶上继续往下拉，松手就收回
+    inn.addEventListener('touchstart', function (e) {
+      pullY = card.classList.contains('is-open') && inn.scrollTop <= 0 ? e.touches[0].clientY : null; pullD = 0;
+    }, { passive: true });
+    inn.addEventListener('touchmove', function (e) {
+      if (pullY === null) return;
+      if (inn.scrollTop > 0) { pullY = null; return; }
+      pullD = (e.touches[0].clientY - pullY) / NN.scale();
+    }, { passive: true });
+    inn.addEventListener('touchend', function () { if (pullY !== null && pullD > 70) collapse(card); pullY = null; });
     card.addEventListener('pointerdown', function (e) {
-      if (busy || !card.classList.contains('is-top')) return;
+      if (busy || !card.classList.contains('is-top') || card.classList.contains('is-open')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       down = true; moved = false; pid = e.pointerId;
       sx = lx = e.clientX; sy = ly = e.clientY; lt = performance.now(); dx = dy = vx = vy = 0;
@@ -310,7 +384,7 @@
       }
       NN.suppressNextClick();
       // 往上滑：查看完整资料
-      if (dy < -70 && Math.abs(dx) < 60) { springBack(); openProfile(card); return; }
+      if (dy < -70 && Math.abs(dx) < 60) { springBack(); expand(card); return; }
       var dir = dx > 0 ? 1 : -1;
       if (Math.abs(dx) > 110 || Math.abs(vx) > 0.5 && Math.sign(vx) === dir) {
         var from = { x: dx, y: dy * 0.6, r: dx / 18, vy: vy };
