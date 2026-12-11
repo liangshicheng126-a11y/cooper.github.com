@@ -385,8 +385,9 @@
     // 底部彩虹光晕
     glowEl.style.opacity = (1 - pc).toFixed(3);
     // 提示文字跟着最后一张卡走
-    // 提示文字在最下面一张卡下方；往上滑时跟着往上走一点（对应参考里顶栏跟随下拉）
-    hintEl.style.transform = 'translate3d(0,' + (m.H - BOTTOM_GAP + 16 - clamp(m.pull, -20, 400) * 0.12 * (1 - pc)).toFixed(1) + 'px,0)';
+    // 提示文字始终贴在最下面一张卡的下方，跟着它一起滑动、弹开、收回
+    var last = N - 1, lastY = m.ys[last].x + m.scroll;
+    hintEl.style.transform = 'translate3d(0,' + (lastY + cardHi(last) + 14).toFixed(1) + 'px,0)';
     hintEl.style.opacity = (1 - pc).toFixed(3);
     // 权益明细面板（在卡片下面）
     var st = sheetTop();
