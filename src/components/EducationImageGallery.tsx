@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useIsPresent, type PanInfo } from "framer-motion";
+import { animate, motion, useMotionValue, type AnimationPlaybackControls, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useTranslation } from "@/locales/LanguageProvider";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
@@ -22,75 +22,94 @@ type GalleryProps = {
   autoplayDelay?: number;
 };
 
-type SlideAnimation = { direction: number; animate: boolean };
-const slideVariants = {
-  enter: ({ direction, animate }: SlideAnimation) => ({ transform: `translateX(${animate ? direction * 100 : 0}%)` }),
-  center: { transform: "translateX(0%)", opacity: 1 },
-  exit: ({ direction, animate }: SlideAnimation) => ({
-    transform: `translateX(${animate ? -direction * 100 : 0}%)`,
-    opacity: animate ? 1 : 0,
-    transition: { duration: animate ? 0.38 : 0, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+const EASE = [0.22, 1, 0.36, 1] as const;
+const SLIDE_SECONDS = 0.45;
 
-function GallerySlide({ src, label, number, direction, animate }: {
-  src: string; label: string; number: string; direction: number; animate: boolean;
-}) {
-  const present = useIsPresent();
-  return (
-    <motion.div
-      className={styles.slide}
-      role="group"
-      aria-roledescription={label}
-      aria-label={number}
-      aria-hidden={!present}
-      custom={{ direction, animate }}
-      variants={slideVariants}
-      initial={animate ? "enter" : false}
-      animate="center"
-      exit="exit"
-      transition={{ duration: animate ? 0.38 : 0, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className={styles.image} draggable={false} />
-    </motion.div>
-  );
-}
-
-export default function EducationImageGallery({ images, label, degree, autoplayDelay = 6000 }: GalleryProps) {
+export default function EducationImageGallery({ images, label, degree, autoplayDelay = 3000 }: GalleryProps) {
   const { language } = useTranslation();
   const labels = LABELS[language];
   const reduced = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ index: 0, direction: 1, animate: false });
+  const x = useMotionValue(0);
+  const slideAnimation = useRef<AnimationPlaybackControls | null>(null);
+  const animationToken = useRef(0);
+  const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [sliding, setSliding] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  const count = images.length;
   const playing = autoplay && !reduced;
+  const wrap = useCallback((value: number) => (value + count) % count, [count]);
 
-  const move = useCallback((direction: number, manual = true, animate = true) => {
-    if (manual) setAutoplay(false);
-    setView(previous => ({
-      index: (previous.index + direction + images.length) % images.length,
-      direction,
-      animate,
-    }));
-  }, [images.length]);
+  // Changing the index and putting the track back at 0 shows the same picture,
+  // because the neighbour that was slid in becomes the centre slide.
+  const commit = useCallback((direction: number) => {
+    setIndex(previous => wrap(previous + direction));
+    x.set(0);
+  }, [wrap, x]);
+
+  const stopSlide = useCallback(() => {
+    animationToken.current += 1;
+    slideAnimation.current?.stop();
+    slideAnimation.current = null;
+    setSliding(false);
+  }, []);
+
+  const slideTo = useCallback((direction: number, instant = false) => {
+    const distance = rootRef.current?.offsetWidth ?? width;
+    if (count < 2) return;
+    stopSlide();
+    if (direction === 0 || instant || reduced || !distance) {
+      if (direction !== 0) commit(direction);
+      else x.set(0);
+      return;
+    }
+    const token = animationToken.current;
+    setSliding(true);
+    slideAnimation.current = animate(x, -direction * distance, { duration: SLIDE_SECONDS, ease: EASE });
+    slideAnimation.current.then(() => {
+      if (token !== animationToken.current) return;
+      slideAnimation.current = null;
+      setSliding(false);
+      commit(direction);
+    });
+  }, [commit, count, reduced, stopSlide, width, x]);
+
+  const snapBack = useCallback(() => {
+    stopSlide();
+    const token = animationToken.current;
+    setSliding(true);
+    slideAnimation.current = animate(x, 0, reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 40 });
+    slideAnimation.current.then(() => {
+      if (token !== animationToken.current) return;
+      slideAnimation.current = null;
+      setSliding(false);
+    });
+  }, [reduced, stopSlide, x]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
     observer.observe(root);
+    const resize = new ResizeObserver(() => setWidth(root.offsetWidth));
+    resize.observe(root);
+    setWidth(root.offsetWidth);
     const onVisibilityChange = () => setPageVisible(!document.hidden);
     onVisibilityChange();
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       observer.disconnect();
+      resize.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
+
+  useEffect(() => () => slideAnimation.current?.stop(), []);
 
   useEffect(() => {
     if (!visible) return;
@@ -98,29 +117,45 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
     images.forEach(src => { const preload = new window.Image(); preload.src = src; });
   }, [visible, images]);
 
+  // Every change of picture (automatic or by hand) restarts the countdown,
+  // so the next automatic move always comes a full interval later.
   useEffect(() => {
-    if (!playing || !visible || !pageVisible || hovered || focused || images.length < 2) return;
-    const timer = window.setTimeout(() => move(1, false), autoplayDelay);
+    if (!playing || !visible || !pageVisible || dragging || sliding || keyboardFocus || count < 2) return;
+    // The countdown starts after a slide lands, so subtract the slide itself
+    // to keep one move every `autoplayDelay` ms.
+    const timer = window.setTimeout(() => slideTo(1), Math.max(autoplayDelay - SLIDE_SECONDS * 1000, 1000));
     return () => window.clearTimeout(timer);
-  }, [playing, visible, pageVisible, hovered, focused, view.index, images.length, autoplayDelay, move]);
+  }, [playing, visible, pageVisible, dragging, sliding, keyboardFocus, index, count, autoplayDelay, slideTo]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      move(event.key === "ArrowRight" ? 1 : -1, true, false);
+      slideTo(event.key === "ArrowRight" ? 1 : -1, true);
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
-      setAutoplay(false);
-      setView({ index: event.key === "Home" ? 0 : images.length - 1, direction: 1, animate: false });
+      stopSlide();
+      x.set(0);
+      setIndex(event.key === "Home" ? 0 : count - 1);
     }
   };
 
-  const onDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > 42 || (Math.abs(info.offset.x) > 12 && Math.abs(info.velocity.x) > 350)) {
-      move(info.offset.x < 0 ? 1 : -1);
-    }
+  const onDragStart = () => {
+    // Grabbing a picture mid-slide catches it where it is.
+    stopSlide();
+    setDragging(true);
   };
+
+  const onDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    setDragging(false);
+    const distance = rootRef.current?.offsetWidth ?? width;
+    const offset = x.get();
+    const fast = Math.abs(offset) > 12 && Math.abs(info.velocity.x) > 350 && Math.sign(info.velocity.x) === Math.sign(offset);
+    if (distance && (Math.abs(offset) > distance * 0.18 || fast)) slideTo(offset < 0 ? 1 : -1);
+    else snapBack();
+  };
+
+  const slides = count < 2 ? [0] : [-1, 0, 1];
 
   return (
     <div
@@ -131,43 +166,56 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
-      onPointerLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+      onFocusCapture={event => { if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}
       data-education-gallery
     >
       <motion.div
         className={styles.dragSurface}
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0}
+        style={{ x }}
+        drag={count > 1 ? "x" : false}
+        dragConstraints={width ? { left: -width, right: width } : undefined}
+        dragElastic={0.08}
         dragMomentum={false}
-        onDragStart={() => setAutoplay(false)}
+        onDragStart={onDragStart}
         onDragEnd={onDragEnd}
       >
-        <AnimatePresence initial={false} custom={{ direction: view.direction, animate: view.animate && !reduced }}>
-          <GallerySlide
-            key={view.index}
-            src={images[view.index]}
-            label={labels.slide}
-            number={`${view.index + 1} / ${images.length}`}
-            direction={view.direction}
-            animate={view.animate && !reduced}
-          />
-        </AnimatePresence>
+        {slides.map(offset => {
+          const imageIndex = wrap(index + offset);
+          return (
+            <div
+              key={count < 3 ? `${imageIndex}-${offset}` : imageIndex}
+              className={styles.slide}
+              style={{ transform: `translateX(${offset * 100}%)` }}
+              role={offset === 0 ? "group" : undefined}
+              aria-roledescription={offset === 0 ? labels.slide : undefined}
+              aria-label={offset === 0 ? `${imageIndex + 1} / ${count}` : undefined}
+              aria-hidden={offset !== 0}
+            >
+              <Image
+                src={images[imageIndex]}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className={styles.image}
+                loading={visible ? "eager" : "lazy"}
+                draggable={false}
+              />
+            </div>
+          );
+        })}
       </motion.div>
       <div className={styles.wash} aria-hidden />
       <span className={styles.degree}>{degree}</span>
       <div className={styles.position} aria-live={playing ? "off" : "polite"} aria-atomic="true">
-        <span className={styles.progress} aria-hidden>{images.map((src, index) => <i key={src} data-active={index === view.index} />)}</span>
-        <span>{view.index + 1}<span className={styles.separator}>/</span>{images.length}</span>
+        <span className={styles.progress} aria-hidden>{images.map((src, i) => <i key={src} data-active={i === index} />)}</span>
+        <span>{index + 1}<span className={styles.separator}>/</span>{count}</span>
       </div>
-      {images.length > 1 && <>
-        <button type="button" className={`${styles.control} ${styles.previous}`} onClick={() => move(-1)} aria-label={labels.previous}>
+      {count > 1 && <>
+        <button type="button" className={`${styles.control} ${styles.previous}`} onClick={() => slideTo(-1)} aria-label={labels.previous}>
           <ChevronLeft size={20} aria-hidden />
         </button>
-        <button type="button" className={`${styles.control} ${styles.next}`} onClick={() => move(1)} aria-label={labels.next}>
+        <button type="button" className={`${styles.control} ${styles.next}`} onClick={() => slideTo(1)} aria-label={labels.next}>
           <ChevronRight size={20} aria-hidden />
         </button>
         {!reduced && <button type="button" className={`${styles.control} ${styles.rotation}`} onClick={() => setAutoplay(value => !value)} aria-label={playing ? labels.pause : labels.play}>
