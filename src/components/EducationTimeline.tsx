@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const STAGE_IMAGES = [
   "/photos/about-timeline/high-school.webp?v=20261211",
   "/photos/about-timeline/bachelor.webp?v=20261211",
-  "/photos/about-timeline/master.webp?v=20261211",
+  "/photos/about-timeline/master.webp?v=20261211-ui-e",
 ] as const;
 
 export default function EducationTimeline() {
