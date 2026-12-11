@@ -92,6 +92,7 @@ export default function EducationTimeline() {
                   label={`${item.school} · ${item.degree}`}
                   degree={item.degree}
                   autoplayDelay={3000}
+                  autoplayOffset={index * 1000}
                 />
 
                 <div className="p-6 sm:p-7">

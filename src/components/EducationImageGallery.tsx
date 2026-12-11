@@ -20,12 +20,14 @@ type GalleryProps = {
   label: string;
   degree: string;
   autoplayDelay?: number;
+  /** Extra wait before this card's first automatic move, to stagger cards. */
+  autoplayOffset?: number;
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SLIDE_SECONDS = 0.45;
 
-export default function EducationImageGallery({ images, label, degree, autoplayDelay = 3000 }: GalleryProps) {
+export default function EducationImageGallery({ images, label, degree, autoplayDelay = 3000, autoplayOffset = 0 }: GalleryProps) {
   const { language } = useTranslation();
   const labels = LABELS[language];
   const reduced = usePrefersReducedMotion();
@@ -34,6 +36,7 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
   const slideAnimation = useRef<AnimationPlaybackControls | null>(null);
   const animationToken = useRef(0);
   const [index, setIndex] = useState(0);
+  const hasMoved = useRef(false);
   const [width, setWidth] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
   const [dragging, setDragging] = useState(false);
@@ -48,6 +51,7 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
   // Changing the index and putting the track back at 0 shows the same picture,
   // because the neighbour that was slid in becomes the centre slide.
   const commit = useCallback((direction: number) => {
+    hasMoved.current = true;
     setIndex(previous => wrap(previous + direction));
     x.set(0);
   }, [wrap, x]);
@@ -123,9 +127,12 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
     if (!playing || !visible || !pageVisible || dragging || sliding || keyboardFocus || count < 2) return;
     // The countdown starts after a slide lands, so subtract the slide itself
     // to keep one move every `autoplayDelay` ms.
-    const timer = window.setTimeout(() => slideTo(1), Math.max(autoplayDelay - SLIDE_SECONDS * 1000, 1000));
+    // Until a card has moved once, it waits its offset too, so the cards
+    // take turns instead of all changing at the same moment.
+    const offset = hasMoved.current ? 0 : autoplayOffset;
+    const timer = window.setTimeout(() => slideTo(1), Math.max(autoplayDelay - SLIDE_SECONDS * 1000, 1000) + offset);
     return () => window.clearTimeout(timer);
-  }, [playing, visible, pageVisible, dragging, sliding, keyboardFocus, index, count, autoplayDelay, slideTo]);
+  }, [autoplayOffset, playing, visible, pageVisible, dragging, sliding, keyboardFocus, index, count, autoplayDelay, slideTo]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -136,6 +143,7 @@ export default function EducationImageGallery({ images, label, degree, autoplayD
       event.preventDefault();
       stopSlide();
       x.set(0);
+      hasMoved.current = true;
       setIndex(event.key === "Home" ? 0 : count - 1);
     }
   };
