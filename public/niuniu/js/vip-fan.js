@@ -11,6 +11,7 @@
    · 场馆多了以后（2026-12-12）：整叠卡改为从屏幕底部往上叠，往上滑 = 弹性扇形向上展开
      （参考里是顶部往下拉；方向整体倒过来，弹簧/阻尼/错开系数不变，按「离底部第几张」计算）；
      卡多时往下拖可以翻看上面的卡（带惯性），翻到头再往下拖 = 收紧；权益明细统一用牛牛品牌色。
+   · 两种摆放：show('tab') 占满「权益卡」标签页；show('embed') 放在「会员卡」页余额卡片下方。
    · 新场馆卡面：img 为空时用代码画的占位卡面；拿到正式卡面图后，
      放到 assets/vip/ 并把对应卡片的 img 改成图片路径即可。
    ========================================================= */
@@ -137,7 +138,8 @@
   // 每张卡按自己卡面图的比例算高度（卡面图比例不统一时不裁切画面）；没给比例的按 345:138
   function cardHi(i) { var r = CARDS[i] && CARDS[i].ratio; return r ? Math.round(cardW() / r) : cardH(); }
   var PEEK = 58;
-  function stackTop() { return m.top + 56; }
+  var mode = 'tab', EMBED_TOP = 469; // 嵌入「会员卡」页时，叠卡区从余额卡片下方 16px 开始（136 + 217 + 100 + 16）
+  function stackTop() { return mode === 'embed' ? EMBED_TOP : m.top + 56; }
   function selY() { return m.top + 54; }
   function sheetTop() { return selY() + cardHi(m.lastSelected) + 22; }
   var BOTTOM_GAP = 70; // 最下面一张卡离屏幕底的距离（下面放提示文字 + 底部横条）
@@ -190,6 +192,7 @@
     if (!(p.x > 16 && p.x < m.W - 16)) return null;
     for (var i = N - 1; i >= 0; i--) {
       var y = m.ys[i].x + m.scroll;
+      if (i !== m.selected && y < stackTop() - 12) continue; // 叠卡区上沿外（已淡出）的卡不响应
       if (p.y >= y && p.y <= y + cardHi(i)) return i;
     }
     return null;
@@ -282,7 +285,7 @@
     '<div class="vf-sheet" id="vfSheet" aria-hidden="true"><div class="vf-sheet-head"><div class="vf-sheet-handle"></div>' +
     '<h2 id="vfSheetTitle">权益明细</h2><p id="vfSheetSub"></p><button type="button" class="vf-sheet-more" id="vfMore" hidden>完整权益<img src="assets/icons/chev-12-dark.svg" alt=""></button></div>' +
     '<div class="vf-sheet-body" id="vfSheetBody"></div></div>' +
-    '<div class="vf-stack" id="vfStack"></div>' +
+    '<div class="vf-hit" id="vfHit"></div><div class="vf-stack" id="vfStack"></div>' +
     '<p class="vf-hint" id="vfHint">轻点卡片查看权益明细 · 向上滑可展开</p>';
   var closeBar = document.createElement('div');
   closeBar.className = 'vf-closebar'; closeBar.id = 'vfCloseBar'; closeBar.hidden = true; closeBar.setAttribute('aria-hidden', 'true');
@@ -370,6 +373,10 @@
       var tilt = clamp(-m.ys[i].v * 0.011, -16, 16);
       var el = cardEls[i];
       el.style.width = cw + 'px'; el.style.height = cardHi(i) + 'px';
+      // 滑到叠卡区上沿外的卡淡出（选中的那张除外）
+      var op = i === m.selected ? 1 : clamp01((y - (stackTop() - 21)) / 18);
+      el.style.opacity = op.toFixed(3);
+      el.style.pointerEvents = op < 0.5 ? 'none' : ''; // 淡出的卡不挡住上面的会员卡、余额
       el.style.transform = 'translate3d(16px,' + y.toFixed(2) + 'px,0) perspective(' + persp.toFixed(0) + 'px) rotateX(' + tilt.toFixed(3) + 'deg) scale(' + m.scales[i].x.toFixed(4) + ')';
       var a = (0.1 - tilt / 28) * 100, b = (0.7 - tilt / 28) * 100;
       sheenEls[i].style.backgroundImage = 'linear-gradient(180deg, rgba(255,255,255,0) ' + a.toFixed(1) + '%, rgba(255,255,255,.22) ' + ((a + b) / 2).toFixed(1) + '%, rgba(255,255,255,0) ' + b.toFixed(1) + '%)';
@@ -406,6 +413,10 @@
     closeBar.style.transform = 'scale(' + (0.8 + 0.2 * pc).toFixed(4) + ')';
     tabsEl.style.pointerEvents = pc < 0.5 ? 'auto' : 'none';
     closeBar.style.pointerEvents = pc >= 0.5 ? 'auto' : 'none';
+    if (mode === 'embed' && scrollEl) { // 会员卡页：选中一张权益卡时，上面的会员卡和余额淡出
+      scrollEl.style.opacity = (1 - pc).toFixed(3);
+      scrollEl.style.pointerEvents = m.selected !== null ? 'none' : '';
+    }
   }
 
   /* ---------- 帧循环：动起来才跑，停稳就歇 ---------- */
@@ -507,8 +518,13 @@
 
   /* ---------- 给 vip.js 调用 ---------- */
   var shown = false;
-  function show() {
-    if (scrollEl) scrollEl.hidden = true;
+  function show(where) {
+    where = where === 'embed' ? 'embed' : 'tab';
+    if (shown && where !== mode) { mode = where; snapClosed(); }
+    mode = where;
+    stage.classList.toggle('is-embed', mode === 'embed');
+    $('vfHit').style.top = (mode === 'embed' ? EMBED_TOP - 8 : 136) + 'px';
+    if (scrollEl) { scrollEl.hidden = mode === 'tab'; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
     stage.hidden = false; closeBar.hidden = false;
     if (!shown) { shown = true; snapClosed(); }
     layout(); render(); kick();
@@ -518,7 +534,7 @@
     shown = false;
     snapClosed();
     stage.hidden = true; closeBar.hidden = true;
-    if (scrollEl) scrollEl.hidden = false;
+    if (scrollEl) { scrollEl.hidden = false; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
     tabsEl.style.opacity = ''; tabsEl.style.transform = ''; tabsEl.style.pointerEvents = '';
     tabsEl.removeAttribute('aria-hidden');
   }
@@ -529,5 +545,5 @@
   window.addEventListener('resize', function () { if (shown && page.classList.contains('is-visible')) { layout(); kick(); } });
   if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', kick);
 
-  NN.vipFan = { show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
+  NN.vipFan = { count: N, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
 })();

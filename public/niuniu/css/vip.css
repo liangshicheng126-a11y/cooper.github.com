@@ -27,7 +27,7 @@
 .vip-help img { position:absolute; left:0; top:0; width:11px; height:11px; }
 .vip-help img.mark { left:3.83px; top:2.82px; width:3.35px; height:5.36px; }
 .vip-balance { position:absolute; left:16px; top:217px; display:flex; width:343px; height:100px; border-radius:16px; background:#fff; }
-.vip-balance button { position:relative; width:171.5px; height:100px; }
+.vip-balance button { position:relative; flex:1; min-width:0; height:100px; } /* 余额 / 权益卡 / 积分 三栏等分 */
 .vip-balance .num { position:absolute; left:0; right:0; top:20px; display:flex; align-items:center; justify-content:center; gap:5px; height:45px; }
 .vip-balance .num small { font-size:12px; line-height:18px; font-weight:500; color:var(--text-body); }
 .vip-balance .num b { font-size:20px; line-height:45px; font-weight:600; color:var(--text-primary); font-variant-numeric:tabular-nums; }

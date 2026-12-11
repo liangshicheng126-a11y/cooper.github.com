@@ -31,9 +31,11 @@
       '</div>' +
       '<div class="vip-balance">' +
         '<button data-vip-act="balance" aria-label="余额 ' + M.money(M.state.wallet.available) + ' 元"><span class="num"><small>¥</small><b>' + M.money(M.state.wallet.available) + '</b></span><span class="lab">余额</span></button>' +
+        '<button data-vip-act="benefits" aria-label="权益卡 ' + benefitCount() + ' 张"><span class="num"><b>' + benefitCount() + '</b><small>张</small></span><span class="lab">权益卡</span></button>' +
         '<button data-vip-act="points" aria-label="积分 0 个"><span class="num"><b>0</b><small>个</small></span><span class="lab">积分</span></button>' +
       '</div></div>';
   }
+  function benefitCount() { return NN.vipFan ? NN.vipFan.count : BENEFITS.length; }
   function couponPane() {
     var list = M.state.coupons.filter(function (c) { return !c.expired; });
     return '<div class="vip-coupon-pane">' + (list.length ? list.map(M.couponHTML).join('') : U.empty('暂无可用的优惠券')) +
@@ -53,10 +55,11 @@
     $('vipTabLine').style.transform = 'translateX(' + LINE_X[tab] + 'px)';
     var body = $('vipBody');
     // 权益卡栏改为叠卡弹性展开（js/vip-fan.js）；没加载到时退回原来的列表
-    if (tab === 'benefit' && NN.vipFan) { body.innerHTML = ''; NN.vipFan.show(); return; }
-    if (NN.vipFan) NN.vipFan.hide();
+    if (tab === 'benefit' && NN.vipFan) { body.innerHTML = ''; NN.vipFan.show('tab'); return; }
     body.innerHTML = tab === 'card' ? cardPane() : tab === 'coupon' ? couponPane() : benefitPane();
     if (animate) { body.classList.remove('vip-pane-in'); void body.offsetWidth; body.classList.add('vip-pane-in'); }
+    // 会员卡页：余额卡片下方也放一组叠卡
+    if (NN.vipFan) { if (tab === 'card') NN.vipFan.show('embed'); else NN.vipFan.hide(); }
   }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
   function setTab(t) {
@@ -86,6 +89,7 @@
       var act = b.getAttribute('data-vip-act');
       if (act === 'flow' || act === 'balance') { M.walletTab = 'wallet'; M.openPage('mywallet'); return; }
       if (act === 'points') { NN.toast('积分明细演示版暂未开放'); return; }
+      if (act === 'benefits') { setTab('benefit'); return; }
     }
     if ((b = e.target.closest('[data-vip-benefit]'))) {
       var id = b.getAttribute('data-vip-benefit');
