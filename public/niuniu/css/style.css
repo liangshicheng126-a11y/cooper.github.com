@@ -1322,6 +1322,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .ny-det .np-box:first-child { margin-top: 0; }
 .ny-det-more { display: block; margin: 14px auto 0; height: 32px; padding: 0 14px; border-radius: var(--r-full); font-size: 12px; line-height: 32px; color: rgba(255, 255, 255, 0.62); }
 #page-newyou.is-open-card #nyUndo { opacity: 0; pointer-events: none; }
+#page-newyou.is-open-card .ny-card:not(.is-top) { visibility: hidden; }
 /* 第一次来：卡片下方提示怎么看完整资料（小屏放不下就不显示） */
 .ny-hint { position: absolute; left: 0; top: calc(var(--ny-ph) + 270px); width: 375px; text-align: center; font-size: 12px; line-height: 18px; color: #fff; opacity: 0; transition: opacity 240ms var(--ease-out); pointer-events: none; }
 #page-newyou.show-hint .ny-hint { opacity: 1; }
