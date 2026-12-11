@@ -2,7 +2,7 @@
    New友：推荐卡片
    - 手指按住卡片可以拖动，卡片跟着手指走并轻微倾斜
    - 拖得够远或甩得够快就飞出去（右边 = 想认识，左边 = 跳过），否则弹回原位
-   - 点照片左右两侧切换照片；点照片中部、点信息区或往上滑，卡片浮起成完整资料（见 newyou-pages.js）
+   - 点照片左右两侧切换照片；点照片中部、点信息区或往上滑，打开完整资料
    - 互相想认识时弹出匹配成功：两个头像靠拢、爱心弹出
    - 筛选弹层、首次加载、今天的搭子都见过啦、筛选无结果、6 步新手引导
    ========================================================= */
@@ -255,8 +255,6 @@
     ny.cur = card._p;
     ny.photo = card._k || 0;
     if (!hintDone) { hintDone = true; page.classList.remove('show-hint'); }
-    // 卡片浮起来变成资料（资料失效的那位还是整页打开，显示「暂时离开了」）
-    if (!card._p.gone) { ny.liftCard = card; NN.liftNext = 'nyprofile'; }
     NN.go('nyprofile');
   }
 
@@ -611,8 +609,7 @@
       endGuide(true);
       load(true, function () { setTimeout(startGuide, 360); });
     },
-    // 从浮起的资料收回来时，等卡片落回原位再执行跳过 / 想认识
-    resume: function () { setTimeout(runPending, NN.reduced() ? 0 : (ny.liftCard ? 440 : 200)); }
+    resume: function () { setTimeout(runPending, NN.reduced() ? 0 : 200); }
   };
 
   fit();

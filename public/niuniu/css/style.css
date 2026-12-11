@@ -1457,31 +1457,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 
 /* ---------- 球友资料 ---------- */
 .np-title { position: absolute; left: 53px; top: 54px; font-size: 16px; line-height: 24px; font-weight: 700; color: #fff; }
-/* 整页打开（资料预览、链接直接进入）：卡片框固定，里面的内容上下滚动 */
-.np-scroll { left: 16px; top: 102px; width: 343px; height: calc(var(--H) - 219px); border-radius: var(--r-card-lg); background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 12px 30px rgba(0, 0, 0, 0.2); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
-.np-card { position: relative; }
-.np-pad, .np-dim, .np-x { display: none; }
+.np-card { position: absolute; left: 16px; top: 102px; width: 343px; height: calc(var(--H) - 219px); border-radius: var(--r-card-lg); overflow: hidden; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 12px 30px rgba(0, 0, 0, 0.2); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
 /* 资料预览（自己的资料）：没有跳过 / 想认识按钮，卡片往下延伸到底部安全区上方 */
-#page-nyprofile.is-self .np-scroll { height: calc(var(--H) - 136px); }
-
-/* 从推荐卡片点开（浮起）：后面的推荐页缩小变暗，卡片离开原位、向后倾倒；
-   往上滑慢慢立正（倾斜跟着滚动距离走，在 newyou-pages.js 里算），再往上滑看完整照片和资料 */
-#app.is-lift-bg { background: #000; }
-#page-nyprofile.is-lift { background: transparent !important; }
-#page-nyprofile.is-lift .ny-bg, #page-nyprofile.is-lift .ny-shade, #page-nyprofile.is-lift .back-btn, #page-nyprofile.is-lift .np-title { display: none; }
-#page-nyprofile.is-lift .np-dim { display: block; position: absolute; inset: 0; background: rgba(6, 10, 11, 0.62); }
-#page-nyprofile.is-lift .np-scroll { left: 0; top: 92px; width: 375px; height: auto; bottom: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 124px; }
-#page-nyprofile.is-lift .np-pad { display: block; position: relative; height: calc(10px + var(--lift-t, 0px)); cursor: pointer; }
-.np-hint { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(255, 255, 255, 0.86); pointer-events: none; }
-.np-hint svg { width: 16px; height: 16px; animation: np-hint-bob 1.6s var(--ease-out) infinite; }
-@keyframes np-hint-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
-#page-nyprofile.is-lift .np-card { width: 343px; margin-left: 16px; min-height: calc(var(--H) - 219px); border-radius: var(--r-card-lg); overflow: hidden; background: rgba(42, 49, 51, 0.62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 24px 60px rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); transform-origin: 50% 300px; will-change: transform; }
-#page-nyprofile.is-lift .np-ph { height: var(--np-ph, 318px); }
-#page-nyprofile.is-lift .np-more { top: calc(var(--np-ph, 318px) + 32px); }
-#page-nyprofile.is-lift .np-x { display: flex; align-items: center; justify-content: center; position: absolute; right: 16px; top: 50px; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.np-x svg { width: 16px; height: 16px; }
-.np-x::before { content: ""; position: absolute; inset: -6px; }
-@media (prefers-reduced-motion: reduce) { .np-hint svg { animation: none; } }
+#page-nyprofile.is-self .np-card { height: calc(var(--H) - 136px); }
 .np-in { position: relative; padding: 12px; }
 .np-ph { position: relative; width: 319px; height: 318px; border-radius: 14px; overflow: hidden; background: #333; cursor: pointer; }
 .np-ph .ph { position: absolute; inset: 0; }
