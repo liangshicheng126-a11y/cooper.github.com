@@ -129,6 +129,15 @@ html[data-mode="full"] .device {
 }
 html[data-mode="full"] #app { border-radius: 0; }
 html[data-mode="full"] .island { display: none; }
+/* 手机上：手机自己有状态栏和底部横条，演示里画的那一份就不要了。
+   整个画面上移 44px（假状态栏的高度），胶囊按钮正好贴在真状态栏下面。 */
+html[data-mode="full"] .device { transform: translateY(calc(-44px * var(--s))) scale(var(--s)); }
+html[data-mode="full"] .statusbar,
+html[data-mode="full"] .home-indicator { display: none; }
+html[data-mode="full"] body { background: var(--bg-page); }
+/* 顶部一条和页面同色的细条：iPhone Safari 会用它的颜色去染状态栏那一块 */
+.sb-tint { display: none; }
+html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 100; pointer-events: none; background: var(--bg-page); }
 
 /* ---------- 系统层：状态栏 / 微信胶囊 / 底部横条 ---------- */
 .statusbar { position: absolute; left: 0; top: 0; width: 375px; height: 44px; z-index: 50; pointer-events: none; }

@@ -41,7 +41,7 @@
     if (vw <= 500) {
       html.setAttribute('data-mode', 'full');
       scale = vw / 375;
-      H = vh / scale;
+      H = vh / scale + 44; // 上移藏掉的假状态栏高度补回来，底部不被裁
     } else {
       html.setAttribute('data-mode', 'frame');
       H = 812;
@@ -53,6 +53,45 @@
   layout();
   window.addEventListener('resize', layout);
   NN.scale = function () { return scale; };
+
+  /* 手机上：让 Safari 顶部（状态栏）和底部（地址栏后面）的颜色跟着当前页面走，
+     看起来像页面一直铺到屏幕边上，而不是上下各被切掉一块 */
+  var tintEl = document.createElement('div');
+  tintEl.className = 'sb-tint';
+  document.body.appendChild(tintEl);
+  function solidBg(x, y) {
+    var list = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el === tintEl) continue;
+      if (el === document.body || el === html) break;
+      var c = getComputedStyle(el).backgroundColor;
+      var m = c && c.match(/rgba?\(([^)]+)\)/);
+      if (!m) continue;
+      var parts = m[1].split(',');
+      var a = parts.length > 3 ? parseFloat(parts[3]) : 1;
+      if (a >= 0.95) return c;
+    }
+    return '';
+  }
+  var tintRaf = 0;
+  function updateTint() {
+    tintRaf = 0;
+    if (html.getAttribute('data-mode') !== 'full') return;
+    var x = window.innerWidth / 2;
+    var top = solidBg(x, 3) || '#fafafa';
+    var bottom = solidBg(x, window.innerHeight - 3) || '#fafafa';
+    tintEl.style.background = top;
+    document.body.style.backgroundColor = bottom;
+    html.style.backgroundColor = bottom;
+  }
+  NN.updateTint = function (delay) {
+    if (delay) { setTimeout(NN.updateTint, delay); return; }
+    if (!tintRaf) tintRaf = requestAnimationFrame(updateTint);
+  };
+  document.addEventListener('scroll', function () { NN.updateTint(); }, true);
+  window.addEventListener('resize', function () { NN.updateTint(); });
+  window.addEventListener('load', function () { NN.updateTint(); });
 
   /* ---------- 2. Toast（规范：淡入 150ms，停留 2 秒后淡出） ---------- */
   var toastTimer = 0;
@@ -99,7 +138,10 @@
     var p = pages[name];
     return (p && p.getAttribute('data-sb-now')) || (p && p.getAttribute('data-sb')) || 'dark';
   }
-  function applyStatusBar(theme) { app.setAttribute('data-sb', theme); }
+  function applyStatusBar(theme) {
+    app.setAttribute('data-sb', theme);
+    NN.updateTint(); NN.updateTint(500); // 换页时，等动画结束再取一次颜色
+  }
   NN.setStatusBar = function (name, theme) {
     var p = pages[name];
     if (!p) return;
