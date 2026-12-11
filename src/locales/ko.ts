@@ -13,9 +13,9 @@ export const ko: TranslationType = {
   hero: {
     status: "영감을 현실로 만드는 디자인",
     title: "필요에 답하는 디자인",
-    subtitle: "독립 디자이너 / 비주얼 개발자 / 창의적 탐험가",
+    subtitle: "UI 디자이너 / 비주얼·모션 디자인",
     description: "자연의 아름다움과 극한의 경험에서 영감을 얻어, 디자인 언어로 고유한 시각적 이야기를 만듭니다.",
-    servicesTitle: "전문 서비스",
+    servicesTitle: "잘하는 일",
     services: [
       { title: "브랜드 디자인", desc: "고유한 비주얼 아이덴티티 시스템 구축" },
       { title: "UI/UX 디자인", desc: "완성도 높은 사용자 인터랙션 경험 설계" },
@@ -31,7 +31,7 @@ export const ko: TranslationType = {
     },
     workflow: {
       title: "작업 과정",
-      subtitle: "아이디어 구상부터 실제 구현까지 이어지는 서비스",
+      subtitle: "문제 이해부터 전달까지, 제가 일하는 방식",
       steps: [
         { title: "요구사항 파악", desc: "프로젝트 배경, 타깃 사용자, 브랜드의 성격을 깊이 이해하고 디자인 방향을 정합니다" },
         { title: "콘셉트 탐색", desc: "무드보드와 영감 리서치를 통해 시각적 언어와 창작 방향을 구체화합니다" },
@@ -75,9 +75,18 @@ export const ko: TranslationType = {
       }
     ],
     philosophy: "저는 단순히 디자인을 하는 사람이 아니라, 극한의 경험과 자연의 아름다움에서 영감을 얻고 전문적인 역량으로 이를 표현하는 창작자입니다.",
+    education: {
+      title: "학력",
+      subtitle: "시간 순서",
+      items: [
+        { period: "2018.9 – 2021.6", degree: "고등학교", school: "타이저우 실험중학교", place: "중국 · 타이저우" },
+        { period: "2021.9 – 2025.6", degree: "학사", school: "대구가톨릭대학교", place: "한국 · 대구", major: "시각커뮤니케이션디자인" },
+        { period: "2025.9 – 2026.6", degree: "석사", school: "대구가톨릭대학교", place: "한국 · 대구", major: "융합디자인" }
+      ]
+    },
     experience: "년 경력",
     basedIn: "현재 거주지",
-    ctaTitle: "새로운 프로젝트를 시작할 준비가 되셨나요?",
+    ctaTitle: "UI 디자이너 포지션을 찾고 있습니다. 편하게 연락해 주세요",
     ctaButton: "편하게 연락해 주세요"
   },
   portfolio: {
@@ -569,10 +578,10 @@ export const ko: TranslationType = {
     phone: "전화",
     location: "중국 저장성",
     projectsCompleted: "완료한 프로젝트",
-    happyClients: "고객의 호평",
-    activeSupport: "상시 지원",
+    yearsExperience: "년 디자인 경력",
+    ticketConversion: "대구아쿠아리움 예매 전환율 상승",
     pageTitle: "문의하기",
-    pageSubtitle: "안녕하세요, Cooper입니다. 여러분의 이야기를 기다립니다. 협업, 상담, 가벼운 인사까지 언제든 편하게 연락해 주세요.",
+    pageSubtitle: "안녕하세요, Cooper입니다. UI 디자이너 포지션을 찾고 있습니다. 채용 제안, 협업, 가벼운 인사까지 언제든 편하게 연락해 주세요.",
     formName: "이름",
     formEmail: "이메일",
     formWebsite: "웹사이트 / 소셜 미디어 (선택)",
@@ -584,6 +593,7 @@ export const ko: TranslationType = {
     formSuccess: "메시지를 보냈습니다. 최대한 빨리 답변드리겠습니다.",
     formError: "전송하지 못했습니다. 잠시 후 다시 시도하거나 이메일로 직접 연락해 주세요.",
     topics: {
+      jobOpportunity: "채용 제안",
       collaboration: "프로젝트 협업",
       uiux: "UI/UX 디자인",
       visual: "브랜드 비주얼",

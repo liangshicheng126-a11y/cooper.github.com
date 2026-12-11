@@ -10,6 +10,7 @@ import GsapScrollReveal from "@/components/motion/GsapScrollReveal";
 import GsapScrollBatch from "@/components/motion/GsapScrollBatch";
 import GsapAboutAvatar from "@/components/motion/GsapAboutAvatar";
 import GsapGlassHover from "@/components/motion/GsapGlassHover";
+import EducationTimeline from "@/components/EducationTimeline";
 import useMotionTier from "@/hooks/useMotionTier";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { heroMaskVariants, shouldUseGsap } from "@/lib/motion";
@@ -99,6 +100,8 @@ export default function About() {
             <GsapAboutAvatar experienceLabel={t.about.experience} className="max-w-xs mx-auto md:max-w-none md:mx-0 w-full" />
           </div>
         </header>
+
+        <EducationTimeline />
 
         {/* Philosophy Quote */}
         <GsapScrollReveal as="section" className="mb-16 sm:mb-24 p-6 sm:p-12 rounded-[28px] sm:rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 italic">

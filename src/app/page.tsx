@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { useTranslation } from "@/locales/LanguageProvider";
-import { ArrowRight, Briefcase, User, Mail, Sparkles, Figma, Palette, Video, PenTool, Layout, Image as ImageIcon, Scissors, Clapperboard, Film } from "lucide-react";
+import { ArrowRight, Award, Briefcase, TrendingUp, Sparkles, Figma, Palette, Video, PenTool, Layout, Image as ImageIcon, Scissors, Clapperboard, Film } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -257,26 +257,23 @@ export default function Home() {
         <section className="section-block screening-stats-section rounded-[40px] p-6 sm:p-8 lg:p-10">
           <div className="screening-stats">
           {[
-            { icon: Briefcase, label: t.contact.projectsCompleted, countTo: 50, suffix: "+" },
-            { icon: User, label: t.contact.happyClients, countTo: 30, suffix: "+" },
-            { icon: Mail, label: t.contact.activeSupport, countTo: null, value: "24/7" },
+            { icon: Briefcase, label: t.contact.projectsCompleted, countTo: 50, prefix: "", suffix: "+" },
+            { icon: Award, label: t.contact.yearsExperience, countTo: 5, prefix: "", suffix: "+" },
+            { icon: TrendingUp, label: t.contact.ticketConversion, countTo: 16.7, prefix: "+", suffix: "%" },
           ].map((stat, i) => (
             <article key={i} className="screening-stat group">
               <div className="screening-stat__icon">
                 <stat.icon className="w-8 h-8 text-indigo-500" />
               </div>
               <h3 className="text-5xl font-bold mb-3 tabular-nums">
-                {stat.countTo !== null ? (
-                  <CountUp
-                    to={stat.countTo}
-                    from={0}
-                    duration={1.6}
-                    delay={i * 0.15}
-                    suffix={stat.suffix}
-                  />
-                ) : (
-                  stat.value
-                )}
+                {stat.prefix}
+                <CountUp
+                  to={stat.countTo}
+                  from={0}
+                  duration={1.6}
+                  delay={i * 0.15}
+                  suffix={stat.suffix}
+                />
               </h3>
               <p className="text-foreground/40 font-bold uppercase tracking-widest text-xs">{stat.label}</p>
             </article>

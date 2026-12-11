@@ -13,9 +13,9 @@ export const ja: TranslationType = {
   hero: {
     status: "ひらめきを、かたちにするデザイン",
     title: "ニーズに応える創造を",
-    subtitle: "独立デザイナー / ビジュアルデベロッパー / クリエイティブな探求者",
+    subtitle: "UIデザイナー / ビジュアル・モーションデザイン",
     description: "自然の美しさと限界に挑む体験から着想を得て、デザインの言葉で独自のビジュアルストーリーを紡ぎます。",
-    servicesTitle: "提供サービス",
+    servicesTitle: "得意なこと",
     services: [
       { title: "ブランドデザイン", desc: "独自のビジュアルアイデンティティを構築" },
       { title: "UI/UX デザイン", desc: "上質なユーザー体験とインタラクションを設計" },
@@ -31,7 +31,7 @@ export const ja: TranslationType = {
     },
     workflow: {
       title: "制作の流れ",
-      subtitle: "コンセプトから実現まで、一貫してサポート",
+      subtitle: "課題の理解から納品まで、私の進め方",
       steps: [
         { title: "ヒアリング", desc: "プロジェクトの背景、ターゲット、ブランドの個性を深く理解し、デザインの方向性を明確にします" },
         { title: "コンセプトの探求", desc: "ムードボードやリサーチを通じて、ビジュアル表現とクリエイティブの方向性を定めます" },
@@ -75,9 +75,18 @@ export const ja: TranslationType = {
       }
     ],
     philosophy: "単に「デザインをする人」ではなく、「限界に挑む体験や自然の美しさから着想を得て、専門スキルで表現する」クリエイターです。",
+    education: {
+      title: "学歴",
+      subtitle: "時系列順",
+      items: [
+        { period: "2018.9 – 2021.6", degree: "高校", school: "台州実験中学", place: "中国・台州" },
+        { period: "2021.9 – 2025.6", degree: "学士", school: "大邱カトリック大学", place: "韓国・大邱", major: "視覚伝達デザイン" },
+        { period: "2025.9 – 2026.6", degree: "修士", school: "大邱カトリック大学", place: "韓国・大邱", major: "融合デザイン" }
+      ]
+    },
     experience: "年の経験",
     basedIn: "拠点",
-    ctaTitle: "新しいプロジェクトを始めませんか？",
+    ctaTitle: "UIデザイナーとしての仕事を探しています。お気軽にご連絡ください",
     ctaButton: "お気軽にご連絡ください"
   },
   portfolio: {
@@ -569,10 +578,10 @@ export const ja: TranslationType = {
     phone: "電話",
     location: "中国・浙江省",
     projectsCompleted: "完了したプロジェクト",
-    happyClients: "お客様からの好評",
-    activeSupport: "いつでもサポート",
+    yearsExperience: "年のデザイン経験",
+    ticketConversion: "大邱アクアリウム チケット購入率の向上",
     pageTitle: "お問い合わせ",
-    pageSubtitle: "Cooperです。あなたのアイデアをぜひお聞かせください。協働のご相談、お問い合わせ、ちょっとした交流まで、お気軽にご連絡ください。",
+    pageSubtitle: "Cooperです。UIデザイナーとしての仕事を探しています。採用のご相談、協働、ちょっとした交流まで、お気軽にご連絡ください。",
     formName: "お名前",
     formEmail: "メールアドレス",
     formWebsite: "Webサイト / SNS（任意）",
@@ -584,6 +593,7 @@ export const ja: TranslationType = {
     formSuccess: "送信しました。できるだけ早くご返信します。",
     formError: "送信できませんでした。しばらくしてからもう一度お試しいただくか、メールで直接ご連絡ください。",
     topics: {
+      jobOpportunity: "採用のご相談",
       collaboration: "プロジェクトのご相談",
       uiux: "UI/UX デザイン",
       visual: "ブランドビジュアル",

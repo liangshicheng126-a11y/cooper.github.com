@@ -12,9 +12,9 @@ export const baseTranslations = {
     hero: {
       status: "为可落地的灵感设计",
       title: "为需求而创造",
-      subtitle: "独立设计师 / 视觉开发者 / 创意探索者",
+      subtitle: "UI 设计师 / 视觉与动效设计",
       description: "从自然之美与极限体验中汲取灵感，用设计语言构建独特的视觉叙事。",
-      servicesTitle: "专业服务",
+      servicesTitle: "我擅长的",
       services: [
         { title: "品牌设计", desc: "构建独特的视觉识别系统" },
         { title: "UI/UX 设计", desc: "打造极致的用户交互体验" },
@@ -30,7 +30,7 @@ export const baseTranslations = {
       },
       workflow: {
         title: "工作流程",
-        subtitle: "从概念到落地的完整服务体系",
+        subtitle: "我做设计的方式：从理解问题到交付落地",
         steps: [
           { title: "需求沟通", desc: "深入了解项目背景、目标受众与品牌调性，明确设计方向" },
           { title: "概念探索", desc: "进行情绪板与灵感调研，确定视觉语言与创意方向" },
@@ -74,9 +74,18 @@ export const baseTranslations = {
         }
       ],
       philosophy: "我不仅是'做设计的人'，更是'从极限体验和自然之美中汲取灵感，并用专业技能将其表达出来'的创作者。",
+      education: {
+        title: "教育经历",
+        subtitle: "按时间顺序",
+        items: [
+          { period: "2018.9 – 2021.6", degree: "高中", school: "台州实验中学", place: "中国 · 台州" },
+          { period: "2021.9 – 2025.6", degree: "本科", school: "大邱加图立大学", place: "韩国 · 大邱", major: "视觉传达" },
+          { period: "2025.9 – 2026.6", degree: "硕士", school: "大邱加图立大学", place: "韩国 · 大邱", major: "融合设计" }
+        ]
+      },
       experience: "年经验",
       basedIn: "现居",
-      ctaTitle: "准备好开启新项目了吗？",
+      ctaTitle: "正在寻找 UI 设计师的工作机会，欢迎联系",
       ctaButton: "欢迎打扰"
     },
     portfolio: {
@@ -574,10 +583,10 @@ export const baseTranslations = {
       phone: "电话",
       location: "中国-浙江",
       projectsCompleted: "完成项目",
-      happyClients: "客户好评",
-      activeSupport: "全天候支持",
+      yearsExperience: "年设计经验",
+      ticketConversion: "大邱水族馆购票转化提升",
       pageTitle: "联系我",
-      pageSubtitle: "我是 Cooper，很高兴听到你的想法。无论是合作、咨询还是交流，都欢迎随时联系。",
+      pageSubtitle: "我是 Cooper，正在寻找 UI 设计师的工作机会。无论是招聘、合作还是交流，都欢迎随时联系。",
       formName: "姓名",
       formEmail: "邮箱",
       formWebsite: "网站 / 社媒（可选）",
@@ -589,6 +598,7 @@ export const baseTranslations = {
       formSuccess: "已成功发送，我会尽快回复你。",
       formError: "发送失败，请稍后重试或直接邮件联系。",
       topics: {
+        jobOpportunity: "工作机会",
         collaboration: "合作项目",
         uiux: "UI/UX 设计",
         visual: "品牌视觉",
@@ -693,9 +703,9 @@ export const baseTranslations = {
     hero: {
       status: "Designing for Tangible Inspiration",
       title: "Where Aesthetics Meet Function",
-      subtitle: "Independent Designer / Visual Developer / Creative Explorer",
+      subtitle: "UI Designer / Visual & Motion Design",
       description: "Drawing inspiration from the beauty of nature and extreme experiences, crafting unique visual narratives through design language.",
-      servicesTitle: "Professional Services",
+      servicesTitle: "What I Do",
       services: [
         { title: "Brand Identity", desc: "Building unique visual identity systems" },
         { title: "UI/UX Design", desc: "Crafting ultimate user interaction experiences" },
@@ -711,7 +721,7 @@ export const baseTranslations = {
       },
       workflow: {
         title: "Workflow",
-        subtitle: "Complete service system from concept to launch",
+        subtitle: "How I work, from understanding the problem to handoff",
         steps: [
           { title: "Discovery", desc: "Understanding project background, target audience and brand identity to define design direction" },
           { title: "Concept", desc: "Creating mood boards and researching inspiration to establish visual language" },
@@ -755,9 +765,18 @@ export const baseTranslations = {
         }
       ],
       philosophy: "I am not just a 'designer', but a creator who 'draws inspiration from extreme experiences and natural beauty, expressing it through professional skills'.",
+      education: {
+        title: "Education",
+        subtitle: "In order of time",
+        items: [
+          { period: "Sep 2018 – Jun 2021", degree: "High School", school: "Taizhou Experimental High School", place: "Taizhou, China" },
+          { period: "Sep 2021 – Jun 2025", degree: "Bachelor's", school: "Daegu Catholic University", place: "Daegu, Korea", major: "Visual Communication" },
+          { period: "Sep 2025 – Jun 2026", degree: "Master's", school: "Daegu Catholic University", place: "Daegu, Korea", major: "Convergence Design" }
+        ]
+      },
       experience: "Years Exp.",
       basedIn: "Based in",
-      ctaTitle: "Ready to start a new project?",
+      ctaTitle: "Open to UI designer roles. Let's talk.",
       ctaButton: "Feel Free to Reach Out"
     },
     portfolio: {
@@ -1255,10 +1274,10 @@ export const baseTranslations = {
       phone: "Phone",
       location: "Zhejiang, China",
       projectsCompleted: "Projects Completed",
-      happyClients: "Happy Clients",
-      activeSupport: "Active Support",
+      yearsExperience: "Years of Design Experience",
+      ticketConversion: "Ticket Conversion Lift · Daegu Aquarium",
       pageTitle: "Contact Me",
-      pageSubtitle: "I am Cooper, and I would love to hear from you. For collaborations, consultations, or just a hello, feel free to reach out.",
+      pageSubtitle: "I am Cooper, a UI designer open to new roles. For hiring, collaborations, or just a hello, feel free to reach out.",
       formName: "Name",
       formEmail: "Email",
       formWebsite: "Website / Social (Optional)",
@@ -1270,6 +1289,7 @@ export const baseTranslations = {
       formSuccess: "Message sent successfully. I will get back to you soon.",
       formError: "Failed to send. Please try again later or contact me via email.",
       topics: {
+        jobOpportunity: "Job Opportunity",
         collaboration: "Collaboration",
         uiux: "UI/UX Design",
         visual: "Brand Visual",
