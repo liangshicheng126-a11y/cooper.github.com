@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
@@ -40,6 +40,8 @@ export default function SiteHeader() {
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const reduced = usePrefersReducedMotion();
   const introRevealReady = useIntroRevealReady();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
   const navItems = [
     { name: t.nav.home, href: "/", icon: Home },
@@ -63,6 +65,42 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
+  // Phone menu behaves as a dialog: focus moves into it, Tab stays inside it
+  // (together with the close button), and Esc closes it and returns focus to the button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const frame = requestAnimationFrame(() => {
+      menuPanelRef.current?.querySelector<HTMLElement>("a[href], button")?.focus();
+    });
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = menuPanelRef.current;
+      const toggle = menuButtonRef.current;
+      if (!panel || !toggle) return;
+      const items = [
+        toggle,
+        ...Array.from(panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")),
+      ];
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const next = event.shiftKey
+        ? items[(index - 1 + items.length) % items.length]
+        : items[(index + 1) % items.length];
+      event.preventDefault();
+      next.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   const changeLanguageMenuOpen = useCallback((open: boolean) => {
     setLanguageMenuOpen(open);
     if (open) setMenuOpen(false);
@@ -82,7 +120,7 @@ export default function SiteHeader() {
       transition={
         reduced
           ? { duration: 0 }
-          : { duration: 0.52, ease: [0.16, 1, 0.3, 1] }
+          : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
       }
     >
       <div className="site-header__inner">
@@ -108,7 +146,7 @@ export default function SiteHeader() {
                 opacity: 1,
                 filter: "blur(0px)",
                 y: 0,
-                transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
               },
             },
           }}
@@ -157,6 +195,7 @@ export default function SiteHeader() {
             onSelect={(value) => { if (isLanguage(value)) setLanguage(value); }}
           />
           <Button
+            ref={menuButtonRef}
             type="button"
             variant="outline"
             size="icon"
@@ -164,7 +203,7 @@ export default function SiteHeader() {
               setLanguageMenuOpen(false);
               setMenuOpen((value) => !value);
             }}
-            className="lg:hidden"
+            className="h-11 w-11 lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="site-mobile-menu"
             aria-label={menuOpen ? t.ui.closeMenu : t.ui.openMenu}
@@ -191,6 +230,7 @@ export default function SiteHeader() {
               aria-label={t.ui.closeMenu}
             />
             <motion.div
+              ref={menuPanelRef}
               role="dialog"
               aria-modal="true"
               aria-label={t.ui.navigation}

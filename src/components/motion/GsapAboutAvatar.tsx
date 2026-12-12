@@ -121,7 +121,7 @@ export default function GsapAboutAvatar({
           {
             autoAlpha: 1,
             scale: tier === "full" ? 1.1 : 1.06,
-            duration: 0.6,
+            duration: 0.4,
           },
           0.12
         )
@@ -131,7 +131,7 @@ export default function GsapAboutAvatar({
             autoAlpha: 1,
             scale: 1,
             rotation: 0,
-            duration: 0.48,
+            duration: 0.4,
             ease: "back.out(1.6)",
           },
           0.25
@@ -216,7 +216,7 @@ export default function GsapAboutAvatar({
           <span className="relative z-10 text-4xl sm:text-5xl font-bold leading-none text-white tabular-nums">
             5+
           </span>
-          <span className="relative z-10 mt-1.5 px-3 text-[11px] sm:text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
+          <span className="relative z-10 mt-1.5 px-3 text-xs sm:text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
             {experienceLabel}
           </span>
         </div>

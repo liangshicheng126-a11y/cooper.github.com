@@ -8,6 +8,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Type scale: 12 / 14 / 16 for text, then 20 / 24 / 36 / 48 / 60 for headings.
+      // 18px is off the scale, so text-lg renders at 16px (line height unchanged).
+      fontSize: {
+        lg: ["1rem", { lineHeight: "1.75rem" }],
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

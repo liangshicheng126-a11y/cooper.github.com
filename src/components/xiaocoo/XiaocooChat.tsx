@@ -525,10 +525,10 @@ export default function XiaocooChat() {
               </p>
             </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
+          <h2 className="text-xl font-bold tracking-tight mb-2">
             {t.xiaocoo.gateTitle}
           </h2>
-          <p className="mb-6 text-[15px] leading-relaxed text-foreground/75">
+          <p className="mb-6 text-base leading-relaxed text-foreground/75">
             {t.xiaocoo.gateHint}
           </p>
           <form onSubmit={commitName} className="xiaocoo-gate__form">
@@ -544,7 +544,7 @@ export default function XiaocooChat() {
                 placeholder={t.xiaocoo.gateNamePlaceholder}
                 aria-label={t.xiaocoo.gateNameLabel}
                 className={cn(
-                  "xiaocoo-field w-full h-12 rounded-xl px-4 text-[15px]",
+                  "xiaocoo-field w-full h-12 rounded-xl px-4 text-base",
                   "border",
                   "outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25"
                 )}
@@ -616,7 +616,7 @@ export default function XiaocooChat() {
           <XiaocooAvatar size="sm" live />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white leading-tight">{t.xiaocoo.title}</p>
-            <p className="text-[11px] text-foreground/55 leading-tight truncate">
+            <p className="text-xs text-foreground/55 leading-tight truncate">
               <span className="lg:hidden">
                 {t.xiaocoo.chattingAs} · {visitorName}{" "}
                 <button type="button" className="xiaocoo-text-btn" onClick={changeName}>
@@ -647,7 +647,7 @@ export default function XiaocooChat() {
           {isEmpty ? (
             <div className="xiaocoo-empty">
               <XiaocooAvatar size="lg" />
-              <p className="max-w-md text-[15px] font-medium leading-relaxed text-foreground/90 sm:text-base">
+              <p className="max-w-md text-base font-medium leading-relaxed text-foreground/90 sm:text-base">
                 {t.xiaocoo.welcome}
               </p>
               <p className="xiaocoo-eyebrow">{t.xiaocoo.emptyHint}</p>

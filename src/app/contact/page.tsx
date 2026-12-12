@@ -82,10 +82,10 @@ export default function ContactPage() {
               <span className={iconBoxClass} aria-hidden>
                 <Mail className="h-5 w-5" />
               </span>
-              <h2 className="text-base font-semibold">{t.contact.emailTitle}</h2>
+              <h2 className="text-sm font-semibold">{t.contact.emailTitle}</h2>
             </div>
             <div className="flex flex-col gap-2">
-              <p className="text-xl font-semibold tracking-tight break-all">
+              <p className="text-base sm:text-xl font-semibold tracking-tight break-all">
                 {CONTACT_EMAIL}
               </p>
               <p className="text-sm leading-relaxed text-foreground/60">{t.contact.emailHint}</p>
@@ -112,7 +112,7 @@ export default function ContactPage() {
               <span className={iconBoxClass} aria-hidden>
                 <WeChatIcon className="h-5 w-5" />
               </span>
-              <h2 className="text-base font-semibold">{t.contact.wechatTitle}</h2>
+              <h2 className="text-sm font-semibold">{t.contact.wechatTitle}</h2>
             </div>
             <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
               <div className="w-40 shrink-0 rounded-2xl bg-white p-2">
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 />
               </div>
               <div className="flex min-w-0 flex-col gap-2">
-                <p className="text-xl font-semibold tracking-tight break-all">
+                <p className="text-base sm:text-xl font-semibold tracking-tight break-all">
                   {CONTACT_WECHAT_ID}
                 </p>
                 <p className="text-sm leading-relaxed text-foreground/60">{t.contact.wechatHint}</p>

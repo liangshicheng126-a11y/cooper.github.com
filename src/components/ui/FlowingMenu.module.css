@@ -50,8 +50,8 @@
 }
 
 .number {
-  color: rgba(244, 244, 245, 0.32);
-  font-size: 0.78rem;
+  color: rgba(244, 244, 245, 0.56);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
@@ -106,8 +106,8 @@
 }
 
 .marqueeNumber {
-  color: rgba(9, 9, 11, 0.48);
-  font-size: 0.78rem;
+  color: rgba(9, 9, 11, 0.7);
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
@@ -154,7 +154,7 @@
 
   .description {
     grid-column: 2;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 
   .marqueePart {
@@ -170,7 +170,7 @@
 
   .marqueeDescription {
     max-width: 14rem;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 }
 

@@ -37,7 +37,7 @@ export default function VideoPreviewGrid({ videos, watchVideoLabel, openOriginal
                 <img
                   src={thumb}
                   alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 sm:group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 sm:group-hover:scale-[1.03]"
                   draggable={false}
                   loading="lazy"
                   decoding="async"

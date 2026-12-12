@@ -77,7 +77,7 @@ export default function GsapProjectCardHover({
           </span>
           <h3
             className={cn(
-              "text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 leading-tight",
+              "text-2xl font-bold mb-4 sm:mb-6 leading-tight",
               photoCover
                 ? "text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
                 : "text-white",

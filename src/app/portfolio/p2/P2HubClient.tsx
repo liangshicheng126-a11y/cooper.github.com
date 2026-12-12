@@ -7,6 +7,7 @@ import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
 import P2SubProjectPicker from "@/components/portfolio/P2SubProjectPicker";
+import ProjectMetaCards from "@/components/portfolio/ProjectMetaCards";
 
 export default function P2HubClient() {
   const { t, mounted } = useTranslation();
@@ -16,7 +17,7 @@ export default function P2HubClient() {
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
   };
   const heroMask = heroMaskVariants(tier);
 
@@ -66,7 +67,7 @@ export default function P2HubClient() {
       <div className="mb-8 sm:mb-12">
         <Link
           href="/portfolio"
-          className="inline-flex items-center space-x-2 text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{t.portfolio.projectDetail.back}</span>
@@ -75,41 +76,25 @@ export default function P2HubClient() {
 
       <header className="mb-10 sm:mb-16">
         <motion.div variants={heroMask} className="overflow-hidden mb-6">
-          <motion.h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
             {project.title}
           </motion.h1>
         </motion.div>
         <motion.p
           variants={item}
-          className="text-lg sm:text-xl lg:text-2xl text-foreground/60 max-w-3xl leading-relaxed"
+          className="text-lg sm:text-xl text-foreground/60 max-w-3xl leading-relaxed"
         >
           {project.desc}
         </motion.p>
       </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-12 sm:mb-16 lg:mb-24">
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <User className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">
-            {t.portfolio.projectDetail.role}
-          </h4>
-          <p className="text-lg font-bold">{project.role}</p>
-        </div>
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <Calendar className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">
-            {t.portfolio.projectDetail.date}
-          </h4>
-          <p className="text-lg font-bold">{project.date}</p>
-        </div>
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <Layout className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">
-            {t.portfolio.projectDetail.category}
-          </h4>
-          <p className="text-lg font-bold">{t.portfolio.categories.uiux}</p>
-        </div>
-      </div>
+      <ProjectMetaCards
+        items={[
+          { icon: User, label: t.portfolio.projectDetail.role, value: project.role },
+          { icon: Calendar, label: t.portfolio.projectDetail.date, value: project.date },
+          { icon: Layout, label: t.portfolio.projectDetail.category, value: t.portfolio.categories.uiux },
+        ]}
+      />
 
       <P2SubProjectPicker sectionTitle={sub.sectionTitle} projects={subProjects} />
     </div>

@@ -122,7 +122,7 @@ export default function GsapScrollBatch({
                 y: 0,
                 x: 0,
                 scale: 1,
-                duration: 0.85,
+                duration: 0.4,
                 delay: idx * (stagger || 0.12),
                 ease: "power3.out",
                 overwrite: "auto",
@@ -134,7 +134,7 @@ export default function GsapScrollBatch({
         }
 
         if (entrance === "flip") {
-          const flipDuration = duration ?? 0.92;
+          const flipDuration = duration ?? 0.4;
           const flipStagger = stagger || 0.1;
           batch.forEach((el, i) => {
             const idx = Number((el as HTMLElement).dataset.batchIndex ?? i);

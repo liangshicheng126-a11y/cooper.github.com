@@ -55,7 +55,7 @@ export default function GroupedDesignGallerySection({ groups, labels }: Props) {
     <>
       <section className="gallery-section mb-16 lg:mb-24">
         <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{labels.sectionTitle}</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">{labels.sectionTitle}</h2>
           <span className="text-base sm:text-lg text-foreground/55 font-medium">
             {labels.countLabel} {flatScreenshots.length}
           </span>
@@ -82,7 +82,7 @@ export default function GroupedDesignGallerySection({ groups, labels }: Props) {
                       fallbackSrc={group.images[0]}
                       alt={`${labels.altPrefix} ${group.title}`}
                       variant="natural"
-                      className="cursor-pointer transition-transform duration-500 sm:group-hover:scale-[1.01]"
+                      className="cursor-pointer transition-transform duration-300 sm:group-hover:scale-[1.01]"
                       onClick={() => {
                         setLightboxPhotos(designDisplay);
                         setLightboxFallbacks(flatScreenshots);
@@ -101,7 +101,7 @@ export default function GroupedDesignGallerySection({ groups, labels }: Props) {
                           fallbackSrc={shot}
                           alt={`${labels.altPrefix} ${group.title} ${index + 1}`}
                           variant="natural"
-                          className="cursor-pointer transition-transform duration-500 sm:group-hover:scale-[1.02]"
+                          className="cursor-pointer transition-transform duration-300 sm:group-hover:scale-[1.02]"
                           onClick={() => {
                             setLightboxPhotos(designDisplay);
                             setLightboxFallbacks(flatScreenshots);

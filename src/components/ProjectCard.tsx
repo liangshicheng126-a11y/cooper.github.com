@@ -52,13 +52,17 @@ export default function ProjectCard({
 
   return (
     <Link href={`/portfolio/${id}`} className={cardShell}>
-      {batchIndex != null ? (
-        <div data-scroll-batch-item data-batch-index={batchIndex}>
-          {card}
-        </div>
-      ) : (
-        card
-      )}
+      {/* The card animates in from hidden; this text names the link at every moment. */}
+      <span className="sr-only">{`${category} ${title} · ${viewProject}`}</span>
+      <div aria-hidden>
+        {batchIndex != null ? (
+          <div data-scroll-batch-item data-batch-index={batchIndex}>
+            {card}
+          </div>
+        ) : (
+          card
+        )}
+      </div>
     </Link>
   );
 }

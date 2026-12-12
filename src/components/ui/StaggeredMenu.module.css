@@ -34,7 +34,7 @@
 .current {
   min-width: 1.4rem;
   font-family: var(--font-archivo), var(--font-script), sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -89,7 +89,7 @@
   padding: 0 0.5rem 0.65rem;
   border-bottom: 1px solid var(--night-line);
   color: var(--night-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -134,7 +134,7 @@
   transform-origin: 50% 100%;
 }
 .detail { display: inline-flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
-.code { color: var(--night-muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; }
+.code { color: var(--night-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; }
 .check { opacity: 0; }
 .option[aria-checked="true"] .check { opacity: 1; }
 

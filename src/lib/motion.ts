@@ -16,7 +16,7 @@ export const EASE_SPRING = [0.22, 1, 0.36, 1] as const;
 export const DURATION = {
   fast: 0.15,
   ui: 0.25,
-  section: 0.55,
+  section: 0.4,
   page: 0.35,
 } as const;
 
@@ -29,7 +29,7 @@ export const STAGGER = {
 export const REVEAL = {
   y: 56,
   x: 32,
-  duration: 0.75,
+  duration: 0.4,
 } as const;
 
 export const PARALLAX = {
@@ -46,7 +46,7 @@ export function heroMaskVariants(tier: MotionTier) {
         opacity: 1,
         y: 0,
         clipPath: "inset(0 0 0% 0)",
-        transition: { duration: 1.1, ease },
+        transition: { duration: 0.4, ease },
       },
     };
   }
@@ -55,7 +55,7 @@ export function heroMaskVariants(tier: MotionTier) {
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.85, ease },
+      transition: { duration: 0.4, ease },
     },
   };
 }

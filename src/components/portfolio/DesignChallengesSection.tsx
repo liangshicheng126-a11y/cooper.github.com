@@ -21,7 +21,7 @@ type Props = {
 export default function DesignChallengesSection({ sectionTitle, challenges }: Props) {
   return (
     <section className="mb-16 lg:mb-24">
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-10 sm:mb-12">
+      <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-10 sm:mb-12">
         {sectionTitle}
       </h2>
       <div className="screening-analysis">

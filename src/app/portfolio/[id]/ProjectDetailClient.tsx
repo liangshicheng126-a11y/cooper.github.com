@@ -5,6 +5,7 @@ import { useTranslation } from "@/locales/LanguageProvider";
 import { formatGalleryDate, formatGalleryLocation } from "@/locales/media";
 import { ArrowLeft, Calendar, User, Layout, CheckCircle } from "lucide-react";
 import VideoPreviewGrid from "@/components/VideoPreviewGrid";
+import ProjectMetaCards from "@/components/portfolio/ProjectMetaCards";
 import type { VideoPreviewItem } from "@/components/VideoPreviewLightbox";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -141,11 +142,11 @@ export default function ProjectDetailClient({
   };
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
   };
   const videoResultsSection = (
     <section className="text-center max-w-3xl mx-auto">
-      <h2 className="text-3xl font-bold mb-8 flex items-center justify-center space-x-3">
+      <h2 className="text-2xl sm:text-4xl font-bold mb-8 flex items-center justify-center space-x-3">
         <CheckCircle className="w-6 h-6 text-indigo-500" />
         <span>{t.portfolio.projectDetail.results}</span>
       </h2>
@@ -179,7 +180,7 @@ export default function ProjectDetailClient({
       <div className="mb-8 sm:mb-12">
         <Link
           href="/portfolio"
-          className="inline-flex items-center space-x-2 text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{t.portfolio.projectDetail.back}</span>
@@ -188,42 +189,35 @@ export default function ProjectDetailClient({
 
       <header className="mb-10 sm:mb-16">
         <motion.div variants={heroMask} className="overflow-hidden mb-6">
-          <motion.h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
             {project.title}
           </motion.h1>
         </motion.div>
         {id !== "p4" && (
-          <motion.p variants={item} className="text-lg sm:text-xl lg:text-2xl text-foreground/60 max-w-3xl leading-relaxed">
+          <motion.p variants={item} className="text-lg sm:text-xl text-foreground/60 max-w-3xl leading-relaxed">
             {project.desc}
           </motion.p>
         )}
       </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-12 sm:mb-16 lg:mb-24">
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <User className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">{t.portfolio.projectDetail.role}</h4>
-          <p className="text-lg font-bold">{project.role}</p>
-        </div>
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <Calendar className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">{t.portfolio.projectDetail.date}</h4>
-          <p className="text-lg font-bold">{project.date}</p>
-        </div>
-        <div className="glass p-6 sm:p-8 rounded-3xl border-white/5">
-          <Layout className="w-6 h-6 text-indigo-500 mb-4" />
-          <h4 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-2">{t.portfolio.projectDetail.category}</h4>
-          <p className="text-lg font-bold">
-            {id === "p1"
-              ? t.portfolio.categories.graphic
-              : id === "p2"
-                ? t.portfolio.categories.uiux
-                : id === "p3"
-                  ? t.portfolio.categories.photography
-                  : t.portfolio.categories.video}
-          </p>
-        </div>
-      </div>
+      <ProjectMetaCards
+        items={[
+          { icon: User, label: t.portfolio.projectDetail.role, value: project.role },
+          { icon: Calendar, label: t.portfolio.projectDetail.date, value: project.date },
+          {
+            icon: Layout,
+            label: t.portfolio.projectDetail.category,
+            value:
+              id === "p1"
+                ? t.portfolio.categories.graphic
+                : id === "p2"
+                  ? t.portfolio.categories.uiux
+                  : id === "p3"
+                    ? t.portfolio.categories.photography
+                    : t.portfolio.categories.video,
+          },
+        ]}
+      />
 
       {!hasVideoPreview && (
         <div className="aspect-[4/3] sm:aspect-video lg:aspect-[21/9] rounded-[28px] sm:rounded-[40px] overflow-hidden glass border-white/10 mb-12 sm:mb-16 w-full">
@@ -241,7 +235,7 @@ export default function ProjectDetailClient({
       {hasPhotographyGallery && (
         <section className="gallery-section">
           <div className="flex items-center justify-between gap-4 mb-5">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t.portfolio.projectDetail.photoGallery}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">{t.portfolio.projectDetail.photoGallery}</h2>
             <span className="text-base sm:text-lg text-foreground/55 font-medium">
               {t.portfolio.projectDetail.photoCount}{" "}
               {photographyGroups.reduce((sum, group) => sum + group.photos.length, 0)}
@@ -298,7 +292,7 @@ export default function ProjectDetailClient({
                             fallbackSrc={displaySrc(photo)}
                             alt={`${t.portfolio.projectDetail.photoAlt} ${index + 1}`}
                             variant="natural"
-                            className="transition-transform duration-700 sm:group-hover:scale-[1.02]"
+                            className="transition-transform duration-300 sm:group-hover:scale-[1.02]"
                             onClick={() =>
                               openLightbox(mapDisplaySources(group.photos), index, mapLargeSources(group.photos))
                             }
@@ -318,7 +312,7 @@ export default function ProjectDetailClient({
       {hasPosterGallery && (
         <section className="gallery-section">
           <div className="flex items-center justify-between gap-4 mb-6">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t.portfolio.projectDetail.posterGallery}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">{t.portfolio.projectDetail.posterGallery}</h2>
             <span className="text-base sm:text-lg text-foreground/55 font-medium">
               {t.portfolio.projectDetail.posterCount} {shuffledPosters.length}
             </span>
@@ -337,7 +331,7 @@ export default function ProjectDetailClient({
                   fallbackSrc={displaySrc(poster)}
                   alt={`${t.portfolio.projectDetail.posterAlt} ${index + 1}`}
                   variant="natural"
-                  className="transition-transform duration-500 sm:group-hover:scale-[1.02]"
+                  className="transition-transform duration-300 sm:group-hover:scale-[1.02]"
                   onClick={() => openLightbox(shuffledPosterDisplay, index, shuffledPosterLarge)}
                   draggable={false}
                 />
@@ -357,7 +351,7 @@ export default function ProjectDetailClient({
         )}
         <section className="gallery-section">
           <div className="mb-5 flex items-center justify-between gap-4">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.portfolio.projectDetail.videoPreview}</h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">{t.portfolio.projectDetail.videoPreview}</h2>
             <span className="text-base font-medium text-foreground/55 sm:text-lg">
               {t.portfolio.projectDetail.videoCount} {videoByProject[id]!.length}
             </span>

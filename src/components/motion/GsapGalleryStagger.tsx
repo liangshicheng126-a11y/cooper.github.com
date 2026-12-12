@@ -107,7 +107,7 @@ export default function GsapGalleryStagger({
         gsap.to(batch, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.45,
+          duration: 0.4,
           stagger: STAGGER.tight,
           ease: "power2.out",
           onComplete: () => batch.forEach(finishGalleryReveal),

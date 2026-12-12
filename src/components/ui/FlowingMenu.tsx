@@ -120,13 +120,13 @@ function MenuItem({
 
     if (active) {
       revealRef.current = gsap
-        .timeline({ defaults: { duration: 0.56, ease: "expo.out" } })
+        .timeline({ defaults: { duration: 0.4, ease: "expo.out" } })
         .set(marquee, { y: marqueeY }, 0)
         .set(inner, { y: innerY }, 0)
         .to([marquee, inner], { y: "0%" }, 0);
     } else {
       revealRef.current = gsap
-        .timeline({ defaults: { duration: 0.42, ease: "expo.inOut" } })
+        .timeline({ defaults: { duration: 0.3, ease: "expo.inOut" } })
         .to(marquee, { y: marqueeY }, 0)
         .to(inner, { y: innerY }, 0);
     }

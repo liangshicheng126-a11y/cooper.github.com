@@ -69,7 +69,7 @@ export default function Portfolio() {
 
   const item = {
     hidden: { opacity: 0, scale: 0.95 },
-    show: { opacity: 1, scale: 1, transition: { duration: 0.5 } },
+    show: { opacity: 1, scale: 1, transition: { duration: 0.4 } },
   };
 
   const heroMask = heroMaskVariants(tier);
@@ -98,7 +98,7 @@ export default function Portfolio() {
           variants={item}
           className="mt-16 sm:mt-24 p-8 sm:p-12 lg:p-16 rounded-[40px] glass border-white/10 flex flex-col items-center text-center"
         >
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-8">{t.portfolio.ctaTitle}</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold mb-6 sm:mb-8">{t.portfolio.ctaTitle}</h2>
           <Link
             href="/about"
             className="px-10 py-5 bg-indigo-500 text-white rounded-2xl font-bold flex items-center space-x-3 hover:bg-indigo-600 transition-all hover:scale-105 shadow-xl shadow-indigo-500/20"

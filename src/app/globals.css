@@ -1269,7 +1269,7 @@ html.dark[data-motion-tier="minimal"] .glass {
   color: rgb(99 102 241 / 0.8);
   font-weight: 800;
   letter-spacing: 0.22em;
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-size: 1.5rem;
   text-transform: uppercase;
   will-change: transform;
   transform: translate3d(0, 0, 0);
@@ -1297,7 +1297,7 @@ html.dark[data-motion-tier="minimal"] .glass {
 
   .year-divider-track {
     letter-spacing: 0.14em;
-    font-size: clamp(0.9rem, 3.6vw, 1.1rem);
+    font-size: 1rem;
     animation-duration: 56s;
   }
 
@@ -1704,7 +1704,7 @@ select option {
   align-items: center;
   gap: 0.65rem;
   color: #fff;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.11em;
 }
@@ -1727,7 +1727,7 @@ select option {
   padding: 0.7rem 0.78rem;
   border-radius: 10px;
   color: rgba(244, 244, 245, 0.62);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   isolation: isolate;
   transition: color 220ms ease;
@@ -1848,7 +1848,7 @@ select option {
 .site-footer__note {
   margin-top: 0.65rem;
   color: var(--night-muted);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .site-footer__contacts {
@@ -1872,7 +1872,7 @@ select option {
   border-radius: 11px;
   background: transparent;
   color: rgba(244, 244, 245, 0.64);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   white-space: nowrap;
   cursor: copy;
   transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
@@ -1944,7 +1944,7 @@ select option {
 
 .site-footer__qr-title {
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -1984,7 +1984,7 @@ select option {
   background: rgba(15, 15, 19, 0.94);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   transform: translateX(50%);
   animation: site-footer-toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -2338,7 +2338,7 @@ select option {
 
 .screening-workflow__number {
   color: rgba(244, 244, 245, 0.25);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
@@ -2415,8 +2415,8 @@ select option {
    grid, funnel and a measurement table that stacks on phones. */
 .case-index {
   display: block;
-  color: rgba(244, 244, 245, 0.32);
-  font-size: 0.74rem;
+  color: rgba(244, 244, 245, 0.56);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
@@ -2753,7 +2753,7 @@ select option {
 
 .case-viz__row--after .case-viz__lang {
   color: #f4f4f5;
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(0.15s + var(--i, 0) * 0.12s);
 }
 
@@ -2834,7 +2834,7 @@ select option {
   gap: 0.5rem;
   margin-bottom: 0.85rem;
   color: rgba(244, 244, 245, 0.62);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2890,7 +2890,7 @@ select option {
   border-radius: 999px;
   background: rgba(9, 9, 11, 0.92);
   color: #ffffff;
-  font-size: clamp(0.68rem, 1vw, 0.85rem);
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
   box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.28), 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -2937,7 +2937,7 @@ select option {
   align-items: flex-start;
   gap: 0.7rem;
   color: rgba(244, 244, 245, 0.8);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -2953,7 +2953,7 @@ select option {
   border-radius: 999px;
   background: rgba(9, 9, 11, 0.92);
   color: #f4f4f5;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
 }
@@ -2992,7 +2992,7 @@ select option {
 .case-action__label {
   margin-bottom: 0.4rem;
   color: var(--night-accent);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3009,7 +3009,7 @@ select option {
 .case-funnel__changes {
   margin-bottom: 1rem;
   color: var(--night-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -3017,7 +3017,7 @@ select option {
   display: flex;
   gap: 0.5rem;
   color: rgba(244, 244, 245, 0.92);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.55;
 }
@@ -3069,7 +3069,7 @@ select option {
 
 .case-measure__table tbody th {
   color: #f4f4f5;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -3501,7 +3501,7 @@ select option {
   max-height: calc(100% - 2.7rem);
   color: rgba(244, 244, 245, 0.82);
   font-family: var(--font-archivo), var(--font-script), "Microsoft YaHei", sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.875rem;
   line-height: 1;
   letter-spacing: 0.02em;
   writing-mode: vertical-rl;
@@ -3562,7 +3562,7 @@ select option {
 .portfolio-expanding-card__content h2 {
   max-width: 17ch;
   color: #fff;
-  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-size: 3.75rem;
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -3579,7 +3579,7 @@ select option {
   border-radius: 11px;
   color: #09090b;
   background: #f4f4f5;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   transition: background-color 180ms ease;
 }
@@ -3635,7 +3635,7 @@ select option {
 
 .xiaocoo-eyebrow {
   color: rgba(199, 210, 254, 0.72);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -3898,7 +3898,7 @@ select option {
   max-width: min(46rem, 86%);
   padding: 0.75rem 1rem;
   border-radius: 18px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -3981,7 +3981,7 @@ select option {
   border-radius: 999px;
   color: rgba(244, 244, 245, 0.88);
   background: rgba(129, 140, 248, 0.07);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
@@ -4048,7 +4048,7 @@ select option {
   color: #f4f4f5;
   background: transparent !important;
   box-shadow: none;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -4068,7 +4068,7 @@ select option {
 .xiaocoo-composer__hint {
   margin-top: 0.4rem;
   color: rgba(244, 244, 245, 0.38);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -4098,7 +4098,7 @@ select option {
   border-top: 1px solid rgba(244, 63, 94, 0.2);
   color: #fda4af;
   background: rgba(244, 63, 94, 0.06);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   white-space: pre-wrap;
 }
 
@@ -4112,7 +4112,7 @@ select option {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.025);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .xiaocoo-contact {
@@ -4130,7 +4130,7 @@ select option {
   border-radius: 12px;
   color: rgba(244, 244, 245, 0.85);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   text-align: left;
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
@@ -4430,7 +4430,7 @@ select option {
   }
 
   .portfolio-expanding-card__content h2 {
-    font-size: clamp(1.9rem, 10vw, 3rem);
+    font-size: 2.25rem;
   }
 
   .portfolio-expanding-card__icon {
@@ -4581,5 +4581,107 @@ select option {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Project facts (role · time · category). Phones: one compact card with one row per
+ * fact, so the work is visible on the first screen. From 640px: separate cards as before.
+ */
+.project-meta {
+  margin: 0 0 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.115);
+  border-radius: 16px;
+  background: rgba(13, 13, 16, 0.64);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(18px) saturate(118%);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+}
+
+.project-meta__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.project-meta__item + .project-meta__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-meta__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #a5b4fc;
+}
+
+.project-meta__label {
+  flex: none;
+  margin: 0;
+  color: rgba(244, 244, 245, 0.68);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.project-meta__value {
+  margin: 0 0 0 auto;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (min-width: 640px) {
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .project-meta__item,
+  .project-meta__item + .project-meta__item {
+    display: block;
+    min-height: 0;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.115);
+    border-radius: 16px;
+    background: rgba(13, 13, 16, 0.64);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(18px) saturate(118%);
+    -webkit-backdrop-filter: blur(18px) saturate(118%);
+  }
+
+  .project-meta__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-meta__label {
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .project-meta__value {
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-bottom: 6rem;
   }
 }

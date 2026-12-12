@@ -53,7 +53,7 @@ export default function About() {
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
   };
 
   const heroMask = heroMaskVariants(tier);
@@ -66,7 +66,7 @@ export default function About() {
       <motion.div variants={container} initial={useGsap ? "show" : "hidden"} animate="show">
         <header className="mb-14 sm:mb-20">
           <motion.div variants={item} className="mb-4">
-             <h2 className="text-2xl font-medium text-indigo-500">{t.about.name}</h2>
+             <p className="text-xl font-medium text-indigo-500">{t.about.name}</p>
           </motion.div>
           <motion.div variants={heroMask} className="overflow-hidden mb-8 sm:mb-12">
             <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
@@ -77,20 +77,20 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-stretch">
             <motion.div variants={item} className="flex flex-col justify-center space-y-8 lg:space-y-12 py-2 lg:py-4 min-h-0">
               <div>
-                <h3 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-4 flex items-center space-x-2">
+                <h2 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-4 flex items-center space-x-2">
                   <Zap className="w-3 h-3 text-indigo-500" />
                   <span>{t.about.workTitle}</span>
-                </h3>
+                </h2>
                 <p className="text-lg sm:text-xl text-foreground/80 leading-relaxed font-medium">
                   {t.about.workDesc}
                 </p>
               </div>
               
               <div>
-                <h3 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-4 flex items-center space-x-2">
+                <h2 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-4 flex items-center space-x-2">
                   <Coffee className="w-3 h-3 text-indigo-500" />
                   <span>{t.about.spareTitle}</span>
-                </h3>
+                </h2>
                 <p className="text-lg sm:text-xl text-foreground/80 leading-relaxed font-medium">
                   {t.about.spareDesc}
                 </p>
@@ -120,8 +120,8 @@ export default function About() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={scrollSlideViewport}
-              transition={{ duration: 0.55, ease: scrollEase }}
-              className="text-3xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
+              transition={{ duration: 0.4, ease: scrollEase }}
+              className="text-2xl sm:text-4xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
             >
               <div className="w-12 h-1 bg-indigo-500 rounded-full" />
               <span>{t.about.skills}</span>
@@ -130,8 +130,8 @@ export default function About() {
             <GsapScrollBatch
               className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 min-h-0"
               itemSelector="[data-scroll-batch-item]"
-              stagger={0.16}
-              duration={1.45}
+              stagger={0.08}
+              duration={0.4}
               y={20}
               entrance="flip"
             >
@@ -185,8 +185,8 @@ export default function About() {
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={scrollSlideViewport}
-              transition={{ duration: 0.55, ease: scrollEase }}
-              className="text-3xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
+              transition={{ duration: 0.4, ease: scrollEase }}
+              className="text-2xl sm:text-4xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
             >
               <div className="w-12 h-1 bg-purple-500 rounded-full" />
               <span>{t.about.hobbiesTitle}</span>
@@ -195,8 +195,8 @@ export default function About() {
             <GsapScrollBatch
               className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 min-h-0"
               itemSelector="[data-scroll-batch-item]"
-              stagger={0.16}
-              duration={1.45}
+              stagger={0.08}
+              duration={0.4}
               y={20}
               entrance="flip"
             >

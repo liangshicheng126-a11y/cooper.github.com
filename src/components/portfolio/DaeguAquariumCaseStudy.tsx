@@ -111,7 +111,7 @@ const COMPARE_SHOTS = {
 const ACTION_ICONS: LucideIcon[] = [Ticket, CalendarClock, Eraser, Languages, Waves];
 
 const sectionTitleClass =
-  "text-3xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-10";
+  "text-2xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-10";
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -376,8 +376,8 @@ function CompareFigure({
         className="case-compare__frame"
         onClick={onOpen}
         aria-haspopup="dialog"
-        aria-label={`${shot.label} · ${openImage}`}
       >
+        <span className="sr-only">{`${shot.label} · ${openImage}`}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}

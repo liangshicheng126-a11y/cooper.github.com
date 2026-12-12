@@ -106,7 +106,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                 href={item.linkHref}
                 className="portfolio-expanding-card__surface"
                 data-expanding-card-link
-                aria-label={`${item.linkLabel}: ${item.title}`}
+                aria-label={`${item.description} ${item.title} ${item.linkLabel}`}
                 onFocus={(event) => {
                   if (isDesktop !== false || event.currentTarget.matches(":focus-visible")) {
                     setActiveIndex(index);

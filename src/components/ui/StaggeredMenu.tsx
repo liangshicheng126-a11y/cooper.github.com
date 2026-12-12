@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { Check, Globe2, Plus } from "lucide-react";
+import { Check, ChevronDown, Globe2 } from "lucide-react";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import styles from "./StaggeredMenu.module.css";
 
@@ -53,16 +53,16 @@ export default function StaggeredMenu({
     const timeline = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
     timeline.fromTo(viewport, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, 0);
     timeline.fromTo(layers, { xPercent: 105 }, {
-      xPercent: 0, duration: 0.42, stagger: 0.065,
+      xPercent: 0, duration: 0.24, stagger: 0.04,
     }, 0);
-    timeline.fromTo(panel, { xPercent: 105 }, { xPercent: 0, duration: 0.5 }, 0.13);
+    timeline.fromTo(panel, { xPercent: 105 }, { xPercent: 0, duration: 0.26 }, 0.06);
     timeline.fromTo(labels, { yPercent: 115, rotation: 6 }, {
-      yPercent: 0, rotation: 0, duration: 0.58, stagger: 0.075,
-    }, 0.24);
+      yPercent: 0, rotation: 0, duration: 0.24, stagger: 0.02,
+    }, 0.1);
     timeline.fromTo(details, { autoAlpha: 0, y: 8 }, {
-      autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.045, ease: "power2.out",
-    }, 0.3);
-    timeline.fromTo(iconRef.current, { rotation: 0 }, { rotation: 225, duration: 0.45 }, 0);
+      autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.02, ease: "power2.out",
+    }, 0.14);
+    timeline.fromTo(iconRef.current, { rotation: 0 }, { rotation: 180, duration: 0.24 }, 0);
     timelineRef.current = timeline;
     return () => { timelineRef.current = null; };
   }, { scope: rootRef });
@@ -156,7 +156,7 @@ export default function StaggeredMenu({
       >
         <Globe2 size={16} strokeWidth={1.6} aria-hidden />
         <span className={styles.current} lang={selected.htmlLang}>{selected.shortLabel}</span>
-        <span ref={iconRef} className={styles.toggleIcon} aria-hidden><Plus size={14} strokeWidth={1.7} /></span>
+        <span ref={iconRef} className={styles.toggleIcon} aria-hidden><ChevronDown size={14} strokeWidth={1.7} /></span>
       </button>
 
       <div ref={viewportRef} className={styles.viewport} inert={!open} aria-hidden={!open}>

@@ -45,7 +45,7 @@ export default function P2SubClient({
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
   };
 
   const detail =
@@ -152,7 +152,7 @@ export default function P2SubClient({
       <div className="mb-8 sm:mb-12">
         <Link
           href="/portfolio/p2"
-          className="inline-flex items-center space-x-2 text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{sub.backToP2}</span>
@@ -167,7 +167,7 @@ export default function P2SubClient({
           {t.portfolio.projects.p2.title}
         </motion.p>
         <motion.div variants={heroMask} className="overflow-hidden mb-6">
-          <motion.h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
             {detail.title}
           </motion.h1>
         </motion.div>

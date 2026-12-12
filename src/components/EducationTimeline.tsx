@@ -41,7 +41,7 @@ export default function EducationTimeline() {
   return (
     <section aria-labelledby="education-title" className="mb-16 sm:mb-24">
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-8 sm:mb-12">
-        <h2 id="education-title" className="text-3xl font-bold flex items-center gap-4">
+        <h2 id="education-title" className="text-2xl sm:text-4xl font-bold flex items-center gap-4">
           <span aria-hidden className="w-12 h-1 bg-indigo-500 rounded-full" />
           <span>{title}</span>
         </h2>
@@ -71,7 +71,7 @@ export default function EducationTimeline() {
               initial={reduced ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, delay: reduced ? 0 : index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, delay: reduced ? 0 : index * 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Stage dot */}
               <span

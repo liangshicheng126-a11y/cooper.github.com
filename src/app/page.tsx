@@ -131,7 +131,7 @@ export default function Home() {
 
   const heroSoft = {
     hidden: { opacity: 0, y: 18 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.2 } },
   };
 
   return (
@@ -188,7 +188,7 @@ export default function Home() {
               <Link
                 ref={portfolioBtnRef}
                 href="/portfolio"
-                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl font-bold flex items-center justify-center space-x-3 hover:bg-indigo-700 transition-all"
+                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl text-sm font-bold flex items-center justify-center space-x-3 hover:bg-indigo-700 transition-all"
               >
                 <span>{t.nav.portfolio}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -198,7 +198,7 @@ export default function Home() {
               <Link
                 ref={aboutBtnRef}
                 href="/about"
-                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 glass rounded-2xl font-bold flex items-center justify-center space-x-3 hover:bg-white/10 transition-all"
+                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 glass rounded-2xl text-sm font-bold flex items-center justify-center space-x-3 hover:bg-white/10 transition-all"
               >
                 <span>{t.nav.about}</span>
               </Link>
@@ -233,8 +233,8 @@ export default function Home() {
                   key={projectId}
                   href={`/portfolio#portfolio-project-${projectId}`}
                   className="screening-service-card group"
-                  aria-label={`${service.title}: ${project.title}`}
                 >
+                  <span className="sr-only">{project.title}</span>
                   <span className="screening-service-card__media" aria-hidden="true">
                     <Image
                       src={serviceMedia[i] ?? serviceMedia[0]}
@@ -271,7 +271,7 @@ export default function Home() {
                 <CountUp
                   to={stat.countTo}
                   from={0}
-                  duration={1.6}
+                  duration={0.8}
                   delay={i * 0.15}
                   suffix={stat.suffix}
                 />

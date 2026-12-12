@@ -120,7 +120,7 @@ export default function LazyInViewImage({
         ref={rootRef}
         className={`relative w-full ${naturalWrapperClass} ${isNatural ? "" : "h-full"} ${wrapperClassName}`}
       >
-        <button type="button" className={naturalButtonClass} onClick={onClick}>
+        <button type="button" className={naturalButtonClass} onClick={onClick} aria-label={alt}>
           {content}
         </button>
       </div>
