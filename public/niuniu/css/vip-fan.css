@@ -80,3 +80,7 @@
 .vf-face-no { position: absolute; left: 18px; bottom: 12px; font-size: 12px; line-height: 18px; opacity: .92; font-family: var(--font-din); letter-spacing: .2px; }
 .vf-face-rule { position: absolute; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; opacity: .92; }
 .vf-face-rule svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 1.1; }
+
+/* 权益卡页：完整列表，卡片滑到标签栏下面时直接裁掉（选中某张卡时不裁，让它升到顶部） */
+.vf-stage.is-list .vf-stack { clip-path: inset(136px 0 0 0); }
+.vf-open .vf-stage.is-list .vf-stack { clip-path: none; }
