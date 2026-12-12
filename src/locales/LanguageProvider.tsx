@@ -51,6 +51,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.lang = getLanguageOption(language).htmlLang;
   }, [language]);
 
+  // Runs after the first render in the visitor's language: hides the loading placeholder
+  // (.page-skeleton) and lets the opening intro release.
+  useEffect(() => {
+    if (mounted) document.documentElement.setAttribute("data-app-ready", "");
+  }, [mounted]);
+
   const t = translations[language];
 
   return (

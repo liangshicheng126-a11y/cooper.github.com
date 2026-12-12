@@ -707,23 +707,34 @@ html[data-viewport-canvas="on"] {
   }
 }
 
+/*
+ * The intro is pure CSS, so it plays from the first paint while the scripts download.
+ * OpeningSequence.tsx adds <html data-intro-release> once the entrance has played (2.44s)
+ * AND the page is ready; until then the last frame holds and the signal dot breathes.
+ * If the scripts never arrive, the 10s failsafes below reveal the page anyway.
+ * Eases mirror the former GSAP ones: power4.out, power2.inOut, power2.in.
+ */
+html[data-intro-active] body {
+  overflow: hidden;
+}
+
 html[data-intro-needed] .site-header,
 html[data-intro-needed] .site-main {
   visibility: hidden;
-  animation: opening-details-failsafe 0s 7s forwards;
+  animation: opening-details-failsafe 0s 10s forwards;
 }
 
 html[data-intro-needed] .night-backdrop__lines {
   opacity: 0;
   clip-path: inset(0 100% 0 0);
-  animation: opening-lines-failsafe 0s 7s forwards;
+  animation: opening-lines-failsafe 1.12s cubic-bezier(0.645, 0.045, 0.355, 1) 1.18s both;
 }
 
 .opening-sequence {
   position: fixed;
   inset: 0;
   z-index: 999;
-  display: grid;
+  display: none;
   place-items: center;
   overflow: hidden;
   isolation: isolate;
@@ -833,6 +844,295 @@ html[data-intro-needed] .night-backdrop__lines {
   filter: blur(12px);
   transform: translate3d(0, 1.25rem, 0);
   will-change: transform, opacity, filter;
+}
+
+@keyframes intro-root-clear {
+  to {
+    background-color: rgba(5, 5, 6, 0);
+  }
+}
+
+@keyframes intro-root-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-root-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-wordmark-in {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes intro-glyph-in {
+  to {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes intro-signal-in {
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
+
+/* Only seen when the page is still loading after the entrance: a quiet "working" cue. */
+@keyframes intro-signal-breathe {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes intro-aperture-in {
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-shutter-open {
+  from {
+    clip-path: inset(0 0% 0 0%);
+  }
+
+  to {
+    clip-path: inset(0 0% 0 100%);
+  }
+}
+
+@keyframes intro-release-wordmark {
+  from {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(7px);
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes intro-release-signal {
+  from {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(7px);
+    transform: translate3d(0, -8px, 0) scale(1);
+  }
+}
+
+@keyframes intro-release-aperture {
+  from {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: scaleX(1);
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(7px);
+    transform: translate3d(0, -8px, 0) scaleX(1);
+  }
+}
+
+html[data-intro-active] .opening-sequence {
+  display: grid;
+  animation:
+    intro-root-clear 0.01s linear 1.18s forwards,
+    intro-root-out 0.14s linear 10s forwards;
+}
+
+html[data-intro-active] .opening-sequence__wordmark {
+  animation: intro-wordmark-in 0.12s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+html[data-intro-active] .opening-sequence__wordmark [data-opening-glyph] {
+  animation: intro-glyph-in 0.62s cubic-bezier(0.23, 1, 0.32, 1) calc(0.08s + var(--i, 0) * 0.05s) forwards;
+}
+
+html[data-intro-active] .opening-sequence__signal {
+  animation:
+    intro-signal-in 0.36s cubic-bezier(0.23, 1, 0.32, 1) 1.18s forwards,
+    intro-signal-breathe 0.9s ease-in-out 2.44s infinite alternate;
+}
+
+html[data-intro-active] .opening-sequence__aperture {
+  animation: intro-aperture-in 1.12s cubic-bezier(0.645, 0.045, 0.355, 1) 1.18s forwards;
+}
+
+html[data-intro-active] .opening-sequence__shutter {
+  animation: intro-shutter-open 1.12s cubic-bezier(0.645, 0.045, 0.355, 1) 1.18s both;
+}
+
+/*
+ * The first two entries repeat the active rule unchanged so they keep running; a new
+ * name (intro-root-fade) is needed for the release, because a running animation whose
+ * delay changes is not restarted and would jump straight to its end.
+ */
+html[data-intro-release] .opening-sequence {
+  animation:
+    intro-root-clear 0.01s linear 1.18s forwards,
+    intro-root-out 0.14s linear 10s forwards,
+    intro-root-fade 0.14s linear 0.26s forwards;
+}
+
+html[data-intro-release] .opening-sequence__wordmark {
+  animation: intro-release-wordmark 0.34s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+html[data-intro-release] .opening-sequence__signal {
+  animation: intro-release-signal 0.34s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+html[data-intro-release] .opening-sequence__aperture {
+  animation: intro-release-aperture 0.34s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+/*
+ * Loading placeholder for every other load (no intro): appears only if the scripts
+ * take longer than 0.8s, so fast connections never see it. LanguageProvider sets
+ * <html data-app-ready> once the page is rendered in the visitor's language.
+ */
+.page-skeleton {
+  display: none;
+}
+
+html:not([data-app-ready]):not([data-intro-active]) .page-skeleton {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  animation: page-skeleton-in 0.3s ease-out 0.8s forwards;
+}
+
+.page-skeleton__header {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  width: min(88rem, calc(100% - 2rem));
+  height: 3.75rem;
+  margin-inline: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.page-skeleton__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(88rem, 100%);
+  margin-inline: auto;
+  padding: 8.5rem 1rem 1.5rem;
+}
+
+.page-skeleton__block {
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: page-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.page-skeleton__title {
+  width: min(26rem, 70%);
+  height: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-skeleton__line {
+  width: min(40rem, 90%);
+  height: 1rem;
+}
+
+.page-skeleton__line--short {
+  width: min(28rem, 65%);
+}
+
+.page-skeleton__panel {
+  height: min(42vh, 26rem);
+  margin-top: 1.5rem;
+  border-radius: 32px;
+}
+
+@keyframes page-skeleton-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-skeleton__header {
+    inset-inline: 1.5rem;
+    width: min(88rem, calc(100% - 3rem));
+  }
+
+  .page-skeleton__main {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-skeleton__main {
+    padding: 7.5rem 0.85rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton__block {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1268,7 +1568,8 @@ html {
 }
 
 body {
-  --font-script: var(--font-noto-sans-sc);
+  /* System Chinese fonts: nothing to download (PingFang on Apple, YaHei on Windows, the phone's own font on Android). */
+  --font-script: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC";
   min-height: 100dvh;
   margin: 0;
   margin-right: 0;

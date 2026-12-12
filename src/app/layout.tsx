@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Noto_Sans_SC, Noto_Sans_JP, Noto_Sans_KR } from "next/font/google";
+import { Archivo, Noto_Sans_JP, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/locales/LanguageProvider";
 import { DEFAULT_LANGUAGE, getLanguageOption } from "@/locales/config";
@@ -8,6 +8,7 @@ import GsapProvider from "@/components/motion/GsapProvider";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import MotionTierProvider from "@/components/motion/MotionTierProvider";
 import NightBackdrop from "@/components/NightBackdrop";
+import PageSkeleton from "@/components/PageSkeleton";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import OpeningSequence from "@/components/motion/OpeningSequence";
@@ -22,14 +23,6 @@ import { INTRO_ENABLED } from "@/lib/motion";
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
-});
-const notoSansSC = Noto_Sans_SC({
-  weight: "variable",
-  subsets: ["latin"],
-  variable: "--font-noto-sans-sc",
-  display: "swap",
-  preload: false,
-  fallback: ["Microsoft YaHei", "Arial"],
 });
 const notoSansJP = Noto_Sans_JP({
   weight: "variable",
@@ -95,7 +88,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: openingGateScript }}
         />
       </head>
-      <body className={`${archivo.variable} ${notoSansSC.variable} ${notoSansJP.variable} ${notoSansKR.variable}`} suppressHydrationWarning>
+      <body className={`${archivo.variable} ${notoSansJP.variable} ${notoSansKR.variable}`} suppressHydrationWarning>
         <span
           hidden
           aria-hidden
@@ -116,6 +109,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <GsapProvider>
                 <SmoothScroll />
                 <OpeningSequence />
+                <PageSkeleton />
                 <div className="site-shell">
                   <NightBackdrop />
                   <SiteHeader />

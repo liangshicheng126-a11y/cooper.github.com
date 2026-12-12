@@ -4,6 +4,11 @@ import type { MotionTier } from "@/hooks/useMotionTier";
 
 export const OPENING_INTRO_STORAGE_KEY = "cooper-opening-sequence-v3";
 
+/**
+ * The intro is pure CSS (globals.css, "First-visit screening-room opening sequence"),
+ * so it starts with the first paint while the scripts are still downloading.
+ * Keep these numbers in step with the delays and durations there.
+ */
 export const INTRO_TIMING = {
   signalDuration: 0.36,
   lineDuration: 1.12,
@@ -12,8 +17,16 @@ export const INTRO_TIMING = {
   holdDuration: 0.18,
   releaseDuration: 0.34,
   revealDuration: 0.52,
-  failsafeMs: 6200,
+  /** Wordmark, signal, aperture, shutters and lines have finished: the release may start. */
+  entranceMs: 2440,
+  /** Wordmark fades out (0.34s), then the overlay (0.14s from 0.26s). */
+  releaseMs: 400,
+  /** CSS failsafe: if the scripts are this late, globals.css has already revealed the page. */
+  cssFailsafeMs: 10000,
 } as const;
+
+/** CSS animation that starts the intro; the early gate script times the intro from it. */
+export const INTRO_START_ANIMATION = "intro-wordmark-in";
 
 export type OpeningIntroMode = "hold" | "handoff" | "idle";
 
@@ -70,8 +83,20 @@ try {
   if (!isHome) throw 0;
   document.documentElement.setAttribute("data-intro-active", "");
   document.documentElement.setAttribute("data-intro-needed", "");
+  document.addEventListener("animationstart", function onIntroStart(event) {
+    if (event.animationName !== "${INTRO_START_ANIMATION}") return;
+    window.__cooperIntroStart = performance.now() - event.elapsedTime * 1000;
+    document.removeEventListener("animationstart", onIntroStart, true);
+  }, true);
 } catch (e) {}
 `.trim();
+}
+
+/** Milliseconds since the CSS intro began; 0 if it has not started yet. */
+export function getIntroElapsedMs(): number {
+  if (typeof window === "undefined") return 0;
+  const start = (window as Window & { __cooperIntroStart?: number }).__cooperIntroStart;
+  return typeof start === "number" ? Math.max(0, performance.now() - start) : 0;
 }
 
 export function readIntroNeededFromDom(): boolean {
