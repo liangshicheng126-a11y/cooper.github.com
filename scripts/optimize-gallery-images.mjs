@@ -14,11 +14,17 @@ const GALLERY_DIRS = [
 ];
 
 const IMAGE_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
-const SKIP_DIRS = new Set(["_thumb", "_display"]);
+const SKIP_DIRS = new Set(["_thumb", "_display", "_large"]);
 
+/**
+ * _thumb: grid; _display: lightbox; _large: loaded only when the visitor zooms in.
+ * Poster and photography originals are not published (see strip-gallery-originals.mjs),
+ * so _large is their sharpest public version. p2 screenshots keep their originals.
+ */
 const VARIANTS = [
   { dir: "_thumb", maxEdge: 960, quality: 80 },
   { dir: "_display", maxEdge: 1920, quality: 82 },
+  { dir: "_large", maxEdge: 2560, quality: 82, galleries: ["posters", "photography"] },
 ];
 
 /** Ultra-tall pages (e.g. e-commerce details) get a top crop for grid thumbs. */
@@ -147,6 +153,7 @@ async function processGallery(galleryAbs, manifest) {
     manifest[originalWeb] = await readImageDimensions(image.abs);
 
     for (const variant of VARIANTS) {
+      if (variant.galleries && !variant.galleries.includes(path.basename(galleryAbs))) continue;
       const targetAbs = outputAbs(galleryAbs, variant.dir, image.relParts, image.fileName);
       if (!(await needsRegenerate(image.abs, targetAbs))) {
         skipped += 1;

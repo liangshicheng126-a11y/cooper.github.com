@@ -582,25 +582,14 @@ export const ja: TranslationType = {
     ticketConversion: "大邱アクアリウム チケット購入率の向上",
     pageTitle: "お問い合わせ",
     pageSubtitle: "Cooperです。UIデザイナーとしての仕事を探しています。採用のご相談、協働、ちょっとした交流まで、お気軽にご連絡ください。",
-    formName: "お名前",
-    formEmail: "メールアドレス",
-    formWebsite: "Webサイト / SNS（任意）",
-    formTopic: "ご相談内容",
-    formMessage: "メッセージ",
-    formConsent: "関連する規約を読み、同意します",
-    formSubmit: "メッセージを送信",
-    formSending: "送信中…",
-    formSuccess: "送信しました。できるだけ早くご返信します。",
-    formError: "送信できませんでした。しばらくしてからもう一度お試しいただくか、メールで直接ご連絡ください。",
-    topics: {
-      jobOpportunity: "採用のご相談",
-      collaboration: "プロジェクトのご相談",
-      uiux: "UI/UX デザイン",
-      visual: "ブランドビジュアル",
-      photography: "写真撮影",
-      video: "動画編集",
-      other: "その他"
-    }
+    emailTitle: "メール",
+    emailHint: "「メールを書く」でメールアプリが開きます。アプリがない場合は、アドレスをコピーして送ってください。",
+    writeEmail: "メールを書く",
+    copyEmail: "アドレスをコピー",
+    emailSubject: "Cooperさんへ（Webサイトより）",
+    wechatTitle: "WeChat",
+    wechatHint: "WeChatでQRコードをスキャンするか、WeChat IDをコピーして追加してください。",
+    copyWechat: "WeChat IDをコピー"
   },
   xiaocoo: {
     title: "小coo",

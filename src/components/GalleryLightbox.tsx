@@ -129,21 +129,15 @@ export default function GalleryLightbox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, photos]);
 
-  // Prefetch current original + neighbors so zoom / swipe stay seamless.
+  // Prefetch the current and neighbouring display images so swiping stays seamless.
+  // The hi-res version (fallbackPhotos) is several times larger and only loads on zoom below.
   useEffect(() => {
     const candidates = [
       displaySrc,
-      originalSrc,
       photos.length > 1
         ? photos[(index - 1 + photos.length) % photos.length]
         : undefined,
       photos.length > 1 ? photos[(index + 1) % photos.length] : undefined,
-      photos.length > 1
-        ? fallbackPhotos?.[(index - 1 + photos.length) % photos.length]
-        : undefined,
-      photos.length > 1
-        ? fallbackPhotos?.[(index + 1) % photos.length]
-        : undefined,
     ].filter((src): src is string => Boolean(src));
 
     candidates.forEach((src) => {
@@ -152,7 +146,7 @@ export default function GalleryLightbox({
         .then((loaded) => loadedCache.current.add(loaded))
         .catch(() => undefined);
     });
-  }, [displaySrc, fallbackPhotos, index, originalSrc, photos]);
+  }, [displaySrc, index, photos]);
 
   // Upgrade to full-resolution only after preload — never blank the stage mid-zoom.
   useEffect(() => {

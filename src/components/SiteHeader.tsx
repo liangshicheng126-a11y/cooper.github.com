@@ -17,6 +17,12 @@ import {
 
 import { useTranslation } from "@/locales/LanguageProvider";
 import { isLanguage, languageOptions } from "@/locales/config";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  mailtoHref,
+} from "@/lib/contactInfo";
 import { isNavActive } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -212,13 +218,13 @@ export default function SiteHeader() {
               </nav>
 
               <div className="mt-5 grid gap-2 border-t border-white/10 pt-5 text-sm text-zinc-400">
-                <a className="site-mobile-menu__contact" href="mailto:liangshicheng303@126.com">
+                <a className="site-mobile-menu__contact" href={mailtoHref()}>
                   <Mail className={navIconClassName} />
-                  <span className="truncate">liangshicheng303@126.com</span>
+                  <span className="truncate">{CONTACT_EMAIL}</span>
                 </a>
-                <a className="site-mobile-menu__contact" href="tel:13867681608">
+                <a className="site-mobile-menu__contact" href={`tel:${CONTACT_PHONE_TEL}`}>
                   <Phone className={navIconClassName} />
-                  <span>13867681608</span>
+                  <span>{CONTACT_PHONE_DISPLAY}</span>
                 </a>
               </div>
             </motion.div>

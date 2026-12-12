@@ -582,25 +582,14 @@ export const ko: TranslationType = {
     ticketConversion: "대구아쿠아리움 예매 전환율 상승",
     pageTitle: "문의하기",
     pageSubtitle: "안녕하세요, Cooper입니다. UI 디자이너 포지션을 찾고 있습니다. 채용 제안, 협업, 가벼운 인사까지 언제든 편하게 연락해 주세요.",
-    formName: "이름",
-    formEmail: "이메일",
-    formWebsite: "웹사이트 / 소셜 미디어 (선택)",
-    formTopic: "어떤 이야기를 나누고 싶으신가요?",
-    formMessage: "메시지",
-    formConsent: "관련 약관을 읽고 동의합니다",
-    formSubmit: "메시지 보내기",
-    formSending: "전송 중...",
-    formSuccess: "메시지를 보냈습니다. 최대한 빨리 답변드리겠습니다.",
-    formError: "전송하지 못했습니다. 잠시 후 다시 시도하거나 이메일로 직접 연락해 주세요.",
-    topics: {
-      jobOpportunity: "채용 제안",
-      collaboration: "프로젝트 협업",
-      uiux: "UI/UX 디자인",
-      visual: "브랜드 비주얼",
-      photography: "사진",
-      video: "영상 편집",
-      other: "기타"
-    }
+    emailTitle: "이메일",
+    emailHint: "‘이메일 쓰기’를 누르면 메일 앱이 열립니다. 메일 앱이 없다면 주소를 복사해 보내 주세요.",
+    writeEmail: "이메일 쓰기",
+    copyEmail: "이메일 복사",
+    emailSubject: "안녕하세요 Cooper님 (웹사이트를 보고 연락드립니다)",
+    wechatTitle: "WeChat",
+    wechatHint: "WeChat으로 QR 코드를 스캔하거나 WeChat ID를 복사해 추가해 주세요.",
+    copyWechat: "WeChat ID 복사"
   },
   xiaocoo: {
     title: "XiaoCoo",

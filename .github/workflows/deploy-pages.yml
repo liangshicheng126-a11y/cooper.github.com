@@ -52,6 +52,9 @@ jobs:
           NEXT_PUBLIC_XIAOCOO_API_URL: ${{ secrets.NEXT_PUBLIC_XIAOCOO_API_URL }}
           NEXT_PUBLIC_TASK_BRIEF_API_URL: ${{ format('{0}/task-brief', secrets.NEXT_PUBLIC_XIAOCOO_API_URL) }}
 
+      - name: Leave poster and photography originals out of the published site
+        run: node scripts/strip-gallery-originals.mjs out
+
       - name: Retain the previous release static assets
         shell: bash
         run: |

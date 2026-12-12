@@ -103,7 +103,7 @@ async function getPhotographyGroups(): Promise<PhotographyGroup[]> {
     return null;
   };
 
-  const skipDirs = new Set(["_thumb", "_display"]);
+  const skipDirs = new Set(["_thumb", "_display", "_large"]);
 
   const readAllImages = async (dirAbs: string, relParts: string[] = []) => {
     const entries = await fs.readdir(dirAbs, { withFileTypes: true });
@@ -187,7 +187,7 @@ async function getPosters(): Promise<string[]> {
   const isImage = (name: string) => /\.(jpg|jpeg|png|webp|avif|gif)$/i.test(name);
   const joinWebPath = (segments: string[]) =>
     `/photos/posters/${segments.map((s) => encodeURIComponent(s)).join("/")}`;
-  const skipDirs = new Set(["_thumb", "_display"]);
+  const skipDirs = new Set(["_thumb", "_display", "_large"]);
 
   const readAllImages = async (dirAbs: string, relParts: string[] = []) => {
     const entries = await fs.readdir(dirAbs, { withFileTypes: true });

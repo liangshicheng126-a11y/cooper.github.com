@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import LazyInViewImage from "@/components/LazyInViewImage";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import MasonryGallery, { MasonryItem } from "@/components/MasonryGallery";
-import { mapDisplaySources, thumbSrc } from "@/lib/galleryImageUrl";
+import { displaySrc, mapDisplaySources, mapLargeSources, thumbSrc } from "@/lib/galleryImageUrl";
 import GsapGalleryStagger from "@/components/motion/GsapGalleryStagger";
 import PosterReveal from "@/components/motion/PosterReveal";
 import useMotionTier from "@/hooks/useMotionTier";
@@ -58,6 +58,7 @@ export default function ProjectDetailClient({
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const shuffledPosters = useMemo(() => stableShufflePosters(posters), [posters]);
   const shuffledPosterDisplay = useMemo(() => mapDisplaySources(shuffledPosters), [shuffledPosters]);
+  const shuffledPosterLarge = useMemo(() => mapLargeSources(shuffledPosters), [shuffledPosters]);
 
   const projectKey = id as keyof typeof t.portfolio.projects;
   const project = t.portfolio.projects[projectKey];
@@ -294,12 +295,12 @@ export default function ProjectDetailClient({
                         <MasonryItem className="gallery-thumb group shadow-[0_2px_16px_rgba(15,23,42,0.08)]">
                           <LazyInViewImage
                             src={thumbSrc(photo)}
-                            fallbackSrc={photo}
+                            fallbackSrc={displaySrc(photo)}
                             alt={`${t.portfolio.projectDetail.photoAlt} ${index + 1}`}
                             variant="natural"
                             className="transition-transform duration-700 sm:group-hover:scale-[1.02]"
                             onClick={() =>
-                              openLightbox(mapDisplaySources(group.photos), index, group.photos)
+                              openLightbox(mapDisplaySources(group.photos), index, mapLargeSources(group.photos))
                             }
                           />
                         </MasonryItem>
@@ -333,11 +334,11 @@ export default function ProjectDetailClient({
               >
                 <LazyInViewImage
                   src={thumbSrc(poster)}
-                  fallbackSrc={poster}
+                  fallbackSrc={displaySrc(poster)}
                   alt={`${t.portfolio.projectDetail.posterAlt} ${index + 1}`}
                   variant="natural"
                   className="transition-transform duration-500 sm:group-hover:scale-[1.02]"
-                  onClick={() => openLightbox(shuffledPosterDisplay, index, shuffledPosters)}
+                  onClick={() => openLightbox(shuffledPosterDisplay, index, shuffledPosterLarge)}
                   draggable={false}
                 />
               </MasonryItem>

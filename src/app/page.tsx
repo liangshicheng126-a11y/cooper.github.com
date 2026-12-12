@@ -182,7 +182,8 @@ export default function Home() {
             />
           </div>
 
-          <motion.div variants={heroSoft} className="hero-actions relative z-[80] overflow-visible flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:space-x-6">
+          {/* gap, not space-x: each Magnet wrapper sets an inline negative margin that cancels space-x. */}
+          <motion.div variants={heroSoft} className="hero-actions relative z-[80] overflow-visible flex flex-col sm:flex-row sm:items-center gap-3">
             <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative z-0">
               <Link
                 ref={portfolioBtnRef}
@@ -367,7 +368,7 @@ export default function Home() {
                 title={project.title}
                 category={project.category}
                 image={project.image}
-                viewProject={t.hero.viewAllWork}
+                viewProject={t.portfolio.viewProject}
                 accent={project.accent}
                 batchIndex={i}
                 variant="preview"

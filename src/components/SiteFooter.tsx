@@ -5,6 +5,13 @@ import { Check, Mail, MapPin, Phone } from "lucide-react";
 
 import WeChatIcon from "@/components/icons/WeChatIcon";
 import MetallicPaint from "@/components/ui/MetallicPaint";
+import { copyText } from "@/lib/clipboard";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_WECHAT_ID,
+  CONTACT_WECHAT_QR,
+} from "@/lib/contactInfo";
 import { useTranslation } from "@/locales/LanguageProvider";
 
 export default function SiteFooter() {
@@ -20,29 +27,7 @@ export default function SiteFooter() {
   );
 
   const copyToClipboard = async (value: string) => {
-    let copied = false;
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(value);
-        copied = true;
-      }
-    } catch {
-      copied = false;
-    }
-
-    if (!copied) {
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.readOnly = true;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      textarea.style.pointerEvents = "none";
-      document.body.appendChild(textarea);
-      textarea.select();
-      copied = document.execCommand("copy");
-      textarea.remove();
-    }
+    const copied = await copyText(value);
 
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast({
@@ -60,20 +45,20 @@ export default function SiteFooter() {
   }> = [
     {
       key: "email",
-      value: "liangshicheng303@126.com",
-      label: "liangshicheng303@126.com",
+      value: CONTACT_EMAIL,
+      label: CONTACT_EMAIL,
       icon: <Mail className="h-4 w-4" />,
     },
     {
       key: "phone",
-      value: "13867681608",
-      label: "13867681608",
+      value: CONTACT_PHONE_DISPLAY,
+      label: CONTACT_PHONE_DISPLAY,
       icon: <Phone className="h-4 w-4" />,
     },
     {
       key: "wechat",
-      value: "llqsc1122",
-      label: "llqsc1122",
+      value: CONTACT_WECHAT_ID,
+      label: CONTACT_WECHAT_ID,
       icon: <WeChatIcon className="h-4 w-4" />,
     },
     {
@@ -145,7 +130,7 @@ export default function SiteFooter() {
                 <div className="site-footer__qr-frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/contact/wechat-qr.png"
+                    src={CONTACT_WECHAT_QR}
                     alt={t.ui.wechatQrHint}
                     width={632}
                     height={632}
