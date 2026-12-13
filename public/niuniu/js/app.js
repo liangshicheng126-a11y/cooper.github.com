@@ -80,7 +80,8 @@
     tintRaf = 0;
     if (html.getAttribute('data-mode') !== 'full') return;
     var x = window.innerWidth / 2;
-    var top = solidBg(x, 3) || '#fafafa';
+    var top = solidBg(x, 3);
+    if (!top) { var pg=document.querySelector('.page.is-visible'); top = pg && pg.querySelector('.grad-lime,.grad-lime-head') ? '#cff434' : pg && pg.querySelector('.grad-soft,.grad-soft-head') ? '#f6ffd0' : '#fafafa'; }
     var bottom = solidBg(x, window.innerHeight - 3) || '#fafafa';
     tintEl.style.background = top;
     document.body.style.backgroundColor = bottom;
