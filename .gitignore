@@ -1,6 +1,9 @@
 # Playwright MCP browser profile (local automation state)
 .playwright-mcp-profile/
 
+# Dependencies (reinstalled with npm ci)
+node_modules/
+
 .next/
 out/
 dist/
@@ -36,7 +39,15 @@ activity-miniapp/backend/.env
 docs/brand-intro/outputs/
 docs/brand-intro/source.png
 
+# Caches, logs and temporary files (regenerated automatically)
+*.tsbuildinfo
+__pycache__/
+*.pyc
+logs/
+*.log
+.nodetoy-tmp/
+.tmp-*
 
-# Brand intro QA artifacts (logo.svg + motion_spec.md are tracked)
-docs/brand-intro/outputs/
-docs/brand-intro/source.png
+# Not part of the website: Blender auto-backups and installers
+*.blend1
+*.exe
