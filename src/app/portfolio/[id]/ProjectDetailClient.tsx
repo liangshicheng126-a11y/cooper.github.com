@@ -246,13 +246,12 @@ export default function ProjectDetailClient({
             {years.map((year, yearIndex) => (
               <div key={year} className="space-y-6">
                 {yearIndex > 0 && (
-                  <div className="year-divider">
+                  <div className="year-divider" aria-hidden="true">
                     <div className="year-divider-track">
                       {[0, 1].map((copy) => (
                         <div
                           key={`${year}-copy-${copy}`}
                           className="year-divider-group"
-                          aria-hidden={copy === 1 ? true : undefined}
                         >
                           {Array.from({ length: 18 }).map((_, i) => (
                             <span key={`${year}-${copy}-${i}`} className="year-divider-item">

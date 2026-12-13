@@ -783,6 +783,8 @@ html.dark[data-motion-tier="minimal"] .glass {
   }
 
   .year-divider-track {
+    /* At 16px the year needs 4.5:1 contrast; the 80% tint only reaches 3.3:1. */
+    color: rgb(99 102 241);
     letter-spacing: 0.14em;
     font-size: 1rem;
     animation-duration: 56s;
