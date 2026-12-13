@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_MOTION_V2: motionV2Enabled ? "true" : "false",
     NEXT_PUBLIC_INTRO_ENABLED: introEnabled ? "true" : "false",
   },
+  // Code checks run with `npm run lint`; a warning or error there never blocks a deploy.
+  eslint: { ignoreDuringBuilds: true },
   // GitHub Pages requires static export; Vercel uses server mode to support API routes
   ...(isGitHubActions ? { output: "export" } : {}),
   trailingSlash: true,

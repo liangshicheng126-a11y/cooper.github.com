@@ -60,6 +60,10 @@
   pointer-events: none;
 }
 
+.layer::before {
+  content: attr(data-text);
+}
+
 .face {
   position: relative;
   z-index: 1;

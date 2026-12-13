@@ -222,7 +222,7 @@ export default function Home() {
           </div>
           
           <div className="screening-services">
-            {t.hero.services.map((service: any, i: number) => {
+            {t.hero.services.map((service, i) => {
               const icons = [Palette, Layout, Video];
               const Icon = icons[i] || Sparkles;
               const projectId = servicePortfolioTargets[i] ?? servicePortfolioTargets[0];
@@ -315,7 +315,7 @@ export default function Home() {
           <FlowingMenu
             speed={19}
             ariaLabel={t.hero.workflow.title}
-            items={t.hero.workflow.steps.map((wf: any, i: number) => ({
+            items={t.hero.workflow.steps.map((wf, i) => ({
               number: `0${i + 1}`,
               text: wf.title,
               description: wf.desc,

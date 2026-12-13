@@ -13,6 +13,8 @@ import { motion, type Transition } from "framer-motion";
 import { ArrowUp, Check, Copy, Loader2, Mail, RotateCcw } from "lucide-react";
 import WeChatIcon from "@/components/icons/WeChatIcon";
 import { cn } from "@/lib/utils";
+import { copyText } from "@/lib/clipboard";
+import { CONTACT_WECHAT_ID, mailtoHref } from "@/lib/contactInfo";
 import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
@@ -47,8 +49,6 @@ const MAX_NAME_LEN = 40;
 const MAX_STORED_MESSAGES = 40;
 const CANNED_THINK_MS = 800;
 const CANNED_THINK_REDUCED_MS = 300;
-const CONTACT_EMAIL = "liangshicheng303@126.com";
-const CONTACT_WECHAT = "llqsc1122";
 const COMPOSER_MAX_HEIGHT = 160;
 
 class ChatRequestError extends Error {
@@ -161,31 +161,6 @@ function XiaocooAvatar({ size = "md", live = false }: { size?: "sm" | "md" | "lg
       {live && <span className="xiaocoo-avatar__live" />}
     </span>
   );
-}
-
-async function copyText(value: string) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(value);
-      return true;
-    }
-  } catch {
-    /* fall through */
-  }
-  try {
-    const textarea = document.createElement("textarea");
-    textarea.value = value;
-    textarea.readOnly = true;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand("copy");
-    textarea.remove();
-    return ok;
-  } catch {
-    return false;
-  }
 }
 
 function bubbleMotion(role: "user" | "assistant", enabled: boolean) {
@@ -473,7 +448,7 @@ export default function XiaocooChat() {
   };
 
   const copyWechat = async () => {
-    const ok = await copyText(CONTACT_WECHAT);
+    const ok = await copyText(CONTACT_WECHAT_ID);
     if (!ok) return;
     setWechatCopied(true);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
@@ -491,7 +466,7 @@ export default function XiaocooChat() {
 
   const contactButtons = (
     <div className="xiaocoo-contact">
-      <a className="xiaocoo-contact__btn" href={`mailto:${CONTACT_EMAIL}`}>
+      <a className="xiaocoo-contact__btn" href={mailtoHref()}>
         <Mail className="size-4" aria-hidden />
         <span>{t.xiaocoo.emailAction}</span>
       </a>
@@ -499,10 +474,10 @@ export default function XiaocooChat() {
         type="button"
         className="xiaocoo-contact__btn"
         onClick={() => void copyWechat()}
-        aria-label={`${t.ui.copy} ${CONTACT_WECHAT}`}
+        aria-label={`${t.ui.copy} ${CONTACT_WECHAT_ID}`}
       >
         <WeChatIcon className="size-4" />
-        <span>{wechatCopied ? t.ui.copied : CONTACT_WECHAT}</span>
+        <span>{wechatCopied ? t.ui.copied : CONTACT_WECHAT_ID}</span>
         {wechatCopied ? (
           <Check className="size-3.5 xiaocoo-contact__icon" aria-hidden />
         ) : (

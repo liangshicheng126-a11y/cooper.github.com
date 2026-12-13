@@ -243,14 +243,15 @@ export default function DepthText({
     >
       <span ref={stageRef} className={styles.stage}>
         {depthLayers.map((layer) => (
+          // The copy is drawn by CSS (.layer::before), so the heading's own text
+          // appears once for search engines instead of once per depth layer.
           <span
             aria-hidden="true"
             className={styles.layer}
+            data-text={text}
             key={layer.index}
             style={{ color: layer.color, transform: layer.transform }}
-          >
-            {text}
-          </span>
+          />
         ))}
         <span className={styles.face}>{text}</span>
       </span>
