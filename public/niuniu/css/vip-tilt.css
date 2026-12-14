@@ -6,8 +6,6 @@
 
 .vip-tilt {
   transform-origin: 50% 50%;
-  touch-action: pan-y;            /* 竖着滑照常滚动页面，横着滑才倾斜卡片 */
-  -webkit-user-select: none; user-select: none;
 }
 .vip-tilt.is-tilting { will-change: transform; }
 

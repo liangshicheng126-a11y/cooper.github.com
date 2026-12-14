@@ -1,11 +1,10 @@
 /* =========================================================
    「我的」页 · VIP 会员卡 3D 倾斜（2026-12-14）
-   - 整张外层卡 #vipCard（绿色区 + 白色订单条）一起倾斜，最大约 ±8°
-   - 输入：手指 / 鼠标（优先）+ 手机陀螺仪；手指结束后回到陀螺仪
-   - 跟随用 requestAnimationFrame + lerp；松手用弹簧回弹到正面
-   - 轻点不倾斜，所以「会员中心」「全部订单」等照常点击；竖着滑照常滚动页面
-   - iOS 陀螺仪授权：第一次点卡片上非按钮的地方时请求，不加可见按钮；
-     没授权时手指滑动倾斜照常可用
+   - 整张外层卡 #vipCard（绿色区 + 白色订单条）一起倾斜，左右最大约 ±14°
+   - 只跟随手机陀螺仪（2026-12-14 去掉了手指 / 鼠标跟随）
+   - 跟随用 requestAnimationFrame + lerp；离开本页回到正面
+   - 卡片上的点击、页面滚动都不受影响
+   - iOS 陀螺仪授权：第一次点卡片上非按钮的地方时请求，不加可见按钮
    - 系统开启「减弱动态效果」时卡片静止
    ========================================================= */
 (function () {
@@ -18,28 +17,24 @@
   var glare = card.querySelector('.vip-glare');
   var shadow = wrap.querySelector('.vip-shadow');
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var hoverMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   /* ---------- 参数 ---------- */
-  var MAX_Y = 8;           // 左右（rotateY）最大角度
-  var MAX_X = 4;           // 上下（rotateX）最大角度，轻微
-  var GYRO_GAIN = 0.45;    // 手机倾斜约 18° ≈ 卡片满角度 8°
+  var MAX_Y = 14;          // 左右（rotateY）最大角度
+  var MAX_X = 7;           // 上下（rotateX）最大角度
+  var GYRO_GAIN = 1.2;     // 手机倾斜约 12° ≈ 卡片满角度 14°（幅度放大）
   var GYRO_SMOOTH = 0.15;  // 陀螺仪低通滤波系数（越小越稳）
   var RECENTER = 0.004;    // 零点缓慢跟随：换个姿势拿手机，几秒后自动回正
   var FOLLOW_MS = 90;      // lerp 跟随的时间常数
-  var K = 180, C = 15;     // 松手弹簧：刚度 / 阻尼（轻微回弹，约 0.5 秒停稳）
-  var DRAG_START = 6;      // 手指移动超过 6px 才算滑动，轻点不倾斜
 
   /* ---------- 状态 ---------- */
   var rx = 0, ry = 0, vx = 0, vy = 0;      // 当前角度（deg）与速度（deg/s）
-  var fX = 0, fY = 0, finger = false;      // 手指目标
   var gX = 0, gY = 0, gyroLive = false;    // 陀螺仪目标（已滤波）
-  var spring = false, raf = 0, last = 0;
+  var raf = 0, last = 0;
 
   function clamp(v, m) { return v < -m ? -m : v > m ? m : v; }
   function reduced() { return reduceMQ.matches; }
   function visible() { return !document.hidden && (!page || page.classList.contains('is-visible')); }
-  function target() { return finger ? [fX, fY] : gyroLive ? [gX, gY] : [0, 0]; }
+  function target() { return gyroLive ? [gX, gY] : [0, 0]; }
 
   /* ---------- 渲染：只改 transform / opacity ---------- */
   function render() {
@@ -56,7 +51,7 @@
   }
 
   function reset() {
-    rx = ry = vx = vy = 0; finger = false; spring = false; last = 0;
+    rx = ry = vx = vy = 0; last = 0;
     render();
     card.classList.remove('is-tilting');
   }
@@ -66,17 +61,10 @@
     if (reduced() || !visible()) { reset(); return; }
     var dt = last ? Math.min(32, now - last) : 16; last = now;
     var s = dt / 1000, t = target();
-    if (spring) {
-      vx += ((t[0] - rx) * K - vx * C) * s;
-      vy += ((t[1] - ry) * K - vy * C) * s;
-      rx += vx * s; ry += vy * s;
-      if (Math.abs(t[0] - rx) < 0.05 && Math.abs(t[1] - ry) < 0.05 && Math.abs(vx) < 0.5 && Math.abs(vy) < 0.5) spring = false;
-    } else {
-      var a = 1 - Math.exp(-dt / FOLLOW_MS);
-      var nx = rx + (t[0] - rx) * a, ny = ry + (t[1] - ry) * a;
-      vx = (nx - rx) / s; vy = (ny - ry) / s; rx = nx; ry = ny;
-    }
-    if (!finger && !gyroLive && !spring && Math.abs(rx) < 0.02 && Math.abs(ry) < 0.02) { reset(); return; }
+    var a = 1 - Math.exp(-dt / FOLLOW_MS);
+    var nx = rx + (t[0] - rx) * a, ny = ry + (t[1] - ry) * a;
+    vx = (nx - rx) / s; vy = (ny - ry) / s; rx = nx; ry = ny;
+    if (!gyroLive && Math.abs(rx) < 0.02 && Math.abs(ry) < 0.02) { reset(); return; }
     render();
     raf = requestAnimationFrame(frame);
   }
@@ -87,51 +75,6 @@
     last = 0;
     raf = requestAnimationFrame(frame);
   }
-
-  /* ---------- 手指 / 鼠标 ---------- */
-  function aim(e) {
-    var r = wrap.getBoundingClientRect();   // 用不倾斜的外层算位置，结果稳定
-    var nx = clamp((e.clientX - r.left) / r.width * 2 - 1, 1);
-    var ny = clamp((e.clientY - r.top) / r.height * 2 - 1, 1);
-    fY = nx * MAX_Y;     // 按在右边，右边往里压
-    fX = -ny * MAX_X;    // 按在下边，下边往里压
-  }
-  function release() {
-    if (!finger) return;
-    finger = false; spring = true;   // 弹簧回到正面（有陀螺仪时回到陀螺仪角度）
-    wake();
-  }
-
-  var pid = null, sx = 0, sy = 0, dragged = false;
-  card.addEventListener('pointerdown', function (e) {
-    if (reduced() || e.pointerType === 'mouse') return;
-    pid = e.pointerId; sx = e.clientX; sy = e.clientY; dragged = false;
-  });
-  card.addEventListener('pointermove', function (e) {
-    if (reduced()) return;
-    if (e.pointerType === 'mouse') {
-      if (!hoverMQ.matches) return;
-      finger = true; spring = false; aim(e); wake();
-      return;
-    }
-    if (e.pointerId !== pid) return;
-    if (!dragged) {
-      if (Math.abs(e.clientX - sx) < DRAG_START && Math.abs(e.clientY - sy) < DRAG_START) return;
-      dragged = true;
-    }
-    finger = true; spring = false; aim(e); wake();
-  });
-  function end(e) {
-    if (e.pointerType === 'mouse') { release(); return; }
-    if (e.pointerId !== pid) return;
-    pid = null;
-    if (dragged && e.type === 'pointerup' && window.NN && NN.suppressNextClick) NN.suppressNextClick();   // 滑完松手不误触按钮
-    dragged = false;
-    release();
-  }
-  card.addEventListener('pointerup', end);
-  card.addEventListener('pointercancel', end);   // 竖着滑开始滚动页面时浏览器会发这个
-  card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') release(); });
 
   /* ---------- 陀螺仪 ---------- */
   var gotData = false, base = null, fb = 0, fg = 0;
