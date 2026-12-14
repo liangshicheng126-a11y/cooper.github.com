@@ -14,13 +14,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=5b69eea474d6">
+<link rel="stylesheet" href="css/style.css?v=afb82e4e2459">
 <link rel="stylesheet" href="css/notes.css?v=66f5dbb549fe">
 <link rel="stylesheet" href="css/mine.css?v=9351afb3ac18">
 <link rel="stylesheet" href="css/map.css?v=39c1bcd40e09">
 <link rel="stylesheet" href="css/profile.css?v=0daaeae12177">
 <link rel="stylesheet" href="css/vip.css?v=66680e90603e">
 <link rel="stylesheet" href="css/vip-fan.css?v=e206cc057018">
+<link rel="stylesheet" href="css/vip-tilt.css?v=38feebf6c7da">
 </head>
 <body>
 <div class="viewport">
@@ -534,6 +535,8 @@ Running Crew.</p>
         </a>
 
         <div class="vip">
+          <div class="vip-shadow" aria-hidden="true"></div>
+          <div class="vip-tilt" id="vipCard">
           <img class="abs" src="assets/icons/vip-deco.svg" style="left:237.67px;top:26.76px;width:85px;height:80px;transform:rotate(21.41deg)" alt="">
           <img class="abs" src="assets/icons/vip-glow-1.svg" style="left:-74.63px;top:54.37px;width:175.67px;height:175.67px" alt="">
           <img class="abs" src="assets/img/vip-ribbon.webp" style="left:45.35px;top:-147.19px;width:184.38px;height:333.18px;transform:rotate(67.44deg)" alt="">
@@ -558,6 +561,8 @@ Running Crew.</p>
           <a class="order tap" style="left:304.5px" data-toast><span class="oi"><img src="assets/icons/order-refund.svg" style="width:19.71px;height:20.28px" alt=""></span><p>售后/退款</p></a>
           <img class="abs" src="assets/icons/vip-badge.svg" style="left:306px;top:109px;width:16px;height:16px" alt="">
           <p class="abs fs12 w5 c-body" style="left:306px;top:108px;width:16px;text-align:center">2</p>
+          <i class="vip-glare" aria-hidden="true"></i>
+          </div>
         </div>
 
         <div class="menu-card">
@@ -1888,6 +1893,7 @@ Running Crew.</p>
 <script src="js/profile.js?v=0b12f8edd5da"></script>
 <script src="js/vip.js?v=903e0a770831"></script>
 <script src="js/vip-fan.js?v=c475dca11fcd"></script>
+<script src="js/vip-tilt.js?v=8cc7d618265b"></script>
 <script>NN.start();</script>
 </body>
 </html>

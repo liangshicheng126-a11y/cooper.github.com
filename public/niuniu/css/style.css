@@ -512,8 +512,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .mine-avatar { position: absolute; left: 21px; top: 96px; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 1px solid #fff; background: #edafaf; }
 .badge16 { position: absolute; width: 16px; height: 16px; }
 .round-btn { position: absolute; width: 38px; height: 38px; }
-.vip {
-  position: absolute; left: 12px; top: 209px; width: 352px; height: 192px;
+.vip { position: absolute; left: 12px; top: 209px; width: 352px; height: 192px; }
+/* 整张会员卡（绿色区 + 白色订单条）放在一层里，3D 倾斜见 css/vip-tilt.css + js/vip-tilt.js */
+.vip-tilt {
+  position: absolute; inset: 0;
   border-radius: var(--r-12); overflow: hidden;
   background: linear-gradient(108.06deg, var(--brand) 13.4%, #e4ff75 94.35%);
 }
