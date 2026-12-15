@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器里试用星轨 AI 工作台的草稿编辑和榜单示例。">
+  <meta name="theme-color" content="#1f2744">
+  <title>星轨 AI 工作台｜网页试用</title>
+  <link rel="stylesheet" href="./workbench.css">
+  <script src="./workbench.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#draft">跳到草稿编辑</a>
+  <header class="site-header">
+    <div class="frame masthead">
+      <a class="brand" href="./"><span class="orbit" aria-hidden="true"></span>星轨 AI 工作台</a>
+      <nav aria-label="工作台导航">
+        <a href="#draft">草稿</a>
+        <a href="#ranking">榜单</a>
+        <a href="#desktop">完整版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">内容工作台<span>网页试用</span></h1>
+        <p>编辑和导出草稿，查看公众号榜单示例。草稿保存在当前浏览器。</p>
+      </div>
+      <a class="link" href="#desktop">查看本机完整版</a>
+    </section>
+
+    <div class="workspace">
+      <section class="editor sheet" id="draft" aria-labelledby="draft-title">
+        <div class="section-heading">
+          <h2 id="draft-title">草稿编辑</h2>
+          <button class="button quiet" type="button" id="draft-example">填入示例</button>
+        </div>
+        <form id="draft-form">
+          <label for="draft-heading">标题</label>
+          <input id="draft-heading" maxlength="120" placeholder="输入草稿标题" autocomplete="off">
+          <label for="draft-body">正文</label>
+          <textarea id="draft-body" maxlength="20000" rows="9" placeholder="从一句话写起"></textarea>
+          <div class="draft-footer">
+            <div class="actions">
+              <button class="button primary" type="submit">保存草稿</button>
+              <button class="button" type="button" id="draft-download">导出 Markdown</button>
+            </div>
+            <output id="draft-count" for="draft-body">正文 0 字符</output>
+          </div>
+          <p class="status" id="draft-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="ranking sheet" id="ranking" aria-labelledby="ranking-title">
+        <div class="section-heading">
+          <h2 id="ranking-title">公众号榜单</h2>
+          <span class="sample">示例数据</span>
+        </div>
+        <p class="hint">用虚构账号演示排序和导出。</p>
+        <div class="ranking-tools">
+          <div>
+            <label for="ranking-metric">排名依据</label>
+            <select id="ranking-metric">
+              <option value="reads">阅读量</option>
+              <option value="likes">点赞数</option>
+            </select>
+          </div>
+          <button class="button" type="button" id="ranking-download">导出示例 CSV</button>
+        </div>
+        <table>
+          <thead><tr><th scope="col">账号</th><th scope="col" id="ranking-metric-heading" aria-sort="descending">阅读量</th></tr></thead>
+          <tbody id="ranking-rows"></tbody>
+        </table>
+        <p class="status" id="ranking-status" role="status"></p>
+        <noscript><p class="hint">请启用 JavaScript 使用草稿和示例榜单。</p></noscript>
+      </section>
+    </div>
+
+    <section class="desktop" id="desktop" aria-labelledby="desktop-title">
+      <div>
+        <h2 id="desktop-title">本机完整版</h2>
+        <p>Windows 上解压运行。AI 和媒体功能按需要配置模型，授权发布按平台要求配置。</p>
+        <a class="button primary" id="desktop-download" href="https://github.com/liangshicheng126-a11y/cooper.github.com/releases/download/xinggui-v0.2.16/xinggui-ai-0.2.16.zip">下载 Windows 完整版</a>
+        <p class="checksum">v0.2.16 · 338,393 字节</p>
+        <p class="checksum">SHA-256 <code>ed3d80ed27aee1b9838e29d7fb044c05b5269c6ded20c1cac42c6794ac1eff11</code></p>
+      </div>
+      <ul class="feature-list">
+        <li><span>AI 创作与知识库</span><span>完整版可用</span></li>
+        <li><span>图片、视频与语音</span><span>完整版可用</span></li>
+        <li><span>账号雷达数据导入</span><span>完整版可用</span></li>
+        <li><span>授权发布配置</span><span>完整版可用</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
