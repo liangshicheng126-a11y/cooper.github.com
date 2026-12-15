@@ -67,19 +67,29 @@
 
 .vip-page [hidden] { display: none !important; }
 
-/* ---------- 占位卡面（新场馆，正式卡面图到了就换成图片） ---------- */
+/* ---------- 统一卡面（2026-12-15）：插画 + 代码写的文字，每张卡位置、字号一样 ----------
+   顶部 58px 是叠起来时露出的那一条：logo、卡名（16 粗）、有效期（12）、权益角标都在这条里；
+   底部一行：卡号、规则/明细（12）。文字下面垫半透明深色，浅色插画上白字也能看清。 */
 .vf-face { position: absolute; inset: 0; display: block; overflow: hidden; color: #fff; text-align: left;
+  --shade: rgba(0, 0, 0, .5); --shade-0: rgba(0, 0, 0, 0); --shade-b: rgba(0, 0, 0, .45); --shade-b-0: rgba(0, 0, 0, 0); /* 默认底色；有图时由 vip-fan.js 按图片亮度自动算 */
   background: radial-gradient(120% 140% at 88% 20%, rgba(255, 255, 255, .22) 0, rgba(255, 255, 255, 0) 55%), linear-gradient(125deg, var(--c1) 0%, var(--c2) 100%); }
-.vf-face::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, 0) 62%); } /* 左侧压暗，保证白字清楚 */
-.vf-face-art { position: absolute; right: 54px; top: 18px; width: 112px; height: 112px; fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.vf-face-logo { position: absolute; left: 19px; top: 22px; width: 34px; height: 32px; filter: brightness(0) invert(1); }
-.vf-face-name { position: absolute; left: 66px; top: 22px; font-size: 16px; line-height: 24px; font-weight: 700; }
-.vf-face-until { position: absolute; left: 66px; top: 50px; font-size: 12px; line-height: 18px; opacity: .92; }
-.vf-face-badge { position: absolute; right: 16px; top: 16px; width: 36px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
-.vf-face-badge svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
-.vf-face-no { position: absolute; left: 18px; bottom: 12px; font-size: 12px; line-height: 18px; opacity: .92; font-family: var(--font-din); letter-spacing: .2px; }
-.vf-face-rule { position: absolute; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; opacity: .92; }
+.vf-face-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vf-face-art { position: absolute; right: 54px; top: 40px; width: 112px; height: 112px; fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vf-face-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--shade) 0, var(--shade) 50px, var(--shade-0) 92px),
+              linear-gradient(0deg, var(--shade-b) 0, var(--shade-b) 28px, var(--shade-b-0) 56px); }
+.vf-face-logo { position: absolute; left: 16px; top: 14px; width: 32px; height: 30px; filter: brightness(0) invert(1); }
+.vf-face-name { position: absolute; left: 58px; right: 64px; top: 8px; font-size: 16px; line-height: 22px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vf-face-until { position: absolute; left: 58px; top: 32px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); white-space: nowrap; }
+.vf-face-badge { position: absolute; right: 10px; top: 8px; width: 36px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
+.vf-face-badge svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.vf-face-tag { position: absolute; right: 16px; top: 17px; height: 24px; padding: 0 8px; border-radius: 12px; background: rgba(255, 255, 255, .22); font-size: 12px; line-height: 24px; }
+.vf-face-no { position: absolute; left: 16px; bottom: 10px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); font-family: var(--font-din); letter-spacing: .2px; }
+.vf-face-rule { position: absolute; right: 16px; bottom: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); }
 .vf-face-rule svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 1.1; }
+/* 已过期：插画变灰，卡片排在最后 */
+.vf-card.is-expired .vf-face { background: linear-gradient(125deg, #9aa0a6, #5f6368); }
+.vf-card.is-expired .vf-face-img, .vf-card.is-expired .vf-face-art { filter: grayscale(1) brightness(.92); }
 
 /* 权益卡页：完整列表，卡片滑到标签栏下面时直接裁掉（选中某张卡时不裁，让它升到顶部） */
 .vf-stage.is-list .vf-stack { clip-path: inset(136px 0 0 0); }

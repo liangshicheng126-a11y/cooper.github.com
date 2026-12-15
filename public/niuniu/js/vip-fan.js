@@ -17,6 +17,10 @@
      整页（会员卡 + 余额 + 叠卡）跟着手指一起滑，往上滑可以看到更多的卡。
    · 新场馆卡面：img 为空时用代码画的占位卡面；拿到正式卡面图后，
      放到 assets/vip/ 并把对应卡片的 img 改成图片路径即可。
+   · 统一卡面（2026-12-15）：卡面图只放插画、不带字（assets/vip/face/，按 1029×516 即 2:1 导出），
+     logo、卡名、有效期、权益角标、卡号、规则/明细全部由代码写，每张卡位置、字号一样；
+     所有卡统一 2:1；卡名和有效期都在顶部 58px 内（叠起来时露出的那一条）；
+     已过期的卡排到最后、画面变灰、标「已过期」，会员卡页余额里的权益卡数量只算没过期的。
    ========================================================= */
 (function () {
   'use strict';
@@ -70,7 +74,7 @@
   var DRINK = ['drink', '饮品补给', '运动饮料每次 1 瓶', '赠'];
   function venue(o) { o.notes = o.notes || NOTES_GENERIC; o.glow = o.glow || o.c1; return o; }
   var CARDS = [
-    venue({ name: '牛牛雪怪权益卡', detail: 'vipbenefit', img: 'assets/vip/benefit-snow.jpg', until: '2026-12-01',
+    venue({ name: '牛牛雪怪权益卡', detail: 'vipbenefit', img: 'assets/vip/face/benefit-snow.jpg', c1: '#7EC8FF', c2: '#2F6FB5', until: '2026-12-01', no: '6058',
       glow: '#7EC8FF', slogan: '雪季畅玩 · 一卡尽享',
       rows: [
         ['coach', '专业教练', '10 年以上教龄教练指导', '9.1折'],
@@ -87,32 +91,38 @@
         '如遇极端天气、雪场临时关闭等不可抗力，可按平台规则申请延期或赔付。',
         '本次活动为限时活动，结束时间以实际告知为准；权益最终解释权归牛牛运动所有。'
       ] }),
-    venue({ name: '篮球权益卡', img: 'assets/vip/benefit-basketball.jpg', until: '2027-11-16', glow: '#FFB061', slogan: '约球不愁 · 场场有份',
+    venue({ name: '篮球权益卡', img: 'assets/vip/face/benefit-basketball.jpg', c1: '#F08A3C', c2: '#7A3A12', until: '2027-11-16', no: '6073', glow: '#FFB061', slogan: '约球不愁 · 场场有份',
       rows: [['court', '场地预订', '合作篮球馆全时段', '9折'], ['coach', '专业陪练', '教练一对一陪练', '8.5折'], ['ball', '装备租借', '篮球、护具免费借用', '免费'], ['trophy', '赛事报名', '牛牛赛事优先报名', '优先'], SHIELD, DRINK] }),
-    venue({ name: '羽毛球权益卡', img: 'assets/vip/benefit-badminton.jpg', until: '2027-11-16', glow: '#7FE0B0', slogan: '挥拍自由 · 越打越省',
+    venue({ name: '羽毛球权益卡', img: 'assets/vip/face/benefit-badminton.jpg', c1: '#5FC79A', c2: '#1E6B52', until: '2027-11-16', no: '6091', glow: '#7FE0B0', slogan: '挥拍自由 · 越打越省',
       rows: [['court', '场地预订', '合作羽毛球馆全时段', '9折'], ['coach', '教练课程', '基础到进阶团课', '8.8折'], ['ball', '比赛用球', '每月赠送 1 筒用球', '赠'], ['clock', '黄金时段', '晚间高峰时段优先约', '优先'], SHIELD, DRINK] }),
-    /* ---- 以下为新场馆：img 为空 = 占位卡面，拿到正式卡面后填图片路径 ---- */
-    venue({ name: '游泳权益卡', img: 'assets/vip/benefit-swim.jpg', ratio: 1029 / 470, art: 'swim', c1: '#2AA7E0', c2: '#0B4F93', until: '2027-12-20', no: '6127', slogan: '畅游一夏 · 随到随游',
+    /* ---- 以下为新场馆：img 为空 = 代码画的占位插画，拿到正式卡面图（不带字）后填图片路径 ---- */
+    venue({ name: '游泳权益卡', img: 'assets/vip/face/benefit-swim.jpg', art: 'swim', c1: '#2AA7E0', c2: '#0B4F93', until: '2027-12-20', no: '6127', slogan: '畅游一夏 · 随到随游',
       rows: [['waves', '泳池入场', '合作泳馆单次入场', '9折'], ['coach', '游泳教练', '成人 / 儿童私教课', '8.8折'], ['key', '储物柜', '恒温更衣区储物柜', '免费'], ['drop', '淋浴毛巾', '每次赠送 1 条毛巾', '赠'], SHIELD, DRINK] }),
-    venue({ name: '网球权益卡', img: 'assets/vip/benefit-tennis.jpg', ratio: 1029 / 624, art: 'tennis', c1: '#9FB82C', c2: '#3E7A25', until: '2027-11-30', no: '6138', slogan: '红土硬地 · 一卡通打',
+    venue({ name: '网球权益卡', img: 'assets/vip/face/benefit-tennis.jpg', art: 'tennis', c1: '#9FB82C', c2: '#3E7A25', until: '2027-11-30', no: '6138', slogan: '红土硬地 · 一卡通打',
       rows: [['court', '场地预订', '室内外网球场全时段', '9折'], ['coach', '网球陪练', '教练陪打 1 小时', '8.5折'], ['paddle', '球拍租借', '专业球拍免费借用', '免费'], ['clock', '发球机练习', '发球机按小时计', '8折'], SHIELD, DRINK] }),
-    venue({ name: '足球权益卡', img: 'assets/vip/benefit-football.jpg', ratio: 1029 / 505, art: 'football', c1: '#34A35A', c2: '#165233', until: '2027-12-31', no: '6142', slogan: '五人七人 · 随时开踢',
+    venue({ name: '足球权益卡', img: 'assets/vip/face/benefit-football.jpg', art: 'football', c1: '#34A35A', c2: '#165233', until: '2027-12-31', no: '6142', slogan: '五人七人 · 随时开踢',
       rows: [['court', '场地预订', '5 / 7 / 11 人制球场', '9折'], ['trophy', '赛事报名', '牛牛联赛优先报名', '优先'], ['users', '队服背心', '对抗背心免费借用', '免费'], ['whistle', '裁判服务', '专业裁判按场预约', '8.5折'], SHIELD, DRINK] }),
-    venue({ name: '健身权益卡', img: 'assets/vip/benefit-gym.jpg', ratio: 1029 / 507, art: 'gym', c1: '#4A4A58', c2: '#121216', until: '2027-12-31', no: '6155', slogan: '练出状态 · 随练随走',
+    venue({ name: '健身权益卡', img: 'assets/vip/face/benefit-gym.jpg', art: 'gym', c1: '#4A4A58', c2: '#121216', until: '2027-12-31', no: '6155', slogan: '练出状态 · 随练随走',
       rows: [['dumbbell', '健身房入场', '合作健身房单次入场', '8折'], ['coach', '私教体验', '每月 1 节私教体验课', '赠'], ['chart', '体测评估', '体脂、围度专业体测', '免费'], ['key', '储物柜', '更衣区储物柜', '免费'], SHIELD, DRINK] }),
-    venue({ name: '瑜伽权益卡', img: 'assets/vip/benefit-yoga.jpg', ratio: 1029 / 544, art: 'yoga', c1: '#D98FB2', c2: '#7552B0', until: '2027-12-31', no: '6163', slogan: '舒展身心 · 每周一练',
+    venue({ name: '瑜伽权益卡', img: 'assets/vip/face/benefit-yoga.jpg', art: 'yoga', c1: '#D98FB2', c2: '#7552B0', until: '2027-12-31', no: '6163', slogan: '舒展身心 · 每周一练',
       rows: [['lotus', '瑜伽团课', '流瑜伽、阴瑜伽等团课', '8.5折'], ['coach', '私教课程', '一对一体式调整', '9折'], ['gear', '瑜伽垫租借', '瑜伽垫、瑜伽砖免费用', '免费'], ['drop', '淋浴毛巾', '课后淋浴赠毛巾', '赠'], SHIELD, ['drink', '饮品补给', '课后花草茶 1 杯', '赠']] }),
-    venue({ name: '攀岩权益卡', img: 'assets/vip/benefit-climb.jpg', ratio: 1029 / 505, art: 'climb', c1: '#E08245', c2: '#7A3E22', until: '2027-12-31', no: '6171', slogan: '向上一步 · 越爬越勇',
+    venue({ name: '攀岩权益卡', img: 'assets/vip/face/benefit-climb.jpg', art: 'climb', c1: '#E08245', c2: '#7A3E22', until: '2027-12-31', no: '6171', slogan: '向上一步 · 越爬越勇',
       rows: [['mountain', '抱石入场', '室内抱石馆单次入场', '9折'], ['coach', '定级课程', '新手入门与定级课', '8.5折'], ['gear', '攀岩鞋租借', '攀岩鞋、粉袋免费借用', '免费'], ['gift', '镁粉', '每次赠送镁粉 1 份', '赠'], ['shield', '安全保障', '含攀岩专项意外险', '已含'], DRINK] }),
-    venue({ name: '乒乓球权益卡', img: 'assets/vip/benefit-pingpong.jpg', ratio: 1029 / 499, art: 'pingpong', c1: '#E2474E', c2: '#7E1B2A', until: '2027-12-31', no: '6184', slogan: '小球大乐 · 随约随打',
+    venue({ name: '乒乓球权益卡', img: 'assets/vip/face/benefit-pingpong.jpg', art: 'pingpong', c1: '#E2474E', c2: '#7E1B2A', until: '2027-12-31', no: '6184', slogan: '小球大乐 · 随约随打',
       rows: [['court', '球台预订', '合作球馆全时段球台', '9折'], ['coach', '教练陪练', '多球训练与陪练', '8.5折'], ['paddle', '球拍租借', '成品拍免费借用', '免费'], ['clock', '发球机练习', '发球机按小时计', '8折'], SHIELD, DRINK] }),
     venue({ name: '匹克球权益卡', img: '', art: 'pickle', c1: '#3FC3B4', c2: '#1A5F82', until: '2027-11-16', no: '6196', slogan: '新手友好 · 一学就会',
       rows: [['court', '场地预订', '匹克球场全时段', '9折'], ['coach', '入门课程', '每月赠送 1 节入门课', '赠'], ['paddle', '球拍租借', '球拍、用球免费借用', '免费'], ['users', '约球匹配', '同水平球友优先匹配', '优先'], SHIELD, DRINK] }),
-    venue({ name: '射箭权益卡', img: 'assets/vip/benefit-archery.jpg', ratio: 1029 / 500, art: 'archery', c1: '#D2A64B', c2: '#6E4E17', until: '2027-12-31', no: '6203', slogan: '一箭入心 · 专注当下',
+    venue({ name: '射箭权益卡', img: 'assets/vip/face/benefit-archery.jpg', art: 'archery', c1: '#D2A64B', c2: '#6E4E17', until: '2027-12-31', no: '6203', slogan: '一箭入心 · 专注当下',
       rows: [['target', '射箭体验', '室内射箭馆单次体验', '9折'], ['coach', '教练指导', '持证教练一对一指导', '8.5折'], ['gear', '弓箭护具', '反曲弓、护臂免费借用', '免费'], ['gift', '靶纸纪念', '每次赠送成绩靶纸', '赠'], ['shield', '安全保障', '含场馆安全保险', '已含'], DRINK] })
   ];
   /* 权益明细统一用牛牛品牌色（设计规范：--brand / --brand-emphasis） */
   var TINT = '#5C7010', TINT_SOFT = 'rgba(207, 244, 52, 0.32)';
+  /* 过期的卡排到最后（按看页面当天的日期判断，有效期当天还算有效） */
+  var TODAY = (function () { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+  CARDS.forEach(function (c) { c.expired = c.until < TODAY; });
+  CARDS = CARDS.filter(function (c) { return !c.expired; }).concat(CARDS.filter(function (c) { return c.expired; }));
+  var VALID = CARDS.filter(function (c) { return !c.expired; }).length;
+  function untilText(c) { return c.expired ? '已于 ' + c.until + ' 过期' : '有效期至 ' + c.until; }
   var N = CARDS.length;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -137,9 +147,8 @@
   for (var i = 0; i < N; i++) { m.ys.push(new Spring(0)); m.scales.push(new Spring(1)); }
 
   function cardW() { return m.W - 32; }
-  function cardH() { return Math.round(cardW() * 138 / 345); } // 参考为 cardW*0.62（信用卡比例），这里按权益卡图片比例
-  // 每张卡按自己卡面图的比例算高度（卡面图比例不统一时不裁切画面）；没给比例的按 345:138
-  function cardHi(i) { var r = CARDS[i] && CARDS[i].ratio; return r ? Math.round(cardW() / r) : cardH(); }
+  function cardH() { return Math.round(cardW() / 2); } // 所有权益卡统一 2:1（343×172），卡面图不同比例时自动居中裁切
+  function cardHi() { return cardH(); }
   var PEEK = 58;
   var mode = 'tab', EMBED_TOP = 469; // 嵌入「会员卡」页时，叠卡区从余额卡片下方 16px 开始（136 + 217 + 100 + 16）
   function stackTop() { return mode === 'embed' ? EMBED_TOP : m.top + 56; }
@@ -320,9 +329,12 @@
 
   function buildCards() {
     stackEl.innerHTML = CARDS.map(function (c, i) {
-      return '<button type="button" class="vf-card" data-vf-card="' + i + '" aria-expanded="false" aria-label="' + esc(c.name) + '，有效期至 ' + c.until + '，查看权益明细">' +
-        (c.img ? '<img src="' + c.img + '" alt="" draggable="false">' : faceHTML(c)) + '<span class="vf-sheen"></span></button>';
+      return '<button type="button" class="vf-card' + (c.expired ? ' is-expired' : '') + '" data-vf-card="' + i + '" aria-expanded="false" aria-label="' + esc(c.name) + '，' + untilText(c) + '，查看权益明细">' +
+        faceHTML(c) + '<span class="vf-sheen"></span></button>';
     }).join('');
+    Array.prototype.forEach.call(stackEl.querySelectorAll('.vf-face-img'), function (im) {
+      if (im.complete && im.naturalWidth) tuneShade(im); else im.addEventListener('load', function () { tuneShade(im); }, { once: true });
+    });
     cardEls = Array.prototype.slice.call(stackEl.querySelectorAll('.vf-card'));
     sheenEls = cardEls.map(function (el) { return el.querySelector('.vf-sheen'); });
     var g = CARDS.slice(0, 3).map(function (c, i) {
@@ -330,17 +342,69 @@
     });
     glowEl.style.backgroundImage = g.join(',');
   }
-  /* 占位卡面：版式同现有权益卡（logo、卡名、有效期、权益角标、卡号、规则/明细） */
+  /* 统一卡面：插画（不带字的卡面图；没有图时用代码画的渐变 + 运动图形）
+     + 代码写的 logo、卡名、有效期、权益角标、卡号、规则/明细，每张卡位置、字号一样 */
   function faceHTML(c) {
-    return '<span class="vf-face" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '" aria-hidden="true">' +
-      '<svg class="vf-face-art" viewBox="0 0 48 48">' + ART[c.art] + '</svg>' +
+    var art = c.img
+      ? '<img class="vf-face-img" src="' + c.img + '" alt="" draggable="false"' + (c.pos ? ' style="object-position:' + c.pos + '"' : '') + '>'
+      : '<svg class="vf-face-art" viewBox="0 0 48 48">' + ART[c.art] + '</svg>';
+    return '<span class="vf-face" style="--c1:' + (c.c1 || '#5C7010') + ';--c2:' + (c.c2 || '#26300A') + '" aria-hidden="true">' +
+      art + '<span class="vf-face-shade"></span>' +
       '<img class="vf-face-logo" src="assets/icons/logo-bull.svg" alt="">' +
       '<b class="vf-face-name">' + esc(c.name) + '</b>' +
-      '<span class="vf-face-until">有效期至 ' + c.until + '</span>' +
-      '<span class="vf-face-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/></svg>权益</span>' +
+      '<span class="vf-face-until">' + untilText(c) + '</span>' +
+      (c.expired ? '<span class="vf-face-tag">已过期</span>'
+        : '<span class="vf-face-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/></svg>权益</span>') +
       '<span class="vf-face-no">MC20261117146606' + c.no + '</span>' +
       '<span class="vf-face-rule">规则/明细<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/><path d="M4.6 4.6a1.4 1.4 0 1 1 1.4 1.5v.7M6 8.6v.1"/></svg></span>' +
       '</span>';
+  }
+  /* 白字垫底：卡面图加载后，量一下文字所在位置有多亮，自动决定垫多深的底色——
+     用这张图自己颜色的深色（不是一律灰黑），刚好让卡名、有效期、角标、卡号的白字对比度 ≥ 4.5:1；
+     以后换卡面图也会自动适配 */
+  function srgbLum(r, g, b) {
+    function f(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function needShade(px, tint) { // px：文字区域里最亮那 10% 像素的平均色；返回底色最少要多深
+    for (var a = 0.2; a < 0.8; a += 0.02) {
+      var r = px[0] * (1 - a) + tint[0] * a, g = px[1] * (1 - a) + tint[1] * a, b = px[2] * (1 - a) + tint[2] * a;
+      var lb = srgbLum(r, g, b), lt = srgbLum(r * 0.08 + 234.6, g * 0.08 + 234.6, b * 0.08 + 234.6); // 92% 白字
+      if ((lt + 0.05) / (lb + 0.05) >= 4.8) return a; // 留一点余量，实测 ≥ 4.5
+    }
+    return 0.8;
+  }
+  function tuneShade(img) {
+    var face = img.parentNode, expired = !!face.closest('.is-expired');
+    try {
+      var W = 172, H = 86, cv = document.createElement('canvas'); cv.width = W; cv.height = H; // 卡片的一半大小
+      var ctx = cv.getContext('2d'), s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      var d = ctx.getImageData(0, 0, W, H).data;
+      var sample = function (y0, y1, boxes) { // 区域里最亮 10% 像素的平均色 + 整片平均色
+        var list = [], sr = 0, sg = 0, sb = 0;
+        for (var y = y0; y < y1; y++) boxes.forEach(function (bx) {
+          for (var x = bx[0]; x < bx[1]; x++) {
+            var k = (y * W + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2];
+            if (expired) { r = g = b = (0.299 * r + 0.587 * g + 0.114 * b) * 0.92; } // 过期卡画面是灰的
+            list.push([srgbLum(r, g, b), r, g, b]); sr += r; sg += g; sb += b;
+          }
+        });
+        list.sort(function (p, q) { return q[0] - p[0]; });
+        var top = list.slice(0, Math.max(1, Math.round(list.length / 10))), hr = 0, hg = 0, hb = 0;
+        top.forEach(function (p) { hr += p[1]; hg += p[2]; hb += p[3]; });
+        return { hi: [hr / top.length, hg / top.length, hb / top.length], avg: [sr / list.length, sg / list.length, sb / list.length] };
+      };
+      var apply = function (name, smp) {
+        var t = expired ? [0, 0, 0] : smp.avg.map(function (c) { return Math.round(c * 0.28); }); // 同色系的深色
+        var rgb = t.join(','), a = needShade(smp.hi, t);
+        face.style.setProperty('--' + name, 'rgba(' + rgb + ',' + a.toFixed(2) + ')');
+        face.style.setProperty('--' + name + '-0', 'rgba(' + rgb + ',0)');
+      };
+      apply('shade', sample(4, 25, [[8, 96], [146, 166]]));     // 顶部那条：logo、卡名、有效期、角标（卡上 8~50px）
+      apply('shade-b', sample(71, 82, [[8, 112], [126, 166]])); // 底部一行：卡号、规则/明细
+    } catch (e) { /* 读不到像素（比如直接双击打开本地文件）时用 CSS 里的默认底色 */ }
   }
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
@@ -365,7 +429,7 @@
     var notes = '<li class="vf-notes" data-vf-row><h3>领取与使用须知</h3><ol>' +
       c.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></li>';
     $('vfSheetTitle').textContent = '权益明细';
-    $('vfSheetSub').textContent = c.slogan + ' · 有效期至 ' + c.until;
+    $('vfSheetSub').textContent = c.slogan + ' · ' + untilText(c);
     sheetBody.innerHTML = '<ul class="vf-rows">' + rows + notes + '</ul>';
     moreBtn.hidden = !c.detail;
     sheetBody.scrollTop = 0;
@@ -590,5 +654,5 @@
   window.addEventListener('resize', function () { if (shown && page.classList.contains('is-visible')) { layout(); kick(); } });
   if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', kick);
 
-  NN.vipFan = { count: N, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
+  NN.vipFan = { count: VALID, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
 })();
