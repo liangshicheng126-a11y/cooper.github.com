@@ -129,3 +129,73 @@ document.querySelector('#ranking-download').addEventListener('click', () => {
 
 readDraft();
 showRanking();
+
+const catalogExamples = {
+  shopee: [
+    {market: '新加坡', category: '电脑配件', title: '轻巧无线鼠标', price: 'SGD 24'},
+    {market: '新加坡', category: '桌面收纳', title: '层叠桌面收纳盒', price: 'SGD 15'},
+    {market: '菲律宾', category: '电脑配件', title: '静音无线鼠标', price: 'PHP 790'},
+  ],
+  tiktok: [
+    {market: '美国', category: '家居', title: '折叠收纳箱', price: 'USD 23', rank: 1},
+    {market: '美国', category: '厨房', title: '硅胶料理夹', price: 'USD 9', rank: 2},
+    {market: '美国', category: '家居', title: '简约桌面托盘', price: 'USD 16', rank: 4},
+  ],
+  etsy: [
+    {market: '美国', category: '家居', title: '手工木质搁板', price: 'USD 52'},
+    {market: '美国', category: '个性礼品', title: '定制宠物插画', price: 'USD 31'},
+  ],
+};
+
+const catalogPlatform = document.querySelector('#catalog-platform');
+const catalogMarket = document.querySelector('#catalog-market');
+const catalogCategory = document.querySelector('#catalog-category');
+const catalogQuery = document.querySelector('#catalog-query');
+const catalogRows = document.querySelector('#catalog-rows');
+const catalogRank = document.querySelector('#catalog-rank');
+const catalogStatus = document.querySelector('#catalog-status');
+
+function catalogChoices(select, entries) {
+  select.replaceChildren(new Option('全部', ''), ...[...new Set(entries)].map(value => new Option(value, value)));
+}
+
+function catalogMarketRows() {
+  return catalogExamples[catalogPlatform.value].filter(item => !catalogMarket.value || item.market === catalogMarket.value);
+}
+
+function renderCatalog() {
+  const terms = catalogQuery.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const ranked = catalogPlatform.value === 'tiktok';
+  catalogRank.hidden = !ranked;
+  const rows = catalogMarketRows().filter(item => (!catalogCategory.value || item.category === catalogCategory.value)
+    && terms.every(term => item.title.toLocaleLowerCase().includes(term)));
+  catalogRows.replaceChildren(...rows.map(item => {
+    const row = document.createElement('tr');
+    const values = [item.title, item.category, item.price];
+    if (ranked) values.unshift(String(item.rank));
+    for (const value of values) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  }));
+  status(catalogStatus, rows.length ? `显示 ${rows.length} 条虚构示例。` : '没有匹配的示例商品。');
+}
+
+function updateCatalogCategories() {
+  catalogChoices(catalogCategory, catalogMarketRows().map(item => item.category));
+  renderCatalog();
+}
+
+function updateCatalogPlatform() {
+  catalogQuery.value = '';
+  catalogChoices(catalogMarket, catalogExamples[catalogPlatform.value].map(item => item.market));
+  updateCatalogCategories();
+}
+
+catalogPlatform.addEventListener('change', updateCatalogPlatform);
+catalogMarket.addEventListener('change', updateCatalogCategories);
+catalogCategory.addEventListener('change', renderCatalog);
+catalogQuery.addEventListener('input', renderCatalog);
+updateCatalogPlatform();

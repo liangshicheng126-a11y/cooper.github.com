@@ -92,3 +92,19 @@ th:last-child, td:last-child { text-align: right; }
   .masthead nav { gap: 10px; }
   .masthead nav a { font-size: .83rem; }
 }
+
+.catalog { margin-top: 24px; }
+.catalog-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.catalog-controls > div { min-width: 0; }
+.catalog-controls select, .catalog-controls input { width: 100%; }
+.catalog-table { overflow-x: auto; }
+.catalog-table table { white-space: nowrap; }
+.catalog-table td:first-child { white-space: normal; }
+.catalog-table [hidden] { display: none; }
+
+@media (max-width: 720px) {
+  .catalog-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .catalog-controls { grid-template-columns: minmax(0, 1fr); }
+}

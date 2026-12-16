@@ -17,6 +17,7 @@
       <nav aria-label="工作台导航">
         <a href="#draft">草稿</a>
         <a href="#ranking">榜单</a>
+        <a href="#catalog">电商</a>
         <a href="#desktop">完整版</a>
       </nav>
     </div>
@@ -26,7 +27,7 @@
     <section class="intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">内容工作台<span>网页试用</span></h1>
-        <p>编辑和导出草稿，查看公众号榜单示例。草稿保存在当前浏览器。</p>
+        <p>编辑和导出草稿，试用公众号榜单和电商筛选。草稿保存在当前浏览器。</p>
       </div>
       <a class="link" href="#desktop">查看本机完整版</a>
     </section>
@@ -78,18 +79,48 @@
       </section>
     </div>
 
+
+    <section class="sheet catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 id="catalog-title">电商商品</h2>
+        <span class="sample">虚构示例</span>
+      </div>
+      <p class="hint">试用平台、站点与类目筛选。真实数据导入在本机完整版可用。</p>
+      <div class="catalog-controls">
+        <div><label for="catalog-platform">平台</label>
+          <select id="catalog-platform">
+            <option value="shopee">Shopee 商品</option>
+            <option value="tiktok">TikTok Shop 热销榜</option>
+            <option value="etsy">Etsy 热销商品</option>
+          </select>
+        </div>
+        <div><label for="catalog-market">站点</label><select id="catalog-market"></select></div>
+        <div><label for="catalog-category">类目</label><select id="catalog-category"></select></div>
+        <div><label for="catalog-query">关键词</label><input id="catalog-query" maxlength="80" type="search" placeholder="输入商品关键词"></div>
+      </div>
+      <div class="catalog-table" tabindex="0" aria-label="电商示例结果">
+        <table>
+          <thead><tr><th scope="col" id="catalog-rank" hidden>原榜名次</th><th scope="col">商品</th><th scope="col">类目</th><th scope="col">示例价格</th></tr></thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+      </div>
+      <p class="status" id="catalog-status" role="status"></p>
+    </section>
+
     <section class="desktop" id="desktop" aria-labelledby="desktop-title">
       <div>
         <h2 id="desktop-title">本机完整版</h2>
+        <p>本机验收通过 50/77 项（64.9%）。</p>
         <p>Windows 上解压运行。AI 和媒体功能按需要配置模型，授权发布按平台要求配置。</p>
-        <a class="button primary" id="desktop-download" href="https://github.com/liangshicheng126-a11y/cooper.github.com/releases/download/xinggui-v0.2.16/xinggui-ai-0.2.16.zip">下载 Windows 完整版</a>
-        <p class="checksum">v0.2.16 · 338,393 字节</p>
-        <p class="checksum">SHA-256 <code>ed3d80ed27aee1b9838e29d7fb044c05b5269c6ded20c1cac42c6794ac1eff11</code></p>
+        <a class="button primary" id="desktop-download" href="https://github.com/liangshicheng126-a11y/cooper.github.com/releases/download/xinggui-v0.2.24/xinggui-ai-0.2.24.zip">下载 Windows 完整版</a>
+        <p class="checksum">v0.2.24 · 391,427 字节</p>
+        <p class="checksum">SHA-256 <code>990248919287d69ceed8028c7da4b8b813acdd7ee6ac961158826d452ac68a97</code></p>
       </div>
       <ul class="feature-list">
         <li><span>AI 创作与知识库</span><span>完整版可用</span></li>
         <li><span>图片、视频与语音</span><span>完整版可用</span></li>
         <li><span>账号雷达数据导入</span><span>完整版可用</span></li>
+        <li><span>真实电商数据导入</span><span>完整版可用</span></li>
         <li><span>授权发布配置</span><span>完整版可用</span></li>
       </ul>
     </section>
