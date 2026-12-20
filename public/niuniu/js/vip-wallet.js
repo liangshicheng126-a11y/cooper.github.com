@@ -13,6 +13,10 @@
    · 点开：这张卡升到顶部完整显示，其余卡下沉到屏幕底部收成一小叠（露 3 条边），
      卡片下方出现原来的「权益明细」面板（含「完整权益」入口），跟着展开动画一起上来；
      再点这张卡、往下拉、点底部那一小叠、点顶部返回键、按 Esc 都会收回堆叠。
+   · 上滑看完整详情（2026-12-21）：点开后下方的「权益明细」先是半屏；按住面板（或展开的卡）往上滑，
+     面板跟着手指升起、盖过卡片，变成顶部导航栏下面的整页详情（卡片往后退一点、变暗，底部那一小叠往下滑走，
+     标题左边出现这张卡的小图）；松手按位置和速度决定停在半屏还是整页。整页时列表可以正常上下滚，
+     滚到顶后再往下拉（或拖把手、点把手、点顶部返回键、按 Esc）回到半屏。半屏时列表不滚动，往上滑就是展开。
    · 动效：全部用同一个弹簧（时长约 0.3 秒、回弹 0.15，k = (2π/0.3)² ≈ 439，c = 2·0.85·√k ≈ 35.6），
      手势可以随时打断；系统开了「减弱动态效果」时不移动，只做淡入淡出。
    · 性能：只渲染屏幕上看得见的卡（顶部被盖住的最多留 2 张），卡多时也不会一次画出全部卡面；
@@ -51,7 +55,8 @@
     s: 0, sv: 0, sTarget: 0, sAnim: false,   // 叠卡滚动位置（px）、速度、是否正在吸附
     selected: null, last: 0, pull: 0,        // 展开的是第几张、下拉距离
     p: 0, pv: 0,                             // 操作区出现进度（0 收起 → 1 展开）
-    ps: 0, psv: 0                            // 屏幕上显示的下拉距离：拖动时跟手，松手后弹回
+    ps: 0, psv: 0,                           // 屏幕上显示的下拉距离：拖动时跟手，松手后弹回
+    e: 0, ev: 0, eT: 0                       // 明细面板展开进度（0 半屏 → 1 整页）、速度、要停在哪
   };
   var recs = [];        // 每张卡一份：{ el, dim, y, v, sc, so, sov, trans, live, z }
   function rec(i) {
@@ -88,16 +93,19 @@
   var pileCache = null;
   function openPose(i) {
     var s = st.selected;
-    if (i === s) return { y: OPEN_T + Math.max(0, st.ps) * 0.6 + Math.min(0, st.ps) * 0.15, sc: 1, dim: 0, z: 900 };
+    var e = clamp(st.e, 0, 1.1);
+    // 展开的卡压在明细面板下面（面板 z 250）：面板往上盖时，卡片往后退一点、变暗
+    if (i === s) return { y: OPEN_T + Math.max(0, st.ps) * 0.6 + Math.min(0, st.ps) * 0.15 - 28 * e, sc: 1 - 0.06 * clamp01(e), dim: 0.3 * clamp01(e), z: 200 };
     var list = pileCache || pileList(), j = list.indexOf(i), cnt = list.length;
     if (j >= 0) {
       var back = cnt - 1 - j;
-      return { y: H - PILE_FRONT - back * PILE_GAP + Math.max(0, st.ps) * 0.15, sc: 1 - back * 0.03, dim: 0, z: 300 + j };
+      return { y: H - PILE_FRONT - back * PILE_GAP + Math.max(0, st.ps) * 0.15 + 150 * e, sc: 1 - back * 0.03, dim: 0, z: 300 + j }; // 面板展开时往下滑走
     }
     return { y: H + 40, sc: 0.94, dim: 0, z: 100, hide: true };
   }
   function pose(i) { return st.selected === null ? collapsedPose(i) : openPose(i); }
-  function sheetTop() { return OPEN_T + cardH() + SHEET_GAP; }
+  function sheetTop() { return OPEN_T + cardH() + SHEET_GAP; }  // 半屏时面板的顶边
+  function sheetRange() { return sheetTop() - OPEN_CLIP; }        // 半屏 → 整页要升多高（整页时顶边贴着导航栏下沿）
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
@@ -105,8 +113,10 @@
   stage.className = 'vw-stage'; stage.id = 'vwStage'; stage.hidden = true;
   stage.setAttribute('role', 'tabpanel'); stage.setAttribute('aria-label', '权益卡');
   stage.innerHTML =
-    '<div class="vf-sheet vw-sheet" id="vwSheet" aria-hidden="true"><div class="vf-sheet-head"><div class="vf-sheet-handle"></div>' +
-      '<h2 id="vwSheetTitle">权益明细</h2><p id="vwSheetSub"></p>' +
+    '<div class="vf-sheet vw-sheet" id="vwSheet" aria-hidden="true"><div class="vf-sheet-head">' +
+      '<button type="button" class="vw-handle" id="vwHandle" aria-expanded="false" aria-label="展开完整详情"><span class="vf-sheet-handle"></span></button>' +
+      '<span class="vw-mini" id="vwMini" aria-hidden="true"></span>' +
+      '<div class="vw-head-text" id="vwHeadText"><h2 id="vwSheetTitle">权益明细</h2><p id="vwSheetSub"></p></div>' +
       '<button type="button" class="vf-sheet-more" id="vwMore" hidden>完整权益<img src="assets/icons/chev-12-dark.svg" alt=""></button></div>' +
       '<div class="vf-sheet-body vw-sheet-body" id="vwSheetBody"></div></div>' +
     '<div class="vw-stack" id="vwStack"></div>' +
@@ -116,6 +126,9 @@
       '<button type="button" class="my-outline" data-vw-go="vipbenefit">去开通权益卡</button></div></div>';
   page.appendChild(stage);
   var stackEl = $('vwStack'), sheetEl = $('vwSheet'), sheetBody = $('vwSheetBody'), hintEl = $('vwHint');
+  // 明细面板放进卡片层里：展开的卡（z 200）在它下面、底部那一小叠（z 300+）在它上面
+  stackEl.appendChild(sheetEl);
+  var handleBtn = $('vwHandle'), miniEl = $('vwMini'), headText = $('vwHeadText');
   var emptyEl = $('vwEmpty'), moreBtn = $('vwMore');
   var tabsEl = page.querySelector('.vip-tabs'), scrollEl = $('vipScroll');
 
@@ -295,10 +308,18 @@
     else for (var q2 = 0; q2 < sub; q2++) { var o2 = springStep(st.p, st.pv, pt, SPRING.k, SPRING.c, dt); st.p = o2[0]; st.pv = o2[1]; }
     if (Math.abs(st.p - pt) < 0.0005 && Math.abs(st.pv) < 0.002) { st.p = pt; st.pv = 0; }
     // 下拉距离：拖动时跟手，松手后用同一个弹簧回到 0
-    if (dragging || red) { st.ps = dragging ? st.pull : 0; st.psv = 0; }
+    if (dragging || sheetDrag || red) { st.ps = (dragging || sheetDrag) ? st.pull : 0; st.psv = 0; }
     else if (st.ps || st.psv) {
       for (var q3 = 0; q3 < sub; q3++) { var o5 = springStep(st.ps, st.psv, 0, SPRING.k, SPRING.c, dt); st.ps = o5[0]; st.psv = o5[1]; }
       if (Math.abs(st.ps) < 0.05 && Math.abs(st.psv) < 2) { st.ps = 0; st.psv = 0; }
+    }
+    // 明细面板半屏 ↔ 整页：拖动时跟手（在手势里直接写 st.e），松手后用同一个弹簧接着手指的速度走到位
+    if (!sheetDrag) {
+      if (red) { st.e = st.eT; st.ev = 0; }
+      else if (st.e !== st.eT || st.ev) {
+        for (var q4 = 0; q4 < sub; q4++) { var o6 = springStep(st.e, st.ev, st.eT, SPRING.k, SPRING.c, dt); st.e = o6[0]; st.ev = o6[1]; }
+        if (Math.abs(st.e - st.eT) < 0.0005 && Math.abs(st.ev) < 0.004) { st.e = st.eT; st.ev = 0; }
+      }
     }
 
     // 卡片
@@ -327,7 +348,8 @@
   }
 
   function settled() {
-    if (dragging || st.sAnim || animating) return false;
+    if (dragging || sheetDrag || st.sAnim || animating) return false;
+    if (st.e !== st.eT || st.ev) return false;
     var pt = st.selected !== null ? 1 : 0;
     if (st.p !== pt || st.ps || st.psv) return false;
     for (var i = 0; i < N; i++) { var r = recs[i]; if (r && r.live && (r.trans || r.so || r.sov)) return false; }
@@ -364,19 +386,25 @@
     }
     // 下面这些只在展开 / 收回的过程中会变，滑动叠卡时不重复写样式
     var drop = Math.max(0, st.ps) * 0.6; // 往下拖时操作区和卡片一起往下走，间距不变
-    var headKey = pc.toFixed(4) + '|' + p.toFixed(4) + '|' + drop.toFixed(2) + '|' + H + (reduced() ? 'r' : '') + (st.selected !== null ? 'o' : '');
+    var e = st.e, ec = clamp01(e);
+    var headKey = pc.toFixed(4) + '|' + p.toFixed(4) + '|' + drop.toFixed(2) + '|' + e.toFixed(4) + '|' + H + (reduced() ? 'r' : '') + (st.selected !== null ? 'o' : '');
     if (headKey === lastHead) return;
     lastHead = headKey;
     // 操作区：在展开卡片下方，跟着展开一起上来
-    var top = sheetTop();
-    sheetEl.style.height = (H - top + 40) + 'px';
+    // 面板高度按整页算（顶边在导航栏下沿），半屏时下面多出来的部分在屏幕外，内容像参考图一样露一半
+    var top = sheetTop() - sheetRange() * e;
+    sheetEl.style.height = (H - OPEN_CLIP + 60) + 'px';
     if (reduced()) {
-      sheetEl.style.transform = 'translate3d(0,' + top + 'px,0)';
+      sheetEl.style.transform = 'translate3d(0,' + top.toFixed(2) + 'px,0)';
       sheetEl.style.opacity = st.selected !== null ? '1' : '0';
     } else {
       sheetEl.style.opacity = '';
-      sheetEl.style.transform = 'translate3d(0,' + (top + drop + (1 - p) * (H - top + 40)).toFixed(2) + 'px,0)';
+      sheetEl.style.transform = 'translate3d(0,' + (top + drop + (1 - p) * (H - sheetTop() + 40)).toFixed(2) + 'px,0)';
     }
+    // 整页时标题左边出现这张卡的小图（卡片本身已经被面板盖住）
+    miniEl.style.opacity = ec.toFixed(3);
+    miniEl.style.transform = 'scale(' + (0.7 + 0.3 * ec).toFixed(3) + ')';
+    headText.style.transform = 'translate3d(' + (68 * ec).toFixed(2) + 'px,0,0)';
     rowEls.forEach(function (row, k) {
       var ra = clamp01(pc * 1.9 - k * 0.12);
       row.style.opacity = ra.toFixed(3);
@@ -417,11 +445,32 @@
     }).join('');
     var notes = '<li class="vf-notes" data-vw-row><h3>领取与使用须知</h3><ol>' +
       c.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></li>';
+    // 卡片信息：只用卡面上已有的数据（卡号、有效期、是否过期），不另造
+    var info = '<li class="vw-info" data-vw-row><h3>卡片信息</h3><dl>' +
+      '<div><dt>卡号</dt><dd>MC20261117146606' + esc(c.no || '') + '</dd></div>' +
+      '<div><dt>有效期</dt><dd>' + esc(kit.untilText(c)) + '</dd></div>' +
+      '<div><dt>状态</dt><dd>' + (c.expired ? '已过期' : '可使用') + '</dd></div></dl></li>';
     $('vwSheetSub').textContent = c.slogan + ' · ' + kit.untilText(c);
-    sheetBody.innerHTML = '<ul class="vf-rows">' + rows + notes + '</ul>';
+    miniEl.className = 'vw-mini' + (c.expired ? ' is-expired' : '');
+    miniEl.style.setProperty('--c1', c.c1 || '#5C7010'); miniEl.style.setProperty('--c2', c.c2 || '#26300A');
+    miniEl.innerHTML = c.img ? '<img src="' + c.img + '" alt="" draggable="false">' : '';
+    sheetBody.innerHTML = '<ul class="vf-rows">' + rows + notes + info + '</ul>';
     moreBtn.hidden = !c.detail;
     sheetBody.scrollTop = 0;
     rowEls = Array.prototype.slice.call(sheetBody.querySelectorAll('[data-vw-row]'));
+  }
+  // 半屏 / 整页：只有整页时列表才能自己滚动（CSS .is-full）；回到半屏时列表滚回顶部
+  function setFull(on, v) {
+    st.eT = on ? 1 : 0;
+    if (typeof v === 'number') st.ev = v;
+    sheetEl.classList.toggle('is-full', on);
+    handleBtn.setAttribute('aria-expanded', String(on));
+    handleBtn.setAttribute('aria-label', on ? '收起到半屏' : '展开完整详情');
+    if (!on && sheetBody.scrollTop > 0) {
+      if (reduced() || !sheetBody.scrollTo) sheetBody.scrollTop = 0;
+      else sheetBody.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    kick();
   }
   function startTransition() {
     animating = !reduced();
@@ -431,6 +480,7 @@
     if (st.selected !== null || i === null || i < 0 || i >= N) return;
     if (st.sAnim) { st.s = st.sTarget; st.sv = 0; st.sAnim = false; } // 正在吸附时先落到位
     st.selected = i; st.last = i; st.pull = 0;
+    st.e = 0; st.ev = 0; setFull(false);
     pileCache = pileList();
     startTransition();
     var r = rec(i); if (r.live) r.sov -= 1.6;
@@ -443,6 +493,7 @@
     var was = st.selected, r = recs[was];
     if (r && r.live) r.sov -= 0.9;
     st.selected = null; st.pull = 0;
+    setFull(false); sheetDrag = null;
     startTransition();
     syncA11y();
     kick();
@@ -470,6 +521,8 @@
   /* ---------- 手势 ---------- */
   var dragging = false, captured = false, pid = null, start = null, s0 = 0, stopOnly = false;
   var startOnSel = false, samples = [], moved = { x: 0, y: 0 };
+  // 明细面板拖动（半屏 ↔ 整页，往下拖过半屏 = 收回堆叠）：{ e0 起点展开度, from 'pointer' | 'touch' }
+  var sheetDrag = null, onHeadStart = false;
   function local(e) {
     var r = page.getBoundingClientRect(), s = r.width / (page.offsetWidth || 375);
     return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
@@ -484,18 +537,44 @@
     }
     return best;
   }
+  // 手指往上 / 往下移动了 dy（px）时，面板展开度和下拉距离各是多少
+  function sheetMove(dy) {
+    var range = sheetRange(), raw = sheetDrag.e0 - dy / range;
+    if (raw > 1) { st.e = 1 + rubber((raw - 1) * range, 120) / range; st.pull = 0; }   // 整页再往上：一点点阻尼
+    else if (raw >= 0) { st.e = raw; st.pull = 0; }
+    else { st.e = 0; st.pull = rubber(-raw * range, 260); }                          // 拖过半屏：卡片和面板一起往下走
+  }
+  // 松手：往下拖过半屏够远就收回堆叠，否则按位置和速度停在半屏或整页
+  function sheetRelease(vy, cancel) {
+    var d = sheetDrag; sheetDrag = null;
+    var range = sheetRange(), pulled = st.pull;
+    st.pull = 0;
+    if (!cancel && d.e0 === 0 && st.e === 0 && (pulled > 70 || (vy > 500 && pulled > 18))) { deselect(); return; }
+    var full;
+    if (cancel) full = d.e0 >= 0.5;
+    else if (vy < -450) full = true;
+    else if (vy > 450) full = false;
+    else full = d.e0 >= 0.5 ? st.e > 0.75 : st.e > 0.25;
+    setFull(full, reduced() ? 0 : clamp(-vy / range, -8, 8));
+    if (pulled) startTransition(); // 没拉够：卡片和面板一起弹回
+    kick();
+  }
+
   stage.addEventListener('pointerdown', function (e) {
     if (!shown || dragging || N === 0) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (e.target.closest('.vw-sheet-body, .vf-sheet-more, .vw-empty')) return; // 明细列表自己滚动
-    var p = local(e);
-    var onHead = st.selected !== null && !!e.target.closest('.vw-sheet .vf-sheet-head'); // 灰色把手和「权益明细」标题那一块
-    if (st.selected !== null && p.y > sheetTop() && hit(p) === null && !onHead) return;   // 点在明细列表上
+    if (e.target.closest('.vf-sheet-more, .vw-empty')) return;
+    var p = local(e), inSheet = st.selected !== null && !!e.target.closest('.vw-sheet');
+    onHeadStart = inSheet && !!e.target.closest('.vf-sheet-head'); // 灰色把手和标题那一块
+    // 整页时：列表自己滚动（滚到顶再往下拉由下面的 touch 处理）；电脑上用鼠标拖列表也能收回
+    if (inSheet && !onHeadStart && st.eT === 1 && e.pointerType !== 'mouse') return;
+    if (inSheet && !onHeadStart && st.eT === 1 && sheetBody.scrollTop > 0) return;
     dragging = true; captured = false; pid = e.pointerId; start = p; moved = { x: 0, y: 0 };
     stopOnly = st.sAnim && Math.abs(st.sv) > 80;
     if (st.sAnim) { st.sAnim = false; st.sv = 0; } // 按住就停下，可以随时接住
     s0 = st.s;
-    startOnSel = st.selected !== null && (onHead || hit(p) === st.selected); // 拖展开的卡或把手都能往下拉收回
+    // 按在面板上、或按在展开的那张卡上：拖动 = 面板半屏 / 整页 / 往下收回
+    startOnSel = st.selected !== null && (inSheet || hit(p) === st.selected);
     samples = [{ t: e.timeStamp, s: st.s, y: p.y }];
     kick();
   });
@@ -506,10 +585,11 @@
     if (!captured && Math.hypot(moved.x, moved.y) > 9) {
       captured = true;
       try { stage.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
+      if (startOnSel) { sheetDrag = { e0: st.e, from: 'pointer' }; st.ev = 0; start = p; moved = { x: 0, y: 0 }; } // 从这里开始跟手，不跳
     }
     if (!captured) return;
     if (st.selected === null) st.s = rubberRange(s0 - moved.y);
-    else if (startOnSel) st.pull = rubber(moved.y, 260);
+    else if (sheetDrag) sheetMove(moved.y);
     samples.push({ t: e.timeStamp, s: st.s, y: p.y });
     while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
     kick();
@@ -523,29 +603,68 @@
     if (!dragging || e.pointerId !== pid) return;
     dragging = false;
     var dist = Math.hypot(moved.x, moved.y);
+    if (sheetDrag && sheetDrag.from === 'pointer') { sheetRelease(cancel ? 0 : velocity(e, 'y'), cancel); return; }
     if (cancel) { st.pull = 0; if (st.selected === null) snap(0); kick(); return; }
     if (dist < 9) { // 轻点
       if (stopOnly) { snap(0); return; }
+      if (onHeadStart && !e.target.closest('.vw-handle')) { setFull(st.eT !== 1); return; } // 点标题那一块：半屏 ↔ 整页（把手按钮自己处理）
+      if (onHeadStart) return;
       var i = hit(start);
       if (st.selected === null) { if (i !== null) select(i); else snap(0); }
-      else if (i !== null) deselect(); // 点展开的卡或底部那一小叠 → 收回
+      else if (i !== null && st.eT === 0) deselect(); // 半屏时点展开的卡或底部那一小叠 → 收回
       return;
     }
     if (st.selected === null) { snap(velocity(e, 's')); return; }
-    var vy = velocity(e, 'y');
-    // 手指往下拖超过 90px，或者快速往下一划（超过 24px），就收回堆叠
-    if (startOnSel && (moved.y > 90 || (vy > 500 && moved.y > 24))) { deselect(); return; }
-    st.pull = 0; // 没拉够：弹回原位
+    st.pull = 0;
     startTransition();
     kick();
   }
   stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
   stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+  // 把手是按钮：点一下（或键盘回车 / 空格）在半屏和整页之间切换
+  handleBtn.addEventListener('click', function () { if (st.selected !== null) setFull(st.eT !== 1); });
+
+  // 手机上整页时：列表滚到顶以后继续往下拉 → 面板跟着手指往下走，松手回到半屏（或收回）
+  var tStart = null;
+  sheetBody.addEventListener('touchstart', function (e) {
+    if (st.selected === null || st.eT !== 1 || e.touches.length !== 1) { tStart = null; return; }
+    var t = e.touches[0];
+    tStart = { y: t.clientY, top: sheetBody.scrollTop, t: e.timeStamp };
+    samples = [{ t: e.timeStamp, y: t.clientY }];
+  }, { passive: true });
+  sheetBody.addEventListener('touchmove', function (e) {
+    if (!tStart || e.touches.length !== 1) return;
+    var t = e.touches[0], scale = page.getBoundingClientRect().height / (page.offsetHeight || 812);
+    var dy = (t.clientY - tStart.y) / (scale || 1);
+    if (!sheetDrag) {
+      if (sheetBody.scrollTop > 0 || dy <= 6) { if (sheetBody.scrollTop > 0) tStart.y = t.clientY; return; } // 还在滚列表
+      sheetDrag = { e0: 1, from: 'touch' }; st.ev = 0; tStart.y = t.clientY; dy = 0;
+    }
+    e.preventDefault();
+    sheetMove(dy);
+    samples.push({ t: e.timeStamp, y: t.clientY / (scale || 1) });
+    while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
+    kick();
+  }, { passive: false });
+  function touchEnd(e, cancel) {
+    tStart = null;
+    if (!sheetDrag || sheetDrag.from !== 'touch') return;
+    sheetRelease(cancel ? 0 : velocity(e, 'y'), cancel);
+  }
+  sheetBody.addEventListener('touchend', function (e) { touchEnd(e, false); });
+  sheetBody.addEventListener('touchcancel', function (e) { touchEnd(e, true); });
 
   // 电脑上用滚轮翻卡：停下 0.12 秒后吸附
   var wheelTimer = 0;
   stage.addEventListener('wheel', function (e) {
-    if (!shown || st.selected !== null || N === 0) return;
+    if (!shown || N === 0) return;
+    if (st.selected !== null) { // 展开一张卡时：半屏往下滚 = 展开整页；整页滚到顶再往上滚 = 回到半屏
+      if (!e.target.closest('.vw-sheet')) return;
+      if (st.eT === 0 && e.deltaY > 4) { e.preventDefault(); setFull(true); }
+      else if (st.eT === 1 && e.deltaY < -4 && sheetBody.scrollTop <= 0) { e.preventDefault(); setFull(false); }
+      else if (st.eT === 0) e.preventDefault();
+      return;
+    }
     e.preventDefault();
     st.sAnim = false; st.sv = 0;
     st.s = clamp(st.s + e.deltaY, 0, maxS());
@@ -583,10 +702,11 @@
   });
   page.addEventListener('keydown', function (e) {
     if (!shown || e.key !== 'Escape' || st.selected === null) return;
-    var was = deselect(); var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
+    close();
   });
-  function close() {
+  function close() { // 顶部返回键 / Esc：整页先回到半屏，半屏再收回堆叠
     if (st.selected === null) return false;
+    if (st.eT === 1) { setFull(false); handleBtn.focus({ preventScroll: true }); return true; }
     var was = deselect(); var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
     return true;
   }
@@ -624,6 +744,8 @@
   function closedNow() {
     st.selected = null; st.pull = 0; st.ps = 0; st.psv = 0; st.s = 0; st.sv = 0; st.sTarget = 0; st.sAnim = false;
     st.p = 0; st.pv = 0; animating = false; dragging = false; pileCache = null;
+    st.e = 0; st.ev = 0; st.eT = 0; sheetDrag = null; tStart = null;
+    sheetEl.classList.remove('is-full'); handleBtn.setAttribute('aria-expanded', 'false'); handleBtn.setAttribute('aria-label', '展开完整详情');
     lastHead = -1; lastHint = '';
   }
   function show(animate) {
