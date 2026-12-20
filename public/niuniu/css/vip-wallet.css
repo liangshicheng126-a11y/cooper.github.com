@@ -26,6 +26,11 @@
 .vw-card .vf-face-shade { background:
   linear-gradient(180deg, var(--shade) 0, var(--shade) 56px, var(--shade-0) 104px),
   linear-gradient(0deg, var(--shade-b) 0, var(--shade-b) 28px, var(--shade-b-0) 56px); }
+/* 点开单独一张卡：完整展示原图，不要渐变垫色和压在图上的文字（卡名在顶部标题栏、有效期在下方明细里）；收回时再淡回来 */
+.vw-card .vf-face-shade, .vw-card .vf-face-logo, .vw-card .vf-face-name, .vw-card .vf-face-until, .vw-card .vf-face-badge,
+.vw-card .vf-face-tag, .vw-card .vf-face-no, .vw-card .vf-face-rule { transition: opacity 200ms var(--ease-out); }
+.vw-card.is-open .vf-face-shade, .vw-card.is-open .vf-face-logo, .vw-card.is-open .vf-face-name, .vw-card.is-open .vf-face-until, .vw-card.is-open .vf-face-badge,
+.vw-card.is-open .vf-face-tag, .vw-card.is-open .vf-face-no, .vw-card.is-open .vf-face-rule { opacity: 0; }
 /* 已过期：插画变灰，排在最后 */
 .vw-card.is-expired .vf-face { background: linear-gradient(125deg, #9aa0a6, #5f6368); }
 .vw-card.is-expired .vf-face-img, .vw-card.is-expired .vf-face-art { filter: grayscale(1) brightness(.92); }
@@ -34,6 +39,9 @@
 
 /* 操作区（权益明细 + 完整权益）：在展开卡片下方，底部给收起的那一小叠留位置 */
 .vw-sheet { pointer-events: auto; }
+/* 灰色把手和标题那一块可以按住往下拖，收回成堆叠 */
+.vw-sheet .vf-sheet-head { cursor: grab; touch-action: none; }
+.vw-sheet .vf-sheet-head:active { cursor: grabbing; }
 .vw-sheet-body { padding-bottom: 96px; }
 
 /* 空状态：沿用「我的」页的空状态样式 */

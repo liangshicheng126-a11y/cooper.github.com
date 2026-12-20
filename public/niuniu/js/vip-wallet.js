@@ -49,7 +49,8 @@
   var st = {
     s: 0, sv: 0, sTarget: 0, sAnim: false,   // 叠卡滚动位置（px）、速度、是否正在吸附
     selected: null, last: 0, pull: 0,        // 展开的是第几张、下拉距离
-    p: 0, pv: 0                              // 操作区出现进度（0 收起 → 1 展开）
+    p: 0, pv: 0,                             // 操作区出现进度（0 收起 → 1 展开）
+    ps: 0, psv: 0                            // 屏幕上显示的下拉距离：拖动时跟手，松手后弹回
   };
   var recs = [];        // 每张卡一份：{ el, dim, y, v, sc, so, sov, trans, live, z }
   function rec(i) {
@@ -86,11 +87,11 @@
   var pileCache = null;
   function openPose(i) {
     var s = st.selected;
-    if (i === s) return { y: T + Math.max(0, st.pull) * 0.6 + Math.min(0, st.pull) * 0.15, sc: 1, dim: 0, z: 900 };
+    if (i === s) return { y: T + Math.max(0, st.ps) * 0.6 + Math.min(0, st.ps) * 0.15, sc: 1, dim: 0, z: 900 };
     var list = pileCache || pileList(), j = list.indexOf(i), cnt = list.length;
     if (j >= 0) {
       var back = cnt - 1 - j;
-      return { y: H - PILE_FRONT - back * PILE_GAP + Math.max(0, st.pull) * 0.15, sc: 1 - back * 0.03, dim: 0, z: 300 + j };
+      return { y: H - PILE_FRONT - back * PILE_GAP + Math.max(0, st.ps) * 0.15, sc: 1 - back * 0.03, dim: 0, z: 300 + j };
     }
     return { y: H + 40, sc: 0.94, dim: 0, z: 100, hide: true };
   }
@@ -295,6 +296,12 @@
     if (red) { st.p = pt; st.pv = 0; }
     else for (var q2 = 0; q2 < sub; q2++) { var o2 = springStep(st.p, st.pv, pt, SPRING.k, SPRING.c, dt); st.p = o2[0]; st.pv = o2[1]; }
     if (Math.abs(st.p - pt) < 0.0005 && Math.abs(st.pv) < 0.002) { st.p = pt; st.pv = 0; }
+    // 下拉距离：拖动时跟手，松手后用同一个弹簧回到 0
+    if (dragging || red) { st.ps = dragging ? st.pull : 0; st.psv = 0; }
+    else if (st.ps || st.psv) {
+      for (var q3 = 0; q3 < sub; q3++) { var o5 = springStep(st.ps, st.psv, 0, SPRING.k, SPRING.c, dt); st.ps = o5[0]; st.psv = o5[1]; }
+      if (Math.abs(st.ps) < 0.05 && Math.abs(st.psv) < 2) { st.ps = 0; st.psv = 0; }
+    }
 
     // 卡片
     updateMounts();
@@ -324,7 +331,7 @@
   function settled() {
     if (dragging || st.sAnim || animating) return false;
     var pt = st.selected !== null ? 1 : 0;
-    if (st.p !== pt) return false;
+    if (st.p !== pt || st.ps || st.psv) return false;
     for (var i = 0; i < N; i++) { var r = recs[i]; if (r && r.live && (r.trans || r.so || r.sov)) return false; }
     return true;
   }
@@ -358,7 +365,8 @@
       }
     }
     // 下面这些只在展开 / 收回的过程中会变，滑动叠卡时不重复写样式
-    var headKey = pc.toFixed(4) + '|' + p.toFixed(4) + '|' + H + (reduced() ? 'r' : '') + (st.selected !== null ? 'o' : '');
+    var drop = Math.max(0, st.ps) * 0.6; // 往下拖时操作区和卡片一起往下走，间距不变
+    var headKey = pc.toFixed(4) + '|' + p.toFixed(4) + '|' + drop.toFixed(2) + '|' + H + (reduced() ? 'r' : '') + (st.selected !== null ? 'o' : '');
     if (headKey === lastHead) return;
     lastHead = headKey;
     // 操作区：在展开卡片下方，跟着展开一起上来
@@ -369,7 +377,7 @@
       sheetEl.style.opacity = st.selected !== null ? '1' : '0';
     } else {
       sheetEl.style.opacity = '';
-      sheetEl.style.transform = 'translate3d(0,' + (top + (1 - p) * (H - top + 40)).toFixed(2) + 'px,0)';
+      sheetEl.style.transform = 'translate3d(0,' + (top + drop + (1 - p) * (H - top + 40)).toFixed(2) + 'px,0)';
     }
     rowEls.forEach(function (row, k) {
       var ra = clamp01(pc * 1.9 - k * 0.12);
@@ -488,12 +496,13 @@
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('.vw-sheet-body, .vf-sheet-more, .vw-empty')) return; // 明细列表自己滚动
     var p = local(e);
-    if (st.selected !== null && p.y > sheetTop() && hit(p) === null) return;   // 点在操作区上
+    var onHead = st.selected !== null && !!e.target.closest('.vw-sheet .vf-sheet-head'); // 灰色把手和「权益明细」标题那一块
+    if (st.selected !== null && p.y > sheetTop() && hit(p) === null && !onHead) return;   // 点在明细列表上
     dragging = true; captured = false; pid = e.pointerId; start = p; moved = { x: 0, y: 0 };
     stopOnly = st.sAnim && Math.abs(st.sv) > 80;
     if (st.sAnim) { st.sAnim = false; st.sv = 0; } // 按住就停下，可以随时接住
     s0 = st.s;
-    startOnSel = st.selected !== null && hit(p) === st.selected;
+    startOnSel = st.selected !== null && (onHead || hit(p) === st.selected); // 拖展开的卡或把手都能往下拉收回
     samples = [{ t: e.timeStamp, s: st.s, y: p.y }];
     kick();
   });
@@ -531,7 +540,8 @@
     }
     if (st.selected === null) { snap(velocity(e, 's')); return; }
     var vy = velocity(e, 'y');
-    if (startOnSel && (st.pull > 70 || (vy > 700 && st.pull > 20))) { deselect(); return; }
+    // 手指往下拖超过 90px，或者快速往下一划（超过 24px），就收回堆叠
+    if (startOnSel && (moved.y > 90 || (vy > 500 && moved.y > 24))) { deselect(); return; }
     st.pull = 0; // 没拉够：弹回原位
     startTransition();
     kick();
@@ -593,6 +603,7 @@
     var r = recs[i]; if (!r || !r.el) return;
     var sel = st.selected === i, hidden = st.selected !== null && !sel;
     r.el.setAttribute('aria-expanded', String(sel));
+    r.el.classList.toggle('is-open', sel); // 展开的卡只显示原图：渐变垫色和卡面文字淡出
     r.el.tabIndex = hidden ? -1 : 0;
     if (hidden) r.el.setAttribute('aria-hidden', 'true'); else r.el.removeAttribute('aria-hidden');
   }
@@ -615,7 +626,7 @@
     H = page.offsetHeight || 812;
   }
   function closedNow() {
-    st.selected = null; st.pull = 0; st.s = 0; st.sv = 0; st.sTarget = 0; st.sAnim = false;
+    st.selected = null; st.pull = 0; st.ps = 0; st.psv = 0; st.s = 0; st.sv = 0; st.sTarget = 0; st.sAnim = false;
     st.p = 0; st.pv = 0; animating = false; dragging = false; pileCache = null;
     lastHead = -1; lastHint = '';
   }
