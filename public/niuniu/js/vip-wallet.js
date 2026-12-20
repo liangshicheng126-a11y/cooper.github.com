@@ -22,7 +22,8 @@
    · 性能：只渲染屏幕上看得见的卡（顶部被盖住的最多留 2 张），卡多时也不会一次画出全部卡面；
      卡面 DOM 第一次需要时才创建，离开屏幕就从页面上拿下来，回来时直接复用。
    · 预览开关（只读网址，不改数据）：#vip?tab=benefit 直接打开权益卡栏；
-     再加 &cards=0 / &cards=1 / &cards=3 可以只看前 N 张，用来看空状态、单张卡。
+     再加 &cards=0 / &cards=1 / &cards=3 可以只看前 N 张，用来看空状态、单张卡；
+     再加 &open=0 直接点开第 1 张（半屏明细），&open=0&sheet=full 直接看整页详情。
    ========================================================= */
 (function () {
   'use strict';
@@ -725,6 +726,7 @@
   function syncA11y() {
     for (var i = 0; i < N; i++) syncCardA11y(i);
     sheetEl.setAttribute('aria-hidden', String(st.selected === null));
+    sheetEl.inert = st.selected === null; // 收起时面板里的把手、按钮不能被键盘选到
     if (st.selected !== null) tabsEl.setAttribute('aria-hidden', 'true'); else tabsEl.removeAttribute('aria-hidden');
     tabsEl.inert = st.selected !== null;
     NN.vip.setDetailTitle(st.selected === null ? null : CARDS[st.selected].name);
@@ -767,6 +769,12 @@
     updateMounts();
     render();
     kick();
+    // 预览开关（只读网址）：再加 &open=0 直接点开第 1 张，&open=0&sheet=full 直接看整页详情
+    var mo = /[?&]open=(\d+)/.exec(location.hash);
+    if (mo && st.selected === null && +mo[1] < N) {
+      select(+mo[1]);
+      if (/[?&]sheet=full\b/.test(location.hash)) setFull(true);
+    }
   }
   function hide() {
     if (!shown) return;
