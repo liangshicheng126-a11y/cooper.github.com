@@ -15,7 +15,6 @@
 .pf-other-actions .pf-follow.is-cta:active { background:var(--brand-pressed); }
 
 /* 标签下划线居中（搜索时标签带数量，宽度会变） */
-.nt-profile .nt-profile-tabs>button[aria-selected="true"]::after { left:50%; margin-left:-14px; }
 .pf-count { display:none; }
 
 /* 搜索时导航中间的小头像 */
@@ -44,7 +43,6 @@
 .nt-profile.is-searching .nt-profile-tabs { display:grid; grid-template-columns:repeat(4, 93px); gap:0; height:44px; margin-top:18px; padding:0 0 0 27px; }
 .nt-profile.is-searching .nt-profile-tabs>button { justify-self:start; }
 .nt-profile.is-searching .nt-profile-tabs>button[aria-selected="true"] { color:var(--text-body); font-weight:500; }
-.nt-profile.is-searching .nt-profile-tabs>button[aria-selected="true"]::after { bottom:3px; }
 .nt-profile.is-searching #ntProfileSearchToggle { display:none; }
 .nt-profile.is-searching .pf-count { display:inline; }
 .nt-profile.is-searching .nt-profile-grid { padding-top:17px; }

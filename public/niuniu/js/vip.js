@@ -8,7 +8,6 @@
   var NN = window.NN, M = NN.mine, U = M.ui, $ = U.$, esc = U.esc;
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var tab = 'card', bought = false;
-  var LINE_X = { card: 48, coupon: 130, benefit: 208 };
   var BENEFITS = [
     { id: 'snow', name: '牛牛雪怪权益卡', img: 'assets/vip/benefit-snow.jpg' },
     { id: 'basketball', name: '篮球权益卡', img: 'assets/vip/benefit-basketball.jpg' },
@@ -52,7 +51,6 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    $('vipTabLine').style.transform = 'translateX(' + LINE_X[tab] + 'px)';
     var body = $('vipBody');
     // 权益卡栏：Apple Wallet 式大卡堆叠（js/vip-wallet.js，2026-12-21）；没加载到时退回原来的叠卡 / 列表
     if (tab === 'benefit' && NN.vipWallet) { body.innerHTML = ''; if (NN.vipFan) NN.vipFan.hide(); NN.vipWallet.show(animate); return; }
@@ -74,11 +72,7 @@
     enter: function () {
       // 预览用：网址 #vip?tab=benefit 直接打开权益卡栏（平时从「我的」进来仍是会员卡栏）
       tab = /[?&]tab=benefit\b/.test(location.hash) ? 'benefit' : 'card';
-      var line = $('vipTabLine');
-      line.style.transition = 'none';
-      render(false);
-      void line.offsetWidth;
-      line.style.transition = '';
+      render(false);   // 下划线由 app.js 的 NN.tabLine 跟随（进页面时直接到位，不滑）
     },
     resume: function () { render(false); }
   };

@@ -613,8 +613,12 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tabs { position: absolute; }
 .tabs [data-tab-key] { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--text-tertiary); transition: color var(--dur-tab) var(--ease-out); }
 .tabs [data-tab-key].is-on { color: var(--text-body); font-weight: 500; }
-.tabs-ind { position: absolute; left: 0; height: 3px; border-radius: 2px; background: var(--text-primary); transition: transform var(--dur-tab) var(--ease-out); }
-.tabs-ind.no-trans { transition: none; }
+.tabs-ind { position: absolute; left: 0; height: 3px; border-radius: 2px; background: var(--text-primary); pointer-events: none; will-change: transform; } /* 位置由 app.js 弹簧驱动 */
+/* 页签下划线（app.js 的 NN.tabLine 生成，和底部导航同一组弹簧） */
+.nn-tab-line { position: absolute; left: 0; top: 0; height: 3px; border-radius: 3px; background: var(--text-primary); pointer-events: none; will-change: transform; }
+.nn-tab-line.is-juniu { background: var(--bg-inverse); }
+.nn-tab-line.is-thin { height: 2px; background: #111; }
+#page-juniu .juniu-tab-group .bar { visibility: hidden; } /* 只用来量位置，真正显示的是会滑动的那一条 */
 
 /* =========================================================
    订场首页（牛牛订场）

@@ -63,7 +63,6 @@
 .mp-filter-tabs button:nth-of-type(1) { left:14.87px; width:48px; }
 .mp-filter-tabs button:nth-of-type(2) { left:69.22px; width:60px; }
 .mp-filter-tabs button:nth-of-type(3) { left:139.72px; width:48px; }
-.mp-filter-tabs .is-on::after { content:''; position:absolute; top:45.13px; left:calc(50% - 7px); width:14px; height:2px; border-radius:999px; background:#111; }
 .mp-filter-options { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
 .mp-filter-options::-webkit-scrollbar { display:none; }
 .mp-radio-list { padding:18px 26.87px 20px; margin:0; border:0; }

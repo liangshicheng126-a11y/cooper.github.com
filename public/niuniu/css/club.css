@@ -143,10 +143,7 @@
 
 /* ---------- 聚牛 · 俱乐部页签 ---------- */
 .juniu-club-tab { position: relative; width: 72px; }
-.juniu-club-tab .bar { left: 24px; opacity: 0; transition: opacity var(--dur-tab) var(--ease-out); }
-#page-juniu .juniu-all-tab .bar { transition: opacity var(--dur-tab) var(--ease-out); }
-#page-juniu.is-club .juniu-all-tab .bar { opacity: 0; }
-#page-juniu.is-club .juniu-club-tab .bar { opacity: 1; }
+.juniu-club-tab .bar { left: 24px; }
 .cl-square { display: none; position: relative; width: 375px; min-height: 100%; padding: 155px 16px 148px; }
 #page-juniu.is-club .content { display: none; }
 #page-juniu.is-club .cl-square { display: flex; flex-direction: column; gap: 16px; }
@@ -391,8 +388,7 @@
 .cl-tabs { position: relative; display: flex; height: 25px; }
 .cl-tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
 .cl-tabs button.is-on { color: var(--text-primary); font-weight: 700; }
-.cl-tabs .tabs-ind { position: absolute; left: 0; top: 22px; width: 32px; height: 3px; border-radius: 999px; background: var(--brand); transition: transform var(--dur-tab) var(--ease-out); }
-.cl-tabs .tabs-ind.no-trans { transition: none; }
+.cl-tabs .tabs-ind { position: absolute; left: 0; top: 22px; width: 32px; height: 3px; border-radius: 999px; background: var(--brand); }
 .cl-tabbody { display: flex; flex-direction: column; gap: 12px; }
 .cl-tabbody.is-fade { animation: cl-fade var(--dur-tab) var(--ease-out); }
 @keyframes cl-fade { from { opacity: 0; } to { opacity: 1; } }

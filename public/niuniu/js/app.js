@@ -789,32 +789,147 @@
   NN.dragScrollY = dragScrollY;
   Array.prototype.forEach.call(document.querySelectorAll('.scroll'), dragScrollY);
 
-  /* ---------- 11. 页内 Tab：下划线滑到选中项（规范：Tab 切换 180ms） ---------- */
+  /* ---------- 11. 页签下划线：和底部导航同一组弹簧（滑动 + 跑快时拉长 + 到站轻轻回弹） ---------- */
+  var LINE_STRETCH_K = 0.0006, LINE_STRETCH_MAX = 0.5;   // 越快越长，最多长到 1.5 倍
+  function springFrames(x0, v0, x1) {
+    var c = 2 * SPRING_ZETA * Math.sqrt(SPRING_K);
+    var x = x0, v = v0, dt = 1 / 240, frames = [];
+    for (var i = 0; i <= 240 * 1.2; i++) {
+      if (i % 4 === 0) {
+        frames.push({ x: x, v: v });
+        if (Math.abs(x - x1) < 0.25 && Math.abs(v) < 8) break;
+      }
+      var a = -SPRING_K * (x - x1) - c * v;
+      v += a * dt; x += v * dt;
+    }
+    frames.push({ x: x1, v: 0 });
+    return frames;
+  }
+  function lineMover(line) {
+    var st = { cx: null, w: 0, anim: null, frames: null };
+    line.style.transformOrigin = '50% 50%';
+    function pose(cx, w, wEnd, v) {
+      var s = 1 + Math.min(LINE_STRETCH_MAX, Math.abs(v) * LINE_STRETCH_K);
+      return { transform: 'translate3d(' + (cx - wEnd / 2).toFixed(2) + 'px,0,0) scaleX(' + (w / wEnd * s).toFixed(4) + ')' };
+    }
+    function now() {
+      if (st.anim && st.frames && st.anim.playState === 'running') {
+        var f = st.frames[Math.min(st.frames.length - 1, Math.round((st.anim.currentTime || 0) / 1000 * 60))];
+        return { cx: f.x, w: f.w, v: f.v };
+      }
+      return { cx: st.cx, w: st.w, v: 0 };
+    }
+    return function moveTo(cx, w, animate) {
+      if (st.cx !== null && Math.abs(st.cx - cx) < 0.5 && Math.abs(st.w - w) < 0.5) return; // 位置没变：不打断正在跑的动画
+      var from = now();
+      if (st.anim) { st.anim.onfinish = null; st.anim.cancel(); st.anim = null; }
+      st.cx = cx; st.w = w;
+      line.style.width = w + 'px';
+      line.style.transform = pose(cx, w, w, 0).transform;
+      if (!animate || from.cx === null || typeof line.animate !== 'function' || html.classList.contains('no-anim')) return;
+      if (reduceMQ.matches) {                       // 减少动态效果：不滑动，在新位置淡入
+        st.frames = null;
+        st.anim = line.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR_TAB, easing: EASE_OUT });
+        return;
+      }
+      var dist = cx - from.cx;
+      if (Math.abs(dist) < 0.5) return;
+      var frames = springFrames(from.cx, from.v, cx);
+      frames.forEach(function (f) { var p = (f.x - from.cx) / dist; f.w = Math.max(1, from.w + (w - from.w) * p); });
+      st.frames = frames;
+      st.anim = line.animate(frames.map(function (f) { return pose(f.x, f.w, w, f.v); }),
+        { duration: (frames.length - 1) * 1000 / 60, easing: 'linear' });
+      st.anim.onfinish = function () { st.anim = null; };
+    };
+  }
+  /* root：页签容器；o.on：选中项选择器；o.line：已有的下划线元素（不传就新建）；
+     o.w / o.cx / o.top：下划线宽度、中心点、顶部位置；o.auto：页签被点后自动跟过去 */
+  NN.tabLine = function (root, o) {
+    var line = o.line;
+    if (!line) {
+      line = document.createElement('i');
+      line.className = 'nn-tab-line ' + (o.cls || '');
+      line.setAttribute('aria-hidden', 'true');
+      if (getComputedStyle(root).position === 'static') root.style.position = 'relative';
+      root.appendChild(line);
+    }
+    var moveTo = lineMover(line), lastUser = 0;
+    function relLeft(el) {
+      var x = 0;
+      while (el && el !== root) { x += el.offsetLeft; el = el.offsetParent; }
+      return x;
+    }
+    function update(animate) {
+      if (!root.contains(line)) root.appendChild(line);   // 页签被重新渲染时，把下划线放回去
+      var it = root.querySelector(o.on);
+      if (!it || !it.offsetWidth) { line.style.visibility = 'hidden'; return; }
+      line.style.visibility = '';
+      var w = typeof o.w === 'function' ? o.w(it) : (o.w || it.offsetWidth);
+      var cx = o.cx ? o.cx(it) : relLeft(it) + it.offsetWidth / 2;
+      if (o.top) line.style.top = o.top(it) + 'px';
+      if (animate === undefined) animate = performance.now() - lastUser < 600; // 只有用户刚点过才滑
+      moveTo(cx, w, animate);
+    }
+    if (o.auto) {
+      // 挂在 window 的捕获阶段：页面里有些点击会在更外层被拦下（stopPropagation），这里最先收到
+      var mark = function (e) { if (e.target && e.target.nodeType === 1 && root.contains(e.target)) lastUser = performance.now(); };
+      window.addEventListener('click', mark, true);
+      window.addEventListener('keydown', mark, true);
+      new MutationObserver(function () { update(); })
+        .observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+    }
+    if (window.ResizeObserver) new ResizeObserver(function () { update(false); }).observe(root);
+    update(false);
+    return { update: update, line: line };
+  };
+
+  /* 页内 Tab（订场、消息、搜索、赛事等）：下划线弹簧滑到选中项 */
   NN.initTabs = function (root, onChange) {
     var ind = root.querySelector('.tabs-ind');
     var btns = root.querySelectorAll('[data-tab-key]');
-    function place(btn) {
-      if (!ind) return;
-      var w = parseFloat(ind.getAttribute('data-w') || '28');
-      var left = btn.offsetLeft + (btn.offsetWidth - w) / 2;
-      ind.style.transform = 'translate3d(' + left + 'px,0,0)';
-    }
+    var tl = ind && NN.tabLine(root, {
+      line: ind, on: '[data-tab-key].is-on',
+      w: parseFloat(ind.getAttribute('data-w') || '28'),
+      cx: function (btn) { return btn.offsetLeft + btn.offsetWidth / 2; }
+    });
     function select(btn, silent) {
       Array.prototype.forEach.call(btns, function (b) { b.classList.toggle('is-on', b === btn); });
-      place(btn);
+      if (tl) tl.update(!silent);
       if (!silent && onChange) onChange(btn.getAttribute('data-tab-key'), btn);
     }
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () { if (!b.classList.contains('is-on')) select(b); });
     });
     var on = root.querySelector('[data-tab-key].is-on') || btns[0];
-    if (on) {
-      ind && ind.classList.add('no-trans');
-      select(on, true);
-      requestAnimationFrame(function () { ind && ind.classList.remove('no-trans'); });
-    }
+    if (on) select(on, true);
     return { select: function (key) { var b = root.querySelector('[data-tab-key="' + key + '"]'); if (b) select(b, true); } };
   };
+
+  /* 其他左右切换的页签：聚牛（全部 / 俱乐部）、会员中心、我的钱包、我的卡券、个人主页、地图筛选 */
+  (function () {
+    function $q(s) { return document.querySelector(s); }
+    var g;
+    if ((g = $q('#page-juniu .juniu-tab-group'))) NN.tabLine(g, {
+      auto: true, on: '[aria-selected="true"]', w: 24, cls: 'is-juniu',
+      cx: function (t) { var b = t.querySelector('.bar'); return t.offsetLeft + b.offsetLeft + b.offsetWidth / 2; },
+      top: function (t) { return t.offsetTop + t.offsetHeight - 6; }
+    });
+    if ((g = $q('#page-vip .vip-tabs'))) NN.tabLine(g, { auto: true, line: $q('#vipTabLine'), on: '.is-on', w: 28 });
+    if ((g = $q('#page-mywallet .my-wallet-tabs'))) NN.tabLine(g, {
+      auto: true, on: '.is-on', w: function (t) { return t.offsetWidth - 12; },
+      top: function (t) { return t.offsetTop + t.offsetHeight - 3; }
+    });
+    if ((g = $q('#page-mycards .my-card-tabs'))) NN.tabLine(g, {
+      auto: true, on: '.is-on', top: function (t) { return t.offsetTop + t.offsetHeight - 8; }
+    });
+    if ((g = $q('#page-noteprofile .nt-profile-tabs'))) NN.tabLine(g, {
+      auto: true, on: '[aria-selected="true"]', w: 28,
+      top: function (t) { return t.offsetTop + t.offsetHeight - (t.closest('.is-searching') ? 6 : 8); }
+    });
+    if ((g = $q('#mpFilterTabs'))) NN.tabLine(g, {
+      auto: true, on: '.is-on', w: 14, cls: 'is-thin', top: function (t) { return t.offsetTop + 45.13; }
+    });
+  })();
 
   /* ---------- 12. 收藏星标：点一下变实心，带一下弹跳 ---------- */
   NN.pop = function (el) {

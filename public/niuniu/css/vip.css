@@ -8,7 +8,7 @@
 .vip-tabs button:nth-child(2) { left:120px; }
 .vip-tabs button:nth-child(3) { left:198px; }
 .vip-tabs button.is-on { color:var(--text-primary); font-weight:700; }
-.vip-tab-line { position:absolute; left:0; top:36px; width:28px; height:3px; border-radius:2px; background:var(--brand); transform:translateX(48px); transition:transform var(--dur-capsule) var(--ease-out); pointer-events:none; }
+.vip-tab-line { position:absolute; left:0; top:36px; width:28px; height:3px; border-radius:2px; background:var(--brand); transform:translateX(48px); pointer-events:none; will-change:transform; } /* 位置由 app.js 弹簧驱动 */
 .vip-scroll { top:136px; bottom:0; }
 #vipBody { min-height:100%; }
 
