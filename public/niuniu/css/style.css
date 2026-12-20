@@ -158,6 +158,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   background: var(--bg-page);
 }
 .page.is-visible { visibility: visible; }
+/* 不在屏幕上的页面：跳过排版和绘制（滚动位置会保留），只有当前页和转场中的页面才渲染 */
+.page:not(.is-visible) { content-visibility: hidden; }
 .scroll {
   position: absolute; inset: 0;
   overflow-x: hidden; overflow-y: auto;
@@ -201,7 +203,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   width: 336px; height: 64px;
   z-index: 40;
   border-radius: var(--r-full);
-  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+  /* 原来是 filter: drop-shadow(0 4px 2px …)，滤镜每次里面的选中块动一下都要整块重算；
+     导航本身就是一个白色胶囊，换成等效的 box-shadow（模糊半径是 drop-shadow 的 2 倍），看起来一样 */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear 0s;
 }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
@@ -403,7 +407,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
    ========================================================= */
 .shequ-top { height: 140px; }
 .row-search { position: absolute; left: 0; top: 44px; width: 375px; height: 44px; }
-.small-search { left: 80px; top: 9px; width: 194px; height: 26px; padding: 0 16px; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25)); }
+.small-search { left: 80px; top: 9px; width: 194px; height: 26px; padding: 0 16px; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); } /* 原 drop-shadow(0 4px 2px)，换成等效 box-shadow */
 .small-search .ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--text-disabled); }
 .small-search .voice { width: 18px; height: 18px; opacity: 0.3; margin-left: 8px; }
 .shequ-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; }
@@ -487,6 +491,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   display: flex; gap: 8px; padding: 12px; width: 343px;
   background: #fff; border-radius: var(--r-card-lg);
   box-shadow: inset 0 0 0 0.535px #e9ebe5, 0 3px 8px rgba(0, 0, 0, 0.12);
+  contain: layout paint; /* 卡片内部变化不牵连整页重新排版、重绘 */
 }
 .act .cover { width: 114px; flex: none; align-self: stretch; border-radius: var(--r-12); overflow: hidden; }
 .act .cover img { width: 100%; height: 100%; object-fit: cover; }

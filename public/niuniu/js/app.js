@@ -75,30 +75,41 @@
     }
     return '';
   }
+  /* 底部导航的 5 个主页面：顶部 / 底部颜色直接用预设值，不去页面上探测（探测会强制整页重算样式）。
+     聚牛、社牛顶部是品牌绿渐变，「我的」是浅绿渐变，地图顶部是白色搜索栏 */
+  var TINT_PRESET = {
+    home:  ['#cff434', '#fafafa'],
+    shequ: ['#cff434', '#fafafa'],
+    juniu: ['#cff434', '#fafafa'],
+    mine:  ['#f6ffd0', '#fafafa'],
+    map:   ['#ffffff', '#ffffff']
+  };
+  var tintTop = '', tintBottom = '';
+  function paintTint(top, bottom) {
+    // 颜色没变就不写，避免无谓的重绘
+    if (top !== tintTop) { tintTop = top; tintEl.style.background = top; }
+    if (bottom !== tintBottom) { tintBottom = bottom; document.body.style.backgroundColor = bottom; html.style.backgroundColor = bottom; }
+  }
   var tintRaf = 0;
   function updateTint() {
     tintRaf = 0;
     if (html.getAttribute('data-mode') !== 'full') return;
+    var preset = TINT_PRESET[current];
+    if (preset) { paintTint(preset[0], preset[1]); return; }
+    // 二级页面：只在换页 / 状态栏切换（各页面自己在滚过阈值时才切一次）后取一次色，滚动中不取
     // 转场进行中先不取色（取色会强制整页重新计算，正好卡在动画里），转场结束后再取
     if (active) { NN.updateTint(120); return; }
     var x = window.innerWidth / 2;
     var top = solidBg(x, 3);
     if (!top) { var pg=document.querySelector('.page.is-visible'); top = pg && pg.querySelector('.grad-lime,.grad-lime-head') ? '#cff434' : pg && pg.querySelector('.grad-soft,.grad-soft-head') ? '#f6ffd0' : '#fafafa'; }
     var bottom = solidBg(x, window.innerHeight - 3) || '#fafafa';
-    tintEl.style.background = top;
-    document.body.style.backgroundColor = bottom;
-    html.style.backgroundColor = bottom;
+    paintTint(top, bottom);
   }
   NN.updateTint = function (delay) {
     if (delay) { setTimeout(NN.updateTint, delay); return; }
     if (!tintRaf) tintRaf = requestAnimationFrame(updateTint);
   };
-  // 滚动时不每帧取色，停下 120ms 后取一次（每帧取色会让滚动掉帧）
-  var tintScrollTimer = 0;
-  document.addEventListener('scroll', function () {
-    clearTimeout(tintScrollTimer);
-    tintScrollTimer = setTimeout(function () { NN.updateTint(); }, 120);
-  }, true);
+  // 不再监听滚动取色：滚动时颜色不变；照片顶部的页面滚过阈值时会调用 NN.setStatusBar，那时取一次
   window.addEventListener('resize', function () { NN.updateTint(); });
   window.addEventListener('load', function () { NN.updateTint(); });
 
@@ -269,7 +280,28 @@
   }
 
   function resetScroll(el) {
+    el._nnScroll = null;
     Array.prototype.forEach.call(el.querySelectorAll('.scroll'), function (s) { s.scrollTop = 0; s.scrollLeft = 0; });
+  }
+  /* 不在屏幕上的页面会被 CSS 跳过渲染（content-visibility: hidden），省掉 80 多个页面的排版和绘制。
+     保险起见：藏起来前记下滚动位置，再显示时如果浏览器没保留，就恢复回去 */
+  function hidePage(p) {
+    if (!p.classList.contains('is-visible')) return;
+    var list = p.querySelectorAll('.scroll'), saved = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].scrollTop || list[i].scrollLeft) (saved || (saved = [])).push([list[i], list[i].scrollTop, list[i].scrollLeft]);
+    }
+    p._nnScroll = saved;
+    p.classList.remove('is-visible');
+  }
+  function showPage(p) {
+    p.classList.add('is-visible');
+    var saved = p._nnScroll;
+    p._nnScroll = null;
+    if (saved) saved.forEach(function (r) {
+      if (r[0].scrollTop !== r[1]) r[0].scrollTop = r[1];
+      if (r[0].scrollLeft !== r[2]) r[0].scrollLeft = r[2];
+    });
   }
 
   // 底部导航之间、进出地图：淡入淡出（沿用第一版）
@@ -280,14 +312,14 @@
     for (var k in pages) pages[k].style.zIndex = '';
     if (prev) prev.style.zIndex = '1';
     next.style.zIndex = '2';
-    next.classList.add('is-visible');
+    showPage(next);
     if (KIND[to] !== 'sub') {
       tabbar.classList.remove('is-covered');
       setTabbar(to, mapMove);
     }
     applyStatusBar(pageStatusBar(to));
     var hideOthers = function () {
-      for (var n in pages) if (n !== to) pages[n].classList.remove('is-visible');
+      for (var n in pages) if (n !== to) hidePage(pages[n]);
     };
     if (!animate_ || !prev) { hideOthers(); return; }
     var duration = reduceMQ.matches ? DUR_TAB : (parseFloat(getComputedStyle(html).getPropertyValue(mapMove ? '--dur-map' : '--dur-nav')) || 360);
@@ -311,7 +343,8 @@
     for (var k in pages) pages[k].style.zIndex = '';
     prev.style.zIndex = KIND[from] === 'sub' ? '44' : '1';
     next.style.zIndex = '45';
-    next.classList.add('is-visible', 'is-moving');
+    showPage(next);
+    next.classList.add('is-moving');
     clearTimeout(sbTimer);
     var reduce = reduceMQ.matches;
     sbTimer = setTimeout(function () { applyStatusBar(pageStatusBar(to)); }, reduce ? 0 : DUR_PAGE / 2);
@@ -327,7 +360,7 @@
     }
     run(playAfterPaint(anims), function () {
       next.classList.remove('is-moving');
-      prev.classList.remove('is-visible');
+      hidePage(prev);
       prev.style.zIndex = '';
       tabbar.classList.add('is-covered');
     });
@@ -341,7 +374,7 @@
     for (var k in pages) pages[k].style.zIndex = '';
     top.style.zIndex = '45';
     under.style.zIndex = KIND[to] === 'sub' ? '44' : '1';
-    under.classList.add('is-visible');
+    showPage(under);
     top.classList.add('is-moving');
     if (toTab || KIND[to] === 'map') {
       setTabbar(to, false);
@@ -361,7 +394,8 @@
       ];
     }
     run(playAfterPaint(anims), function () {
-      top.classList.remove('is-moving', 'is-visible');
+      top.classList.remove('is-moving');
+      hidePage(top);
       top.style.zIndex = '';
       under.style.zIndex = KIND[to] === 'sub' ? '45' : '';
       hook(from, 'leave');

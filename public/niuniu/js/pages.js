@@ -272,7 +272,8 @@
     if (on) NN.pop(img);
   }, true);
 
-  // 2. 骨架屏：第一次进入社牛、聚牛时，先显示占位色块，内容准备好后淡入
+  // 2. 骨架屏：第一次进入社牛时，先显示占位色块，内容准备好后淡入
+  //    聚牛的活动卡片是写死在页面里的静态内容，不需要等，进来直接显示（不再有骨架屏）
   function blocks(list) {
     return list.map(function (b) {
       return '<i style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px' + (b[4] ? ';border-radius:' + b[4] : '') + '"></i>';
@@ -281,12 +282,8 @@
   function noteSkel(x, y) {
     return [[x, y, 165, 200, '12px 12px 0 0'], [x + 7, y + 210, 150, 14], [x + 7, y + 230, 96, 14], [x, y + 258, 25, 25, '50%'], [x + 31, y + 263, 60, 12]];
   }
-  function actSkel(y) {
-    return [[0, y, 343, 170, '20px'], [12, y + 12, 114, 146, '12px'], [138, y + 16, 150, 18], [138, y + 42, 110, 12], [138, y + 74, 170, 12], [138, y + 94, 120, 12], [138, y + 126, 80, 12], [279, y + 122, 52, 32, '999px']];
-  }
   var SKEL = {
-    shequ: { sel: '.shequ-notes', top: 155, html: function () { return blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 298), noteSkel(178, 298))); } },
-    juniu: { sel: '.feed', top: 260, html: function () { return blocks([].concat(actSkel(0), actSkel(182), actSkel(364))); } }
+    shequ: { sel: '.shequ-notes', top: 155, html: function () { return blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 298), noteSkel(178, 298))); } }
   };
   var seen = {};
   function showSkeleton(name) {
@@ -300,8 +297,6 @@
     sk.style.top = cfg.top + 'px';
     sk.style.width = '343px';
     sk.innerHTML = cfg.html();
-    // 第一块（聚牛的卡片底板）用白色，跟真实卡片一致
-    if (name === 'juniu') Array.prototype.forEach.call(sk.children, function (i, k) { if (k % 8 === 0) { i.style.background = '#fff'; i.style.boxShadow = '0 3px 8px rgba(0,0,0,0.08)'; } });
     content.appendChild(sk);
     content.classList.add('is-loading');
     setTimeout(function () {
@@ -314,5 +309,4 @@
   var skelShown = {};
   function firstSkeleton(name) { if (skelShown[name]) return; skelShown[name] = true; showSkeleton(name); }
   NN.hooks.shequ = { show: function () { firstSkeleton('shequ'); } };
-  NN.hooks.juniu = { show: function () { firstSkeleton('juniu'); } };
 })();
