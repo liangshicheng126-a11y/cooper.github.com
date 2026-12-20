@@ -404,8 +404,9 @@
       sheetEl.style.transform = 'translate3d(0,' + (top + drop + (1 - p) * (H - sheetTop() + 40)).toFixed(2) + 'px,0)';
     }
     // 整页时标题左边出现这张卡的小图（卡片本身已经被面板盖住）
-    miniEl.style.opacity = ec.toFixed(3);
-    miniEl.style.transform = 'scale(' + (0.7 + 0.3 * ec).toFixed(3) + ')';
+    // 小图从左边长出来，右沿始终在标题左边 12px 以外，不会压到字
+    miniEl.style.opacity = clamp01(ec * 2).toFixed(3);
+    miniEl.style.transform = 'scale(' + ec.toFixed(3) + ')';
     headText.style.transform = 'translate3d(' + (68 * ec).toFixed(2) + 'px,0,0)';
     rowEls.forEach(function (row, k) {
       var ra = clamp01(pc * 1.9 - k * 0.12);
