@@ -586,7 +586,7 @@
     if (!captured && Math.hypot(moved.x, moved.y) > 9) {
       captured = true;
       try { stage.setPointerCapture(pid); } catch (err) { /* 忽略 */ }
-      if (startOnSel) { sheetDrag = { e0: st.e, from: 'pointer' }; st.ev = 0; start = p; moved = { x: 0, y: 0 }; } // 从这里开始跟手，不跳
+      if (startOnSel) { sheetDrag = { e0: st.e, from: 'pointer' }; st.ev = 0; } // 从按下的位置算起，面板跟着手指走
     }
     if (!captured) return;
     if (st.selected === null) st.s = rubberRange(s0 - moved.y);
