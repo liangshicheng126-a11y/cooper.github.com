@@ -54,7 +54,9 @@
     });
     $('vipTabLine').style.transform = 'translateX(' + LINE_X[tab] + 'px)';
     var body = $('vipBody');
-    // 权益卡栏改为叠卡弹性展开（js/vip-fan.js）；没加载到时退回原来的列表
+    // 权益卡栏：Apple Wallet 式大卡堆叠（js/vip-wallet.js，2026-12-21）；没加载到时退回原来的叠卡 / 列表
+    if (tab === 'benefit' && NN.vipWallet) { body.innerHTML = ''; if (NN.vipFan) NN.vipFan.hide(); NN.vipWallet.show(animate); return; }
+    if (NN.vipWallet) NN.vipWallet.hide();
     if (tab === 'benefit' && NN.vipFan) { body.innerHTML = ''; NN.vipFan.show('tab'); return; }
     body.innerHTML = tab === 'card' ? cardPane() : tab === 'coupon' ? couponPane() : benefitPane();
     if (animate) { body.classList.remove('vip-pane-in'); void body.offsetWidth; body.classList.add('vip-pane-in'); }
@@ -70,7 +72,8 @@
   }
   NN.hooks.vip = {
     enter: function () {
-      tab = 'card';
+      // 预览用：网址 #vip?tab=benefit 直接打开权益卡栏（平时从「我的」进来仍是会员卡栏）
+      tab = /[?&]tab=benefit\b/.test(location.hash) ? 'benefit' : 'card';
       var line = $('vipTabLine');
       line.style.transition = 'none';
       render(false);

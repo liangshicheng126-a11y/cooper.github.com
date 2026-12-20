@@ -1,0 +1,44 @@
+/* =========================================================
+   会员中心 ·「权益卡」栏：Apple Wallet 式大卡堆叠（js/vip-wallet.js，2026-12-21）
+   卡面文字、角标、过期样式沿用 vip-fan.css 里的 .vf-face*；操作区沿用 .vf-sheet / .vf-row；
+   收起栏沿用 .vf-closebar。这里只放堆叠本身。
+   ========================================================= */
+.vw-stage { position: absolute; inset: 0; z-index: 1; touch-action: none; -webkit-user-select: none; user-select: none; }
+/* 卡片滑到标签栏下面时裁掉（叠卡区上沿 = 标签栏下沿 136） */
+.vw-stack { position: absolute; inset: 0; clip-path: inset(136px 0 0 0); pointer-events: none; }
+
+.vw-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: var(--r-12); overflow: hidden; background: #e9eef3;
+  transform-origin: 50% 0; will-change: transform; pointer-events: auto; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  /* 柔和阴影：往上一点落在上一张卡的露头上，往下一点托住自己 —— 堆叠层次靠它和露头高度区分 */
+  box-shadow: 0 -2px 10px rgba(17, 17, 17, .10), 0 10px 24px rgba(17, 17, 17, .12); }
+.vw-card::after { /* 顶亮底暗的细描边，和原来的权益卡一样 */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .05));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.vw-card:focus-visible { outline: 3px solid var(--brand-emphasis); outline-offset: 2px; }
+/* 滑过顶部、被下一张盖住的卡稍微变暗 */
+.vw-dim { position: absolute; inset: 0; z-index: 1; background: #111; opacity: 0; pointer-events: none; }
+
+/* 露头那一条垫这张卡自己的主题色（颜色和厚度由 vip-wallet.js 按插画亮度算，白字对比度 ≥ 4.5:1）；
+   卡底一行（卡号、规则/明细）仍按插画颜色垫深色 */
+.vw-card .vf-face-shade { background:
+  linear-gradient(180deg, var(--shade) 0, var(--shade) 56px, var(--shade-0) 104px),
+  linear-gradient(0deg, var(--shade-b) 0, var(--shade-b) 28px, var(--shade-b-0) 56px); }
+/* 已过期：插画变灰，排在最后 */
+.vw-card.is-expired .vf-face { background: linear-gradient(125deg, #9aa0a6, #5f6368); }
+.vw-card.is-expired .vf-face-img, .vw-card.is-expired .vf-face-art { filter: grayscale(1) brightness(.92); }
+
+.vw-hint { position: absolute; left: 0; top: 0; width: 375px; margin: 0; text-align: center; font-size: 12px; line-height: 18px; color: var(--text-secondary); pointer-events: none; }
+
+/* 操作区（权益明细 + 完整权益）：在展开卡片下方，底部给收起的那一小叠留位置 */
+.vw-sheet { pointer-events: auto; }
+.vw-sheet-body { padding-bottom: 96px; }
+
+/* 空状态：沿用「我的」页的空状态样式 */
+.vw-empty { position: absolute; left: 0; right: 0; top: 136px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-sheet { transition: opacity var(--dur-tab) linear; }
+}

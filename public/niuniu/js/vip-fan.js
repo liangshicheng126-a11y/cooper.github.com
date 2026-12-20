@@ -655,4 +655,6 @@
   if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', kick);
 
   NN.vipFan = { count: VALID, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
+  // 给「权益卡」栏的大卡堆叠（js/vip-wallet.js，2026-12-21）共用同一份卡片数据和卡面写法；只读，不改这里的任何行为
+  NN.vipFan.kit = { cards: CARDS, faceHTML: faceHTML, untilText: untilText, ICON: ICON, TINT: TINT, TINT_SOFT: TINT_SOFT, esc: esc };
 })();
