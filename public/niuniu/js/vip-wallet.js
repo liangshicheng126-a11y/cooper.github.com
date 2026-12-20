@@ -23,7 +23,8 @@
      卡面 DOM 第一次需要时才创建，离开屏幕就从页面上拿下来，回来时直接复用。
    · 预览开关（只读网址，不改数据）：#vip?tab=benefit 直接打开权益卡栏；
      再加 &cards=0 / &cards=1 / &cards=3 可以只看前 N 张，用来看空状态、单张卡；
-     再加 &open=0 直接点开第 1 张（半屏明细），&open=0&sheet=full 直接看整页详情。
+     再加 &open=0 直接点开第 1 张（半屏明细），&open=0&sheet=full 直接看整页详情，
+     &open=0&sheet=0.5 停在上滑到一半的样子（只为截图）。
    ========================================================= */
 (function () {
   'use strict';
@@ -462,7 +463,6 @@
   }
   // 半屏 / 整页：只有整页时列表才能自己滚动（CSS .is-full）；回到半屏时列表滚回顶部
   function setFull(on, v) {
-    DBG('full ' + on);
     st.eT = on ? 1 : 0;
     if (typeof v === 'number') st.ev = v;
     sheetEl.classList.toggle('is-full', on);
@@ -562,10 +562,7 @@
     kick();
   }
 
-  function DBG(m) { if (/dbg=1/.test(location.search)) document.title = (document.title.length > 160 ? '' : document.title + ' | ') + m; } // TEMP
-  window.addEventListener('error', function (ev) { DBG('ERR ' + ev.message); });
   stage.addEventListener('pointerdown', function (e) {
-    DBG('pd ' + e.pointerType + ' dr=' + dragging + ' t=' + (e.target.className || e.target.tagName));
     if (!shown || dragging || N === 0) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('.vf-sheet-more, .vw-empty')) return;
@@ -605,7 +602,6 @@
     return (b[key] - a[key]) / ((b.t - a.t) / 1000);
   }
   function endDrag(e, cancel) {
-    DBG('end ' + cancel + ' dr=' + dragging + ' my=' + Math.round(moved.y) + ' sd=' + !!sheetDrag + ' e=' + st.e.toFixed(2));
     if (!dragging || e.pointerId !== pid) return;
     dragging = false;
     var dist = Math.hypot(moved.x, moved.y);
@@ -628,7 +624,7 @@
   stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
   stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
   // 把手是按钮：点一下（或键盘回车 / 空格）在半屏和整页之间切换
-  handleBtn.addEventListener('click', function () { DBG('hclick'); if (st.selected !== null) setFull(st.eT !== 1); });
+  handleBtn.addEventListener('click', function () { if (st.selected !== null) setFull(st.eT !== 1); });
 
   // 手机上整页时：列表滚到顶以后继续往下拉 → 面板跟着手指往下走，松手回到半屏（或收回）
   var tStart = null;
@@ -778,7 +774,9 @@
     var mo = /[?&]open=(\d+)/.exec(location.hash);
     if (mo && st.selected === null && +mo[1] < N) {
       select(+mo[1]);
-      if (/[?&]sheet=full\b/.test(location.hash)) setFull(true);
+      var sh = /[?&]sheet=(full|0?\.\d+)/.exec(location.hash);
+      if (sh && sh[1] === 'full') setFull(true);
+      else if (sh) { st.e = st.eT = +sh[1]; kick(); } // 只用来截「上滑到一半」那一帧的预览图
     }
   }
   function hide() {
