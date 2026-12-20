@@ -90,7 +90,9 @@
 .my-withdraw>img { position:absolute; left:-.5px; top:-.5px; }
 .my-withdraw>span { position:relative; }
 .my-withdraw:disabled { opacity:.45; }
-.my-wallet-line { position:absolute; left:26.13px; top:111.9px; }
+/* 虚线分隔线：用样式直接画，不再用 0.5px 高的 SVG 图片（iPhone Safari 显示不出来，会变成问号） */
+.my-dash-line { display:block; height:1px; background:repeating-linear-gradient(to right, #0003 0 4px, transparent 4px 8px); transform:scaleY(.5); transform-origin:0 0; pointer-events:none; }
+.my-wallet-line { position:absolute; left:26.13px; top:111.9px; width:288.79px; }
 .my-withdraw-records { position:absolute; right:26.13px; top:13.24px; min-height:44px; display:flex; align-items:center; gap:4px; color:var(--text-secondary); font-size:12px; line-height:18px; white-space:nowrap; }
 .my-withdraw-records>img { width:12px; height:12px; }
 .my-wallet-rules { position:absolute; left:26.13px; top:128px; font-size:12px; line-height:18px; color:var(--text-tertiary); }
@@ -102,7 +104,7 @@
 .my-wallet-summary { position:relative; height:337px; width:342px; margin-top:16px; padding:24px 20px; background:#fff; border-radius:20px; box-shadow:0 3px 12px #0000000d; }
 .my-wallet-totals { display:flex; gap:68px; font-size:14px; line-height:20px; }
 .my-wallet-totals strong { display:block; margin-top:7px; font-size:16px; line-height:24px; }
-.my-wallet-summary-line { position:absolute; left:20px; top:102px; }
+.my-wallet-summary-line { position:absolute; left:20px; top:102px; width:302px; }
 .my-wallet-ledger-head { display:flex; align-items:center; justify-content:space-between; margin:50px 0 12px; font-size:12px; }
 .my-ledger-row { width:302px; display:flex; gap:10px; position:relative; height:96px; text-align:left; border-bottom:.5px solid #f3f3f3; }
 .my-ledger-row:last-child { border-bottom:0; }
