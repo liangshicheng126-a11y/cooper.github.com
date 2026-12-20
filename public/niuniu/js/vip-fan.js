@@ -156,7 +156,7 @@
   function down() { return true; } // 两种摆放都从上往下排（底部往上叠的写法保留，暂不使用）
   var GAP = 12; // 权益卡页：卡与卡之间的间距
   function screenY(x) { return down() ? x - m.scroll : x + m.scroll; }
-  function selY() { return m.top + 54; }
+  function selY() { return m.top + 9; } // 顶部导航栏下方 12px
   function sheetTop() { return selY() + cardHi(m.lastSelected) + 22; }
   var BOTTOM_GAP = 70; // 最下面一张卡离屏幕底的距离（下面放提示文字 + 底部横条）
   function rj(i) { return N - 1 - i; } // 离底部第几张：最下面一张 = 0
@@ -307,7 +307,7 @@
     return Math.abs(m.sheet.v) < 0.002 && Math.abs(m.sheet.x - st) < 0.0005;
   }
 
-  /* ---------- DOM（在会员中心页里补上舞台、收起栏、明细面板） ---------- */
+  /* ---------- DOM（在会员中心页里补上舞台、明细面板） ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var stage = document.createElement('div');
   stage.className = 'vf-stage'; stage.id = 'vfStage'; stage.hidden = true;
@@ -318,13 +318,10 @@
     '<div class="vf-sheet-body" id="vfSheetBody"></div></div>' +
     '<div class="vf-hit" id="vfHit"></div><div class="vf-stack" id="vfStack"></div>' +
     '<p class="vf-hint" id="vfHint">轻点卡片查看权益明细 · 向上滑可展开</p>';
-  var closeBar = document.createElement('div');
-  closeBar.className = 'vf-closebar'; closeBar.id = 'vfCloseBar'; closeBar.hidden = true; closeBar.setAttribute('aria-hidden', 'true');
-  closeBar.innerHTML = '<button type="button" class="vf-close" id="vfClose" aria-label="收起权益卡"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button><p class="vf-close-title" id="vfCloseTitle"></p>';
-  page.appendChild(stage); page.appendChild(closeBar);
+  page.appendChild(stage);
   var stackEl = $('vfStack'), sheetEl = $('vfSheet'), sheetBody = $('vfSheetBody');
   var glowEl = $('vfGlow'), hintEl = $('vfHint'), tabsEl = page.querySelector('.vip-tabs'), headEl = tabsEl;
-  var closeTitle = $('vfCloseTitle'), moreBtn = $('vfMore'), scrollEl = $('vipScroll'), bodyEl = $('vipBody');
+  var moreBtn = $('vfMore'), scrollEl = $('vipScroll'), bodyEl = $('vipBody');
   var cardEls = [], sheenEls = [];
 
   function buildCards() {
@@ -419,7 +416,6 @@
     var c = CARDS[idx];
     sheetEl.style.setProperty('--tint', TINT);
     sheetEl.style.setProperty('--tint-soft', TINT_SOFT);
-    closeTitle.textContent = c.name;
     var rows = c.rows.map(function (r) {
       return '<li class="vf-row" data-vf-row>' +
         '<span class="vf-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[r[0]] + '</svg></span>' +
@@ -446,8 +442,9 @@
       el.setAttribute('aria-hidden', String(hidden));
     });
     sheetEl.setAttribute('aria-hidden', String(m.selected === null));
-    closeBar.setAttribute('aria-hidden', String(m.selected === null));
     tabsEl.setAttribute('aria-hidden', String(m.selected !== null));
+    tabsEl.inert = m.selected !== null;
+    NN.vip.setDetailTitle(m.selected === null ? null : CARDS[m.selected].name);
     page.classList.toggle('vf-open', m.selected !== null);
   }
 
@@ -493,15 +490,11 @@
       r.style.opacity = ra.toFixed(3);
       r.style.transform = 'translate3d(0,' + ((1 - ra) * 18).toFixed(2) + 'px,0)';
     });
-    // 顶部：标签栏 ↔ 收起栏交叉淡化；下拉时整体跟一点
+    // 展开权益卡时标签栏淡出；下拉时整体跟一点
     var headY = m.selected !== null ? clamp(m.pull, 0, 400) * 0.12 * (1 - pc) : 0;
     tabsEl.style.opacity = clamp01(1 - pc * 1.6).toFixed(3);
     tabsEl.style.transform = 'translate3d(0,' + (headY - 10 * pc).toFixed(2) + 'px,0)';
-    closeBar.style.top = (94 + headY).toFixed(2) + 'px';
-    closeBar.style.opacity = clamp01(pc * 1.6 - 0.6).toFixed(3);
-    closeBar.style.transform = 'scale(' + (0.8 + 0.2 * pc).toFixed(4) + ')';
     tabsEl.style.pointerEvents = pc < 0.5 ? 'auto' : 'none';
-    closeBar.style.pointerEvents = pc >= 0.5 ? 'auto' : 'none';
     if (mode === 'embed' && scrollEl) { // 会员卡页：会员卡和余额跟着叠卡一起滑；选中一张权益卡时淡出
       bodyEl.style.transform = 'translate3d(0,' + (-(m.selected !== null ? m.saved : m.scroll)).toFixed(2) + 'px,0)';
       scrollEl.style.opacity = (1 - pc).toFixed(3);
@@ -535,7 +528,7 @@
   page.addEventListener('pointerdown', function (e) {
     if (!shown || dragging) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (e.target.closest('.nav, .vip-tabs, .vf-closebar, .vf-sheet-body, .vf-sheet-more, .my-dialog')) return; // 明细列表自己滚动
+    if (e.target.closest('.nav, .vip-tabs, .vf-sheet-body, .vf-sheet-more, .my-dialog')) return; // 明细列表自己滚动
     if (!stage.contains(e.target) && !(mode === 'embed' && scrollEl && scrollEl.contains(e.target))) return;
     dragging = true; captured = false; pid = e.pointerId; start = local(e); lastTrans = { x: 0, y: 0 };
     stopOnly = Math.abs(m.scrollV) > 60; m.scrollV = 0; scroll0 = m.scroll;
@@ -598,11 +591,13 @@
     stackEl.scrollTop = 0;
     kick();
   });
-  $('vfClose').addEventListener('click', function () {
+  function close() {
     var was = m.selected;
+    if (was === null) return false;
     deselect(); kick();
-    if (was !== null) cardEls[was].focus({ preventScroll: true });
-  });
+    cardEls[was].focus({ preventScroll: true });
+    return true;
+  }
   page.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && m.selected !== null) { deselect(); kick(); }
   });
@@ -634,7 +629,7 @@
     hintEl.textContent = mode === 'embed' ? '轻点卡片查看权益明细 · 在顶部往下拉可展开' : '轻点卡片查看权益明细';
     if (mode !== 'embed') bodyEl.style.transform = '';
     if (scrollEl) { scrollEl.hidden = mode === 'tab'; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
-    stage.hidden = false; closeBar.hidden = false;
+    stage.hidden = false;
     if (!shown) { shown = true; snapClosed(); }
     layout(); render(); kick();
   }
@@ -642,7 +637,7 @@
     if (!shown) return;
     shown = false;
     snapClosed();
-    stage.hidden = true; closeBar.hidden = true;
+    stage.hidden = true;
     if (scrollEl) { scrollEl.hidden = false; scrollEl.style.opacity = ''; scrollEl.style.pointerEvents = ''; }
     bodyEl.style.transform = ''; page.classList.remove('vf-embed');
     tabsEl.style.opacity = ''; tabsEl.style.transform = ''; tabsEl.style.pointerEvents = '';
@@ -655,7 +650,7 @@
   window.addEventListener('resize', function () { if (shown && page.classList.contains('is-visible')) { layout(); kick(); } });
   if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', kick);
 
-  NN.vipFan = { count: VALID, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: function () { deselect(); kick(); }, model: m };
+  NN.vipFan = { count: VALID, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: close, model: m };
   // 给「权益卡」栏的大卡堆叠（js/vip-wallet.js，2026-12-21）共用同一份卡片数据和卡面写法；只读，不改这里的任何行为
   NN.vipFan.kit = { cards: CARDS, faceHTML: faceHTML, untilText: untilText, ICON: ICON, TINT: TINT, TINT_SOFT: TINT_SOFT, esc: esc };
 })();

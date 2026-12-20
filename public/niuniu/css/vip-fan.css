@@ -1,15 +1,6 @@
 /* =========================================================
    会员中心 ·「权益卡」栏：卡包彩虹叠卡弹性展开（js/vip-fan.js）
    ========================================================= */
-/* 选中一张权益卡后：标签栏淡出，换成「收起」栏 */
-.vf-closebar { position: absolute; left: 0; top: 94px; width: 375px; height: 44px; z-index: 3; opacity: 0; pointer-events: none; transform-origin: center; }
-.vf-close { position: absolute; left: 16px; top: 4px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); display: flex; align-items: center; justify-content: center; }
-.vf-close::before { content: ''; position: absolute; inset: -4px; } /* 热区 44×44 */
-.vf-close svg { width: 14px; height: 14px; stroke: #262633; stroke-width: 2.4; stroke-linecap: round; fill: none; }
-.vf-close:active { opacity: .8; }
-.vf-close:focus-visible { outline: 2px solid var(--brand-emphasis); outline-offset: 2px; }
-.vf-close-title { position: absolute; left: 64px; right: 64px; top: 10px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
 /* ---------- 权益卡：叠卡舞台 ---------- */
 .vf-stage { position: absolute; inset: 0; z-index: 1; touch-action: none; -webkit-user-select: none; user-select: none; }
 .vf-glow { position: absolute; inset: 0; pointer-events: none; --vf-glow-r: 168px; } /* 参考：直径 = min(W,H)*0.9 → 半径 ≈ 169 */

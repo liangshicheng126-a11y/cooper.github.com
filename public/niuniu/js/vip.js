@@ -79,8 +79,20 @@
   M.subscribe(function () { if (NN.current() === 'vip') render(false); });
 
   var page = $('page-vip');
+  var navTitle = page.querySelector('.nav-title'), backBtn = page.querySelector('[data-back]');
+  var centerTitle = navTitle.textContent;
+  NN.vip = {
+    setDetailTitle: function (name) {
+      navTitle.textContent = name || centerTitle;
+      backBtn.setAttribute('aria-label', name ? '返回卡片列表' : '返回');
+    }
+  };
   page.addEventListener('click', function (e) {
     var b;
+    if (e.target.closest('[data-back]') &&
+        ((NN.vipWallet && NN.vipWallet.close()) || (NN.vipFan && NN.vipFan.close()))) {
+      e.preventDefault(); e.stopPropagation(); return;
+    }
     if ((b = e.target.closest('[data-vip-tab]'))) { setTab(b.getAttribute('data-vip-tab')); return; }
     if ((b = e.target.closest('[data-vip-act]'))) {
       var act = b.getAttribute('data-vip-act');

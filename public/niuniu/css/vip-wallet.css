@@ -1,7 +1,6 @@
 /* =========================================================
    会员中心 ·「权益卡」栏：Apple Wallet 式大卡堆叠（js/vip-wallet.js，2026-12-21）
    卡面文字、角标、过期样式沿用 vip-fan.css 里的 .vf-face*；操作区沿用 .vf-sheet / .vf-row；
-   收起栏沿用 .vf-closebar。这里只放堆叠本身。
    ========================================================= */
 .vw-stage { position: absolute; inset: 0; z-index: 1; touch-action: none; -webkit-user-select: none; user-select: none; }
 /* 卡片滑到标签栏下面时裁掉（叠卡区上沿 = 标签栏下沿 136） */

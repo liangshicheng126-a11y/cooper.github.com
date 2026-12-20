@@ -12,7 +12,7 @@
      决定垫多厚），过期卡垫灰色。
    · 点开：这张卡升到顶部完整显示，其余卡下沉到屏幕底部收成一小叠（露 3 条边），
      卡片下方出现原来的「权益明细」面板（含「完整权益」入口），跟着展开动画一起上来；
-     再点这张卡、往下拉、点底部那一小叠、点左上角 ×、按 Esc 都会收回堆叠。
+     再点这张卡、往下拉、点底部那一小叠、点顶部返回键、按 Esc 都会收回堆叠。
    · 动效：全部用同一个弹簧（时长约 0.3 秒、回弹 0.15，k = (2π/0.3)² ≈ 439，c = 2·0.85·√k ≈ 35.6），
      手势可以随时打断；系统开了「减弱动态效果」时不移动，只做淡入淡出。
    · 性能：只渲染屏幕上看得见的卡（顶部被盖住的最多留 2 张），卡多时也不会一次画出全部卡面；
@@ -32,6 +32,7 @@
   /* ---------- 尺寸 ---------- */
   var T = 147;          // 第一张卡的顶边（标签栏下沿 136 + 11），和原来的权益卡列表一样
   var CLIP = 136;       // 叠卡区上沿：标签栏下面
+  var OPEN_T = 100, OPEN_CLIP = 88; // 展开后只保留顶部导航栏
   var PEEK = 58;        // 露头高度
   var SIDE = 16, RATIO = 1.586;
   var PILE_N = 3, PILE_GAP = 8, PILE_FRONT = 24; // 展开时底部那一小叠：露 3 条边，最前面一张露 24px
@@ -87,7 +88,7 @@
   var pileCache = null;
   function openPose(i) {
     var s = st.selected;
-    if (i === s) return { y: T + Math.max(0, st.ps) * 0.6 + Math.min(0, st.ps) * 0.15, sc: 1, dim: 0, z: 900 };
+    if (i === s) return { y: OPEN_T + Math.max(0, st.ps) * 0.6 + Math.min(0, st.ps) * 0.15, sc: 1, dim: 0, z: 900 };
     var list = pileCache || pileList(), j = list.indexOf(i), cnt = list.length;
     if (j >= 0) {
       var back = cnt - 1 - j;
@@ -96,7 +97,7 @@
     return { y: H + 40, sc: 0.94, dim: 0, z: 100, hide: true };
   }
   function pose(i) { return st.selected === null ? collapsedPose(i) : openPose(i); }
-  function sheetTop() { return T + cardH() + SHEET_GAP; }
+  function sheetTop() { return OPEN_T + cardH() + SHEET_GAP; }
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
@@ -113,12 +114,9 @@
     '<div class="vw-empty" id="vwEmpty" hidden><div class="my-empty"><img src="assets/notes/draft.svg" alt="">' +
       '<p>还没有权益卡<br>开通后可在这里查看和使用</p>' +
       '<button type="button" class="my-outline" data-vw-go="vipbenefit">去开通权益卡</button></div></div>';
-  var closeBar = document.createElement('div');
-  closeBar.className = 'vf-closebar vw-closebar'; closeBar.id = 'vwCloseBar'; closeBar.hidden = true; closeBar.setAttribute('aria-hidden', 'true');
-  closeBar.innerHTML = '<button type="button" class="vf-close" id="vwClose" aria-label="收起，回到全部权益卡"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button><p class="vf-close-title" id="vwCloseTitle"></p>';
-  page.appendChild(stage); page.appendChild(closeBar);
+  page.appendChild(stage);
   var stackEl = $('vwStack'), sheetEl = $('vwSheet'), sheetBody = $('vwSheetBody'), hintEl = $('vwHint');
-  var emptyEl = $('vwEmpty'), moreBtn = $('vwMore'), closeTitle = $('vwCloseTitle');
+  var emptyEl = $('vwEmpty'), moreBtn = $('vwMore');
   var tabsEl = page.querySelector('.vip-tabs'), scrollEl = $('vipScroll');
 
   /* ---------- 露头垫色：这张卡自己的主题色 ---------- */
@@ -384,15 +382,11 @@
       row.style.opacity = ra.toFixed(3);
       row.style.transform = 'translate3d(0,' + ((1 - ra) * 18).toFixed(2) + 'px,0)';
     });
-    // 顶部：标签栏 ↔ 收起栏交叉淡化（和原来的权益卡一样）
-    {
-      tabsEl.style.opacity = clamp01(1 - pc * 1.6).toFixed(3);
-      tabsEl.style.transform = 'translate3d(0,' + (-10 * pc).toFixed(2) + 'px,0)';
-      tabsEl.style.pointerEvents = pc < 0.5 ? 'auto' : 'none';
-      closeBar.style.opacity = clamp01(pc * 1.6 - 0.6).toFixed(3);
-      closeBar.style.transform = 'scale(' + (0.8 + 0.2 * pc).toFixed(4) + ')';
-      closeBar.style.pointerEvents = pc >= 0.5 ? 'auto' : 'none';
-    }
+    // 展开时隐藏标签栏，将卡片裁切上沿移到顶部导航栏下方
+    stackEl.style.clipPath = 'inset(' + (CLIP + (OPEN_CLIP - CLIP) * pc).toFixed(2) + 'px 0 0 0)';
+    tabsEl.style.opacity = clamp01(1 - pc * 1.6).toFixed(3);
+    tabsEl.style.transform = 'translate3d(0,' + (-10 * pc).toFixed(2) + 'px,0)';
+    tabsEl.style.pointerEvents = pc < 0.5 ? 'auto' : 'none';
   }
 
   /* ---------- 帧循环：动起来才跑，停稳就歇 ---------- */
@@ -415,7 +409,6 @@
     var c = CARDS[i], esc = kit.esc;
     sheetEl.style.setProperty('--tint', kit.TINT);
     sheetEl.style.setProperty('--tint-soft', kit.TINT_SOFT);
-    closeTitle.textContent = c.name;
     var rows = c.rows.map(function (r) {
       return '<li class="vf-row" data-vw-row>' +
         '<span class="vf-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + kit.ICON[r[0]] + '</svg></span>' +
@@ -487,7 +480,7 @@
     for (var i = 0; i < N; i++) {
       var r = recs[i];
       if (!r || !r.live || r.z <= bz) continue;
-      if (p.y >= Math.max(r.y, CLIP) && p.y <= r.y + ch) { best = i; bz = r.z; }
+      if (p.y >= Math.max(r.y, st.selected === null ? CLIP : OPEN_CLIP) && p.y <= r.y + ch) { best = i; bz = r.z; }
     }
     return best;
   }
@@ -592,9 +585,11 @@
     if (!shown || e.key !== 'Escape' || st.selected === null) return;
     var was = deselect(); var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
   });
-  $('vwClose').addEventListener('click', function () {
+  function close() {
+    if (st.selected === null) return false;
     var was = deselect(); var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
-  });
+    return true;
+  }
   moreBtn.addEventListener('click', function () { var c = CARDS[st.last]; if (c && c.detail) NN.go(c.detail); });
   emptyEl.addEventListener('click', function (e) { var b = e.target.closest('[data-vw-go]'); if (b) NN.go(b.getAttribute('data-vw-go')); });
 
@@ -610,8 +605,9 @@
   function syncA11y() {
     for (var i = 0; i < N; i++) syncCardA11y(i);
     sheetEl.setAttribute('aria-hidden', String(st.selected === null));
-    closeBar.setAttribute('aria-hidden', String(st.selected === null));
     if (st.selected !== null) tabsEl.setAttribute('aria-hidden', 'true'); else tabsEl.removeAttribute('aria-hidden');
+    tabsEl.inert = st.selected !== null;
+    NN.vip.setDetailTitle(st.selected === null ? null : CARDS[st.selected].name);
     page.classList.toggle('vw-open', st.selected !== null);
   }
 
@@ -638,7 +634,7 @@
     }
     shown = true;
     layout();
-    stage.hidden = false; closeBar.hidden = false;
+    stage.hidden = false;
     if (scrollEl) scrollEl.hidden = true;
     emptyEl.hidden = N > 0;
     hintEl.hidden = N === 0;
@@ -655,10 +651,12 @@
     shown = false;
     closedNow();
     resetCards();
-    stage.hidden = true; closeBar.hidden = true;
+    stage.hidden = true;
     if (scrollEl) scrollEl.hidden = false;
     tabsEl.style.opacity = ''; tabsEl.style.transform = ''; tabsEl.style.pointerEvents = '';
     tabsEl.removeAttribute('aria-hidden');
+    tabsEl.inert = false;
+    NN.vip.setDetailTitle(null);
     page.classList.remove('vw-open');
   }
   window.addEventListener('resize', function () {
@@ -671,7 +669,7 @@
 
   NN.vipWallet = {
     show: show, hide: hide,
-    select: function (i) { select(i); }, close: function () { deselect(); },
+    select: function (i) { select(i); }, close: close,
     state: st, mounted: function () { return recs.filter(function (r) { return r && r.live; }).length; }
   };
 })();
