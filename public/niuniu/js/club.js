@@ -57,11 +57,24 @@
 
   /* ---------- 2. 页面登记：每个页面一个渲染函数，进入、返回时重新渲染 ---------- */
   var R = {};
-  function reg(name, fn, extra) {
-    R[name] = fn;
-    var h = { show: function (mode) { fn(mode); } };
+  /* 数据版本号：任何操作改了数据就 +1。返回上一页时，如果数据没变就不重新渲染（避免转场开始时整页重画） */
+  var ver = 0, drawn = {};
+  function bump() { ver++; }
+  var drawnKey = {};
+  function reg(name, fn, extra, keyFn) {
+    R[name] = function (mode) { fn(mode); drawn[name] = ver; if (keyFn) drawnKey[name] = keyFn(); };
+    var h = { show: function (mode) {
+      if (drawn[name] === ver && (mode === 'pop' || (keyFn && drawnKey[name] === keyFn()))) return;
+      R[name](mode);
+    } };
     if (extra) for (var k in extra) h[k] = extra[k];
     NN.hooks[name] = h;
+  }
+  /* 照片顶部页面：进入时只把标题栏复位成「透明 + 白色状态栏」，不立刻切状态栏（由转场在中途统一切），省掉转场第一帧的重算 */
+  function resetPhotoHead(page, headId) {
+    var head = el(headId);
+    if (head) head.classList.remove('is-solid');
+    NN.pages[page].setAttribute('data-sb-now', 'light');
   }
   function rerender() { var cur = NN.current(); if (R[cur]) R[cur]('refresh'); }
   function el(id) { return document.getElementById(id); }
@@ -100,8 +113,8 @@
   }
   function visPill(vis) {
     return vis === 'pri'
-      ? '<span class="cl-pill v-pri"><img src="' + ic('lock-9') + '" alt="">私密</span>'
-      : '<span class="cl-pill v-pub"><img src="' + ic('globe-9') + '" alt="">公开</span>';
+      ? '<span class="cl-pill v-pri"><img decoding="async" src="' + ic('lock-9') + '" alt="">私密</span>'
+      : '<span class="cl-pill v-pub"><img decoding="async" src="' + ic('globe-9') + '" alt="">公开</span>';
   }
 
   /* 选项弹层：单选点一下就生效；多选点「确定」 */
@@ -231,25 +244,27 @@
     { key: 'tennis', label: '网球' }, { key: 'pickle', label: '匹克球' }
   ];
   function renderSquare() {
+    squareVer = ver;
     var list = D.clubs.filter(function (c) { return !c.dissolved && (S.sport === 'all' || c.sport === S.sport); });
     el('clSquareCount').textContent = S.sport === 'all' ? '共 ' + list.length + ' 个俱乐部' : SPORTS.filter(function (s) { return s.key === S.sport; })[0].label + ' · ' + list.length + ' 个';
     el('clSquareFilter').classList.toggle('is-on', S.sport !== 'all');
     setHTML('clSquareList', list.map(function (c) {
       return '<button class="cl-sq-card" data-cl="open-club" data-id="' + c.id + '" aria-label="' + esc(c.name) + '">' +
-        '<span class="cover"><img src="' + c.card + '" alt=""></span>' +
+        '<span class="cover"><img decoding="async" src="' + c.card + '" alt=""></span>' +
         '<span class="tx"><span class="nm"><b>' + esc(c.name) + '</b>' + sqTag(c.id) + '</span>' +
         '<span class="ds cl-clamp2">' + esc(c.desc) + '</span>' +
         '<span class="mt"><span>' + memberCount(c) + ' 位' + c.unit + ' · ' + esc(c.area) + '</span><span>本周 ' + c.weekActs + ' 场活动</span></span></span>' +
-        '<span class="cl-sport" aria-hidden="true"><i><img src="' + D.SPORT_ICON[c.sport] + '" alt=""></i></span></button>';
+        '<span class="cl-sport" aria-hidden="true"><i><img decoding="async" src="' + D.SPORT_ICON[c.sport] + '" alt=""></i></span></button>';
     }).join('') || '<div class="cl-empty"><p>这个运动还没有俱乐部，换个运动看看</p></div>');
   }
 
+  var squareVer = -1;
   R.juniu = function () { if (S.juniuTab === 'club') renderSquare(); };
   var oldJuniu = NN.hooks.juniu || {};
   NN.hooks.juniu = {
     show: function (m) {
       if (oldJuniu.show) oldJuniu.show(m);
-      if (S.juniuTab === 'club') renderSquare();
+      if (S.juniuTab === 'club' && squareVer !== ver) renderSquare();
     }
   };
 
@@ -275,10 +290,10 @@
       : '<span class="cl-tag is-gray">' + D.STATUS[st] + '</span>';
     var foot = a.joined ? '<b class="is-done">已报名</b>' : st === 'full' ? '<b class="is-done">可候补</b>' : '<b>立即加入</b>';
     return '<button class="cl-mini" data-cl="open-act" data-id="' + a.id + '">' +
-      '<span class="cv"><img class="ph" src="' + a.cover + '" alt="">' + visPill(a.vis) + '</span>' +
+      '<span class="cv"><img decoding="async" class="ph" src="' + a.cover + '" alt="">' + visPill(a.vis) + '</span>' +
       '<span class="tx"><b>' + esc(a.title) + '</b>' +
-      '<span class="ln is-dark"><img src="' + ic('cal-10') + '" alt=""><span>' + esc(a.date) + '&nbsp;&nbsp;' + esc(a.time) + '</span></span>' +
-      '<span class="ln"><img src="' + ic('pin-10') + '" alt=""><span>' + esc(a.place) + '</span></span><hr>' +
+      '<span class="ln is-dark"><img decoding="async" src="' + ic('cal-10') + '" alt=""><span>' + esc(a.date) + '&nbsp;&nbsp;' + esc(a.time) + '</span></span>' +
+      '<span class="ln"><img decoding="async" src="' + ic('pin-10') + '" alt=""><span>' + esc(a.place) + '</span></span><hr>' +
       '<span class="ft"><span>' + actSigned(a) + ' / ' + actCap(a) + ' 人已报名</span>' + foot + '</span></span>' + tag + '</button>';
   }
   function upcomingActs(c) {
@@ -291,17 +306,17 @@
     el('clDtCover').src = c.cover;
     el('clDtTitle').textContent = c.name;
     var h = '';
-    h += '<div class="cl-prof"><div class="logo"><img src="' + c.logo + '" alt=""></div><h1>' + esc(c.name) + '</h1>' +
+    h += '<div class="cl-prof"><div class="logo"><img decoding="async" src="' + c.logo + '" alt=""></div><h1>' + esc(c.name) + '</h1>' +
       '<div class="tags">' + c.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<p class="intro">' + esc(c.intro) + '</p></div>';
     var avs = c.members.filter(function (m) { return m.role !== 'owner'; }).slice(0, 3);
     h += '<div class="cl-mrow">' +
-      '<div class="col"><p class="ttl">主理人</p><div class="owner"><img class="cl-av" src="' + o.av + '" alt=""><div><b>' + esc(o.name) + (r === 'owner' ? '<span class="cl-me">我</span>' : '') + '</b><span class="cl-sec">' + esc(o.title) + '</span></div></div></div>' +
+      '<div class="col"><p class="ttl">主理人</p><div class="owner"><img decoding="async" class="cl-av" src="' + o.av + '" alt=""><div><b>' + esc(o.name) + (r === 'owner' ? '<span class="cl-me">我</span>' : '') + '</b><span class="cl-sec">' + esc(o.title) + '</span></div></div></div>' +
       '<i class="sep"></i>' +
       '<button class="col" data-cl="' + (locked ? 'locked' : 'members') + '" aria-label="成员 ' + memberCount(c) + ' 人"><p class="ttl">成员<span class="num">' + memberCount(c) + '</span><span class="unit">人</span></p>' +
-      '<span class="avrow">' + avs.map(function (m) { return '<img class="cl-av" src="' + m.av + '" alt="">'; }).join('') + '<img src="' + ic('chev-11') + '" alt=""></span></button>' +
+      '<span class="avrow">' + avs.map(function (m) { return '<img decoding="async" class="cl-av" src="' + m.av + '" alt="">'; }).join('') + '<img decoding="async" src="' + ic('chev-11') + '" alt=""></span></button>' +
       '<i class="sep"></i>' +
-      '<button class="col" data-cl="rank" aria-label="活跃榜"><p class="ttl">活跃榜<img src="' + ic('chev-10') + '" alt=""></p><span class="top"><b>TOP&nbsp;&nbsp;' + esc(c.top.name) + '</b><span class="cl-sec">' + esc(c.top.text) + '</span></span></button>' +
+      '<button class="col" data-cl="rank" aria-label="活跃榜"><p class="ttl">活跃榜<img decoding="async" src="' + ic('chev-10') + '" alt=""></p><span class="top"><b>TOP&nbsp;&nbsp;' + esc(c.top.name) + '</b><span class="cl-sec">' + esc(c.top.text) + '</span></span></button>' +
       '</div>';
     if (r === 'owner') h += '<div class="cl-btn2">' + btn('俱乐部管理', 'is-pri', 'go', ' data-to="clmanage"') + btn('进入群聊', 'is-out', 'chat') + '</div>';
     else if (r === 'member') h += '<div class="cl-btn2">' + btn('成员中心', 'is-pri', 'go', ' data-to="clmine"') + btn('加入群聊', 'is-out', 'chat') + '</div>';
@@ -319,7 +334,7 @@
       [locked ? 'locked' : 'album', '相册', locked ? 'entry-lock' : 'entry-album']
     ];
     h += '<div class="cl-entries">' + ents.map(function (e) {
-      return '<button class="cl-entry" data-cl="' + e[0] + '"><i' + (e[3] ? ' class="is-on"' : '') + '><img src="' + ic(e[2]) + '" alt=""></i>' + e[1] + '</button>';
+      return '<button class="cl-entry" data-cl="' + e[0] + '"><i' + (e[3] ? ' class="is-on"' : '') + '><img decoding="async" src="' + ic(e[2]) + '" alt=""></i>' + e[1] + '</button>';
     }).join('') + '</div>';
     setHTML('clDtTop', h);
 
@@ -331,10 +346,12 @@
     el('clDtHint').hidden = list.length < 2;
     el('clDtHintText').textContent = '左右滑动，发现更多' + (c.sport === 'run' ? '夜跑' : '活动') + ' →';
     setHTML('clDtMoments', c.moments.map(function (m, i) {
-      return '<button class="cl-moment" data-cl="moment" data-i="' + i + '"><img src="' + m.img + '" alt=""><b>' + esc(m.text) + '</b><span>' + esc(m.who) + '</span></button>';
+      return '<button class="cl-moment" data-cl="moment" data-i="' + i + '"><img decoding="async" src="' + m.img + '" alt=""><b>' + esc(m.text) + '</b><span>' + esc(m.who) + '</span></button>';
     }).join(''));
-    setSolid(false);
-    if (r === 'restricted') setTimeout(function () { if (NN.current() === 'club' && role() === 'restricted') NN.openSheet('clrestrict'); }, reduceMQ.matches ? 60 : 380);
+    restrictCheck();
+  }
+  function restrictCheck() {
+    if (role() === 'restricted') setTimeout(function () { if (NN.current() === 'club' && role() === 'restricted') NN.openSheet('clrestrict'); }, reduceMQ.matches ? 60 : 380);
   }
 
   /* 最新活动横滑：指示点跟着滑动位置走 */
@@ -352,10 +369,9 @@
     NN.setStatusBar('club', on ? 'dark' : 'light');
   }
   el('clDtScroll').addEventListener('scroll', function () { setSolid(this.scrollTop > 132); }, { passive: true });
-  reg('club', function (mode) {
-    if (mode !== 'refresh') { solid = true; setSolid(false); }
-    renderClub();
-  });
+  reg('club', function () { renderClub(); }, {
+    enter: function () { solid = false; resetPhotoHead('club', 'clDtHead'); restrictCheck(); }
+  }, function () { return S.club; });
 
   /* 被限制访问：底部弹窗，关掉就退出俱乐部页 */
   NN.hooks['sheet-clrestrict'] = { leave: function () { if (NN.current() === 'club') NN.back(); } };
@@ -383,6 +399,7 @@
     var c = C(), cur = NN.current();
     var prev = role();
     D.role[c.id] = k;
+    bump();
     var tip = { owner: '已切换为主理人', member: '已切换为成员', visitor: '已切换为未加入', pending: '已切换为申请中', restricted: '已切换为被限制访问', removed: '已切换为被移出俱乐部' }[k];
     if (k === 'removed') {
       NN.toast(tip);
@@ -474,8 +491,10 @@
     if (!fn) return;
     e.preventDefault();
     e.stopPropagation();
+    bump();
     fn(t, e);
   }, true);
+  app.addEventListener('input', function (e) { if (e.target.closest('.cl-page, .cl-sheet')) bump(); }, true);
 
   /* 弹窗：Esc 关闭；遮罩点击关闭 */
   document.addEventListener('keydown', function (e) {
@@ -515,13 +534,36 @@
     M.chatWith(uid);
   }
 
-  /* ---------- 9. 对外 ---------- */
+  /* ---------- 9. 空闲时预先解码俱乐部图片和图标，第一次进页面不卡 ---------- */
+  (function () {
+    var files = ['photo-hands.jpg', 'photo-nightrun.jpg', 'photo-shoe.jpg', 'photo-sunrise.jpg', 'photo-track.jpg', 'cover-badminton.jpg', 'cover-tennis.jpg', 'cover-pickle.jpg',
+      'mascot-av.png', 'av-runner.jpg', 'av-tennis.jpg', 'av-hoop.jpg', 'av-racket.jpg', 'card-bg-a.png', 'back-photo.svg', 'back-photo-pressed.svg', 'route-map.svg',
+      'entry-act.svg', 'entry-event.svg', 'entry-member.svg', 'entry-album.svg', 'entry-lock.svg', 'cal-10.svg', 'pin-10.svg', 'cal-13.svg', 'pin-13.svg', 'globe-9.svg', 'lock-9.svg',
+      'chev-10.svg', 'chev-11.svg', 'chev-16.svg', 'chev-r-16.svg', 'share-16.svg', 'clock-15.svg', 'bag-16.svg', 'gift-16.svg', 'sport-run.svg', 'sport-badminton.svg', 'sport-tennis.svg',
+      'sport-pickle.svg', 'filter-16.svg', 'search-16.svg', 'notice-16.svg', 'smile-20.svg', 'plus-20.svg'];
+    var i = 0;
+    var idle = window.requestIdleCallback || function (cb) { return setTimeout(function () { cb({ timeRemaining: function () { return 8; } }); }, 60); };
+    function next(dl) {
+      while (i < files.length && (!dl || dl.timeRemaining() > 4)) {
+        var im = new Image();
+        im.decoding = 'async';
+        im.src = A + files[i++];
+        if (im.decode) im.decode().catch(function () {});
+        if (!dl) break;
+      }
+      if (i < files.length) idle(next);
+    }
+    window.addEventListener('load', function () { setTimeout(function () { idle(next); }, 1200); });
+  })();
+
+  /* ---------- 10. 对外 ---------- */
   NN.club = {
     S: S, D: D, A: A, esc: esc, C: C, role: role, roleOf: roleOf, isOwner: isOwner, isIn: isIn,
     ownerOf: ownerOf, member: member, memberCount: memberCount, adminCount: adminCount, act: act, ev: ev, ic: ic,
     actSigned: actSigned, actCap: actCap, actFull: actFull, actStatus: actStatus, evStatus: evStatus, priceText: priceText,
     reg: reg, R: R, rerender: rerender, el: el, setHTML: setHTML, btn: btn, statusPill: statusPill, visPill: visPill,
     optSheet: optSheet, textSheet: textSheet, dialog: dialog, closeDialog: closeDialog, openClub: openClub,
-    setJuniuTab: setJuniuTab, renderSquare: renderSquare, askOwner: askOwner, applyJoin: applyJoin, backTo: backTo
+    setJuniuTab: setJuniuTab, renderSquare: renderSquare, askOwner: askOwner, applyJoin: applyJoin, backTo: backTo,
+    bump: bump, resetPhotoHead: resetPhotoHead
   };
 })();

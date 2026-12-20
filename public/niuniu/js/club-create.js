@@ -49,7 +49,7 @@
     return '<div class="cl-field">' + (id ? '<label for="' + id + '">' + label + '</label>' : '<span class="lab">' + label + '</span>') + inner + '</div>';
   }
   function pick(action, val, ph) {
-    return '<button class="cl-input" data-cl="' + action + '">' + (val ? '<span class="val">' + esc(val) + '</span>' : '<span class="val ph">' + ph + '</span>') + '<img src="' + ic('chev-16') + '" alt=""></button>';
+    return '<button class="cl-input" data-cl="' + action + '">' + (val ? '<span class="val">' + esc(val) + '</span>' : '<span class="val ph">' + ph + '</span>') + '<img decoding="async" src="' + ic('chev-16') + '" alt=""></button>';
   }
 
   /* ---------- 1. 主理人注册 ---------- */
@@ -58,7 +58,7 @@
     var h = '<div class="cl-col"><div class="cl-reg-hero"><h1>人人都可以是运动主理人</h1><p class="cl-sec">从一次相约开始，和运动同好一起出发。</p></div>';
     h += '<div class="cl-card cl-form"><h3>主理人资料</h3>' +
       '<button class="cl-verify' + errCls('verify') + '" data-cl="reg-verify"><span class="tx"><b>实名认证</b><span class="cl-sec">' + (R.verified ? '已认证 · 姓名与身份证号已自动填入' : '认证后自动填入姓名与身份证号') + '</span></span>' +
-      (R.verified ? '<b class="is-ok">已认证</b>' : '<b>去认证</b><img src="' + ic('chev-r-16') + '" alt="">') + '</button>' + errP('verify') +
+      (R.verified ? '<b class="is-ok">已认证</b>' : '<b>去认证</b><img decoding="async" src="' + ic('chev-r-16') + '" alt="">') + '</button>' + errP('verify') +
       '<p class="cl-sec">以下信息已从你的个人资料带入，可直接修改</p>' +
       field('昵称', '<div class="cl-input' + errCls('nick') + '"><input id="clRegNick" maxlength="16" value="' + esc(p.nick) + '" placeholder="请输入昵称" autocomplete="off"></div>' + errP('nick'), 'clRegNick') +
       field('性别', pick('reg-gender', p.gender, '请选择性别')) +
@@ -91,8 +91,8 @@
       '<div class="cl-two">' + field('运动类型', pick('cr-sport', c.sport, '请选择')) + field('所在地区', pick('cr-region', c.region, '请选择')) + '</div>' +
       field('俱乐部简介', '<div class="cl-input"><textarea id="clCrIntro" rows="2" maxlength="60" placeholder="一句话介绍你的俱乐部">' + esc(c.intro) + '</textarea></div>', 'clCrIntro') +
       field('俱乐部标签', '<div class="cl-chips">' + chips + '<button class="cl-chip is-add" data-cl="cr-tag-add">自定义+</button></div>') + '</div>';
-    h += '<button class="cl-card cl-upload" data-cl="cr-logo"><i>' + (R.logoSet ? '<img class="is-pic" src="' + D.MASCOT + '" alt="">' : '<img src="' + ic('upload-22') + '" alt="">') + '</i>' +
-      '<span class="tx"><b>俱乐部头像与封面</b><span class="cl-sec">' + (R.logoSet ? '已选择，可以点这里更换' : '选择清晰的俱乐部标识') + '</span></span><img src="' + ic('chev-16') + '" alt=""></button></div>';
+    h += '<button class="cl-card cl-upload" data-cl="cr-logo"><i>' + (R.logoSet ? '<img decoding="async" class="is-pic" src="' + D.MASCOT + '" alt="">' : '<img decoding="async" src="' + ic('upload-22') + '" alt="">') + '</i>' +
+      '<span class="tx"><b>俱乐部头像与封面</b><span class="cl-sec">' + (R.logoSet ? '已选择，可以点这里更换' : '选择清晰的俱乐部标识') + '</span></span><img decoding="async" src="' + ic('chev-16') + '" alt=""></button></div>';
     setHTML('clCreateBody', h);
     setHTML('clCreateDock', '<div class="row">' + btn('跳过，直接提交', 'is-l is-out', 'cr-skip') + btn('提交审核', 'is-l is-pri', 'cr-submit') + '</div>');
   }
@@ -124,15 +124,15 @@
   function clubCard(tag) {
     var c = R.club, p = R.profile;
     if (R.skipped) {
-      return '<div class="cl-card cl-made"><div class="r"><span class="lg"><img src="' + D.MASCOT + '" alt=""></span><div class="tx"><div class="nm"><b>' + esc(p.nick || '主理人') + '</b>' + tag + '</div>' +
+      return '<div class="cl-card cl-made"><div class="r"><span class="lg"><img decoding="async" src="' + D.MASCOT + '" alt=""></span><div class="tx"><div class="nm"><b>' + esc(p.nick || '主理人') + '</b>' + tag + '</div>' +
         '<span class="cl-sec">主理人申请 · ' + esc(p.gender || '未填写性别') + ' · ' + esc(p.phone) + '</span></div></div><div class="cl-line"></div><p class="cl-sec">暂未创建俱乐部，审核通过后可以随时创建</p></div>';
     }
     var sub = ['上海', c.sport].concat(c.tags.slice(0, 1)).join(' · ');
-    return '<div class="cl-card cl-made"><div class="r"><span class="lg"><img src="' + D.MASCOT + '" alt=""></span><div class="tx"><div class="nm"><b>' + esc((c.name || '').trim() || '夜行跑步俱乐部') + '</b>' + tag + '</div>' +
+    return '<div class="cl-card cl-made"><div class="r"><span class="lg"><img decoding="async" src="' + D.MASCOT + '" alt=""></span><div class="tx"><div class="nm"><b>' + esc((c.name || '').trim() || '夜行跑步俱乐部') + '</b>' + tag + '</div>' +
       '<span class="cl-sec">' + esc(sub) + '</span></div></div><div class="cl-line"></div><p class="cl-sec">' + esc(c.intro || '把城市跑成我们的主场') + '</p></div>';
   }
   K.reg('clsubmitted', function () {
-    setHTML('clSubBody', '<div class="cl-col"><div class="cl-big"><i><img src="' + ic('check-36') + '" alt=""></i><h1>已提交，等待审核</h1><p>预计 1 个工作日内完成审核，结果会通过服务通知告诉你</p></div>' +
+    setHTML('clSubBody', '<div class="cl-col"><div class="cl-big"><i><img decoding="async" src="' + ic('check-36') + '" alt=""></i><h1>已提交，等待审核</h1><p>预计 1 个工作日内完成审核，结果会通过服务通知告诉你</p></div>' +
       clubCard('<span class="cl-tag is-warn">审核中</span>') + btn('邀请运动伙伴', 'is-l is-out is-full', 'share') + '</div>');
     setHTML('clSubDock', btn('查看审核进度', 'is-l is-pri is-full', 'reg-progress'));
   });
@@ -140,24 +140,24 @@
   function step(state, title, sub, last) {
     var iconName = { done: 'step-done', cur: 'step-current', pend: 'step-pending', fail: 'step-fail' }[state];
     var cls = state === 'pend' ? ' class="is-pend"' : state === 'fail' ? ' class="is-bad"' : '';
-    return '<div class="cl-step"><span class="nd"><img src="' + ic(iconName) + '" alt="">' + (last ? '' : '<s class="' + (state === 'done' ? 'is-on' : '') + '"></s>') + '</span><span class="tx"><b' + cls + '>' + title + '</b><span>' + sub + '</span></span></div>';
+    return '<div class="cl-step"><span class="nd"><img decoding="async" src="' + ic(iconName) + '" alt="">' + (last ? '' : '<s class="' + (state === 'done' ? 'is-on' : '') + '"></s>') + '</span><span class="tx"><b' + cls + '>' + title + '</b><span>' + sub + '</span></span></div>';
   }
   function renderProgress() {
     var st = R.state === 'none' ? 'review' : R.state;
     var big, steps, tag, dock;
     if (st === 'pass') {
-      big = '<div class="cl-big"><i><img src="' + ic('check-36') + '" alt=""></i><h1>审核通过</h1><p>恭喜成为主理人，现在可以管理俱乐部、发布活动了</p></div>';
+      big = '<div class="cl-big"><i><img decoding="async" src="' + ic('check-36') + '" alt=""></i><h1>审核通过</h1><p>恭喜成为主理人，现在可以管理俱乐部、发布活动了</p></div>';
       steps = step('done', '提交申请', R.submittedAt + ' · 主理人资料与俱乐部信息已提交') + step('done', '平台审核', '审核已完成 · ' + R.reviewedAt) + step('done', '审核通过', R.reviewedAt + ' · 你已成为主理人', true);
       tag = '<span class="cl-tag is-ok">已通过</span>';
       dock = btn(R.skipped ? '去创建俱乐部' : '进入我的俱乐部', 'is-l is-pri is-full', R.skipped ? 'reg-create-now' : 'reg-enter');
     } else if (st === 'fail') {
-      big = '<div class="cl-big"><i class="is-bad"><img src="' + ic('alert-36') + '" alt=""></i><h1>审核未通过</h1><p>请根据驳回原因修改资料后重新提交</p></div>';
+      big = '<div class="cl-big"><i class="is-bad"><img decoding="async" src="' + ic('alert-36') + '" alt=""></i><h1>审核未通过</h1><p>请根据驳回原因修改资料后重新提交</p></div>';
       steps = step('done', '提交申请', R.submittedAt + ' · 主理人资料与俱乐部信息已提交') + step('done', '平台审核', '审核已完成 · ' + R.reviewedAt) + step('fail', '审核未通过', R.reviewedAt + ' · 修改后可重新提交', true) +
         '<div class="cl-reject"><b>驳回原因</b><span>' + (R.skipped ? '主理人资料不完整，请补充性别并完成实名认证。' : '俱乐部头像不清晰，请重新上传清晰的俱乐部标识。') + '</span></div>';
       tag = '<span class="cl-tag is-bad">未通过</span>';
       dock = btn('修改并重新提交', 'is-l is-pri is-full', 'reg-redo');
     } else {
-      big = '<div class="cl-big"><i><img src="' + ic('clock-36') + '" alt=""></i><h1>平台审核中</h1><p>预计 1 个工作日内完成审核，结果会通过服务通知告诉你</p></div>';
+      big = '<div class="cl-big"><i><img decoding="async" src="' + ic('clock-36') + '" alt=""></i><h1>平台审核中</h1><p>预计 1 个工作日内完成审核，结果会通过服务通知告诉你</p></div>';
       steps = step('done', '提交申请', R.submittedAt + ' · 主理人资料与俱乐部信息已提交') + step('cur', '平台审核', '审核中，预计 1 个工作日内完成') + step('pend', '审核结果', '结果会通过服务通知告诉你', true);
       tag = '<span class="cl-tag is-warn">审核中</span>';
       dock = btn('返回首页', 'is-l is-pri is-full', 'reg-exit');

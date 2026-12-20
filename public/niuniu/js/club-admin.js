@@ -12,10 +12,10 @@
 
   function regionText(c) { return c.province + c.district; }
   function ident(c, sub, right) {
-    return '<div class="cl-ident"><span class="lg"><img src="' + c.logo + '" alt=""></span><div class="tx"><b>' + esc(c.name) + '</b><span class="cl-sec">' + esc(sub) + '</span></div>' + (right || '') + '</div>';
+    return '<div class="cl-ident"><span class="lg"><img decoding="async" src="' + c.logo + '" alt=""></span><div class="tx"><b>' + esc(c.name) + '</b><span class="cl-sec">' + esc(sub) + '</span></div>' + (right || '') + '</div>';
   }
   function roleName(m) { return m.role === 'owner' ? '主理人' : m.role === 'admin' ? '管理员' : '成员'; }
-  function chev() { return '<img src="' + ic('chev-16') + '" alt="">'; }
+  function chev() { return '<img decoding="async" src="' + ic('chev-16') + '" alt="">'; }
 
   /* ---------- 1. 俱乐部管理 ---------- */
   K.reg('clmanage', function () {
@@ -27,17 +27,17 @@
     h += '<div class="cl-card cl-stats"><button data-cl="go" data-to="clmm"><b>' + K.memberCount(c) + '</b><span>俱乐部成员</span></button><i></i>' +
       '<button data-cl="mg-active"><b>' + esc(c.activeRate) + '</b><span>本月活跃</span></button><i></i>' +
       '<button data-cl="go" data-to="clacts"><b>' + pub + '</b><span>俱乐部活动</span></button></div>';
-    h += '<div class="cl-quick2">' + btn('<img src="' + ic('plus-16') + '" alt="">发起活动', 'is-pri', 'new-act') + btn('<img src="' + ic('plus-16') + '" alt="">发起赛事', 'is-out', 'new-ev') + '</div>';
+    h += '<div class="cl-quick2">' + btn('<img decoding="async" src="' + ic('plus-16') + '" alt="">发起活动', 'is-pri', 'new-act') + btn('<img decoding="async" src="' + ic('plus-16') + '" alt="">发起赛事', 'is-out', 'new-ev') + '</div>';
     h += '<button class="cl-todo" data-cl="go" data-to="clreview"><span class="n">' + n + '</span><span class="tx"><b>待处理</b><span>' +
       (n ? n + ' 条入会申请待审核' : '入会申请已全部处理') + ' · ' + esc(c.weekTodo || '本周 2 场活动') + '</span></span><span class="cl-btn is-xs is-pri">' + (n ? '去处理' : '查看') + '</span></button>';
     if (next) {
       h += '<section class="cl-col g12"><div class="cl-head"><h3>活动速览</h3><button class="more is-sec" data-cl="go" data-to="clacts">全部活动 ›</button></div>' +
-        '<button class="cl-card cl-prev" data-cl="open-act" data-id="' + next.id + '"><img src="' + next.cover + '" alt=""><span class="tx"><b>' + esc(next.title) + '</b><span class="cl-sec">' + esc(next.date) + ' ' + esc(next.time.split('–')[0]) + ' · ' + K.actSigned(next) + ' / ' + K.actCap(next) + ' 人</span></span>' + chev() + '</button></section>';
+        '<button class="cl-card cl-prev" data-cl="open-act" data-id="' + next.id + '"><img decoding="async" src="' + next.cover + '" alt=""><span class="tx"><b>' + esc(next.title) + '</b><span class="cl-sec">' + esc(next.date) + ' ' + esc(next.time.split('–')[0]) + ' · ' + K.actSigned(next) + ' / ' + K.actCap(next) + ' 人</span></span>' + chev() + '</button></section>';
     }
     var tools = [['tool-act', '活动管理', 'clacts'], ['tool-event', '赛事管理', 'clevents'], ['tool-member', '成员管理', 'clmm'], ['tool-review', '入会审核', 'clreview', n],
       ['tool-album', '俱乐部相册', 'clalbum'], ['tool-info', '基本信息', 'clinfo'], ['tool-notify', '活动与通知', 'clnotify'], ['tool-more', '更多设置', 'clmore']];
     h += '<section class="cl-col g12"><div class="cl-head"><h3>管理工具</h3></div><div class="cl-card cl-tools">' + tools.map(function (t) {
-      return '<button class="cl-tool" data-cl="go" data-to="' + t[2] + '"><i><img src="' + ic(t[0]) + '" alt="">' + (t[3] ? '<em class="cl-badge">' + t[3] + '</em>' : '') + '</i>' + t[1] + '</button>';
+      return '<button class="cl-tool" data-cl="go" data-to="' + t[2] + '"><i><img decoding="async" src="' + ic(t[0]) + '" alt="">' + (t[3] ? '<em class="cl-badge">' + t[3] + '</em>' : '') + '</i>' + t[1] + '</button>';
     }).join('') + '</div></section></div>';
     setHTML('clMgBody', h);
   });
@@ -46,12 +46,12 @@
   K.reg('clmore', function () {
     var c = K.C(), st = c.settings;
     var h = '<div class="cl-col">' + ident(c, c.sportName + ' · ' + regionText(c));
-    h += '<div class="cl-card cl-sets"><button class="cl-set" data-cl="set-join"><i><img src="' + ic('set-privacy') + '" alt=""></i><span class="tx"><b>入会与隐私</b><span class="cl-sec">新成员如何加入、俱乐部是否可被搜索</span></span>' + chev() + '</button>' +
+    h += '<div class="cl-card cl-sets"><button class="cl-set" data-cl="set-join"><i><img decoding="async" src="' + ic('set-privacy') + '" alt=""></i><span class="tx"><b>入会与隐私</b><span class="cl-sec">新成员如何加入、俱乐部是否可被搜索</span></span>' + chev() + '</button>' +
       '<div class="cl-line"></div><div class="cl-sum2"><button class="r" data-cl="set-join"><span>入会方式</span><b>' + (st.needReview ? '需主理人审核' : '直接加入') + '</b></button>' +
       '<button class="r" data-cl="set-search"><span>可被搜索到</span><b>' + (st.searchable ? '已开启' : '已关闭') + '</b></button></div></div>';
-    h += '<div class="cl-card cl-sets"><button class="cl-set" data-cl="set-transfer"><i><img src="' + ic('set-transfer') + '" alt=""></i><span class="tx"><b>转让主理人</b><span class="cl-sec">将俱乐部移交给其他成员管理</span></span>' + chev() + '</button>' +
-      '<div class="cl-line"></div><button class="cl-set" data-cl="set-dissolve"><i class="is-bad"><img src="' + ic('set-dissolve') + '" alt=""></i><span class="tx"><b class="is-bad">解散俱乐部</b><span class="cl-sec">解散后活动、相册与群聊将无法恢复</span></span>' + chev() + '</button></div>';
-    h += '<p class="cl-note"><img src="' + ic('info-16') + '" alt="">转让或解散需短信验证，解散后无法恢复。</p></div>';
+    h += '<div class="cl-card cl-sets"><button class="cl-set" data-cl="set-transfer"><i><img decoding="async" src="' + ic('set-transfer') + '" alt=""></i><span class="tx"><b>转让主理人</b><span class="cl-sec">将俱乐部移交给其他成员管理</span></span>' + chev() + '</button>' +
+      '<div class="cl-line"></div><button class="cl-set" data-cl="set-dissolve"><i class="is-bad"><img decoding="async" src="' + ic('set-dissolve') + '" alt=""></i><span class="tx"><b class="is-bad">解散俱乐部</b><span class="cl-sec">解散后活动、相册与群聊将无法恢复</span></span>' + chev() + '</button></div>';
+    h += '<p class="cl-note"><img decoding="async" src="' + ic('info-16') + '" alt="">转让或解散需短信验证，解散后无法恢复。</p></div>';
     setHTML('clMoreBody', h);
   });
 
@@ -68,20 +68,20 @@
     return list.map(function (m) {
       var info = m.role === 'owner' ? '主理人 · ' + m.title : roleName(m) + ' · 本月参加 ' + m.month + ' 次' + (m.restricted ? ' · 已限制访问' : '');
       var op = m.role === 'owner' ? '<span class="cl-tag is-blue">我</span>' : btn('管理', 'is-out', 'mm-open', ' data-id="' + m.id + '"');
-      return '<div class="cl-mrow2" data-mid="' + m.id + '"><img class="cl-av" src="' + m.av + '" alt=""><div class="tx"><b>' + esc(m.name) + '</b><span>' + esc(info) + '</span><span>' + esc(m.bio) + '</span></div><span class="op">' + op + '</span></div>';
+      return '<div class="cl-mrow2" data-mid="' + m.id + '"><img decoding="async" class="cl-av" src="' + m.av + '" alt=""><div class="tx"><b>' + esc(m.name) + '</b><span>' + esc(info) + '</span><span>' + esc(m.bio) + '</span></div><span class="op">' + op + '</span></div>';
     }).join('');
   }
   function renderMm(listOnly) {
     var c = K.C(), n = c.apply.pending.length;
     if (listOnly && el('clMmList')) { setHTML('clMmList', mmRows(c)); return; }
     var h = '<div class="cl-col">' + ident(c, K.memberCount(c) + ' 名成员 · ' + K.adminCount(c) + ' 名管理员');
-    if (removedName) h += '<div class="cl-card cl-feedback is-in" role="status"><i><img src="' + ic('ok-22') + '" alt=""></i><div class="tx"><b>成员已移出</b><span class="cl-sec">' + esc(removedName) + '将无法在俱乐部群聊发言。</span></div></div>';
+    if (removedName) h += '<div class="cl-card cl-feedback is-in" role="status"><i><img decoding="async" src="' + ic('ok-22') + '" alt=""></i><div class="tx"><b>成员已移出</b><span class="cl-sec">' + esc(removedName) + '将无法在俱乐部群聊发言。</span></div></div>';
     else {
       h += '<div class="cl-seg is-shadow" role="tablist"><button role="tab" class="' + (mmTab === 'all' ? 'is-on' : '') + '" data-cl="mm-tab" data-id="all">全部 ' + K.memberCount(c) + '</button>' +
         '<button role="tab" class="' + (mmTab === 'admin' ? 'is-on' : '') + '" data-cl="mm-tab" data-id="admin">管理员 ' + K.adminCount(c) + '</button>' +
         '<button role="tab" data-cl="go" data-to="clreview">待审核 ' + n + '</button></div>';
     }
-    h += '<label class="cl-search is-box"><img src="' + ic('search-18') + '" alt=""><input id="clMmSearch" type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称" autocomplete="off" value="' + esc(mmQuery) + '"></label>';
+    h += '<label class="cl-search is-box"><img decoding="async" src="' + ic('search-18') + '" alt=""><input id="clMmSearch" type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称" autocomplete="off" value="' + esc(mmQuery) + '"></label>';
     h += '<div class="cl-card cl-mm"><div class="lh"><b>' + (mmTab === 'admin' ? '管理员' : '成员列表') + ' · ' + (mmTab === 'admin' ? K.adminCount(c) + 1 : K.memberCount(c)) + '</b><button data-cl="mm-sort">' + (mmSort === 'join' ? '按加入时间' : '按最近活跃') + ' ▾</button></div><div id="clMmList">' + mmRows(c) + '</div></div>';
     h += '<p class="cl-foot">列表只显示最近活跃的成员，搜索昵称查看全部</p></div>';
     setHTML('clMmBody', h);
@@ -100,7 +100,7 @@
   function renderMember() {
     var c = K.C(), m = K.member(c, S.mm);
     if (!m) { setHTML('clMemberBody', '<div class="cl-empty"><p>这位成员已不在俱乐部</p></div>'); return; }
-    var h = '<div class="cl-col"><div class="cl-card cl-who2"><img class="cl-av" src="' + m.av + '" alt=""><div class="tx"><b>' + esc(m.name) +
+    var h = '<div class="cl-col"><div class="cl-card cl-who2"><img decoding="async" class="cl-av" src="' + m.av + '" alt=""><div class="tx"><b>' + esc(m.name) +
       (m.role === 'admin' ? '<span class="cl-tag is-brand">管理员</span>' : '') + (m.restricted ? '<span class="cl-tag is-bad">已限制访问</span>' : '') + '</b>' +
       '<span class="cl-sec">俱乐部' + roleName(m) + ' · ' + esc(m.joined) + ' 加入</span><span class="cl-sec">本月参加 ' + m.month + ' 次 · 累计 ' + m.total + ' 次活动</span></div></div>';
     var ops = [
@@ -111,9 +111,9 @@
       ['act-limit', m.restricted ? '解除限制' : '限制访问', m.restricted ? '恢复查看俱乐部活动与联系方式' : '禁止查看俱乐部活动与联系方式', 'mm-limit']
     ];
     h += '<h3 class="cl-h16">成员操作</h3><div class="cl-card cl-ops">' + ops.map(function (o) {
-      return '<button class="cl-op" data-cl="' + o[3] + '"><i><img src="' + ic(o[0]) + '" alt=""></i><span class="tx"><b>' + o[1] + '</b><span class="cl-sec">' + o[2] + '</span></span>' + chev() + '</button>';
+      return '<button class="cl-op" data-cl="' + o[3] + '"><i><img decoding="async" src="' + ic(o[0]) + '" alt=""></i><span class="tx"><b>' + o[1] + '</b><span class="cl-sec">' + o[2] + '</span></span>' + chev() + '</button>';
     }).join('') + '</div>';
-    h += '<div class="cl-card cl-ops"><button class="cl-op" data-cl="mm-remove"><i class="is-bad"><img src="' + ic('act-remove') + '" alt=""></i><span class="tx"><b class="is-bad">移出俱乐部</b><span class="cl-sec">移出后不可在群聊发言</span></span>' + chev() + '</button></div></div>';
+    h += '<div class="cl-card cl-ops"><button class="cl-op" data-cl="mm-remove"><i class="is-bad"><img decoding="async" src="' + ic('act-remove') + '" alt=""></i><span class="tx"><b class="is-bad">移出俱乐部</b><span class="cl-sec">移出后不可在群聊发言</span></span>' + chev() + '</button></div></div>';
     setHTML('clMemberBody', h);
   }
   K.reg('clmember', renderMember);
@@ -132,10 +132,10 @@
     if (!list.length) h += '<div class="cl-empty"><p>' + (rvTab === 'pending' ? '申请都处理完了' : '还没有记录') + '</p></div>';
     h += list.map(function (p, i) {
       if (rvTab === 'pending') {
-        return '<div class="cl-apply" data-pid="' + p.id + '"><img class="cl-av" src="' + p.av + '" alt=""><div class="tx"><b>' + esc(p.name) + '</b><span>' + esc(p.from) + '</span><span>申请理由：' + esc(p.reason) + '</span>' +
+        return '<div class="cl-apply" data-pid="' + p.id + '"><img decoding="async" class="cl-av" src="' + p.av + '" alt=""><div class="tx"><b>' + esc(p.name) + '</b><span>' + esc(p.from) + '</span><span>申请理由：' + esc(p.reason) + '</span>' +
           '<div class="ops">' + btn('拒绝', 'is-xs is-out', 'rv-no', ' data-id="' + p.id + '"') + btn('通过', 'is-xs is-pri', 'rv-ok', ' data-id="' + p.id + '"') + '</div></div></div>';
       }
-      return '<div class="cl-apply"><img class="cl-av" src="' + (p.av || D.MASCOT) + '" alt=""><div class="tx"><b>' + esc(p.name) + '</b><span>' + esc(p.from) + '</span></div>' +
+      return '<div class="cl-apply"><img decoding="async" class="cl-av" src="' + (p.av || D.MASCOT) + '" alt=""><div class="tx"><b>' + esc(p.name) + '</b><span>' + esc(p.from) + '</span></div>' +
         '<span class="st cl-tag ' + (rvTab === 'approved' ? 'is-ok">已通过' : 'is-bad">已拒绝') + '</span></div>';
     }).join('') + '</div>';
     h += '<button class="cl-foot cl-link-foot" data-cl="go" data-to="clmore">入会方式可在「俱乐部管理 › 更多设置」中修改</button></div>';
@@ -180,17 +180,16 @@
     if (mode !== 'refresh' || !draft) {
       infoErr = '';
       draft = { name: c.name, sport: c.sportName, intro: c.intro.replace(/\n/g, ''), province: c.province, district: c.district, tags: c.tags.slice(), pool: (c.tagPool || []).slice(), cover: c.cover, logo: c.logo };
-      infoSolid = true; setInfoSolid(false);
     }
     el('clInfoCover').src = draft.cover;
     var h = '';
-    h += '<div class="cl-card cl-ib-logo"><span class="lg"><img src="' + draft.logo + '" alt=""></span><div class="tx"><b>俱乐部头像</b><span class="cl-sec">建议 400×400，支持 JPG / PNG</span></div><button data-cl="info-logo" aria-label="更换头像"><img src="' + ic('edit-18') + '" alt=""></button></div>';
+    h += '<div class="cl-card cl-ib-logo"><span class="lg"><img decoding="async" src="' + draft.logo + '" alt=""></span><div class="tx"><b>俱乐部头像</b><span class="cl-sec">建议 400×400，支持 JPG / PNG</span></div><button data-cl="info-logo" aria-label="更换头像"><img decoding="async" src="' + ic('edit-18') + '" alt=""></button></div>';
     h += '<div class="cl-card cl-ib-form"><div class="two"><div class="cl-ib-f" style="flex:1"><div class="h"><label for="clInfoName">名称</label><span id="clInfoNameCnt">' + nameLen(draft.name) + '/10</span></div>' +
-      '<div class="cl-ib-in' + (infoErr ? ' cl-is-err' : '') + '"><input id="clInfoName" value="' + esc(draft.name) + '" autocomplete="off"><img src="' + ic('edit-18') + '" alt=""></div>' +
+      '<div class="cl-ib-in' + (infoErr ? ' cl-is-err' : '') + '"><input id="clInfoName" value="' + esc(draft.name) + '" autocomplete="off"><img decoding="async" src="' + ic('edit-18') + '" alt=""></div>' +
       (infoErr ? '<p class="cl-err" id="clInfoErr" role="alert">' + esc(infoErr) + '</p>' : '') + '</div>' +
-      '<div class="cl-ib-f" style="width:132px"><div class="h"><span>运动类型</span></div><button class="cl-ib-in" data-cl="info-sport"><span class="v">' + esc(draft.sport) + '</span><img src="' + ic('edit-18') + '" alt=""></button></div></div>' +
+      '<div class="cl-ib-f" style="width:132px"><div class="h"><span>运动类型</span></div><button class="cl-ib-in" data-cl="info-sport"><span class="v">' + esc(draft.sport) + '</span><img decoding="async" src="' + ic('edit-18') + '" alt=""></button></div></div>' +
       '<div class="cl-line"></div><div class="cl-ib-f cl-ib-intro"><div class="h"><label for="clInfoIntro">简介</label></div><textarea id="clInfoIntro" rows="2" maxlength="500">' + esc(draft.intro) + '</textarea><span class="c" id="clInfoIntroCnt">' + draft.intro.length + '/500</span></div>' +
-      '<div class="cl-line"></div><button class="cl-ib-region" data-cl="info-region"><b>所在地区</b><span>' + esc(draft.province + ' · ' + draft.district) + '</span><img src="' + ic('chev-16') + '" alt=""></button></div>';
+      '<div class="cl-line"></div><button class="cl-ib-region" data-cl="info-region"><b>所在地区</b><span>' + esc(draft.province + ' · ' + draft.district) + '</span><img decoding="async" src="' + ic('chev-16') + '" alt=""></button></div>';
     var chips = draft.tags.map(function (t) { return '<button class="cl-chip is-on" data-cl="info-tag" data-t="' + esc(t) + '" aria-pressed="true">' + esc(t) + '</button>'; }).join('') +
       draft.pool.filter(function (t) { return draft.tags.indexOf(t) < 0; }).map(function (t) { return '<button class="cl-chip" data-cl="info-tag" data-t="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'; }).join('');
     h += '<div class="cl-card cl-ib-tags"><div class="h"><span class="t">俱乐部标签</span><span>最多 5 个</span></div><div class="cl-chips" id="clInfoChips">' + chips +
@@ -225,7 +224,7 @@
     draft.tags.push(v);
     renderInfo('refresh');
   }
-  K.reg('clinfo', renderInfo);
+  K.reg('clinfo', renderInfo, { enter: function () { infoSolid = false; K.resetPhotoHead('clinfo', 'clInfoHead'); } });
 
   /* ---------- 7. 活动与通知 ---------- */
   K.reg('clnotify', function () {
@@ -233,13 +232,13 @@
     function sw(key, on, label) { return '<span class="cl-switch' + (on ? ' is-on' : '') + '" role="switch" aria-checked="' + !!on + '" aria-label="' + label + '"></span>'; }
     var rows1 = [
       ['n-wallet', '默认 AA 制', '费用默认按参加人数分摊', sw('aa', st.aa, '默认 AA 制'), 'nf-aa'],
-      ['n-clock', '默认报名截止时间', st.deadline, '<span class="jump"><img src="' + ic('chev-16') + '" alt=""></span>', 'nf-deadline']
+      ['n-clock', '默认报名截止时间', st.deadline, '<span class="jump"><img decoding="async" src="' + ic('chev-16') + '" alt=""></span>', 'nf-deadline']
     ];
     var rows2 = [
       ['n-user', '新成员加入通知', '有人加入俱乐部时通知', 'nNew'], ['n-note', '活动报名通知', '收到新的活动报名时通知', 'nSign'],
       ['n-clock', '活动开始提醒', '活动开始前发送提醒', 'nStart'], ['n-trophy', '赛事结果通知', '赛事成绩公布后通知', 'nResult']
     ];
-    function row(r, action) { return '<button class="cl-nf-row" data-cl="' + action + '"><img src="' + ic(r[0]) + '" alt=""><span class="tx">' + r[1] + '<span>' + esc(r[2]) + '</span></span>' + r[3] + '</button>'; }
+    function row(r, action) { return '<button class="cl-nf-row" data-cl="' + action + '"><img decoding="async" src="' + ic(r[0]) + '" alt=""><span class="tx">' + r[1] + '<span>' + esc(r[2]) + '</span></span>' + r[3] + '</button>'; }
     var h = '<div class="cl-nf">' +
       '<section class="cl-nf-grp"><div class="gh"><b>默认活动设置</b><span class="cl-sec">创建活动时可单独调整，适用于俱乐部新活动</span></div><div class="cl-nf-card">' + rows1.map(function (r) { return row(r, r[4]); }).join('') + '</div></section>' +
       '<section class="cl-nf-grp"><div class="gh"><b>通知设置</b><span class="cl-sec">俱乐部整体通知，帮助成员及时了解动态</span></div><div class="cl-nf-card">' + rows2.map(function (r) {
@@ -351,7 +350,7 @@
       var c = K.C(), m = K.member(c, S.mm);
       K.dialog({
         title: '确认移出' + m.name + '？',
-        html: '<div class="who"><img class="cl-av" src="' + m.av + '" alt=""><div><b>' + esc(m.name) + '</b><span>' + esc(c.name) + roleName(m) + '</span></div></div>',
+        html: '<div class="who"><img decoding="async" class="cl-av" src="' + m.av + '" alt=""><div><b>' + esc(m.name) + '</b><span>' + esc(c.name) + roleName(m) + '</span></div></div>',
         text: '移出后，对方将无法在俱乐部群聊发言。', check: '同时禁止对方再次申请加入', okText: '确认移出', danger: true,
         onOk: function (ban) {
           c.members = c.members.filter(function (x) { return x !== m; });

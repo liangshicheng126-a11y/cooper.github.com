@@ -163,7 +163,7 @@
 .cl-sq-head .filter.is-on { border-radius: 999px; background: rgba(255, 255, 255, 0.7); }
 .cl-sq-list { display: flex; flex-direction: column; gap: 16px; }
 .cl-sq-card { position: relative; display: flex; align-items: center; gap: 12px; width: 349.322px; min-height: 112px; padding: 12px; text-align: left; }
-.cl-sq-card::before { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 62px 64px 30px 28px; border-image: url("../assets/club/card-bg-a.svg") 62 64 30 28 fill / 62px 64px 30px 28px / 0 4px 8px 4px stretch; pointer-events: none; transition: filter var(--dur-press) var(--ease-out); }
+.cl-sq-card::before { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 62px 64px 30px 28px; border-image: url("../assets/club/card-bg-a.png") 186 192 90 84 fill / 62px 64px 30px 28px / 0 4px 8px 4px stretch; pointer-events: none; transition: filter var(--dur-press) var(--ease-out); }
 .cl-sq-card:active::before { filter: brightness(0.97); }
 .cl-sq-card > * { position: relative; }
 .cl-sq-card .cover { width: 88px; height: 88px; border-radius: 20px; overflow: hidden; flex: none; }
@@ -838,6 +838,11 @@ button.cl-input:active { background: #eceef0; }
 .cl-err::before { content: '!'; width: 16px; height: 16px; border-radius: 50%; background: #cc3340; color: #fff; font-size: 12px; line-height: 16px; font-weight: 700; text-align: center; flex: none; }
 .cl-verify.is-err, .cl-ib-in.cl-is-err { box-shadow: inset 0 0 0 1px #cc3340; }
 .cl-red { color: #cc3340 !important; }
+
+/* ---------- 性能：看不见的俱乐部页面不参与样式计算和排版；长页面屏幕外的模块延后绘制 ---------- */
+.cl-page:not(.is-visible) { content-visibility: hidden; }
+.cl-mod { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+.cl-dt-main > section + section { content-visibility: auto; contain-intrinsic-size: auto 200px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cl-msg.is-new, .cl-feedback.is-in, .cl-dialog .box, .cl-dialog .mask, .cl-tabbody.is-fade { animation-duration: 1ms; }
