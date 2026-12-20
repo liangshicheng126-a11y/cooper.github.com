@@ -39,7 +39,7 @@
   function resetCarousel(car, track) {
     track.classList.remove('is-snapping');
     track.style.transform = 'translate3d(0,0,0)';
-    car.goTo(0);
+    requestAnimationFrame(function () { car.goTo(0); });
   }
 
   /* ---------- 1. 活动列表 ---------- */
@@ -338,7 +338,7 @@
       return '<div class="st ' + cls + '"><span class="rail"><i></i></span><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span>' + (s[2] ? '<span>' + esc(s[2]) + '</span>' : '') + '</div>';
     }).join('') + '</div><div class="cl-count"><img decoding="async" src="' + ic('clock-15') + '" alt=""><p>' + esc(e.countdown[0]) + '</p><b>' + esc(e.countdown[1]) + '</b></div></div>';
     setHTML('clEvTop', h);
-    evTabs.select(S.evTab);
+    requestAnimationFrame(function () { evTabs.select(S.evTab); });
     renderEvTab(false);
     var share = '<button class="cl-share" data-cl="share" aria-label="分享"><img decoding="async" src="' + ic('share-16') + '" alt=""></button>';
     var price = e.price ? '¥' + e.price + '/' + e.unit : '免费';
@@ -427,7 +427,7 @@
       tr.innerHTML = photoList.map(function (it) { return '<img decoding="async" src="' + it.p.src + '" alt="' + esc(it.p.title) + '">'; }).join('');
       tr.classList.remove('is-snapping');
       tr.style.transform = 'translate3d(' + (-start * 355) + 'px,0,0)';
-      photoCar.goTo(start);
+      requestAnimationFrame(function () { photoCar.goTo(start); });
     }
     photoInfo(start);
   }

@@ -555,7 +555,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .statusbar .time { transition: color var(--dur-tab) var(--ease-out); }
 .statusbar img { transition: filter var(--dur-tab) var(--ease-out); }
 #app[data-sb="light"] .statusbar .time { color: #fff; }
-#app[data-sb="light"] .statusbar img { filter: brightness(0) invert(1); }
+#app[data-sb="light"] .statusbar .sb-cell, #app[data-sb="light"] .statusbar .sb-wifi, #app[data-sb="light"] .statusbar .sb-battery { filter: brightness(0) invert(1); } /* 只点名这三张图：写成 img 会让切换状态栏时页面里所有图片都重新计算样式 */
 .wx-capsule img { position: absolute; left: 0; top: 0; transition: opacity var(--dur-tab) var(--ease-out); }
 .wx-capsule .cap-light { opacity: 0; }
 #app[data-sb="light"] .wx-capsule .cap-light { opacity: 1; }
@@ -1344,7 +1344,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .ny-filter img { width: 44px; height: 32px; }
 /* 深色页面上，底部横条用白色 */
 .home-indicator { transition: filter var(--dur-tab) var(--ease-out); }
-#app[data-sb="light"]:has(#page-newyou.is-visible, #page-nyprofile.is-visible) .home-indicator { filter: brightness(0) invert(1); }
+#app[data-sb="light"] > #page-newyou.is-visible ~ .home-indicator, #app[data-sb="light"] > #page-nyprofile.is-visible ~ .home-indicator { filter: brightness(0) invert(1); } /* 不用 :has，切换状态栏时更省 */
 
 /* 匹配成功弹窗（规范：弹窗 220ms，淡入 + 0.95→1） */
 .ny-match { position: absolute; inset: 0; z-index: 11; visibility: hidden; transition: visibility 0s linear 220ms; }

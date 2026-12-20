@@ -341,7 +341,7 @@
     var list = upcomingActs(c);
     el('clDtLatest').hidden = !list.length;
     setHTML('clDtActs', list.map(miniCard).join(''));
-    el('clDtActs').scrollLeft = 0;
+    requestAnimationFrame(function () { el('clDtActs').scrollLeft = 0; });
     setHTML('clDtDots', list.length > 1 ? list.map(function (a, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') : '');
     el('clDtHint').hidden = list.length < 2;
     el('clDtHintText').textContent = '左右滑动，发现更多' + (c.sport === 'run' ? '夜跑' : '活动') + ' →';

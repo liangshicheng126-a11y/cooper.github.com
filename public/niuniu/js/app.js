@@ -79,6 +79,8 @@
   function updateTint() {
     tintRaf = 0;
     if (html.getAttribute('data-mode') !== 'full') return;
+    // 转场进行中先不取色（取色会强制整页重新计算，正好卡在动画里），转场结束后再取
+    if (active) { NN.updateTint(120); return; }
     var x = window.innerWidth / 2;
     var top = solidBg(x, 3);
     if (!top) { var pg=document.querySelector('.page.is-visible'); top = pg && pg.querySelector('.grad-lime,.grad-lime-head') ? '#cff434' : pg && pg.querySelector('.grad-soft,.grad-soft-head') ? '#f6ffd0' : '#fafafa'; }
@@ -91,7 +93,12 @@
     if (delay) { setTimeout(NN.updateTint, delay); return; }
     if (!tintRaf) tintRaf = requestAnimationFrame(updateTint);
   };
-  document.addEventListener('scroll', function () { NN.updateTint(); }, true);
+  // 滚动时不每帧取色，停下 120ms 后取一次（每帧取色会让滚动掉帧）
+  var tintScrollTimer = 0;
+  document.addEventListener('scroll', function () {
+    clearTimeout(tintScrollTimer);
+    tintScrollTimer = setTimeout(function () { NN.updateTint(); }, 120);
+  }, true);
   window.addEventListener('resize', function () { NN.updateTint(); });
   window.addEventListener('load', function () { NN.updateTint(); });
 
@@ -248,6 +255,18 @@
     return el.animate(frames, { duration: dur, easing: ease });
   }
   var X = function (v) { return { transform: 'translate3d(' + v + 'px,0,0)' }; };
+  // 动画先停在第 0 帧，等浏览器把新页面排好版、画出来（两帧）再播放。
+  // 进页面那一帧的重活（生成内容、排版、绘制图片和阴影）就不会让动画跳帧，iPhone Safari 上尤其明显
+  function playAfterPaint(anims) {
+    var list = anims.filter(Boolean);
+    list.forEach(function (a) { try { a.pause(); } catch (e) { /* 忽略 */ } });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        list.forEach(function (a) { if (a.playState === 'paused') a.play(); });
+      });
+    });
+    return anims;
+  }
 
   function resetScroll(el) {
     Array.prototype.forEach.call(el.querySelectorAll('.scroll'), function (s) { s.scrollTop = 0; s.scrollLeft = 0; });
@@ -275,13 +294,13 @@
     // 底部导航之间切换：新页面顺着选中块滑动的方向轻轻移入（往右点就从右边进来），旧页面反方向退一点
     var dir = (!reduceMQ.matches && !mapMove && KIND[from] === 'tab' && KIND[to] === 'tab') ? (TAB_INDEX[to] > TAB_INDEX[from] ? 1 : -1) : 0;
     if (dir) {
-      run([
+      run(playAfterPaint([
         animate(next, [{ opacity: 0, transform: 'translate3d(' + (dir * TAB_SHIFT) + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], duration, EASE_OUT),
         animate(prev, [X(0), X(-dir * TAB_SHIFT / 2)], duration, EASE_OUT)
-      ], hideOthers);
+      ]), hideOthers);
       return;
     }
-    run([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)], hideOthers);
+    run(playAfterPaint([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)]), hideOthers);
   }
 
   // 推入：新页面从右侧滑入，旧页面（和底部导航）左移 30%
@@ -306,7 +325,7 @@
         fromTab ? animate(tabbar, [X(0), X(PARALLAX)], DUR_PAGE, EASE_STD) : null
       ];
     }
-    run(anims, function () {
+    run(playAfterPaint(anims), function () {
       next.classList.remove('is-moving');
       prev.classList.remove('is-visible');
       prev.style.zIndex = '';
@@ -341,7 +360,7 @@
         toTab ? animate(tabbar, [X(PARALLAX), X(0)], DUR_PAGE, EASE_STD) : null
       ];
     }
-    run(anims, function () {
+    run(playAfterPaint(anims), function () {
       top.classList.remove('is-moving', 'is-visible');
       top.style.zIndex = '';
       under.style.zIndex = KIND[to] === 'sub' ? '45' : '';
