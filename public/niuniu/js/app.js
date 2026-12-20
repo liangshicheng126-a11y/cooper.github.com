@@ -429,6 +429,7 @@
     location.replace('#' + (PARENT[name] || 'home'));
   };
   NN.current = function () { return current; };
+  NN.stackNow = function () { return stack.slice(); };   // 当前的页面历史（俱乐部模块用来「回到某一页」）
 
   function goTab(name) {
     if (name === current) return;

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/vip.css?v=66680e90603e">
 <link rel="stylesheet" href="css/vip-fan.css?v=e206cc057018">
 <link rel="stylesheet" href="css/vip-tilt.css?v=670f2646c787">
+<link rel="stylesheet" href="css/club.css?v=bed3b9c09683">
 </head>
 <body>
 <div class="viewport">
@@ -463,6 +464,18 @@ Running Crew.</p>
           <div class="feed-end"><i></i><p class="fs12 c-sec">好局不赶场，喜欢就上车</p><i></i></div>
         </div>
       </div>
+        <div class="cl-square grad-lime" id="clSquare">
+          <div class="cl-banner">
+            <div class="tx"><h2>让热爱，聚成俱乐部</h2><p>俱乐部创建，召集你的运动同好</p></div>
+            <button class="cl-btn is-s is-dark" data-cl="create">立即创建 ↗</button>
+          </div>
+          <div class="cl-sq-head">
+            <h3>俱乐部广场</h3>
+            <div class="ops"><p class="cl-sec" id="clSquareCount">共 6 个俱乐部</p><button class="filter" id="clSquareFilter" data-cl="filter"><img src="assets/club/filter-16.svg" alt="">筛选</button></div>
+          </div>
+          <div class="cl-sq-list" id="clSquareList"></div>
+          <p class="cl-foot">找到同好，让每一次运动都有伴。</p>
+        </div>
     </div>
     <header class="fixed-top juniu-top grad-lime-head">
       <div class="row-search">
@@ -479,12 +492,12 @@ Running Crew.</p>
       </div>
       <div class="juniu-tabs">
         <a class="top-avatar tap" data-toast aria-label="我的头像"><img src="assets/img/avatar-me-44.png" alt=""></a>
-        <div class="juniu-tab-group">
-          <a class="top-tab juniu-all-tab tap" data-toast>
+        <div class="juniu-tab-group" role="tablist" aria-label="聚牛分类">
+          <a class="top-tab juniu-all-tab tap" data-cl="jn-all" role="tab" aria-selected="true">
             <span class="juniu-all-label"><span class="fs16 w7" style="color:#000">全部</span><img src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
             <i class="bar" aria-hidden="true"></i>
           </a>
-          <a class="tap" style="width:72px;height:44px;display:flex;align-items:center;justify-content:center" data-toast><span class="fs16 w7">俱乐部</span></a>
+          <a class="top-tab juniu-club-tab tap" data-cl="jn-club" role="tab" aria-selected="false"><span class="fs16 w7">俱乐部</span><i class="bar" aria-hidden="true"></i></a>
         </div>
         <a class="icon-btn top-msg tap" data-go="msg" aria-label="消息"><img src="assets/icons/msg-24b.svg" width="24" height="24" alt=""></a>
       </div>
@@ -1633,6 +1646,154 @@ Running Crew.</p>
 <section class="vb-section vb-detail" aria-labelledby="vbDetailTitle"><header><i></i><h2 id="vbDetailTitle">权益明细</h2></header><div class="vb-acc is-open" id="vbAcc"><button class="vb-acc-head" id="vbAccHead" aria-expanded="true" aria-controls="vbAccList"><span class="vb-acc-meta"><span class="vb-acc-title"><b>6项</b>权益明细</span><span class="vb-acc-desc">住宿折扣 · 雪票畅滑 · 欢迎礼包</span></span><svg class="vb-acc-chev" width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true"><path d="M5 11.5 9.5 7l4.5 4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="vb-acc-list" id="vbAccList"><li><b>专业教练优惠：</b>10 年以上教龄教练指导，享受 <b>91</b> 折优惠。</li><li><b>雪具租赁优惠：</b>全套 12 件套雪具（雪板、雪服、头盔等）全套租赁，享 <b>61</b> 折优惠，轻装滑雪。</li><li><b>住滑套餐优惠：</b>住宿 + 滑雪一站式住滑套餐，享 95 折优惠，省心畅滑。</li><li><b>文创周边：</b>限定滑雪主题文创周边，打卡留念，收藏雪季美好瞬间。</li><li><b>安全保障：</b>包含滑雪相关保险，为滑雪行程增添保障，安心畅滑。</li><li><b>酒店早餐：</b>配套丰盛早餐，热食、饮品、点心齐全，滑前元气补给。</li></ul></div></section>
 <section class="vb-section vb-notice" aria-labelledby="vbNoticeTitle"><header><i></i><h2 id="vbNoticeTitle">领取与使用须知</h2></header><ol><li><span>1</span>权益卡仅限本人使用，不可转赠、不可兑换现金；具体可用雪场及权益细则以小程序页面公示为准。</li><li><span>2</span>雪票、住宿等需提前在「牛牛运动」小程序预约，高峰时段名额有限，先约先得。</li><li><span>3</span>雪具租赁、餐饮折扣等权益仅限雪季有效期内使用，逾期自动失效。</li><li><span>4</span>如遇极端天气、雪场临时关闭等不可抗力，可按平台规则申请延期或赔付。</li><li><span>5</span>本次活动为限时活动，具体活动结束时间以实际告知为准；权益最终解释权归牛牛运动所有。</li></ol></section></div></div><header class="nav vb-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">权益卡</h1></header><button class="vb-buy" id="vbBuy">立即购买</button></section>
 <div class="my-dialog" id="myDialog" hidden><button class="my-dialog-mask" data-my-dialog-close aria-label="关闭弹窗"></button><form class="my-dialog-card" id="myDialogForm" role="dialog" aria-modal="true" aria-labelledby="myDialogTitle" novalidate><header><h2 id="myDialogTitle"></h2><button type="button" data-my-dialog-close aria-label="关闭">×</button></header><div class="my-dialog-body" id="myDialogBody"></div><p class="my-error" id="myDialogError" role="alert" hidden></p><footer><button type="button" class="my-outline" data-my-dialog-close>关闭</button><button class="btn btn-primary" type="submit" id="myDialogConfirm">确认</button></footer></form></div>
+<!-- =================== 俱乐部页面（2026-12-20） =================== -->
+<section class="page sub cl-page" id="page-clacts" data-page="clacts" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clActsBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title is-left">俱乐部活动</h1></header>
+</section>
+<section class="page sub cl-page is-white" id="page-clact" data-page="clact" data-parent="clacts" data-sb="light">
+  <div class="scroll" id="clActScroll">
+    <div class="cl-hero"><div class="carousel" id="clActCar" data-gap="0"><div class="carousel-track" id="clActTrack"></div></div><span class="bl" id="clActSt"></span><span class="cnt" id="clActCnt">1 / 1</span></div>
+    <div class="cl-dmain" id="clActBody"></div>
+  </div>
+  <header class="cl-ph" id="clActHead"><div class="bg"></div><button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><p class="nav-title is-left">活动详情</p></header>
+  <div class="cl-bbar" id="clActBar"></div>
+</section>
+<section class="page sub cl-page" id="page-clevents" data-page="clevents" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clEvsBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title is-left">俱乐部赛事</h1></header>
+</section>
+<section class="page sub cl-page is-white" id="page-clevent" data-page="clevent" data-parent="clevents" data-sb="light">
+  <div class="scroll" id="clEvScroll">
+    <div class="cl-hero"><div class="carousel" id="clEvCar" data-gap="0"><div class="carousel-track" id="clEvTrack"></div></div><span class="cnt is-top" id="clEvCnt">1 / 1</span></div>
+    <div class="cl-dmain">
+      <div class="cl-contents" id="clEvTop"></div>
+      <div class="cl-tabs" id="clEvTabs" role="tablist" aria-label="赛事内容"><button role="tab" data-tab-key="intro" class="is-on">介绍</button><button role="tab" data-tab-key="sign">报名</button><button role="tab" data-tab-key="sched">赛程</button><button role="tab" data-tab-key="result">赛果</button><i class="tabs-ind" data-w="32"></i></div>
+      <div class="cl-tabbody" id="clEvTab"></div>
+    </div>
+  </div>
+  <header class="cl-ph" id="clEvHead"><div class="bg"></div><button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><p class="nav-title is-left">赛事详情</p></header>
+  <div class="cl-bbar is-l" id="clEvBar"></div>
+</section>
+<section class="page sub cl-page" id="page-clmembers" data-page="clmembers" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clMemBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title is-left">俱乐部成员</h1></header>
+</section>
+<section class="page sub cl-page is-white" id="page-clalbum" data-page="clalbum" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clAlbumBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">俱乐部相册</h1></header>
+</section>
+<section class="page sub cl-page is-white has-dock" id="page-clphoto" data-page="clphoto" data-parent="clalbum">
+  <div class="scroll"><div class="cl-body" id="clPhotoBody"><div class="cl-photo"><div class="carousel" id="clPhotoCar" data-gap="12"><div class="carousel-track" id="clPhotoTrack"></div></div><span class="page-no" id="clPhotoNo">1 / 1</span></div><div class="cl-col g12" id="clPhotoInfo"></div></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">相册照片</h1></header>
+  <div class="cl-dock" id="clPhotoDock"><button class="cl-btn is-l is-pri is-full" data-back>返回相册</button></div>
+</section>
+<section class="page sub cl-page cl-chat-page" id="page-clchat" data-page="clchat" data-parent="club">
+  <div class="scroll" id="clChatScroll"><div class="cl-chat-body" id="clChatBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="clChatTitle">俱乐部群聊</h1></header>
+  <div class="cl-cbar">
+    <div class="cl-quick" id="clChatQuick"></div>
+    <div class="cl-input-row"><label class="cl-chat-in"><img src="assets/club/smile-20.svg" alt=""><input id="clChatIn" type="text" maxlength="200" placeholder="发信息…" aria-label="发信息" autocomplete="off" enterkeyhint="send"><button class="cl-chat-plus" data-cl="chat-plus" aria-label="更多"><img src="assets/club/plus-20.svg" alt=""></button></label><button class="cl-btn is-pri" data-cl="chat-send">发送</button></div>
+  </div>
+</section>
+<section class="page sub cl-page" id="page-clremoved" data-page="clremoved" data-parent="juniu">
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="clRemovedTitle">夜行跑步俱乐部群</h1></header>
+  <div class="cl-gone"><i><img src="assets/club/join-way-28.svg" alt=""></i><b>你已不在该俱乐部</b><p>历史消息已不可查看，去俱乐部广场找找新的运动同好吧</p><button class="cl-btn is-pri" data-cl="square">去俱乐部广场</button></div>
+  <div class="cl-mute"><div><img src="assets/club/lock-16.svg" alt="">你已被俱乐部移除，无法发言</div></div>
+</section>
+<section class="page sub cl-page has-dock" id="page-clpublic" data-page="clpublic" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clPubBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">俱乐部详情</h1></header>
+  <div class="cl-dock is-page" id="clPubDock"></div>
+</section>
+<section class="page sub cl-page has-dock" id="page-clmine" data-page="clmine" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clMineBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">俱乐部详情</h1></header>
+  <div class="cl-dock is-page" id="clMineDock"></div>
+</section>
+<section class="page sub cl-page has-dock" id="page-clapplied" data-page="clapplied" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clAppliedBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">俱乐部详情</h1></header>
+  <div class="cl-dock is-page" id="clAppliedDock"></div>
+</section>
+<section class="page sub cl-page" id="page-clmanage" data-page="clmanage" data-parent="club">
+  <div class="scroll"><div class="cl-body" id="clMgBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">俱乐部管理</h1></header>
+</section>
+<section class="page sub cl-page" id="page-clmore" data-page="clmore" data-parent="clmanage">
+  <div class="scroll"><div class="cl-body" id="clMoreBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">更多设置</h1></header>
+</section>
+<section class="page sub cl-page" id="page-clmm" data-page="clmm" data-parent="clmanage">
+  <div class="scroll"><div class="cl-body" id="clMmBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">成员管理</h1></header>
+</section>
+<section class="page sub cl-page" id="page-clmember" data-page="clmember" data-parent="clmm">
+  <div class="scroll"><div class="cl-body" id="clMemberBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">管理成员</h1></header>
+</section>
+<section class="page sub cl-page" id="page-clreview" data-page="clreview" data-parent="clmanage">
+  <div class="scroll"><div class="cl-body" id="clReviewBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">入会审核</h1></header>
+</section>
+<section class="page sub cl-page" id="page-clnotify" data-page="clnotify" data-parent="clmanage">
+  <div class="scroll"><div class="cl-body" id="clNotifyBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">活动与通知</h1></header>
+</section>
+<section class="page sub cl-page cl-info-page" id="page-clinfo" data-page="clinfo" data-parent="clmanage" data-sb="light">
+  <div class="scroll" id="clInfoScroll">
+    <div class="cl-ib-cover"><img id="clInfoCover" src="assets/club/photo-nightrun.jpg" alt=""><button class="chg" data-cl="info-cover"><img src="assets/club/camera-14.svg" alt="">更换封面</button></div>
+    <div class="cl-ib-main" id="clInfoBody"></div>
+  </div>
+  <header class="cl-ph" id="clInfoHead"><div class="bg"></div><button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><p class="nav-title is-left">基本信息</p></header>
+  <div class="cl-savebar"><button class="cl-btn is-l is-pri is-full" data-cl="info-save">保存修改</button></div>
+</section>
+<section class="page sub cl-page cl-reg-page" id="page-clreg" data-page="clreg" data-parent="juniu">
+  <div class="scroll"><div class="cl-body" id="clRegBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">主理人注册</h1></header>
+  <div class="cl-dock is-page" id="clRegDock"></div>
+</section>
+<section class="page sub cl-page cl-reg-page" id="page-clcreate" data-page="clcreate" data-parent="clreg">
+  <div class="scroll"><div class="cl-body" id="clCreateBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">创建俱乐部</h1></header>
+  <div class="cl-dock is-page" id="clCreateDock"></div>
+</section>
+<section class="page sub cl-page cl-reg-page" id="page-clsubmitted" data-page="clsubmitted" data-parent="juniu">
+  <div class="scroll"><div class="cl-body" id="clSubBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-cl="reg-exit" aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">提交成功</h1></header>
+  <div class="cl-dock is-page" id="clSubDock"></div>
+</section>
+<section class="page sub cl-page cl-reg-page" id="page-clprogress" data-page="clprogress" data-parent="juniu">
+  <div class="scroll"><div class="cl-body" id="clProgBody"></div></div>
+  <header class="nav cl-nav"><button class="back-btn" data-cl="reg-exit" aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">审核进度</h1></header>
+  <div class="cl-dock is-page" id="clProgDock"></div>
+</section>
+<!-- 俱乐部详情（主理人 / 成员 / 未加入 / 申请中 / 被限制访问，靠右上角胶囊里的演示身份切换） -->
+<section class="page sub cl-page" id="page-club" data-page="club" data-parent="juniu" data-sb="light">
+  <div class="scroll" id="clDtScroll">
+    <div class="cl-dt">
+      <div class="cl-dt-cover"><img id="clDtCover" src="assets/club/photo-hands.jpg" alt=""></div>
+      <div class="cl-dt-main">
+        <div class="cl-contents" id="clDtTop"></div>
+        <section class="cl-col g12" id="clDtLatest" aria-labelledby="clDtLatestTitle">
+          <div class="cl-head"><h3 id="clDtLatestTitle">最新活动</h3><button class="more" data-cl="acts">全部<img src="assets/club/chev-11.svg" alt=""></button></div>
+          <div class="cl-hs" id="clDtActs" data-dragscroll></div>
+          <div class="cl-hint" id="clDtHint"><div class="cl-dots" id="clDtDots" aria-hidden="true"></div><p class="cl-sec" id="clDtHintText">左右滑动，发现更多夜跑 →</p></div>
+        </section>
+        <section class="cl-col g12" aria-labelledby="clDtMomTitle">
+          <div class="cl-head"><h3 id="clDtMomTitle">俱乐部瞬间<small>MOMENTS</small></h3><button class="more" data-cl="album">全部<img src="assets/club/chev-11.svg" alt=""></button></div>
+          <div class="cl-moments" id="clDtMoments"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <header class="cl-ph" id="clDtHead">
+    <div class="bg"></div>
+    <button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button>
+    <p class="nav-title is-hide" id="clDtTitle">夜行跑步俱乐部</p>
+  </header>
+</section>
+<!-- /俱乐部页面 -->
   <!-- =================== 底部胶囊导航 =================== -->
   <nav class="tabbar" id="tabbar" data-active="home" data-center="map" aria-label="底部导航">
     <div class="tabbar-bg"></div>
@@ -1861,6 +2022,46 @@ Running Crew.</p>
     </div>
   </div>
 
+  <!-- =================== 俱乐部弹层（2026-12-20） =================== -->
+  <!-- 俱乐部：通用选项弹层（筛选、演示身份切换、隐私设置等） -->
+  <section class="sheet cl-sheet" id="sheet-clopts" aria-hidden="true" aria-labelledby="clOptsTitle">
+    <p class="sheet-title" id="clOptsTitle">请选择</p>
+    <p class="sheet-sub" id="clOptsSub"></p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <div class="cl-opts" id="clOptsList" role="group"></div>
+    <div class="ops" id="clOptsOps" hidden><button class="cl-btn is-l is-out" data-sheet-close>取消</button><button class="cl-btn is-l is-pri" data-cl="opt-ok">确定</button></div>
+  </section>
+  <!-- 俱乐部：文字弹层（申请理由、群公告） -->
+  <section class="sheet cl-sheet" id="sheet-cltext" aria-hidden="true" aria-labelledby="clTextTitle">
+    <p class="sheet-title" id="clTextTitle">填写</p>
+    <p class="sheet-sub" id="clTextSub"></p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <textarea id="clTextInput" aria-labelledby="clTextTitle"></textarea>
+    <p class="read" id="clTextRead" hidden></p>
+    <div class="ops"><button class="cl-btn is-l is-out" id="clTextCancel" data-sheet-close>取消</button><button class="cl-btn is-l is-pri" id="clTextOk" data-cl="text-ok">确定</button></div>
+  </section>
+  <!-- 俱乐部：被限制访问 -->
+  <section class="sheet cl-restrict" id="sheet-clrestrict" aria-hidden="true" aria-labelledby="clRestrictTitle">
+    <button class="close" data-sheet-close aria-label="关闭"><img src="assets/club/close-20.svg" alt=""></button>
+    <span class="warn"><img src="assets/club/warn-36.svg" alt=""></span>
+    <h2 id="clRestrictTitle">你已被该俱乐部限制访问</h2>
+    <p>无法查看俱乐部活动、赛事和联系方式</p>
+    <p class="sec">如有疑问，请联系平台客服核实</p>
+    <div class="ops"><button class="cl-btn is-l is-pri is-full" data-cl="restrict-ok">我知道了</button><button class="cl-btn is-l is-out is-full" data-cl="restrict-kefu">联系客服</button></div>
+  </section>
+  <!-- 俱乐部：居中确认弹窗 -->
+  <div class="cl-dialog" id="clDialog" hidden><div class="mask"></div><div class="box" id="clDialogBody" role="dialog" aria-modal="true" aria-labelledby="clDialogTitle"></div></div>
+  <!-- 俱乐部：活动 / 赛事报名 -->
+  <section class="sheet cl-sheet" id="sheet-clsign" aria-hidden="true" aria-labelledby="clSignTitle">
+    <p class="sheet-title" id="clSignTitle">报名</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <div class="cl-sign-act" id="clSignAct"></div>
+    <div class="cl-opts" id="clSignGroups" role="radiogroup" aria-label="选择分组"></div>
+    <div class="cl-sign-sum" id="clSignSum"></div>
+    <p class="sheet-sub" id="clSignNote"></p>
+    <div class="ops"><button class="cl-btn is-l is-pri is-full" id="clSignOk" data-cl="sign-ok">确认报名</button></div>
+  </section>
+  <!-- /俱乐部弹层 -->
   <!-- =================== 系统层 =================== -->
   <div class="statusbar">
     <p class="time">9:41</p>
@@ -1876,7 +2077,7 @@ Running Crew.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=f8884ac8227f"></script>
+<script src="js/app.js?v=171b80dfc68c"></script>
 <script src="js/booking.js?v=bfff8e2505ce"></script>
 <script src="js/pages.js?v=640552e0fcab"></script>
 <script src="js/msg.js?v=eace9a5d7227"></script>
@@ -1894,6 +2095,11 @@ Running Crew.</p>
 <script src="js/vip.js?v=903e0a770831"></script>
 <script src="js/vip-fan.js?v=c475dca11fcd"></script>
 <script src="js/vip-tilt.js?v=c7cb05348171"></script>
+<script src="js/club-data.js?v=bd15d28f0be9"></script>
+<script src="js/club.js?v=b56c6ce92ee0"></script>
+<script src="js/club-pages.js?v=daff17491f27"></script>
+<script src="js/club-admin.js?v=18705542c125"></script>
+<script src="js/club-create.js?v=651f11aba2a8"></script>
 <script>NN.start();</script>
 </body>
 </html>
