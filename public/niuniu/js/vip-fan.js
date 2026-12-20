@@ -441,6 +441,7 @@
     cardEls.forEach(function (el, i) {
       var sel = m.selected === i, hidden = m.selected !== null && !sel;
       el.setAttribute('aria-expanded', String(sel));
+      el.classList.toggle('is-open', sel); // 点开的卡只显示原图：上下的深色遮罩和卡面文字淡出（2026-12-21）
       el.tabIndex = hidden ? -1 : 0;
       el.setAttribute('aria-hidden', String(hidden));
     });

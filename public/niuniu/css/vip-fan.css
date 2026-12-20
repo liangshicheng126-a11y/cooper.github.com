@@ -94,3 +94,9 @@
 /* 权益卡页：完整列表，卡片滑到标签栏下面时直接裁掉（选中某张卡时不裁，让它升到顶部） */
 .vf-stage.is-list .vf-stack { clip-path: inset(136px 0 0 0); }
 .vf-open .vf-stage.is-list .vf-stack { clip-path: none; }
+
+/* 点开一张权益卡（会员卡页下面那叠）：完整展示原图，去掉上下的深色遮罩和压在图上的文字；收回时再淡回来（2026-12-21） */
+.vf-card .vf-face-shade, .vf-card .vf-face-logo, .vf-card .vf-face-name, .vf-card .vf-face-until, .vf-card .vf-face-badge,
+.vf-card .vf-face-tag, .vf-card .vf-face-no, .vf-card .vf-face-rule { transition: opacity 200ms var(--ease-out); }
+.vf-card.is-open .vf-face-shade, .vf-card.is-open .vf-face-logo, .vf-card.is-open .vf-face-name, .vf-card.is-open .vf-face-until, .vf-card.is-open .vf-face-badge,
+.vf-card.is-open .vf-face-tag, .vf-card.is-open .vf-face-no, .vf-card.is-open .vf-face-rule { opacity: 0; }
