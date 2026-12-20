@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* 测试开关：地址里带 ?native=1 时，手机上改用浏览器自己的缩放把 375 宽的页面铺满屏幕，
+   不再给整个页面套 transform 放大（用来对比 iPhone Safari 上转场是否更顺）。不带参数时完全不变 */
+(function () {
+  if (!/[?&]native=1(&|$)/.test(location.search)) return;
+  var w = Math.min(screen.width, screen.height);
+  if (!w || w > 500) return;
+  var s = w / 375;
+  document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=375, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=' + s + ', user-scalable=no, viewport-fit=cover');
+  document.documentElement.classList.add('native-fit');
+})();
+</script>
 <meta name="theme-color" content="#cff434">
 <title>牛牛运动 · 小程序演示</title>
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
@@ -14,7 +26,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=f2728ee899b1">
+<link rel="stylesheet" href="css/style.css?v=f6050b927242">
 <link rel="stylesheet" href="css/notes.css?v=66f5dbb549fe">
 <link rel="stylesheet" href="css/mine.css?v=9351afb3ac18">
 <link rel="stylesheet" href="css/map.css?v=39c1bcd40e09">

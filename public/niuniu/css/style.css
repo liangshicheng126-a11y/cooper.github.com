@@ -132,6 +132,8 @@ html[data-mode="full"] .island { display: none; }
 /* 手机上：手机自己有状态栏和底部横条，演示里画的那一份就不要了。
    整个画面上移 44px（假状态栏的高度），胶囊按钮正好贴在真状态栏下面。 */
 html[data-mode="full"] .device { transform: translateY(calc(-44px * var(--s))) scale(var(--s)); }
+/* 测试（?native=1）：浏览器已经按 375 宽整体缩放好了，这里不再用 transform，只往上挪 44px */
+html.native-fit[data-mode="full"] .device { transform: none; margin-top: -44px; }
 html[data-mode="full"] .statusbar,
 html[data-mode="full"] .home-indicator { display: none; }
 html[data-mode="full"] body { background: var(--bg-page); }
