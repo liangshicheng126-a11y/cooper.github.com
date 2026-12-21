@@ -201,6 +201,13 @@
   }
 
   function select(i) {
+    // 会员卡页（2026-12-21）：点开一张权益卡改用「权益卡」栏同一套展开方式（vip-wallet.js）——
+    // 卡片升到顶部只显示原图、下方半屏明细可上滑成整页、底部收成一小叠；收起时落回这里原来的位置
+    if (mode === 'embed' && NN.vipWallet && NN.vipWallet.openFrom) {
+      m.scrollV = 0; m.pull = 0;
+      NN.vipWallet.openFrom(i, screenY(m.ys[i].x));
+      return;
+    }
     // 换算到屏幕坐标：选中期间不滚动，收起时还原到原来的滚动位置（屏幕上位置不跳）
     for (var k = 0; k < N; k++) m.ys[k].x = screenY(m.ys[k].x);
     m.saved = m.scroll; m.scroll = 0; m.scrollV = 0;
@@ -572,6 +579,7 @@
     kick();
   });
   page.addEventListener('wheel', function (e) {
+    if (NN.vipWallet && NN.vipWallet.isOverlay && NN.vipWallet.isOverlay()) return; // 卡片详情盖在上面时不滚下面的叠卡
     if (!shown || m.selected !== null || e.target.closest('.vf-sheet-body, .my-dialog')) return;
     e.preventDefault();
     m.scrollV = 0;
@@ -652,5 +660,10 @@
 
   NN.vipFan = { count: VALID, show: show, hide: hide, select: function (i) { select(i); kick(); }, close: close, model: m };
   // 给「权益卡」栏的大卡堆叠（js/vip-wallet.js，2026-12-21）共用同一份卡片数据和卡面写法；只读，不改这里的任何行为
+  // 给 vip-wallet.js 从会员卡页点开 / 收回时用：这张卡现在在屏幕上的位置、暂时藏起这张卡、收回后把焦点还给它
+  NN.vipFan.cardY = function (i) { return screenY(m.ys[i].x); };
+  NN.vipFan.setHidden = function (i, on) { if (cardEls[i]) cardEls[i].style.visibility = on ? 'hidden' : ''; };
+  NN.vipFan.focusCard = function (i) { if (cardEls[i]) cardEls[i].focus({ preventScroll: true }); };
+  NN.vipFan.stageEl = stage;
   NN.vipFan.kit = { cards: CARDS, faceHTML: faceHTML, untilText: untilText, ICON: ICON, TINT: TINT, TINT_SOFT: TINT_SOFT, esc: esc };
 })();

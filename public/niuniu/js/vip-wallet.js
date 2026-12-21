@@ -105,7 +105,13 @@
     }
     return { y: H + 40, sc: 0.94, dim: 0, z: 100, hide: true };
   }
-  function pose(i) { return st.selected === null ? collapsedPose(i) : openPose(i); }
+  // 从「会员卡」页点开时（ov）：收起后这张卡落回会员卡页叠卡里它原来的位置，其余卡往下滑走
+  var ov = null;
+  function overlayPose(i) {
+    if (i === ov.i) return { y: NN.vipFan.cardY(i), sc: 1, dim: 0, z: 900 };
+    return { y: H + 40, sc: 0.94, dim: 0, z: 100, hide: true };
+  }
+  function pose(i) { return st.selected !== null ? openPose(i) : ov ? overlayPose(i) : collapsedPose(i); }
   function sheetTop() { return OPEN_T + cardH() + SHEET_GAP; }  // 半屏时面板的顶边
   function sheetRange() { return sheetTop() - OPEN_CLIP; }        // 半屏 → 整页要升多高（整页时顶边贴着导航栏下沿）
 
@@ -247,7 +253,7 @@
   // 这一帧哪些卡要在页面上：看得见的 + 还在动画里的（必须现在放上去）；
   // 屏幕上下各多留约 2 张作缓冲：空闲时提前放上去、滑走后晚一点再拿下，来回滑时不反复创建
   function inBuffer(i) {
-    if (st.selected !== null || animating) return false;
+    if (st.selected !== null || animating || ov) return false;
     var yn = T + i * PEEK - st.s;
     return yn > T - 4.5 * PEEK && yn < H + 2.5 * PEEK;
   }
@@ -268,7 +274,7 @@
   // 空闲时把缓冲区里的卡先放上去（每次最多 2 张）
   var warmTimer = 0;
   function prewarm() {
-    if (warmTimer || st.selected !== null) return;
+    if (warmTimer || st.selected !== null || ov) return;
     var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 80); };
     warmTimer = idle(function () {
       warmTimer = 0;
@@ -376,6 +382,17 @@
       if (r.dimV !== dim) { r.dimV = dim; r.dim.style.opacity = dim; }
     }
     var p = st.p, pc = clamp01(p);
+    if (ov) { // 会员卡页：会员卡、余额和下面那叠卡跟着淡出 / 淡回；收起快落地时和原来那张卡交叉淡化（两边卡片比例不同）
+      var fo = (1 - pc).toFixed(3);
+      if (NN.vipFan.stageEl) NN.vipFan.stageEl.style.opacity = fo;
+      if (scrollEl) scrollEl.style.opacity = fo;
+      var or = recs[ov.i];
+      if (or && or.live) {
+        var land = ov.closing && pc < 0.35;
+        if (land && !ov.shownBack) { ov.shownBack = true; NN.vipFan.setHidden(ov.i, false); }
+        or.el.style.opacity = land ? clamp01(pc / 0.35).toFixed(3) : '';
+      }
+    }
     // 提示文字跟着最后一张卡
     if (N > 0) {
       var ly = (recs[N - 1] && recs[N - 1].live ? recs[N - 1].y : collapsedPose(N - 1).y) + ch + 14;
@@ -427,7 +444,7 @@
     if (!shown || !page.classList.contains('is-visible')) { lastT = null; return; }
     step(ts / 1000);
     render();
-    if (settled() && lastT !== null) { lastT = null; return; }
+    if (settled() && lastT !== null) { lastT = null; if (ov && ov.closing && st.selected === null) hide(); return; }
     raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -481,6 +498,10 @@
   }
   function select(i) {
     if (st.selected !== null || i === null || i < 0 || i >= N) return;
+    if (ov) { // 收回途中又点了它：重新展开
+      if (i !== ov.i) return;
+      ov.closing = false; ov.shownBack = false; NN.vipFan.setHidden(i, true); stage.style.pointerEvents = '';
+    }
     if (st.sAnim) { st.s = st.sTarget; st.sv = 0; st.sAnim = false; } // 正在吸附时先落到位
     st.selected = i; st.last = i; st.pull = 0;
     st.e = 0; st.ev = 0; setFull(false);
@@ -497,6 +518,7 @@
     if (r && r.live) r.sov -= 0.9;
     st.selected = null; st.pull = 0;
     setFull(false); sheetDrag = null;
+    if (ov) { ov.closing = true; stage.style.pointerEvents = 'none'; } // 收回途中手指直接落到会员卡页上
     startTransition();
     syncA11y();
     kick();
@@ -710,7 +732,9 @@
   function close() { // 顶部返回键 / Esc：整页先回到半屏，半屏再收回堆叠
     if (st.selected === null) return false;
     if (st.eT === 1) { setFull(false); handleBtn.focus({ preventScroll: true }); return true; }
-    var was = deselect(); var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
+    var was = deselect();
+    if (ov) { ov.focusBack = true; return true; } // 落回会员卡页后再把焦点还给那张卡
+    var r = recs[was]; if (r && r.live) r.el.focus({ preventScroll: true });
     return true;
   }
   moreBtn.addEventListener('click', function () { var c = CARDS[st.last]; if (c && c.detail) NN.go(c.detail); });
@@ -752,7 +776,25 @@
     sheetEl.classList.remove('is-full'); handleBtn.setAttribute('aria-expanded', 'false'); handleBtn.setAttribute('aria-label', '展开完整详情');
     lastHead = -1; lastHint = '';
   }
+  // 会员卡页点开一张权益卡：盖在会员卡页上，展开方式和「权益卡」栏完全一样
+  function openFrom(i, y) {
+    if (ov) hide();
+    if (shown || i < 0 || i >= ALL.length) return;
+    if (CARDS !== ALL || N !== ALL.length) { resetCards(); CARDS = ALL; N = ALL.length; sheetFor = -1; }
+    shown = true;
+    closedNow();
+    layout();
+    ov = { i: i, closing: false, shownBack: false, focusBack: false };
+    stage.hidden = false; stage.style.pointerEvents = '';
+    stage.classList.remove('vip-pane-in');
+    emptyEl.hidden = true; hintEl.hidden = true;
+    page.classList.add('vw-overlay');
+    NN.vipFan.setHidden(i, true);
+    mount(i, y);
+    select(i);
+  }
   function show(animate) {
+    if (ov) hide();
     var n = readCount();
     if (!shown || n !== N) {
       if (n !== N || CARDS !== ALL) { resetCards(); CARDS = ALL.slice(0, n); N = n; sheetFor = -1; }
@@ -782,6 +824,15 @@
   }
   function hide() {
     if (!shown) return;
+    if (ov) { // 从会员卡页点开的：把会员卡页恢复原样（不动 #vipScroll 的显示状态）
+      var o = ov; ov = null;
+      NN.vipFan.setHidden(o.i, false);
+      if (NN.vipFan.stageEl) NN.vipFan.stageEl.style.opacity = '';
+      if (scrollEl) scrollEl.style.opacity = '';
+      stage.style.pointerEvents = '';
+      page.classList.remove('vw-overlay');
+      if (o.focusBack) setTimeout(function () { NN.vipFan.focusCard(o.i); }, 0);
+    }
     shown = false;
     closedNow();
     resetCards();
@@ -804,6 +855,7 @@
   NN.vipWallet = {
     show: show, hide: hide,
     select: function (i) { select(i); }, close: close,
+    openFrom: openFrom, isOverlay: function () { return !!ov; },
     state: st, mounted: function () { return recs.filter(function (r) { return r && r.live; }).length; }
   };
 })();
