@@ -418,7 +418,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .top-avatar { position: absolute; left: 16px; top: 6px; width: 40px; height: 40px; border-radius: 50%; }
 .top-avatar img { display: block; width: 40px; height: 40px; }
 .jn-me { transition: transform 120ms var(--ease-out, ease-out); }
-.jn-me::before { content: ""; position: absolute; left: -4px; right: -4px; top: -4px; bottom: -4px; } /* 聚牛头像点击区域放大到 48×48 */
+.jn-me::before { content: ""; position: absolute; left: -4px; right: -4px; top: -4px; bottom: -4px; } /* 聚牛、社牛头像点击区域放大到 48×48 */
 .jn-me:active { transform: scale(0.9); } /* 按下反馈 */
 .top-msg { left: 335px; top: 10px; width: 24px; height: 24px; }
 .top-tab { position: absolute; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; }
