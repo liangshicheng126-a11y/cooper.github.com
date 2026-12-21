@@ -493,18 +493,29 @@
 
   var cal = { y: 2026, m: 12, pick: '' };
   function countOn(d) { return find(S.type, d, S.F).length; }
-  function renderCal() {
-    var first = iso(cal.y, cal.m, 1), a = parts(TODAY), z = parts(LAST);
-    var lead = (new Date(cal.y, cal.m - 1, 1).getDay() + 6) % 7, days = new Date(cal.y, cal.m, 0).getDate(), h = '';
-    $('jcTitle').textContent = cal.y + '年' + cal.m + '月';
+  function shiftM(y, m, d) { m += d; if (m < 1) { y--; m = 12; } else if (m > 12) { y++; m = 1; } return { y: y, m: m }; }
+  function canGo(d) {                              // 只能看 12月8日–1月6日 所在的月份
+    var a = parts(TODAY), z = parts(LAST), t = shiftM(cal.y, cal.m, d), k = t.y * 12 + t.m;
+    return k >= a.y * 12 + a.m && k <= z.y * 12 + z.m;
+  }
+  function gridHTML(y, m) {
+    var first = iso(y, m, 1), h = '';
+    var lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
     for (var k = 0; k < lead; k++) h += '<span></span>';
     for (var d = 1; d <= days; d++) {
       var dt = first.slice(0, 8) + p2(d), n = dt >= TODAY && dt <= LAST ? countOn(dt) : 0, on = dt === cal.pick;
       h += '<button class="cal-cell' + (n || on ? ' has' : ' past') + (on ? ' is-on' : '') + '"' + (n || on ? ' data-d="' + dt + '" aria-pressed="' + on + '"' : ' disabled') +
         '><span class="d">' + (relDay(dt) || d) + '</span>' + (n || on ? '<span class="s">' + n + ' 场</span>' : '') + '</button>';
     }
-    $('jcGrid').innerHTML = h;
-    var isFirst = cal.y === a.y && cal.m === a.m, isLast = cal.y === z.y && cal.m === z.m;
+    return h;
+  }
+  function renderCal() {
+    var pv = shiftM(cal.y, cal.m, -1), nx = shiftM(cal.y, cal.m, 1);
+    $('jcTitle').textContent = cal.y + '年' + cal.m + '月';
+    $('jcGrid').innerHTML = gridHTML(cal.y, cal.m);
+    $('jcGridPrev').innerHTML = canGo(-1) ? gridHTML(pv.y, pv.m) : '';   // 左右两屏只给滑动时看，不能点
+    $('jcGridNext').innerHTML = canGo(1) ? gridHTML(nx.y, nx.m) : '';
+    var isFirst = !canGo(-1), isLast = !canGo(1);
     $('jcPrev').disabled = isFirst; $('jcNext').disabled = isLast;
     $('jcPrev').firstElementChild.src = 'assets/icons/' + (isFirst ? 'cal-prev-off' : 'cal-prev') + '.svg';
     $('jcNext').firstElementChild.src = 'assets/icons/' + (isLast ? 'cal-next-off' : 'cal-next') + '.svg';
@@ -519,8 +530,73 @@
     cal.pick = cal.pick === d ? '' : d;
     renderCal();
   });
-  $('jcPrev').addEventListener('click', function () { if (cal.m === 1) { cal.y--; cal.m = 12; } else cal.m--; renderCal(); });
-  $('jcNext').addEventListener('click', function () { if (cal.m === 12) { cal.y++; cal.m = 1; } else cal.m++; renderCal(); });
+
+  /* 月历左右滑动：手指跟着走，松手按距离 / 速度决定翻不翻页；到头了有阻尼、回弹 */
+  var CW = 343, view = $('jcView'), track = $('jcTrack'), off = 0, drag = null;
+  function setOff(x, anim) {
+    off = x;
+    track.classList.toggle('is-anim', !!anim);
+    track.style.transform = 'translate3d(' + (x - CW) + 'px,0,0)';
+  }
+  function liveOff() {                             // 动画中途按住：从当前位置接着拖
+    var t = getComputedStyle(track).transform;
+    if (!t || t === 'none') return off;
+    return new DOMMatrixReadOnly(t).m41 + CW;
+  }
+  function fadeIn() {
+    var g = $('jcGrid');
+    g.classList.remove('is-fade'); void g.offsetWidth; g.classList.add('is-fade');
+  }
+  function go(d, from) {                           // d = 1 下个月，-1 上个月；from = 松手时轨道的位置
+    if (!canGo(d)) { setOff(0, !NN.reduced()); return; }
+    var t = shiftM(cal.y, cal.m, d);
+    cal.y = t.y; cal.m = t.m;
+    renderCal();
+    if (NN.reduced()) { setOff(0, false); fadeIn(); return; }   // 减弱动态效果：不滑，直接淡入
+    setOff(from + d * CW, false);                  // 换月后把轨道挪回原样，画面不跳
+    void track.offsetWidth;
+    setOff(0, true);
+  }
+  $('jcPrev').addEventListener('click', function () { go(-1, liveOff()); });
+  $('jcNext').addEventListener('click', function () { go(1, liveOff()); });
+  view.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var x = liveOff();
+    setOff(x, false);
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, base: x, decided: false, lx: e.clientX, lt: performance.now(), v: 0 };
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var s = NN.scale(), dx = (e.clientX - drag.sx) / s, dy = (e.clientY - drag.sy) / s;
+    if (!drag.decided) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;   // 小于 6px 算轻点，交给选日期
+      drag.decided = true;
+      if (Math.abs(dx) <= Math.abs(dy)) { drag = null; setOff(0, !NN.reduced()); return; }   // 竖着拖不管
+      try { view.setPointerCapture(drag.id); } catch (err) { /* 忽略 */ }
+      view.classList.add('is-dragging');
+    }
+    var now = performance.now();
+    drag.v = drag.v * 0.2 + ((e.clientX - drag.lx) / s / Math.max(1, now - drag.lt)) * 0.8;
+    drag.lx = e.clientX; drag.lt = now;
+    var x = drag.base + dx;
+    if ((x > 0 && !canGo(-1)) || (x < 0 && !canGo(1))) x *= 0.35;   // 没有上 / 下个月：拉不动，松手回弹
+    setOff(Math.max(-CW, Math.min(CW, x)), false);
+  });
+  function dragEnd(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var st = drag;
+    drag = null;
+    view.classList.remove('is-dragging');
+    if (!st.decided) { if (off) setOff(0, !NN.reduced()); return; }   // 只是点了一下：把没走完的动画走完
+    NN.suppressNextClick();
+    var v = performance.now() - st.lt > 100 ? 0 : st.v;              // 停住再松手不算甩
+    var d = off < -CW * 0.25 ? 1 : off > CW * 0.25 ? -1 : 0;
+    if (v < -0.35) d = off <= 0 ? 1 : 0;
+    else if (v > 0.35) d = off >= 0 ? -1 : 0;
+    if (d && canGo(d)) go(d, off); else setOff(0, !NN.reduced());
+  }
+  view.addEventListener('pointerup', dragEnd);
+  view.addEventListener('pointercancel', dragEnd);
   function applyDate(d) { S.date = d; NN.closeSheet(); render(true); }
   $('jcOk').addEventListener('click', function () { applyDate(cal.pick); });
   $('jcAll').addEventListener('click', function () { applyDate(''); });
@@ -528,6 +604,7 @@
     enter: function () {
       var a = parts(S.date || TODAY);
       cal.y = a.y; cal.m = a.m; cal.pick = S.date;
+      drag = null; view.classList.remove('is-dragging'); setOff(0, false);
       $('jcSub').textContent = '12月8日 – 1月6日，' + (S.type !== 'all' || chipsOf(S.F).length ? '场次按当前条件计算' : '点有场次的日期查看');
       renderCal();
     }

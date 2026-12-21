@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="css/vip-wallet.css?v=3ecfc2e8b544">
 <link rel="stylesheet" href="css/vip-tilt.css?v=670f2646c787">
 <link rel="stylesheet" href="css/club.css?v=1ad3b52a26fc">
-<link rel="stylesheet" href="css/juniu.css?v=0190e1e9595e">
+<link rel="stylesheet" href="css/juniu.css?v=e2e594074bcd">
 </head>
 <body>
 <div class="viewport">
@@ -2003,7 +2003,13 @@ Running Crew.</p>
     <p class="abs fs14 w7" id="jcTitle" style="left:60px;top:94px;width:255px;text-align:center" aria-live="polite"></p>
     <button class="cal-nav" id="jcNext" style="left:315px" aria-label="下个月"><img src="assets/icons/cal-next.svg" alt=""></button>
     <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-    <div class="cal-grid" id="jcGrid"></div>
+    <div class="jc-view" id="jcView">
+      <div class="jc-track" id="jcTrack">
+        <div class="cal-grid" id="jcGridPrev" aria-hidden="true" inert></div>
+        <div class="cal-grid" id="jcGrid"></div>
+        <div class="cal-grid" id="jcGridNext" aria-hidden="true" inert></div>
+      </div>
+    </div>
     <p class="abs fs14 w5" id="jcPicked" style="left:16px;top:448px"></p>
     <div class="jc-foot">
       <button class="btn btn-outline btn-lg tap" id="jcAll">全部日期</button>
@@ -2117,7 +2123,7 @@ Running Crew.</p>
 <script src="js/club-pages.js?v=71701f51702a"></script>
 <script src="js/club-admin.js?v=d74bd8c58f6c"></script>
 <script src="js/club-create.js?v=b59b235d416f"></script>
-<script src="js/juniu.js?v=53dcf1abf142"></script>
+<script src="js/juniu.js?v=37cf84e9592a"></script>
 <script>NN.start();</script>
 </body>
 </html>
