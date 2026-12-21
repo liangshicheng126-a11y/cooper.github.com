@@ -921,13 +921,17 @@
     NN.closeSheet(true);
     if (!flUser) return;
     var id = flUser;
+    if (NN.confirmUnfollow) NN.confirmUnfollow({ name: uname(id), av: img(USERS[id].av) }, function () { unfollowFromList(id); });   // 取消关注先确认
+    else unfollowFromList(id);
+  });
+  function unfollowFromList(id) {
     USERS[id].iFollow = false;
     window.dispatchEvent(new CustomEvent('nn:followchange'));
     var row = flList.querySelector('.fl-row[data-u="' + id + '"]');
     if (flTab === 'follow' && row) { row.classList.add('is-gone'); setTimeout(renderFl, 230); }
     else renderFl();
     NN.toast('已取消关注');
-  });
+  }
   $('flRemarkClr').addEventListener('click', function () { $('flRemarkIn').value = ''; $('flRemarkIn').focus(); });
   function saveRemark() {
     var v = $('flRemarkIn').value.trim();

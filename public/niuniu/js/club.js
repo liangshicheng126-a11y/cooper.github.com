@@ -206,12 +206,27 @@
       (cfg.html || '') +
       (cfg.text ? '<p>' + esc(cfg.text) + '</p>' : '') +
       (cfg.check ? '<button class="chk' + (cfg.checked ? ' is-on' : '') + '" data-cl="dlg-check" role="checkbox" aria-checked="' + !!cfg.checked + '"><i></i>' + esc(cfg.check) + '</button>' : '') +
-      '<div class="ops">' + btn(cfg.cancelText || '取消', 'is-l is-out', 'dlg-cancel') + btn(cfg.okText || '确定', 'is-l ' + (cfg.danger ? 'is-danger' : 'is-pri') + (cfg.requireCheck && !cfg.checked ? ' is-dis' : ''), 'dlg-ok') + '</div>');
+      '<div class="ops">' + btn(cfg.cancelText || '取消', 'is-l is-out', 'dlg-cancel') + btn(cfg.okText || '确定', 'is-l ' + (cfg.okClass || (cfg.danger ? 'is-danger' : 'is-pri')) + (cfg.requireCheck && !cfg.checked ? ' is-dis' : ''), 'dlg-ok') + '</div>');
+    stopClosing();
     box.hidden = false;
-    var ok = box.querySelector('[data-cl="dlg-ok"]');
-    if (ok) ok.focus({ preventScroll: true });
+    var f = box.querySelector(cfg.focusCancel ? '[data-cl="dlg-cancel"]' : '[data-cl="dlg-ok"]');
+    if (f) f.focus({ preventScroll: true });
   }
-  function closeDialog() { el('clDialog').hidden = true; dlgCfg = null; }
+  /* 关闭：遮罩淡出、弹窗轻轻缩小淡出（160ms，比进场快）；关到一半又打开，直接接着显示 */
+  var closing = [];
+  function stopClosing() { closing.forEach(function (a) { a.onfinish = null; a.cancel(); }); closing = []; el('clDialog').style.pointerEvents = ''; }
+  function closeDialog() {
+    var box = el('clDialog');
+    dlgCfg = null;
+    stopClosing();
+    if (box.hidden) return;
+    var mask = box.querySelector('.mask'), body = box.querySelector('.box');
+    if (reduceMQ.matches || typeof body.animate !== 'function') { box.hidden = true; return; }
+    var o = { duration: 160, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
+    closing = [mask.animate([{ opacity: 1 }, { opacity: 0 }], o), body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.96)' }], o)];
+    box.style.pointerEvents = 'none';
+    closing[1].onfinish = function () { closing.forEach(function (a) { a.cancel(); }); closing = []; box.hidden = true; box.style.pointerEvents = ''; };
+  }
 
   /* ---------- 4. 聚牛页：全部 / 俱乐部 页签 + 俱乐部广场 ---------- */
   var juniu = NN.pages.juniu;
@@ -649,6 +664,16 @@
     }
     window.addEventListener('load', function () { setTimeout(function () { idle(next); }, 1200); });
   })();
+
+  /* 取消关注前先确认（俱乐部、消息、笔记、社交主页的关注按钮共用）。who：{ name, av } */
+  NN.confirmUnfollow = function (who, onOk) {
+    dialog({
+      title: '确定不再关注？',
+      html: '<div class="who">' + (who.av ? '<img decoding="async" class="cl-av" src="' + esc(who.av) + '" alt="">' : '') + '<div><b>' + esc(who.name) + '</b><span>取消后，Ta 的新动态不会再出现在你的关注里</span></div></div>',
+      cancelText: '取消', okText: '不再关注', okClass: 'is-dark', focusCancel: true,
+      onOk: onOk
+    });
+  };
 
   /* ---------- 10. 对外 ---------- */
   NN.club = {

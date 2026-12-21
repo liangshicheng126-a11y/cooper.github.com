@@ -526,8 +526,12 @@
     share: function () { NN.toast('已复制链接，可以发给运动伙伴', 'ok'); },
     'to-club': function () { K.backTo('club'); },
     follow: function (t) {
-      var id = t.getAttribute('data-id'), m = K.member(K.C(), id);
+      var id = t.getAttribute('data-id'), c = K.C(), m = K.member(c, id) || (K.ownerOf(c) && K.ownerOf(c).id === id ? K.ownerOf(c) : null);
       var on = !(followed[id] != null ? followed[id] : !!(m && m.followed));
+      if (!on && !t._ffOk) {                         // 取消关注：先确认，确认后再走取消动效
+        NN.confirmUnfollow({ name: m ? m.name : '', av: m && m.av }, function () { t._ffOk = true; more.follow(t); t._ffOk = false; });
+        return;
+      }
       followed[id] = on;
       // 原地换状态（不整页重画），按钮才能做关注 / 取消关注的过渡；同一个人在本页的其他关注按钮一起变
       Array.prototype.forEach.call(document.querySelectorAll('[data-cl="follow"][data-id="' + id + '"]'), function (b) {

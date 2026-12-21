@@ -267,8 +267,12 @@
     var p = N.person(S.profileId), u = userOf(p), uid = p.msgId || p.id;
     if (!u) return;
     var on = !u.iFollow, fan = u.fan;
-    NN.followFx($('pfFollow'), function () { NM.setFollowing(uid, on); syncProfile(); }, on);
-    NN.toast(on ? (fan ? '已回关' : '已关注') : '已取消关注');
+    function go() {
+      NN.followFx($('pfFollow'), function () { NM.setFollowing(uid, on); syncProfile(); }, on);
+      NN.toast(on ? (fan ? '已回关' : '已关注') : '已取消关注');
+    }
+    if (!on && NN.confirmUnfollow) NN.confirmUnfollow({ name: p.name, av: p.profileAvatar || p.avatar }, go);   // 取消关注先确认
+    else go();
   });
   $('pfChat').addEventListener('click', function () {
     var p = N.person(S.profileId);

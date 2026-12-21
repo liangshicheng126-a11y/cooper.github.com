@@ -110,7 +110,7 @@
   $('ntLike').addEventListener('click', function () { N.toggle(N.current().id, 'liked'); NN.pop(this.querySelector('img')); });
   $('ntCollect').addEventListener('click', function () { N.toggle(N.current().id, 'saved'); NN.pop(this.querySelector('img')); NN.toast(N.current().saved ? '已收藏' : '已取消收藏'); });
   $('ntAuthor').addEventListener('click', function () { N.profile(N.current().authorId); });
-  $('ntFollow').addEventListener('click', function () { var person = N.person(N.current().authorId), on = !followState(person); NN.followFx($('ntFollow'), function () { if (person.msgId) NN.msg.setFollowing(person.msgId, on); syncDetail(); }, on); NN.toast(followState(person) ? '已关注' : '已取消关注'); });
+  $('ntFollow').addEventListener('click', function () { var person = N.person(N.current().authorId), on = !followState(person); if (!on && NN.confirmUnfollow) { NN.confirmUnfollow({ name: person.name, av: person.avatar }, function () { NN.followFx($('ntFollow'), function () { if (person.msgId) NN.msg.setFollowing(person.msgId, false); syncDetail(); }, false); NN.toast('已取消关注'); }); return; } NN.followFx($('ntFollow'), function () { if (person.msgId) NN.msg.setFollowing(person.msgId, on); syncDetail(); }, on); NN.toast(followState(person) ? '已关注' : '已取消关注'); });
   $('ntEdit').addEventListener('click', function () { N.compose(N.current().id); });
 
   function renderMedia() {
