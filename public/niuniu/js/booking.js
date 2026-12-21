@@ -277,21 +277,83 @@
     for (var k = 0; k < 12; k++) {
       var n = hourFree(k), t = hm(2 * k);
       h += '<button class="hcell' + (n ? '' : ' is-full') + '" data-h="' + k + '" aria-label="' + t + (n ? ' 开始，剩 ' + n + ' 片场' : '，已满') + '"' + (n ? '' : ' aria-disabled="true"') + '>' +
-        '<i class="fill"></i><span class="t">' + t + '</span><span class="n">' + (n ? '剩 ' + n + ' 片' : '满') + '</span></button>';
+        '<span class="t">' + t + '</span><span class="n">' + (n ? '剩 ' + n + ' 片' : '满') + '</span></button>';
     }
-    hoursEl.innerHTML = h;
+    hoursEl.innerHTML = h + '<i class="hsel" aria-hidden="true"></i><i class="hsel" aria-hidden="true"></i>';
+    hsel = hoursEl.querySelectorAll('.hsel');
   }
-  // 选中的时段整段填绿；从半点开始或结束时，那一格只填一半
-  function paintHours() {
-    each(hoursEl.children, function (c, k) {
-      var a = Math.max(S.s, 2 * k), b = Math.min(S.e, 2 * k + 2);
-      var f = c.querySelector('.fill');
-      if (b > a) { f.style.left = ((a - 2 * k) * 50) + '%'; f.style.width = ((b - a) * 50) + '%'; }
-      else { f.style.width = '0'; f.style.left = (S.s >= 2 * k + 2 ? 100 : 0) + '%'; }
-      var on = b > a;
+  // 选中的时段整段填绿：一行一块绿色（时段跨两行时就是上下两块）。
+  // 换时段时绿块用底部导航同一组弹簧滑过去：同一行左右滑，换到另一行就上下滑；从半点开始或结束时只盖半格
+  var hsel = [];
+  var HB = [{ on: false }, { on: false }];   // 两块绿块现在停在哪：{ on, row, x, y, w, h }
+  function cellBox(k) { var c = hoursEl.children[k]; return { x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }; }
+  function segments() {                      // 选中时段按行切成 1～2 段，换算成要盖住的位置
+    var out = [];
+    for (var r = 0; r < 2; r++) {
+      var a = Math.max(S.s, 12 * r), b = Math.min(S.e, 12 * r + 12);
+      if (b <= a) continue;
+      var L = cellBox(a >> 1), R = cellBox((b - 1) >> 1);
+      var x = L.x + (a % 2 ? L.w / 2 : 0), right = R.x + ((b - 1) % 2 ? R.w : R.w / 2);
+      out.push({ row: r, x: x, y: L.y, w: right - x, h: L.h });
+    }
+    return out;
+  }
+  function liveBox(i) {                       // 正在动的绿块此刻在哪（动画中途再点也从当前画面接着走）
+    var el = hsel[i], st = HB[i];
+    if (!el._a) return { x: st.x, y: st.y, w: st.w };
+    var m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+    return { x: m.m41, y: m.m42, w: parseFloat(getComputedStyle(el).width) || st.w };
+  }
+  function placeSel(i, to, from, show, animate) {
+    var el = hsel[i];
+    var cur = from || to;
+    if (el._a) { el._a.cancel(); el._a = null; }
+    el.style.height = to.h + 'px';
+    el.style.width = to.w + 'px';
+    el.style.transform = 'translate3d(' + to.x + 'px,' + to.y + 'px,0)';
+    el.style.opacity = show ? '1' : '0';
+    if (animate && from && NN.springFrames && el.animate && (from.x !== to.x || from.y !== to.y || from.w !== to.w)) {
+      var fx = NN.springFrames(cur.x, 0, to.x), fy = NN.springFrames(cur.y, 0, to.y), fw = NN.springFrames(cur.w, 0, to.w);
+      var n = Math.max(fx.length, fy.length, fw.length);
+      var pick = function (f, k) { return f[Math.min(k, f.length - 1)].x; };
+      var keys = [];
+      for (var k = 0; k < n; k++) keys.push({ transform: 'translate3d(' + pick(fx, k).toFixed(2) + 'px,' + pick(fy, k).toFixed(2) + 'px,0)', width: Math.max(0, pick(fw, k)).toFixed(2) + 'px' });
+      el._a = el.animate(keys, { duration: (n - 1) * 1000 / 60, easing: 'linear' });
+      el._a.onfinish = function () { el._a = null; };
+    }
+    HB[i] = { on: show, row: to.row, x: to.x, y: to.y, w: to.w, h: to.h };
+  }
+  function paintHours(animate) {
+    each(hoursEl.querySelectorAll('.hcell'), function (c, k) {
+      var on = Math.min(S.e, 2 * k + 2) > Math.max(S.s, 2 * k);
       c.classList.toggle('is-on', on);
       c.setAttribute('aria-pressed', String(on && S.s === 2 * k));
     });
+    if (!hsel.length || !hoursEl.offsetWidth) return;         // 页面还没显示时量不到位置，显示后再画
+    var segs = segments();
+    var move = animate && !NN.reduced();
+    var old = HB.map(function (st, i) { return st.on ? liveBox(i) : null; });
+    var used = [false, false], given = [null, null];
+    // 先让同一行的绿块接着横着走；剩下的从另一行的绿块那里上下滑过来
+    segs.forEach(function (sg, j) {
+      for (var i = 0; i < 2; i++) if (!used[i] && HB[i].on && HB[i].row === sg.row) { used[i] = true; given[j] = i; return; }
+    });
+    segs.forEach(function (sg, j) {
+      if (given[j] !== null) return;
+      for (var i = 0; i < 2; i++) if (!used[i]) { used[i] = true; given[j] = i; return; }
+    });
+    var anyOld = old[0] || old[1];
+    segs.forEach(function (sg, j) {
+      var i = given[j];
+      var from = old[i] || anyOld;                // 新冒出来的一块：从原来那块的位置分出来
+      placeSel(i, sg, move ? from : null, true, move);
+    });
+    for (var i = 0; i < 2; i++) {
+      if (used[i]) continue;
+      if (!HB[i].on) { hsel[i].style.opacity = '0'; continue; }
+      var target = segs[0];                       // 多出来的一块：并到留下的那块上再淡出
+      placeSel(i, { row: target.row, x: target.x, y: target.y, w: target.w, h: target.h }, move ? old[i] : null, false, move);
+    }
   }
   function hoursText(d) { return (d / 2) + ' 小时'; }
   function maxDur(s) { for (var d = 4; d >= 2; d--) if (rangeOk(s, s + d)) return d; return 0; }
@@ -369,7 +431,7 @@
     $('bkRange').textContent = range(S.s, S.e);
     $('bkAmt').textContent = '¥' + amount();
     $('bkDesc').textContent = priceText();
-    paintHours();
+    paintHours(animate);
     paintDur(animate);
   }
   function renderBooking() {
@@ -452,7 +514,7 @@
       indX = null;
       renderBooking();
     },
-    show: function () { indX = null; paintDur(false); }
+    show: function () { indX = null; HB = [{ on: false }, { on: false }]; paintHours(false); paintDur(false); }
   };
   renderBooking();
 

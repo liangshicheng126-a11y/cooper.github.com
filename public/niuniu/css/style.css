@@ -758,9 +758,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .bk-venue .fac .tag { height: 20px; background: #fff; color: var(--text-secondary); font-weight: 400; }
 /* 选择时间：按小时一格，两行各 6 格 */
 .hgrid { position: absolute; left: 16px; top: 52px; width: 311px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 6px; }
-.hcell { position: relative; height: 48px; border-radius: var(--r-8); background: var(--brand-soft); overflow: hidden; text-align: center; transition: scale var(--dur-press) var(--ease-out); }
+.hcell { position: relative; z-index: 1; height: 48px; border-radius: var(--r-8); background: var(--brand-soft); overflow: hidden; text-align: center; transition: scale var(--dur-press) var(--ease-out); }
 .hcell:active { scale: 0.95; }
-.hcell .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--brand); transition: left var(--dur-tab) var(--ease-out), width var(--dur-tab) var(--ease-out); }
+.hsel { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 48px; border-radius: var(--r-8); background: var(--brand); mix-blend-mode: multiply; pointer-events: none; opacity: 0; transition: opacity var(--dur-tab) var(--ease-out); will-change: transform, width; }
 .hcell .t, .hcell .n { position: absolute; left: 0; width: 100%; font-size: 12px; line-height: 18px; }
 .hcell .t { top: 6px; font-weight: 500; color: var(--text-primary); }
 .hcell .n { top: 24px; color: var(--brand-emphasis); }
