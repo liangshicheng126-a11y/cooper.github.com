@@ -43,6 +43,31 @@
 .vw-sheet .vf-sheet-head:active { cursor: grabbing; }
 .vw-sheet-body { padding-bottom: 96px; }
 
+/* 上滑看完整详情（2026-12-21）：面板放在卡片层里，展开的卡（z 200）在它下面，底部那一小叠（z 300+）在它上面；
+   收起堆叠时面板退到所有卡下面 */
+.vw-sheet { z-index: 0; }
+#page-vip.vw-open .vw-sheet { z-index: 250; }
+/* 把手做成按钮：点一下在半屏和整页之间切换，热区 88×24 */
+.vw-handle { display: flex; align-items: center; justify-content: center; width: 88px; height: 24px; margin: -8px auto 0; padding: 0; border: 0; background: none; cursor: inherit; -webkit-tap-highlight-color: transparent; }
+.vw-handle:focus-visible { outline: 2px solid var(--brand-emphasis); outline-offset: -2px; border-radius: 8px; }
+.vw-head-text { will-change: transform; }
+.vw-head-text h2 { margin-top: 11px; }
+/* 整页时标题左边的卡片小图（真实卡片比例 1.586:1） */
+.vw-mini { position: absolute; left: 20px; top: 31px; width: 56px; height: 35px; border-radius: 6px; overflow: hidden; opacity: 0; transform-origin: 0 50%;
+  background: linear-gradient(125deg, var(--c1), var(--c2)); box-shadow: 0 2px 6px rgba(17, 17, 17, .16); pointer-events: none; }
+.vw-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vw-mini.is-expired img { filter: grayscale(1) brightness(.92); }
+.vw-mini.is-expired { background: linear-gradient(125deg, #9aa0a6, #5f6368); }
+/* 半屏时列表不自己滚动：往上滑就是把面板拉成整页；整页时才能上下滚 */
+.vw-sheet:not(.is-full) .vw-sheet-body { overflow: hidden; touch-action: none; }
+/* 卡片信息（卡号、有效期、状态） */
+.vw-info { padding-top: 20px; list-style: none; will-change: transform, opacity; }
+.vw-info h3 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.vw-info dl { margin: 0; }
+.vw-info dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e8eaed; }
+.vw-info dt { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.vw-info dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; }
+
 /* 空状态：沿用「我的」页的空状态样式 */
 .vw-empty { position: absolute; left: 0; right: 0; top: 136px; }
 
