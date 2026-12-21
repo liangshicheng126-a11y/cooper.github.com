@@ -26,8 +26,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=4cf4fadeb1db">
-<link rel="stylesheet" href="css/notes.css?v=45c664bf3b3e">
+<link rel="stylesheet" href="css/style.css?v=5da880d31b99">
+<link rel="stylesheet" href="css/notes.css?v=dff305d7b28a">
 <link rel="stylesheet" href="css/mine.css?v=fecdf251f882">
 <link rel="stylesheet" href="css/map.css?v=88fa9dc5fa0b">
 <link rel="stylesheet" href="css/profile.css?v=ab6dfe8d8ef3">
@@ -1517,7 +1517,7 @@ Running Crew.</p>
       <div class="nt-gallery carousel" id="ntGallery" data-gap="0"><div class="carousel-track" id="ntGalleryTrack"></div></div>
       <div class="nt-dots" id="ntDots" aria-label="笔记媒体"></div>
       <div class="nt-detail-body">
-        <div class="nt-author"><button id="ntAuthor" class="nt-author-button"><img id="ntAvatar" alt=""><span id="ntAuthorName"></span></button><button class="nt-follow" id="ntFollow">＋关注</button></div>
+        <div class="nt-author"><button id="ntAuthor" class="nt-author-button"><img id="ntAvatar" alt=""><span id="ntAuthorName"></span></button><button class="nt-follow ff-btn" id="ntFollow">＋关注</button></div>
         <h1 id="ntTitle"></h1><p class="nt-body" id="ntBody"></p><div id="ntTopics" class="nt-detail-topics"></div>
         <button class="nt-place" id="ntPlace"><img loading="lazy" decoding="async" src="assets/notes/pin.svg" alt=""><span></span></button>
         <p class="nt-time" id="ntTime"></p>
@@ -1553,7 +1553,7 @@ Running Crew.</p>
   </section>
 
   <section class="page sub nt-page nt-profile" id="page-noteprofile" data-page="noteprofile" data-parent="shequ" data-sb="light">
-    <div class="scroll" id="ntProfileScroll"><div class="nt-profile-hero"><div class="nt-profile-person" id="ntProfilePerson"><img id="ntProfileAvatar" alt=""><span><strong id="ntProfileName"></strong><button type="button" class="pf-profile-id-copy" id="pfProfileCopyId" aria-label="复制 ID"><small id="ntProfileId"></small><img src="assets/icons/m-copy.svg" alt=""></button></span></div><div class="nt-profile-actions"><button data-nt-footprint><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/footprint-glyph.svg" alt=""><span>足迹</span></button><button id="ntProfileShare"><span class="nt-profile-share-icon"><img src="assets/notes/share-circle.svg" alt=""><img class="nt-profile-share-arrow" src="assets/notes/share-arrow.svg" alt=""></span><span>分享</span></button><button class="pf-scan-btn" data-go="scan"><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/scan-glyph.svg" alt=""><span>扫一扫</span></button></div><div class="nt-profile-counts"><button data-nt-follow-list="follow"><strong id="ntProfileFollowing">233</strong><span>关注</span></button><button data-nt-follow-list="fans"><strong id="pfFansCount">433</strong><span>粉丝</span></button><button id="ntProfileStats"><strong id="ntProfileReceived">3.6万</strong><span>获赞与收藏</span></button></div><button class="nt-profile-edit" id="ntProfileEdit">编辑资料</button><div class="pf-other-actions" id="pfOtherActions" hidden><button class="pf-follow" id="pfFollow">关注</button><button class="pf-chat" id="pfChat">私信</button></div></div>
+    <div class="scroll" id="ntProfileScroll"><div class="nt-profile-hero"><div class="nt-profile-person" id="ntProfilePerson"><img id="ntProfileAvatar" alt=""><span><strong id="ntProfileName"></strong><button type="button" class="pf-profile-id-copy" id="pfProfileCopyId" aria-label="复制 ID"><small id="ntProfileId"></small><img src="assets/icons/m-copy.svg" alt=""></button></span></div><div class="nt-profile-actions"><button data-nt-footprint><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/footprint-glyph.svg" alt=""><span>足迹</span></button><button id="ntProfileShare"><span class="nt-profile-share-icon"><img src="assets/notes/share-circle.svg" alt=""><img class="nt-profile-share-arrow" src="assets/notes/share-arrow.svg" alt=""></span><span>分享</span></button><button class="pf-scan-btn" data-go="scan"><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/scan-glyph.svg" alt=""><span>扫一扫</span></button></div><div class="nt-profile-counts"><button data-nt-follow-list="follow"><strong id="ntProfileFollowing">233</strong><span>关注</span></button><button data-nt-follow-list="fans"><strong id="pfFansCount">433</strong><span>粉丝</span></button><button id="ntProfileStats"><strong id="ntProfileReceived">3.6万</strong><span>获赞与收藏</span></button></div><button class="nt-profile-edit" id="ntProfileEdit">编辑资料</button><div class="pf-other-actions" id="pfOtherActions" hidden><button class="pf-follow ff-btn" id="pfFollow">关注</button><button class="pf-chat" id="pfChat">私信</button></div></div>
       <div class="nt-profile-surface"><div class="nt-profile-search" hidden id="ntProfileSearchLabel"><label class="pf-search-field"><img src="assets/icons/search-gray-18.svg" alt=""><input type="search" id="ntProfileSearch" placeholder="搜索我的笔记/收藏、赞过" aria-label="搜索主页内容" autocomplete="off" enterkeyhint="search"><button type="button" class="pf-search-clear" id="pfSearchClear" aria-label="清空搜索" hidden><img src="assets/icons/clear-16.svg" alt=""></button></label><button type="button" id="ntProfileSearchCancel">取消</button></div><div class="nt-profile-tabs" role="tablist" aria-label="个人主页内容"><button role="tab" aria-selected="true" data-nt-profile-tab="notes">笔记<span class="pf-count" data-pf-count="notes"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="saved">收藏<span class="pf-count" data-pf-count="saved"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="liked">赞过<span class="pf-count" data-pf-count="liked"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="played">玩过</button><button id="ntProfileSearchToggle" aria-label="搜索主页内容"><img src="assets/icons/search-gray-18.svg" alt=""></button></div><div class="nt-profile-grid" id="ntProfileGrid"></div><div class="pf-played" id="pfPlayed" hidden></div><div class="nt-empty" id="ntProfileEmpty" hidden><div class="nt-empty-art" aria-hidden="true"><img class="outline" src="assets/notes/empty-outline.svg" alt=""><img class="fill" src="assets/notes/empty-fill.svg" alt=""><img class="line1" src="assets/notes/empty-line1.svg" alt=""><img class="line2" src="assets/notes/empty-line2.svg" alt=""><img class="line3" src="assets/notes/empty-line2.svg" alt=""></div><p id="pfEmptyText">没有其他笔记了</p></div></div></div>
     <header class="nav nt-nav nt-profile-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-photo.svg" alt=""></button><h1 class="nav-title">社交主页</h1><img class="pf-nav-avatar" id="pfNavAvatar" alt=""></header>
   </section>
@@ -2116,28 +2116,28 @@ Running Crew.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=0a0d57a92194"></script>
+<script src="js/app.js?v=53f560c175b4"></script>
 <script src="js/booking.js?v=bfff8e2505ce"></script>
 <script src="js/pages.js?v=93e42f77f063"></script>
-<script src="js/msg.js?v=eace9a5d7227"></script>
+<script src="js/msg.js?v=f599373dd723"></script>
 <script src="js/newyou.js?v=8805c93646d1"></script>
 <script src="js/newyou-pages.js?v=03cc5e233a09"></script>
 <script src="js/notes-data.js?v=210814b63380"></script>
-<script src="js/notes.js?v=1a4514c0c4e3"></script>
+<script src="js/notes.js?v=41fc6b8971db"></script>
 <script src="js/mine-data.js?v=c3b5c993ae8b"></script>
 <script src="js/mine.js?v=aa99b21c1ba6"></script>
 <script src="js/mine-content.js?v=4ae674dbf378"></script>
 <script src="js/mine-wallet.js?v=dad61abe7411"></script>
 <script src="js/map-data.js?v=7010d7ab2ced"></script>
 <script src="js/map.js?v=a73effbe2c71"></script>
-<script src="js/profile.js?v=476a4cbbd3c1"></script>
+<script src="js/profile.js?v=ec2c2a2d11f4"></script>
 <script src="js/vip.js?v=85b9f2a06a7b"></script>
 <script src="js/vip-fan.js?v=258f74ecc6a1"></script>
 <script src="js/vip-wallet.js?v=f5ca628c106a"></script>
 <script src="js/vip-tilt.js?v=c7cb05348171"></script>
 <script src="js/club-data.js?v=68fc1a283655"></script>
 <script src="js/club.js?v=8bd95ff26a27"></script>
-<script src="js/club-pages.js?v=64616d57f5e6"></script>
+<script src="js/club-pages.js?v=75d1935705b0"></script>
 <script src="js/club-admin.js?v=d74bd8c58f6c"></script>
 <script src="js/club-create.js?v=b59b235d416f"></script>
 <script src="js/juniu.js?v=16f59bfae782"></script>

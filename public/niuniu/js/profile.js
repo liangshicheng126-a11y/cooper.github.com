@@ -266,9 +266,9 @@
   $('pfFollow').addEventListener('click', function () {
     var p = N.person(S.profileId), u = userOf(p), uid = p.msgId || p.id;
     if (!u) return;
-    if (u.iFollow) { NM.setFollowing(uid, false); NN.toast('已取消关注'); }
-    else { var fan = u.fan; NM.setFollowing(uid, true); NN.pop($('pfFollow')); NN.toast(fan ? '已回关' : '已关注'); }
-    syncProfile();
+    var on = !u.iFollow, fan = u.fan;
+    NN.followFx($('pfFollow'), function () { NM.setFollowing(uid, on); syncProfile(); }, on);
+    NN.toast(on ? (fan ? '已回关' : '已关注') : '已取消关注');
   });
   $('pfChat').addEventListener('click', function () {
     var p = N.person(S.profileId);

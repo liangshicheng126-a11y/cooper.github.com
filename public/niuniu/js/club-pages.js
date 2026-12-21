@@ -123,7 +123,7 @@
       '<p class="cl-info"><img decoding="async" src="' + ic('cal-13') + '" alt=""><span>' + esc(a.date) + '&nbsp;&nbsp;' + esc(a.time) + '</span></p></div>';
     var f = followed[o.id] != null ? followed[o.id] : !!o.followed;
     h += '<div class="cl-who"><img decoding="async" class="cl-av" src="' + o.av + '" alt=""><div class="tx"><b>' + esc(o.name) + '</b><span>发起人 · ' + esc(c.name) + '</span></div>' +
-      (own ? '<span class="cl-tag is-blue">我发起的</span>' : btn(f ? '已关注' : '＋关注', 'is-xs ' + (f ? 'is-gray' : 'is-out'), 'follow', ' data-id="' + o.id + '"')) + '</div>';
+      (own ? '<span class="cl-tag is-blue">我发起的</span>' : btn(f ? '已关注' : '＋关注', 'is-xs ff-btn ' + (f ? 'is-gray' : 'is-out'), 'follow', ' data-id="' + o.id + '" aria-pressed="' + f + '"')) + '</div>';
     // 报名分组
     h += '<div class="cl-box"><div class="bh"><h3>和' + c.unit + '一起出发</h3><span>' + K.actSigned(a) + ' / ' + K.actCap(a) + ' 人</span></div>';
     a.groups.forEach(function (g, gi) {
@@ -364,7 +364,7 @@
       var mine = K.isOwner() && m.role === 'owner';
       var f = followed[m.id] != null ? followed[m.id] : !!m.followed;
       return '<div class="cl-mitem"><img decoding="async" class="cl-av" src="' + m.av + '" alt=""><div class="tx"><b>' + esc(m.name) + '</b><span>' + esc(m.info) + '</span><span>' + esc(m.bio) + '</span></div>' +
-        (mine ? '<span class="cl-tag is-blue">我</span>' : '<button class="cl-follow' + (f ? ' is-on' : '') + '" data-cl="follow" data-id="' + m.id + '" aria-pressed="' + f + '">' + (f ? '已关注' : '＋关注') + '</button>') + '</div>';
+        (mine ? '<span class="cl-tag is-blue">我</span>' : '<button class="cl-follow ff-btn' + (f ? ' is-on' : '') + '" data-cl="follow" data-id="' + m.id + '" aria-pressed="' + f + '">' + (f ? '已关注' : '＋关注') + '</button>') + '</div>';
     }).join('');
     var listHTML = rows ? '<div class="cl-card is-soft cl-mlist">' + rows + '</div>' : '<div class="cl-empty"><p>没有找到「' + esc(memQuery) + '」</p></div>';
     if (keepInput && el('clMemList')) { setHTML('clMemList', listHTML); return; }
@@ -529,8 +529,16 @@
       var id = t.getAttribute('data-id'), m = K.member(K.C(), id);
       var on = !(followed[id] != null ? followed[id] : !!(m && m.followed));
       followed[id] = on;
+      // 原地换状态（不整页重画），按钮才能做关注 / 取消关注的过渡；同一个人在本页的其他关注按钮一起变
+      Array.prototype.forEach.call(document.querySelectorAll('[data-cl="follow"][data-id="' + id + '"]'), function (b) {
+        NN.followFx(b, function () {
+          b.textContent = on ? '已关注' : '＋关注';
+          b.setAttribute('aria-pressed', String(on));
+          if (b.classList.contains('cl-follow')) b.classList.toggle('is-on', on);
+          else { b.classList.toggle('is-gray', on); b.classList.toggle('is-out', !on); }
+        }, on);
+      });
       NN.toast(on ? '已关注' : '已取消关注');
-      K.rerender();
     },
     'act-sign': function (t) { var gi = t.getAttribute('data-i'); openSign('act', gi == null ? null : +gi); },
     'act-cancel': function () { cancelSign('act'); },

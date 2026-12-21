@@ -1643,3 +1643,20 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 }
 /* 「我的」复制 ID：图标只有 12px，点击范围扩到 44px 高 */
 #mineCopyId::before { content: ""; position: absolute; inset: -13px -6px; }
+
+/* ---------- 关注按钮（所有页面共用，js/app.js NN.followFx） ----------
+   按下缩到 0.94；底色、文字色、描边 180ms 渐变；换字和回弹由脚本按底部导航同一组弹簧来做 */
+html .ff-btn.ff-btn {
+  transition: background-color var(--dur-tab) var(--ease-out), color var(--dur-tab) var(--ease-out),
+    box-shadow var(--dur-tab) var(--ease-out), border-color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out);
+  white-space: nowrap;
+}
+html .ff-btn.ff-btn:active { scale: 0.94; }
+.ff-btn .ff-lab { display: inline-block; }
+.ff-btn .ff-ghost {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html .ff-btn.ff-btn:active { scale: 1; }
+}

@@ -993,6 +993,67 @@
     el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.28)' }, { transform: 'scale(1)' }],
       { duration: 320, easing: EASE_OUT });
   };
+
+  /* ---------- 12b. 关注按钮：关注 / 取消关注的过渡（所有页面共用一套） ----------
+     - 按下：按钮缩到 0.94（CSS .ff-btn:active，120ms）
+     - 松手换状态：按钮用底部导航同一组弹簧弹回 1（轻轻回弹一下）；底色、文字色、描边 180ms 渐变
+     - 文字：关注时旧字往上淡出、新字从下面弹上来；取消关注方向相反
+     - 宽度变了（如「回关」→「互相关注」）：宽度跟着同一组弹簧变过去
+     - 连点：每次都从当前画面接着动，不会跳回起点或叠出两层字
+     - 减少动态效果：不缩放、不移动，文字原地淡入淡出
+     用法：NN.followFx(按钮, function () { 改状态、改文字、改样式 }, 现在是否已关注) */
+  function springAnim(el, prop, from, to, fmt) {   // 复用 springFrames（按百分之一放大，让收尾阈值同样适用）
+    var frames = springFrames(from * 100, 0, to * 100);
+    return el.animate(frames.map(function (f) { var k = {}; k[prop] = fmt(f.x / 100); return k; }),
+      { duration: (frames.length - 1) * 1000 / 60, easing: 'linear' });
+  }
+  NN.followFx = function (b, apply, on) {
+    if (!b) { apply(); return; }
+    var st = b._ff || (b._ff = { anims: [] });
+    var lab = b.querySelector('.ff-lab'), canAnim = typeof b.animate === 'function' && !html.classList.contains('no-anim');
+    // 1. 记下此刻画面上的样子（可能正在上一次动画中途）
+    var w0 = parseFloat(getComputedStyle(b).width) || b.offsetWidth;   // 宽度（含正在跑的宽度动画）
+    var cs = getComputedStyle(b), s0 = parseFloat(cs.scale);
+    if (!(s0 > 0)) s0 = 1;
+    var oldText = lab ? lab.textContent : b.textContent, labCs = lab ? getComputedStyle(lab) : null;
+    var ghostFrom = labCs ? { transform: labCs.transform === 'none' ? 'translateY(0px)' : labCs.transform, opacity: labCs.opacity } : { transform: 'translateY(0px)', opacity: '1' };
+    st.anims.forEach(function (a) { a.cancel(); });
+    st.anims = [];
+    Array.prototype.forEach.call(b.querySelectorAll('.ff-ghost'), function (g) { g.remove(); });
+    // 2. 改状态
+    apply();
+    var newText = b.textContent;
+    if (!canAnim || newText === oldText) return;
+    b.innerHTML = '<span class="ff-lab"></span><span class="ff-ghost" aria-hidden="true"></span>';
+    lab = b.firstChild; lab.textContent = newText;
+    var ghost = b.lastChild; ghost.textContent = oldText;
+    b.classList.add('ff-btn');
+    if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+    var D = 8 * (on ? 1 : -1);   // 关注：往上换；取消：往下换
+    function track(a) { st.anims.push(a); return a; }
+    if (reduceMQ.matches) {
+      track(ghost.animate([{ opacity: ghostFrom.opacity }, { opacity: 0 }], { duration: DUR_TAB, easing: EASE_OUT, fill: 'forwards' }))
+        .onfinish = function () { ghost.remove(); };
+      track(lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR_TAB, easing: EASE_OUT }));
+      return;
+    }
+    // 旧字：从当前位置淡出、移开
+    track(ghost.animate([ghostFrom, { transform: 'translateY(' + (-D) + 'px)', opacity: 0 }],
+      { duration: 160, easing: EASE_OUT, fill: 'forwards' })).onfinish = function () { ghost.remove(); };
+    // 新字：弹簧弹到位（透明度前 40% 就到 1）
+    var frames = springFrames(D * 100, 0, 0), n = frames.length - 1;
+    track(lab.animate(frames.map(function (f, i) {
+      return { transform: 'translateY(' + (f.x / 100).toFixed(2) + 'px)', opacity: Math.min(1, i / (n * 0.4)).toFixed(3) };
+    }), { duration: n * 1000 / 60, easing: 'linear' }));
+    // 整个按钮：从当前缩放弹回 1；回弹途中再按下，交还给 CSS 的按下缩放
+    var sa = track(springAnim(b, 'scale', s0, 1, function (v) { return v.toFixed(4); }));
+    if (!st.down) { st.down = true; b.addEventListener('pointerdown', function () { if (st.scale) st.scale.cancel(); }); }
+    st.scale = sa;
+    // 宽度：自动宽度的按钮才会变
+    var w1 = parseFloat(getComputedStyle(b).width) || b.offsetWidth;
+    if (Math.abs(w1 - w0) > 0.5) track(springAnim(b, 'width', w0, w1, function (v) { return v.toFixed(2) + 'px'; }));
+  };
+
   app.addEventListener('click', function (e) {
     var f = e.target.closest('[data-fav]');
     if (!f) return;

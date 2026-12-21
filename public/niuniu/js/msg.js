@@ -189,7 +189,7 @@
         var u = USERS[n.u];
         return '<div class="note-row" style="' + top + '" data-u="' + n.u + '"><img class="av" src="' + img(u.av) + '" alt="">' +
           '<p class="t">' + esc(u.name) + '关注了你</p><p class="d">' + esc(u.desc) + '</p><p class="m">' + n.m + '</p>' +
-          '<button class="fb tap' + (u.iFollow ? ' is-on' : '') + '">' + (u.iFollow ? '已关注' : '回关') + '</button></div>';
+          '<button class="fb ff-btn tap' + (u.iFollow ? ' is-on' : '') + '">' + (u.iFollow ? '已关注' : '回关') + '</button></div>';
       }
       return '<div class="note-row" style="' + top + '"><img class="av" src="' + img(n.av) + '" alt=""><p class="t">' + esc(n.t) + '</p>' +
         '<p class="d">' + esc(n.d) + '</p><p class="m">' + n.m + '</p><img class="th" src="assets/img/venue-niuniu.jpg" alt=""></div>';
@@ -205,10 +205,11 @@
     if (!id) { if (NN.notes) NN.notes.openMessage(row.textContent); else NN.toast('笔记详情演示版暂未开放'); return; }
     var fb = e.target.closest('.fb');
     if (fb && !USERS[id].iFollow) {            // 回关
-      followUser(id);
-      fb.classList.add('is-on');
-      fb.textContent = '已关注';
-      NN.pop(fb);
+      NN.followFx(fb, function () {
+        followUser(id);
+        fb.classList.add('is-on');
+        fb.textContent = '已关注';
+      }, true);
       NN.toast('已回关');
       return;
     }
@@ -859,8 +860,8 @@
     flList.classList.toggle('is-fans', flTab === 'fans');
     flList.innerHTML = ids.map(function (id) {
       var u = USERS[id], btn;
-      if (flTab === 'follow') btn = '<button class="fl-b tap">' + (u.fan ? '互相关注' : '已关注') + '</button>';
-      else btn = u.iFollow ? '<button class="fl-b tap">互相关注</button>' : '<button class="fl-b back tap">回关</button>';
+      if (flTab === 'follow') btn = '<button class="fl-b ff-btn tap">' + (u.fan ? '互相关注' : '已关注') + '</button>';
+      else btn = u.iFollow ? '<button class="fl-b ff-btn tap">互相关注</button>' : '<button class="fl-b ff-btn back tap">回关</button>';
       return '<div class="fl-row" data-u="' + id + '"><img class="av" src="' + img(u.av) + '" alt=""><p class="nm">' + esc(uname(id)) + '</p>' +
         '<p class="ds">' + esc(u.remark ? '昵称：' + u.name : u.desc) + '</p>' + btn +
         '<button class="fl-more tap" aria-label="更多"><img src="assets/icons/s-more.svg" alt=""></button></div>';
@@ -897,10 +898,11 @@
     var id = row.getAttribute('data-u'), b = e.target.closest('.fl-b, .fl-more');
     if (!b) { if (NM.openProfile) NM.openProfile(id); else chatWith(id); return; }   // 点人：进对方的社交主页
     if (b.classList.contains('back')) {                    // 回关
-      followUser(id);
-      b.classList.remove('back');
-      b.textContent = '互相关注';
-      NN.pop(b);
+      NN.followFx(b, function () {
+        followUser(id);
+        b.classList.remove('back');
+        b.textContent = '互相关注';
+      }, true);
       NN.toast('已回关');
       return;
     }
