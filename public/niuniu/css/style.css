@@ -1349,8 +1349,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 #nyUndo { left: 163.5px; }
 #nyLike { left: 263.5px; }
 .ny-btn[disabled] { opacity: 0.4; cursor: default; }
-.ny-me { left: 193px; top: 52px; width: 28px; height: 28px; padding: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
-.ny-me img { width: 28px; height: 28px; display: block; }
+.ny-me { left: 193px; top: 52px; width: 28px; height: 28px; padding: 0; border-radius: 50%; transition: transform 120ms var(--ease-out, ease-out); }
+.ny-me::before { content: ""; position: absolute; left: -8px; right: -3px; top: -8px; bottom: -8px; } /* 点击区域放大到约 40×44，不碰右边的筛选按钮 */
+.ny-me img { width: 28px; height: 28px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.ny-me:active { transform: scale(0.9); } /* 按下反馈 */
 .ny-filter { left: 225px; top: 44px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
 .ny-filter img { width: 44px; height: 32px; }
 /* 深色页面上，底部横条用白色 */

@@ -245,6 +245,7 @@
   app.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('#ntProfileEdit'))) { e.stopPropagation(); M.openPage('myprofile'); return; }
+    if ((b = e.target.closest('#nyMe'))) { e.stopPropagation(); M.openPage('myprofile'); return; }   // New友页顶部头像 → 修改new友资料
     if ((b = e.target.closest('[data-nt-profile-tab="played"]'))) {
       e.stopPropagation();
       S.profileTab = 'played';
