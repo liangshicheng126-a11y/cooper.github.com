@@ -1,7 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.2" height="19.2" viewBox="0 0 19.2 19.2" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 67">
-<path id="Vector 31" d="M13.4628 6.46815C20.2844 5.96895 18.2972 12.4142 17.1605 15.1311C16.2733 16.0738 13.5007 18.1421 9.50826 18.8741C4.51767 19.789 -0.888796 13.4676 4.43449 15.1311C9.75778 16.7946 7.93714 6.87252 13.4628 6.46815Z" fill="#CFF434"/>
-<circle id="Ellipse 16" cx="9.6" cy="9.6" r="9.08" stroke-width="1.04" stroke="black"/>
-<path id="Vector 30" d="M1.91416 4.91902C2.5554 4.89255 3.8058 5.40939 3.67755 7.68851C3.51724 10.5374 2.95616 13.7028 7.36464 14.0985C11.7731 14.4941 11.1319 8.79629 13.9373 7.68851C16.7427 6.58073 18.6333 8.23397 18.6333 10.5559" stroke-width="1.04" stroke="black"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="19.2" height="19.2" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 19.2 19.2"><path fill="#cff434" d="M13.463 6.468c6.821-.499 4.834 5.946 3.698 8.663-.888.943-3.66 3.011-7.653 3.743-4.99.915-10.397-5.406-5.074-3.743 5.324 1.664 3.503-8.258 9.029-8.663"/><circle cx="9.6" cy="9.6" r="9.08" stroke="#000" stroke-width="1.04"/><path stroke="#000" stroke-width="1.04" d="M1.914 4.919c.641-.026 1.892.49 1.764 2.77-.16 2.848-.722 6.014 3.687 6.41s3.767-5.303 6.572-6.41 4.696.545 4.696 2.867"/></svg>

@@ -1,3 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="Ellipse 109 (Stroke)" d="M10.2143 5.5C10.2143 2.89637 8.10363 0.785714 5.5 0.785714C2.89637 0.785714 0.785714 2.89637 0.785714 5.5C0.785714 8.10363 2.89637 10.2143 5.5 10.2143V11C2.46243 11 0 8.53757 0 5.5C0 2.46243 2.46243 0 5.5 0C8.53757 0 11 2.46243 11 5.5C11 8.53757 8.53757 11 5.5 11V10.2143C8.10363 10.2143 10.2143 8.10363 10.2143 5.5Z" fill="#969799"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 11 11"><path fill="#969799" d="M10.214 5.5A4.714 4.714 0 1 0 5.5 10.214V11a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11v-.786A4.714 4.714 0 0 0 10.214 5.5"/></svg>

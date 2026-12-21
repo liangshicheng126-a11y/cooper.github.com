@@ -1,12 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="175.667" height="175.667" viewBox="0 0 175.667 175.667" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Ellipse 456" filter="url(#filter0_f_0_560)">
-<circle cx="87.8333" cy="87.8333" r="50.2044" fill="#BEEF5B"/>
-</g>
-<defs>
-<filter id="filter0_f_0_560" x="0" y="0" width="175.667" height="175.667" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="18.8145" result="effect1_foregroundBlur_0_560"/>
-</filter>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="175.667" height="175.667" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 175.667 175.667"><g filter="url(#a)"><circle cx="87.833" cy="87.833" r="50.204" fill="#beef5b"/></g><defs><filter id="a" width="175.667" height="175.667" x="0" y="0" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_0_560" stdDeviation="18.814"/></filter></defs></svg>

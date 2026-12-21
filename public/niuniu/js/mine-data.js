@@ -4,15 +4,15 @@
   var NN = window.NN, listeners = [], serial = 0, now = Date.now();
   function uid(prefix) { return prefix + '-' + (++serial); }
   var activities = [
-    { id:'badminton', title:'周末羽毛球 · 快乐挥拍', group:'轻对抗组', people:1, time:'11.14 周六 20:00–22:00', place:'唐镇体育公园 · 羽毛球馆', cover:'assets/mine/draft-cover.png', status:'up', saved:false },
-    { id:'nightrun', title:'追着晚风，跑过西岸', group:'城市夜跑', people:1, time:'11.06 周五 19:00–21:00', place:'西岸滨江 · 龙腾大道集合', cover:'assets/mine/activity-cover.png', status:'ended', saved:false }
+    { id:'badminton', title:'周末羽毛球 · 快乐挥拍', group:'轻对抗组', people:1, time:'11.14 周六 20:00–22:00', place:'唐镇体育公园 · 羽毛球馆', cover:'assets/mine/draft-cover.webp', status:'up', saved:false },
+    { id:'nightrun', title:'追着晚风，跑过西岸', group:'城市夜跑', people:1, time:'11.06 周五 19:00–21:00', place:'西岸滨江 · 龙腾大道集合', cover:'assets/mine/activity-cover.webp', status:'ended', saved:false }
   ];
   var state = {
     history:[{id:'note:my-first',type:'note',target:'my-first',at:now-3600000,clock:'14:32'}, {id:'venue:0',type:'venue',target:'0',at:now-7200000,clock:'11:08'}, {id:'activity:nightrun',type:'activity',target:'nightrun',at:now-86400000,clock:'19:46'}],
     drafts:[
-      {id:'game-draft',type:'game',title:'周六羽毛球 · 一起打双打',body:'已订场 · 8 人局 · 收费方式待填写',cover:'assets/mine/draft-cover.png',updated:now-600000,clock:'今天 14:32'},
+      {id:'game-draft',type:'game',title:'周六羽毛球 · 一起打双打',body:'已订场 · 8 人局 · 收费方式待填写',cover:'assets/mine/draft-cover.webp',updated:now-600000,clock:'今天 14:32'},
       {id:'match-draft',type:'match',title:'滨江 10KM 夜跑挑战赛',body:'跑步 · 已填赛事介绍，报名设置待完善',cover:'',updated:now-3600000,clock:'今天 13:16'},
-      {id:'activity-draft',type:'activity',title:'周末羽毛球 · 快乐挥拍',body:'羽毛球 · 时间与地点已填写',cover:'assets/mine/draft-cover.png',updated:now-7200000,clock:'今天 12:40'}
+      {id:'activity-draft',type:'activity',title:'周末羽毛球 · 快乐挥拍',body:'羽毛球 · 时间与地点已填写',cover:'assets/mine/draft-cover.webp',updated:now-7200000,clock:'今天 12:40'}
     ],
     people:[
       {id:'person-li',name:'李明',identity:'****************4826',phone:'138****0123'},

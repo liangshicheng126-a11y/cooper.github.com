@@ -107,7 +107,7 @@
 .nt-mutual-line2 { left:10.75px; top:12.31px; transform:rotate(180deg); }
 .nt-privacy-lock { left:5px; top:4.625px; }
 .nt-privacy-sheet b { margin-left:auto; font-size:18px; font-weight:400; }
-.nt-map { position:absolute; inset:0; background:url('../assets/notes/map.png') center top/600px 819px no-repeat; }
+.nt-map { position:absolute; inset:0; background:url('../assets/notes/map.webp') center top/600px 819px no-repeat; }
 .nt-location .nt-nav { background:transparent; }
 .nt-location-panel { position:absolute; top:40.35%; bottom:0; left:0; width:375px; border-radius:20px 20px 0 0; background:#fff; padding-top:24px; }
 .nt-location-search { display:flex; align-items:center; gap:8px; margin:0 19px; height:44px; padding:0 16px; border-radius:999px; background:#f5f5f7; }
@@ -138,7 +138,7 @@
 .nt-report-footer button { width:349px; height:48px; font-size:16px; font-weight:700; }
 .nt-page button:disabled { cursor:default; }
 .nt-report-footer button:disabled,.nt-draft-footer .btn:disabled { background:#f1f2f4; color:#c4c7cc; }
-.nt-profile-hero { height:260px; position:relative; color:#fff; background:linear-gradient(#0007,#0007),url('../assets/notes/profile-bg.png') center 38%/cover no-repeat; }
+.nt-profile-hero { height:260px; position:relative; color:#fff; background:linear-gradient(#0007,#0007),url('../assets/notes/profile-bg.webp') center 38%/cover no-repeat; }
 .nt-profile-person { position:absolute; top:110px; left:15px; display:flex; align-items:center; text-align:left; gap:12px; color:#fff; }
 .nt-profile-person>img { width:68px; height:68px; object-fit:contain; margin:-4px; }
 .nt-profile-person strong { font-size:20px; line-height:28px; display:block; max-width:135px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

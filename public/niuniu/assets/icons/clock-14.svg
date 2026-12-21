@@ -1,6 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Icon/clock">
-<path id="Vector" d="M12.25 7C12.25 9.89949 9.89949 12.25 7 12.25C4.1005 12.25 1.75 9.89949 1.75 7C1.75 4.1005 4.1005 1.75 7 1.75C9.89949 1.75 12.25 4.1005 12.25 7Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#969799"/>
-<path id="Vector_2" d="M7 4.375V7L8.75 8.16667" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#969799"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 14 14"><g stroke="#969799" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M12.25 7a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0"/><path d="M7 4.375V7l1.75 1.167"/></g></svg>

@@ -1,7 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="&#229;&#155;&#190;&#230;&#160;&#135; / &#230;&#136;&#145;&#231;&#154;&#132;&#230;&#138;&#165;&#229;&#144;&#141;">
-<path id="Vector" d="M5 4.99964H19C20.1046 4.99964 21 5.89508 21 6.99964V18.9996C21 20.1042 20.1046 20.9996 19 20.9996H5C3.89543 20.9996 3 20.1042 3 18.9996V6.99964C3 5.89508 3.89543 4.99964 5 4.99964Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#323233"/>
-<path id="Vector_2" d="M16 3V7M8 3V7M3 10H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#323233"/>
-<path id="Vector 253" d="M8.72727 14.7273L10.202 16.202C10.5925 16.5925 11.2257 16.5925 11.6162 16.202L14.7273 13.0909" stroke-width="1.5" stroke-linecap="round" stroke="#CFF434"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-width="1.5"><path stroke="#323233" stroke-linejoin="round" d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2"/><path stroke="#323233" stroke-linejoin="round" d="M16 3v4M8 3v4m-5 3h18"/><path stroke="#cff434" d="m8.727 14.727 1.475 1.475a1 1 0 0 0 1.414 0l3.111-3.111"/></g></svg>

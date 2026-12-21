@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
 <link rel="stylesheet" href="css/style.css?v=6d4731fa9fde">
-<link rel="stylesheet" href="css/notes.css?v=9712a3b0afd2">
+<link rel="stylesheet" href="css/notes.css?v=45c664bf3b3e">
 <link rel="stylesheet" href="css/mine.css?v=fecdf251f882">
 <link rel="stylesheet" href="css/map.css?v=88fa9dc5fa0b">
 <link rel="stylesheet" href="css/profile.css?v=ab6dfe8d8ef3">
@@ -363,7 +363,7 @@ Running Crew.</p>
   <!-- =================== 地图首页 =================== -->
   <section class="page page-map" id="page-map" data-page="map">
     <div class="mp-map-main">
-      <img class="map-canvas" src="assets/notes/map.png" alt="上海场馆固定示意地图" draggable="false">
+      <img class="map-canvas" src="assets/notes/map.webp" alt="上海场馆固定示意地图" draggable="false">
       <div class="mp-markers" id="mpMarkers" role="group" aria-label="场馆标记"></div>
       <div class="map-top"></div>
       <button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button>
@@ -393,7 +393,7 @@ Running Crew.</p>
   <section class="page sub mp-page" id="page-maplocation" data-page="maplocation" data-parent="map">
     <header class="nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">场馆位置</h1></header>
     <div class="scroll mp-location-scroll">
-      <a class="mp-location-map" id="mpLocationImage" target="_blank" rel="noopener noreferrer" aria-label="在高德地图查看场馆"><img src="assets/map/detailMap.png" alt="场馆位置示意地图"><span class="mp-location-marker"><img src="assets/map/detailHouse.svg" alt=""></span></a>
+      <a class="mp-location-map" id="mpLocationImage" target="_blank" rel="noopener noreferrer" aria-label="在高德地图查看场馆"><img src="assets/map/detailMap.webp" alt="场馆位置示意地图"><span class="mp-location-marker"><img src="assets/map/detailHouse.svg" alt=""></span></a>
       <h2 class="mp-location-name" id="mpLocationName"></h2><p class="mp-location-sports" id="mpLocationSports"></p>
       <div class="mp-location-address"><img class="mp-rule" src="assets/map/detailDivider.svg" alt=""><p id="mpLocationAddress"></p><small id="mpLocationMeta"></small><a class="mp-external-map" id="mpExternalMap" target="_blank" rel="noopener noreferrer" aria-label="打开高德地图"><img src="assets/map/detailPin.svg" alt=""><span>地图</span></a></div>
       <p class="mp-map-caption">此处为固定示意图，实际位置请在地图服务中查看。</p>
@@ -1645,10 +1645,10 @@ Running Crew.</p>
 <section class="page sub my-page " id="page-mygeneral" data-page="mygeneral" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">通用设置</h1></header><div class="scroll my-scroll my-settings-scroll"><div class="my-card my-general-card" id="myGeneralOptions"></div><p class="my-muted my-setting-hint">仅演示偏好选择，本次打开内保留；暂不改变全站语言、字体或主题。</p></div></section>
 <section class="page sub my-page " id="page-myabout" data-page="myabout" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">关于我们</h1></header><div class="scroll my-scroll my-settings-scroll"><div class="my-card my-about-card"><button data-my-action="agreement"><strong>服务条款</strong><img src="assets/mine/settings-arrow.svg" alt=""></button><button data-my-action="privacy-guide"><strong>小程序隐私保护指引</strong><img src="assets/mine/settings-arrow.svg" alt=""></button><button data-my-action="contact-phone"><strong>联系电话</strong><span>12345678</span></button></div></div></section>
 <section class="page sub my-page " id="page-mycourses" data-page="mycourses" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的课包</h1></header><div class="scroll my-scroll"><label class="my-search"><img src="assets/mine/search.svg" alt=""><input type="search" id="myCourseSearch" aria-label="搜索我的课包" placeholder="搜索我的课包" autocomplete="off"></label><div class="my-pills" role="tablist" aria-label="courses" data-my-filters="courses"><button role="tab" aria-selected="true" class="is-on" data-my-filter="available">可使用</button><button role="tab" aria-selected="false" class="" data-my-filter="completed">已用完</button><button role="tab" aria-selected="false" class="" data-my-filter="expired">已过期</button></div><div id="myCourseList" class="my-list-space"></div></div></section>
-<section class="page sub my-page " id="page-mycards" data-page="mycards" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的卡券</h1></header><div class="scroll my-scroll my-cards-scroll"><div class="my-card-banner"><img src="assets/mine/card-banner.png" alt=""><span>场馆预定<br>满¥100减 <b>¥10</b></span></div><div class="my-card-tabs" role="tablist" aria-label="卡券场馆"><button class="is-on" data-my-card-filter="reco">推荐</button><button data-my-card-filter="near">附近</button><button data-my-card-filter="fav">收藏</button></div><div id="myCardVenues"></div></div></section>
+<section class="page sub my-page " id="page-mycards" data-page="mycards" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的卡券</h1></header><div class="scroll my-scroll my-cards-scroll"><div class="my-card-banner"><img src="assets/mine/card-banner.webp" alt=""><span>场馆预定<br>满¥100减 <b>¥10</b></span></div><div class="my-card-tabs" role="tablist" aria-label="卡券场馆"><button class="is-on" data-my-card-filter="reco">推荐</button><button data-my-card-filter="near">附近</button><button data-my-card-filter="fav">收藏</button></div><div id="myCardVenues"></div></div></section>
 <!-- =================== 个人主页相关：扫一扫 / 修改资料（2026-12-09） =================== -->
 <section class="page sub pf-page pf-scan-page" id="page-scan" data-page="scan" data-parent="noteprofile"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">扫一扫</h1></header><div class="scroll pf-scan-scroll"><h2>扫出你的运动圈</h2><p class="pf-scan-sub">将伙伴或俱乐部二维码放入框内</p><div class="pf-scan-box"><div class="pf-scan-window"></div><img class="pf-scan-corners" src="assets/profile/scan-corners.svg" alt=""><i class="pf-scan-line" aria-hidden="true"></i><p>请将二维码放入框内</p></div><div class="pf-scan-actions"><button class="pf-btn pf-btn-outline" data-go="qrcode">我的二维码</button><button class="pf-btn pf-btn-primary" id="pfScanAlbum">从相册选择</button></div></div></section>
-<section class="page sub my-page pf-page" id="page-myprofile" data-page="myprofile" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">修改new友资料</h1></header><div class="scroll pf-edit-scroll"><div class="pf-edit-head"><button class="pf-edit-avatar" id="pfEditAvatar" aria-label="更换头像"><img class="pf-edit-avatar-img" id="pfEditAvatarImg" src="assets/profile/edit-avatar.png" alt=""><span class="pf-edit-pen" aria-hidden="true"><img src="assets/icons/avatar-edit-circle.svg" alt=""><img class="pen" src="assets/icons/avatar-edit-pen.svg" alt=""><i></i></span></button><button class="pf-preview" id="pfPreview">预览</button></div><div class="pf-photo-head"><h2>个人照片</h2><button class="pf-photo-edit" id="pfPhotoEdit" aria-pressed="false">编辑</button></div><div class="pf-photos" id="pfPhotos"></div><input type="file" id="pfPhotoInput" accept="image/*" hidden><div class="pf-info-card" id="pfInfoRows"></div><p class="pf-edit-note">资料只在本次打开的演示页面中保存，刷新后恢复示例内容。</p></div></section>
+<section class="page sub my-page pf-page" id="page-myprofile" data-page="myprofile" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">修改new友资料</h1></header><div class="scroll pf-edit-scroll"><div class="pf-edit-head"><button class="pf-edit-avatar" id="pfEditAvatar" aria-label="更换头像"><img class="pf-edit-avatar-img" id="pfEditAvatarImg" src="assets/profile/edit-avatar.webp" alt=""><span class="pf-edit-pen" aria-hidden="true"><img src="assets/icons/avatar-edit-circle.svg" alt=""><img class="pen" src="assets/icons/avatar-edit-pen.svg" alt=""><i></i></span></button><button class="pf-preview" id="pfPreview">预览</button></div><div class="pf-photo-head"><h2>个人照片</h2><button class="pf-photo-edit" id="pfPhotoEdit" aria-pressed="false">编辑</button></div><div class="pf-photos" id="pfPhotos"></div><input type="file" id="pfPhotoInput" accept="image/*" hidden><div class="pf-info-card" id="pfInfoRows"></div><p class="pf-edit-note">资料只在本次打开的演示页面中保存，刷新后恢复示例内容。</p></div></section>
 <section class="page sub my-page pf-page" id="page-myprofilefield" data-page="myprofilefield" data-parent="myprofile"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="pfFieldTitle">修改名字</h1></header><div class="scroll pf-field-scroll" id="pfFieldBody"></div><footer class="pf-save-bar"><button class="btn btn-primary btn-lg pf-save" id="pfFieldSave">保存</button></footer></section>
 <!-- =================== 会员中心 / 历史记录 / 权益卡（2026-12-09） =================== -->
 <section class="page sub my-page vip-page" id="page-vip" data-page="vip" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">会员中心</h1></header><div class="vip-tabs" role="tablist" aria-label="会员中心分类"><button role="tab" class="is-on" aria-selected="true" data-vip-tab="card">会员卡</button><button role="tab" aria-selected="false" data-vip-tab="coupon">优惠券</button><button role="tab" aria-selected="false" data-vip-tab="benefit">权益卡</button><i class="vip-tab-line" id="vipTabLine" aria-hidden="true"></i></div><div class="scroll vip-scroll" id="vipScroll"><div id="vipBody"></div></div></section>
@@ -1834,12 +1834,12 @@ Running Crew.</p>
     <button class="tab" data-tab="juniu" style="left:204px" aria-label="聚牛">
       <span class="tab-icon">
         <span class="i i-gray" style="left:0;top:0;width:24px;height:24px">
-          <img class="abs" src="assets/icons/nav-juniu-ring-gray.svg?v=30f23f7ac353" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
-          <img class="abs" src="assets/icons/nav-juniu-needle-gray.svg?v=4ce3cb23b1b3" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-ring-gray.svg?v=54e31ea8fe75" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-gray.svg?v=97809781303d" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
         </span>
         <span class="i i-white" style="left:0;top:0;width:24px;height:24px">
-          <img class="abs" src="assets/icons/nav-juniu-ring-white.svg?v=cc22857a4547" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
-          <img class="abs" src="assets/icons/nav-juniu-needle-white.svg?v=4fa9da1e89ec" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-ring-white.svg?v=b70b1b0f9c28" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-white.svg?v=1936d9873591" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
         </span>
       </span>
       <span class="tab-label">聚牛</span>
@@ -2096,21 +2096,21 @@ Running Crew.</p>
 <script src="js/msg.js?v=eace9a5d7227"></script>
 <script src="js/newyou.js?v=8805c93646d1"></script>
 <script src="js/newyou-pages.js?v=03cc5e233a09"></script>
-<script src="js/notes-data.js?v=75703e0fce7c"></script>
+<script src="js/notes-data.js?v=210814b63380"></script>
 <script src="js/notes.js?v=1a4514c0c4e3"></script>
-<script src="js/mine-data.js?v=1e0ce1033d3d"></script>
+<script src="js/mine-data.js?v=c3b5c993ae8b"></script>
 <script src="js/mine.js?v=aa99b21c1ba6"></script>
 <script src="js/mine-content.js?v=4ae674dbf378"></script>
 <script src="js/mine-wallet.js?v=dad61abe7411"></script>
 <script src="js/map-data.js?v=7010d7ab2ced"></script>
 <script src="js/map.js?v=a73effbe2c71"></script>
-<script src="js/profile.js?v=0b12f8edd5da"></script>
+<script src="js/profile.js?v=4dd09ef85fa4"></script>
 <script src="js/vip.js?v=85b9f2a06a7b"></script>
 <script src="js/vip-fan.js?v=258f74ecc6a1"></script>
 <script src="js/vip-wallet.js?v=f5ca628c106a"></script>
 <script src="js/vip-tilt.js?v=c7cb05348171"></script>
-<script src="js/club-data.js?v=bd15d28f0be9"></script>
-<script src="js/club.js?v=021a1c979fd2"></script>
+<script src="js/club-data.js?v=5a2b2f261214"></script>
+<script src="js/club.js?v=bec6f18eec09"></script>
 <script src="js/club-pages.js?v=71701f51702a"></script>
 <script src="js/club-admin.js?v=d74bd8c58f6c"></script>
 <script src="js/club-create.js?v=b59b235d416f"></script>

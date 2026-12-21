@@ -309,7 +309,7 @@
     return {
       name: data.name || 'niuniu',
       age: ageOf(data.birthday),
-      photos: data.photos.length ? data.photos.slice() : ['assets/profile/edit-avatar.png'],
+      photos: data.photos.length ? data.photos.slice() : ['assets/profile/edit-avatar.webp'],
       sum: sports + ' / ' + (region || '地区未填写'),
       tags: data.tags.slice(),
       interests: data.interests.slice(),

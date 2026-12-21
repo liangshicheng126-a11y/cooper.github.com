@@ -537,7 +537,7 @@
   /* ---------- 9. 空闲时预先解码俱乐部图片和图标，第一次进页面不卡 ---------- */
   (function () {
     var files = ['photo-hands.jpg', 'photo-nightrun.jpg', 'photo-shoe.jpg', 'photo-sunrise.jpg', 'photo-track.jpg', 'cover-badminton.jpg', 'cover-tennis.jpg', 'cover-pickle.jpg',
-      'mascot-av.png', 'av-runner.jpg', 'av-tennis.jpg', 'av-hoop.jpg', 'av-racket.jpg', 'card-bg-a.png', 'back-photo.svg', 'back-photo-pressed.svg', 'route-map.svg',
+      'mascot-av.webp', 'av-runner.jpg', 'av-tennis.jpg', 'av-hoop.jpg', 'av-racket.jpg', 'card-bg-a.png', 'back-photo.svg', 'back-photo-pressed.svg', 'route-map.svg',
       'entry-act.svg', 'entry-event.svg', 'entry-member.svg', 'entry-album.svg', 'entry-lock.svg', 'cal-10.svg', 'pin-10.svg', 'cal-13.svg', 'pin-13.svg', 'globe-9.svg', 'lock-9.svg',
       'chev-10.svg', 'chev-11.svg', 'chev-16.svg', 'chev-r-16.svg', 'share-16.svg', 'clock-15.svg', 'bag-16.svg', 'gift-16.svg', 'sport-run.svg', 'sport-badminton.svg', 'sport-tennis.svg',
       'sport-pickle.svg', 'filter-16.svg', 'search-16.svg', 'notice-16.svg', 'smile-20.svg', 'plus-20.svg'];

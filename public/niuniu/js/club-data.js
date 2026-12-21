@@ -5,7 +5,7 @@
 (function () {
   var NN = window.NN = window.NN || {};
   var A = 'assets/club/';
-  var MASCOT = A + 'mascot-av.png';
+  var MASCOT = A + 'mascot-av.webp';
 
   /* 头像：设计稿里成员头像统一用牛牛吉祥物，赛事报名列表用了几张真人照片 */
   var AV = { mascot: MASCOT, runner: A + 'av-runner.jpg', tennis: A + 'av-tennis.jpg', hoop: A + 'av-hoop.jpg', racket: A + 'av-racket.jpg' };

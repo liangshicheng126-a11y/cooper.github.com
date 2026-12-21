@@ -1,8 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12.4417" height="12.4418" viewBox="0 0 12.4417 12.4418" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 66">
-<circle id="Ellipse 16" cx="6.22087" cy="6.22092" r="5.72087" stroke="#333333"/>
-<path id="Vector 13" d="M10.5111 2.45168C10.0299 4.69717 7.64016 9.34851 1.9304 9.99001" stroke="#323233"/>
-<path id="Vector 14" d="M0.652802 4.47237C3.15721 4.26562 8.15223 5.43747 8.09709 11.7789" stroke="#323233"/>
-<path id="Vector 15" d="M6.7185 0.405777C6.76446 2.40467 7.91786 6.44383 12.1639 6.6093" stroke="#323233"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="12.442" height="12.442" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 12.442 12.442"><circle cx="6.221" cy="6.221" r="5.721" stroke="#333"/><path stroke="#323233" d="M10.511 2.452c-.481 2.245-2.87 6.897-8.58 7.538"/><path stroke="#323233" d="M.653 4.472c2.504-.206 7.5.965 7.444 7.307"/><path stroke="#323233" d="M6.719.406c.045 1.999 1.199 6.038 5.445 6.203"/></svg>

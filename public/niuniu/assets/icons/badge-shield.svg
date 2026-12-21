@@ -1,6 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8.81947" height="10.1218" viewBox="0 0 8.81947 10.1218" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M4.40974 0.595833L8.22364 2.08419V4.6888C8.22364 6.73529 6.92133 8.31666 4.40974 9.52595C1.89814 8.31666 0.595833 6.73529 0.595833 4.6888V2.08419L4.40974 0.595833Z" stroke-width="1.19167" stroke-linecap="round" stroke-linejoin="round" stroke="#D7FF98"/>
-<path id="Vector_2" d="M2.68861 4.92169L3.87929 6.13098L6.26995 3.75892" stroke-width="1.19167" stroke-linecap="round" stroke-linejoin="round" stroke="#D7FF98"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.8195" height="10.1218" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 8.8195 10.1218"><g stroke="#d7ff98" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1917"><path d="m4.4097.5958 3.814 1.4884v2.6046c0 2.0465-1.3024 3.6279-3.814 4.8372C1.8981 8.3166.5958 6.7353.5958 4.6888V2.0842z"/><path d="M2.6886 4.9217 3.8793 6.131l2.3906-2.372"/></g></svg>
