@@ -737,22 +737,53 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* =========================================================
    选择日期时间 · 订场页
    ========================================================= */
-.bk-top { position: absolute; left: 0; top: 0; width: 375px; height: 206px; z-index: 5; background: #fff; box-shadow: 0 2px 20px rgba(100, 101, 102, 0.08); }
-.bk-more { position: absolute; left: 289px; top: 96px; height: 32px; padding: 0 16px 0 8px; display: flex; align-items: center; gap: 2px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
-.dates { position: absolute; left: 0; top: 136px; width: 375px; height: 58px; display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
+.bk-top { position: absolute; left: 0; top: 0; width: 375px; height: 256px; z-index: 5; background: #fff; box-shadow: 0 2px 20px rgba(100, 101, 102, 0.08); }
+.bk-more { position: absolute; left: 289px; top: 140px; height: 32px; padding: 0 16px 0 8px; display: flex; align-items: center; gap: 2px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
+.dates { position: absolute; left: 0; top: 180px; width: 375px; height: 64px; display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
 .dates::-webkit-scrollbar { display: none; }
-.dchip { position: relative; flex: none; width: 58px; height: 58px; border-radius: var(--r-12); background: var(--bg-subtle); transition: background-color var(--dur-tab) var(--ease-out), box-shadow var(--dur-tab) var(--ease-out); }
+.dchip { position: relative; flex: none; width: 58px; height: 64px; border-radius: var(--r-12); background: var(--bg-subtle); transition: background-color var(--dur-tab) var(--ease-out), box-shadow var(--dur-tab) var(--ease-out); }
 .dchip .w { position: absolute; left: 0; top: 7px; width: 100%; text-align: center; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-tertiary); }
-.dchip .d { position: absolute; left: 0; top: 27px; width: 100%; text-align: center; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); }
+.dchip .d { position: absolute; left: 0; top: 24px; width: 100%; text-align: center; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); }
 .dchip.is-on { background: #eef9c8; box-shadow: inset 0 0 0 2px var(--brand-pressed); }
 .dchip.is-on .w { color: var(--text-primary); }
 .dchip.is-full .d, .dchip.is-full .w { color: var(--text-disabled); }
+.dchip .s { position: absolute; left: 0; top: 45px; width: 100%; text-align: center; font-size: 12px; line-height: 14px; color: var(--text-tertiary); }
+/* 订场页顶部：场馆地址、距离、设施 */
+.bk-venue { position: absolute; left: 16px; top: 96px; width: 343px; height: 36px; padding: 0 8px 0 10px; border-radius: var(--r-8); background: var(--bg-subtle); display: flex; align-items: center; gap: 4px; }
+.bk-venue img { flex: none; width: 14px; height: 14px; }
+.bk-venue .addr { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.bk-venue .dist { flex: none; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.bk-venue .dist::before { content: "·"; margin: 0 4px; color: var(--text-tertiary); }
+.bk-venue .fac { flex: none; margin-left: auto; display: flex; gap: 4px; }
+.bk-venue .fac .tag { height: 20px; background: #fff; color: var(--text-secondary); font-weight: 400; }
+/* 选择时间：按小时一格，两行各 6 格 */
+.hgrid { position: absolute; left: 16px; top: 52px; width: 311px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 6px; }
+.hcell { position: relative; height: 48px; border-radius: var(--r-8); background: var(--brand-soft); overflow: hidden; text-align: center; transition: scale var(--dur-press) var(--ease-out); }
+.hcell:active { scale: 0.95; }
+.hcell .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--brand); transition: left var(--dur-tab) var(--ease-out), width var(--dur-tab) var(--ease-out); }
+.hcell .t, .hcell .n { position: absolute; left: 0; width: 100%; font-size: 12px; line-height: 18px; }
+.hcell .t { top: 6px; font-weight: 500; color: var(--text-primary); }
+.hcell .n { top: 24px; color: var(--brand-emphasis); }
+.hcell.is-on .n { color: var(--text-body); }
+.hcell.is-full { background: var(--bg-subtle); cursor: default; }
+.hcell.is-full:active { scale: 1; }
+.hcell.is-full .t { color: var(--text-disabled); }
+.hcell.is-full .n { color: var(--text-tertiary); }
+/* 时长：三选一，选中块用底部导航同一组弹簧滑过去 */
+.dur-lab { left: 16px; top: 178px; line-height: 20px; color: var(--text-body); }
+.dur { position: absolute; left: 60px; top: 168px; width: 267px; height: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dur button { position: relative; z-index: 1; height: 40px; border-radius: var(--r-8); background: var(--bg-subtle); font-size: 14px; line-height: 20px; color: var(--text-body); transition: color var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out); }
+.dur button:active { scale: 0.96; }
+.dur button.is-on { background: #fff; font-weight: 700; color: var(--text-primary); }
+.dur button.is-off { color: var(--text-disabled); }
+.dur-ind { position: absolute; z-index: 2; left: 0; top: 0; height: 40px; border-radius: var(--r-8); box-shadow: inset 0 0 0 2px var(--brand-pressed); background: rgba(207, 244, 52, 0.25); pointer-events: none; transition: opacity var(--dur-tab) var(--ease-out); }
+
 /* 时间条（柱状空闲概览） */
 .bars { position: absolute; width: 311px; height: 36px; touch-action: none; cursor: pointer; }
 .bars i { position: absolute; bottom: 0; width: 11px; border-radius: 2px; background: #eef9c8; transition: background-color var(--dur-tab) var(--ease-out); }
 .bars i.z { background: #dcdee0; }
 .bars i.on { background: var(--brand); }
-.bars .win { position: absolute; top: 4px; height: 28px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--text-primary); transition: transform 160ms var(--ease-out), width 160ms var(--ease-out); pointer-events: none; }
+.bars .win { display: none; position: absolute; top: 4px; height: 28px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--text-primary); transition: transform 160ms var(--ease-out), width 160ms var(--ease-out); pointer-events: none; }
 .bars.is-drag .win { transition: none; }
 .axis { position: absolute; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
 .tcard-head { position: absolute; left: 0; top: 0; width: 343px; height: 52px; }
@@ -761,7 +792,13 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .courts { position: absolute; left: 16px; top: 52px; width: 311px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
 .court { position: relative; height: 66px; border-radius: var(--r-12); background: var(--bg-subtle); transition: background-color var(--dur-tab) var(--ease-out), box-shadow var(--dur-tab) var(--ease-out); text-align: left; }
 .court .n { position: absolute; left: 12px; top: 12px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-primary); }
-.court .p { position: absolute; right: 12px; top: 13px; font-size: 12px; line-height: 18px; font-weight: 500; }
+.court .p { display: none; }
+.court .ck { position: absolute; right: 12px; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-primary); opacity: 0; scale: 0.6; transition: opacity var(--dur-tab) var(--ease-out), scale var(--dur-tab) var(--ease-out); }
+.court .ck img { display: block; width: 16px; height: 16px; }
+.court.is-on .ck { opacity: 1; scale: 1; }
+.courts-off { position: absolute; left: 16px; width: 311px; display: flex; align-items: center; gap: 8px; }
+.courts-off .lab { font-size: 12px; line-height: 18px; color: var(--text-tertiary); margin-right: 4px; }
+.courts-off .pill { height: 28px; padding: 0 10px; border-radius: var(--r-8); background: var(--bg-subtle); display: flex; align-items: center; font-size: 12px; line-height: 18px; color: var(--text-disabled); }
 .court .s { position: absolute; left: 12px; top: 36px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
 .court.is-on { background: #eef9c8; box-shadow: inset 0 0 0 2px var(--brand-pressed); }
 .court.is-off { background: var(--divider); cursor: default; }

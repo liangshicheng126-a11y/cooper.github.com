@@ -36,25 +36,26 @@
   function courtsText(list) { return list.join('、') + '号场'; }
 
   // 日历里的状态（12 月）
-  var DEC = { 8: 'few', 11: 'few', 12: 'full', 13: 'mine', 18: 'few', 19: 'few', 26: 'full', 31: 'few' };
-  var STATUS_TEXT = { few: '余少', full: '已满', mine: '已约' };
+  var DEC = { 8: 'few', 11: 'few', 12: 'full', 13: 'mine', 14: 'closed', 18: 'few', 19: 'few', 26: 'full', 31: 'few' };
+  var STATUS_TEXT = { few: '余少', full: '已满', mine: '已约', closed: '不营业' };
   function status(dt) { return (dt.y === 2026 && dt.m === 12 && DEC[dt.d]) || ''; }
+  function blocked(dt) { var st = status(dt); return st === 'full' || st === 'closed'; }   // 订不了的日子
   function inRange(dt) { return cmp(dt, TODAY) >= 0 && cmp(dt, LAST) <= 0; }
 
   var VENUES = [
     { name: '妞妞羽毛球馆', sports: ['羽毛球', '乒乓球'], photo: 'assets/img/venue-niuniu.jpg',
       hero: ['assets/img/vd-hero.jpg', 'assets/img/vd-photo-2.jpg', 'assets/img/vd-photo-3.jpg'],
       score: '4.8分', booked: '1.4万人预订过', price: '14.4', orig: '¥16', addr: '浦东新区唐镇唐兴路288号',
-      hours: '09:00 – 22:00', dist: 4.3, badge: true, area: '浦东新区', road: '王桥路299号', walk: '距离学林路步行1.5公里' },
+      hours: '09:00 – 22:00', dist: 4.3, badge: true, fac: ['停车', '淋浴'], area: '浦东新区', road: '王桥路299号', walk: '距离学林路步行1.5公里' },
     { name: '星跃篮球馆', sports: ['篮球'], photo: 'assets/img/venue-xingyue.jpg', hero: ['assets/img/venue-xingyue.jpg'],
       score: '4.8分', booked: '8600人预订过', price: '79.2', orig: '¥88', addr: '浦东新区三林路1500号',
-      hours: '10:00 – 22:00', dist: 2.1, area: '浦东新区', road: '三林路1500号', walk: '距离三林路站步行800米' },
+      hours: '10:00 – 22:00', dist: 2.1, fac: ['停车'], area: '浦东新区', road: '三林路1500号', walk: '距离三林路站步行800米' },
     { name: '浦发银行东方体育中心', sports: ['羽毛球', '网球'], photo: 'assets/img/trip-1.jpg', hero: ['assets/img/trip-1.jpg'],
       score: '4.9分', booked: '2.3万人预订过', price: '58', orig: '¥68', addr: '浦东新区泳耀路300号',
-      hours: '08:00 – 22:00', dist: 1.2, area: '浦东新区', road: '泳耀路300号', walk: '距离东方体育中心站步行600米' },
+      hours: '08:00 – 22:00', dist: 1.2, fac: ['停车', '淋浴'], area: '浦东新区', road: '泳耀路300号', walk: '距离东方体育中心站步行600米' },
     { name: '源深体育中心', sports: ['足球', '网球'], photo: 'assets/img/trip-3.jpg', hero: ['assets/img/trip-3.jpg'],
       score: '4.7分', booked: '1.1万人预订过', price: '45', orig: '¥60', addr: '浦东新区源深路655号',
-      hours: '07:00 – 22:00', dist: 4.5, area: '浦东新区', road: '源深路655号', walk: '距离世纪大道站步行1.1公里' }
+      hours: '07:00 – 22:00', dist: 4.5, fac: ['淋浴'], area: '浦东新区', road: '源深路655号', walk: '距离世纪大道站步行1.1公里' }
   ];
   var SPORT_ICON = {
     '羽毛球': ['assets/icons/s31-badminton.svg', 30.83, 30.71],
@@ -244,11 +245,14 @@
     if (!arr.some(function (d) { return same(d, S.date); })) arr.push(S.date);
     return arr;
   }
+  // 日期：订不了的那天在下面写原因（已满 / 不营业）
   function renderDates(smooth) {
     bkDates.innerHTML = chipList().map(function (dt) {
-      var full = status(dt) === 'full';
-      return '<button class="dchip' + (same(dt, S.date) ? ' is-on' : '') + (full ? ' is-full' : '') + '" data-date="' + dt.y + '-' + dt.m + '-' + dt.d + '">' +
-        '<span class="w">' + chipName(dt) + '</span><span class="d">' + dt.d + '</span></button>';
+      var st = status(dt), off = blocked(dt);
+      return '<button class="dchip' + (same(dt, S.date) ? ' is-on' : '') + (off ? ' is-full' : '') + '" data-date="' + dt.y + '-' + dt.m + '-' + dt.d + '"' +
+        ' aria-label="' + chipName(dt) + ' ' + dt.d + '日' + (off ? '，' + STATUS_TEXT[st] : '') + '">' +
+        '<span class="w">' + chipName(dt) + '</span><span class="d">' + dt.d + '</span>' +
+        (off ? '<span class="s">' + STATUS_TEXT[st] + '</span>' : '') + '</button>';
     }).join('');
     var on = bkDates.querySelector('.is-on');
     if (on) {
@@ -256,57 +260,176 @@
       if (smooth) bkDates.scrollTo({ left: left, behavior: 'smooth' }); else bkDates.scrollLeft = left;
     }
   }
+
+  // 场馆信息条
+  function renderVenueBar() {
+    var v = S.v;
+    $('bkAddr').textContent = v.addr;
+    $('bkDist').textContent = v.dist + 'km';
+    $('bkFac').innerHTML = (v.fac || []).map(function (f) { return '<span class="tag">' + f + '</span>'; }).join('');
+  }
+
+  // 选择时间：按小时一格（10:00–21:00 共 12 格），每格写还剩几片场
+  function hourFree(h) { return Math.min(FREE[2 * h], FREE[2 * h + 1]); }
+  var hoursEl = $('bkHours');
+  function buildHours() {
+    var h = '';
+    for (var k = 0; k < 12; k++) {
+      var n = hourFree(k), t = hm(2 * k);
+      h += '<button class="hcell' + (n ? '' : ' is-full') + '" data-h="' + k + '" aria-label="' + t + (n ? ' 开始，剩 ' + n + ' 片场' : '，已满') + '"' + (n ? '' : ' aria-disabled="true"') + '>' +
+        '<i class="fill"></i><span class="t">' + t + '</span><span class="n">' + (n ? '剩 ' + n + ' 片' : '满') + '</span></button>';
+    }
+    hoursEl.innerHTML = h;
+  }
+  // 选中的时段整段填绿；从半点开始或结束时，那一格只填一半
+  function paintHours() {
+    each(hoursEl.children, function (c, k) {
+      var a = Math.max(S.s, 2 * k), b = Math.min(S.e, 2 * k + 2);
+      var f = c.querySelector('.fill');
+      if (b > a) { f.style.left = ((a - 2 * k) * 50) + '%'; f.style.width = ((b - a) * 50) + '%'; }
+      else { f.style.width = '0'; f.style.left = (S.s >= 2 * k + 2 ? 100 : 0) + '%'; }
+      var on = b > a;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', String(on && S.s === 2 * k));
+    });
+  }
+  function hoursText(d) { return (d / 2) + ' 小时'; }
+  function maxDur(s) { for (var d = 4; d >= 2; d--) if (rangeOk(s, s + d)) return d; return 0; }
+
+  // 时长：1 / 1.5 / 2 小时；放不下的时长变灰
+  var durEl = $('bkDur');
+  var durInd = durEl.querySelector('.dur-ind');
+  var indX = null;
+  function paintDur(animate) {
+    var d = S.e - S.s, on = null;
+    each(durEl.querySelectorAll('[data-dur]'), function (b) {
+      var v = +b.getAttribute('data-dur'), ok = rangeOk(S.s, S.s + v);
+      b.classList.toggle('is-on', v === d);
+      b.classList.toggle('is-off', !ok);
+      b.setAttribute('aria-pressed', String(v === d));
+      if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
+      if (v === d) on = b;
+    });
+    if (!on) { durInd.style.opacity = '0'; return; }   // 在时间弹层里选了别的时长（如 2.5 小时），三个都不亮
+    var x = on.offsetLeft;
+    durInd.style.width = on.offsetWidth + 'px';
+    durInd.style.opacity = '1';
+    if (durInd._a) { durInd._a.cancel(); durInd._a = null; }
+    var from = indX;
+    durInd.style.transform = 'translate3d(' + x + 'px,0,0)';
+    if (animate && from !== null && from !== x && NN.springFrames && !NN.reduced() && durInd.animate) {
+      var frames = NN.springFrames(from, 0, x);
+      durInd._a = durInd.animate(frames.map(function (f) { return { transform: 'translate3d(' + f.x.toFixed(2) + 'px,0,0)' }; }),
+        { duration: (frames.length - 1) * 1000 / 60, easing: 'linear' });
+    }
+    indX = x;
+  }
+
   function fixCourts() {
     var free = freeCourts(S.s, S.e);
     S.courts = S.courts.filter(function (c) { return free.indexOf(c) >= 0; });
     if (!S.courts.length && free.length) S.courts = [free[0]];
   }
+  // 场地：能订的排前面；这个时段被占的收到最后，缩成小标签
   function renderCourts() {
     var free = freeCourts(S.s, S.e);
-    var h = '';
+    var h = '', off = [];
     for (var c = 1; c <= 4; c++) {
-      var off = free.indexOf(c) < 0, on = S.courts.indexOf(c) >= 0;
-      h += '<button class="court' + (off ? ' is-off' : on ? ' is-on' : '') + '" data-court="' + c + '"' + (off ? ' aria-disabled="true"' : '') + '>' +
-        '<span class="n">' + c + ' 号场</span><span class="p">¥' + PRICE + '/小时</span>' +
-        '<span class="s">' + (off ? '该时段已占用' : '室内 · 木地板') + '</span></button>';
+      if (free.indexOf(c) < 0) { off.push(c); continue; }
+      var on = S.courts.indexOf(c) >= 0;
+      h += '<button class="court' + (on ? ' is-on' : '') + '" data-court="' + c + '" aria-pressed="' + on + '">' +
+        '<span class="n">' + c + ' 号场</span><i class="ck"><img src="assets/icons/check-16-white.svg" alt=""></i>' +
+        '<span class="s">室内 · 木地板</span></button>';
     }
-    $('bkCourts').innerHTML = h;
+    var box = $('bkCourts');
+    box.innerHTML = h;
+    var rows = Math.ceil(free.length / 2);
+    var top = 52 + rows * 66 + Math.max(0, rows - 1) * 16;
+    var offEl = $('bkCourtsOff');
+    if (off.length) {
+      offEl.innerHTML = '<span class="lab">该时段已占用</span>' + off.map(function (c) { return '<span class="pill">' + c + ' 号场</span>'; }).join('');
+      offEl.style.top = (top + 16) + 'px';
+      offEl.style.display = '';
+      top += 16 + 28;
+    } else {
+      offEl.innerHTML = '';
+      offEl.style.display = 'none';
+    }
+    var card = $('bkCourtCard');
+    card.style.height = (top + 16) + 'px';
+    $('bkSelContent').style.height = Math.max(812, card.offsetTop + top + 16 + 16 + 98) + 'px';
     $('bkFree').textContent = free.length + ' 片场整段空闲';
   }
-  function renderSummary() {
+  function priceText() {
+    var n = S.courts.length;
+    return hoursText(S.e - S.s) + ' × ¥' + PRICE + (n > 1 ? ' × ' + n + ' 片' : '');
+  }
+  function renderSummary(animate) {
     $('bkMonth').textContent = S.date.y + '年' + S.date.m + '月';
     $('bkRange').textContent = range(S.s, S.e);
     $('bkAmt').textContent = '¥' + amount();
-    $('bkDesc').textContent = md(S.date) + ' ' + range(S.s, S.e) + ' · ' + courtsText(S.courts);
-    paintBars($('bkBars'), S.s, S.e);
+    $('bkDesc').textContent = priceText();
+    paintHours();
+    paintDur(animate);
   }
   function renderBooking() {
     $('bkTitle').textContent = S.v.name;
+    renderVenueBar();
     renderDates(false);
     renderCourts();
-    renderSummary();
+    renderSummary(false);
   }
-  buildBars($('bkBars'));
-  barsDrag($('bkBars'), function () { return S; }, function (s, e) {
-    if (s === S.s && e === S.e) return;
+  buildHours();
+  function setRange(s, e) {
     S.s = s; S.e = e;
     fixCourts();
     renderCourts();
-    renderSummary();
+    renderSummary(true);
+  }
+
+  // 先点开始时间：时长不变；放不下就自动缩短，并说清楚
+  hoursEl.addEventListener('click', function (e) {
+    var c = e.target.closest('.hcell');
+    if (!c) return;
+    var k = +c.getAttribute('data-h'), s = 2 * k;
+    if (c.classList.contains('is-full')) { NN.toast(hm(s) + ' 这一小时已订满，换个时间试试'); return; }
+    var d = S.e - S.s;
+    if (d < 2 || d > 4) d = 4;
+    if (rangeOk(s, s + d)) { setRange(s, s + d); return; }
+    var m = maxDur(s);
+    setRange(s, s + m);
+    NN.toast(hm(s) + ' 开始最多能订 ' + hoursText(m) + '，已帮你改好');
+  });
+  // 再选时长
+  durEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dur]');
+    if (!b) return;
+    var d = +b.getAttribute('data-dur');
+    if (b.classList.contains('is-off')) {
+      var m = maxDur(S.s);
+      NN.toast(hm(S.s) + ' 开始最多能订 ' + hoursText(m) + (S.s + d > 24 ? '，22:00 闭馆' : '，后面的时段已订满'));
+      return;
+    }
+    if (d === S.e - S.s) return;
+    setRange(S.s, S.s + d);
   });
 
   bkDates.addEventListener('click', function (e) {
     var b = e.target.closest('.dchip');
     if (!b) return;
-    if (b.classList.contains('is-full')) { NN.toast('当天场地已订满，换一天试试'); return; }
     var p = b.getAttribute('data-date').split('-');
-    S.date = { y: +p[0], m: +p[1], d: +p[2] };
+    var dt = { y: +p[0], m: +p[1], d: +p[2] };
+    if (b.classList.contains('is-full')) {
+      NN.toast(status(dt) === 'closed' ? '场馆当天不营业，换一天试试' : '当天场地已订满，换一天试试');
+      return;
+    }
+    S.date = dt;
     each(bkDates.children, function (c) { c.classList.toggle('is-on', c === b); });
-    renderSummary();
+    renderSummary(false);
   });
   $('bkCourts').addEventListener('click', function (e) {
     var b = e.target.closest('.court');
-    if (!b || b.classList.contains('is-off')) return;
+    if (!b) return;
     var c = +b.getAttribute('data-court');
     var i = S.courts.indexOf(c);
     if (i >= 0) {
@@ -317,7 +440,7 @@
       S.courts.sort();
     }
     renderCourts();
-    renderSummary();
+    renderSummary(false);
   });
   $('bkSubmit').addEventListener('click', function () { NN.go('order'); });
 
@@ -325,9 +448,11 @@
     enter: function () {
       S.s = 18; S.e = 22; S.courts = [1];
       if (!S.date || !inRange(S.date)) S.date = addDays(TODAY, 1);
-      if (status(S.date) === 'full') S.date = addDays(TODAY, 1);
+      if (blocked(S.date)) S.date = addDays(TODAY, 1);
+      indX = null;
       renderBooking();
-    }
+    },
+    show: function () { indX = null; paintDur(false); }
   };
   renderBooking();
 
@@ -343,9 +468,9 @@
     for (var d = 1; d <= days; d++) {
       var dt = { y: cal.y, m: cal.m, d: d };
       var st = status(dt);
-      var ok = inRange(dt) && st !== 'full';
+      var ok = inRange(dt) && !blocked(dt);
       var on = same(dt, cal.pick);
-      var cls = 'cal-cell' + (!inRange(dt) ? ' past' : st ? ' ' + st : '') + (on ? ' is-on' : '');
+      var cls = 'cal-cell' + (!inRange(dt) ? ' past' : st === 'closed' ? ' full' : st ? ' ' + st : '') + (on ? ' is-on' : '');
       var name = relName(dt) || d;
       var sub = on ? '¥' + PRICE + '起' : (inRange(dt) && st ? STATUS_TEXT[st] : '');
       h += '<button class="' + cls + '"' + (ok ? ' data-d="' + d + '"' : ' disabled') + '><span class="d">' + name + '</span>' +
@@ -568,7 +693,7 @@
       var fromOrder = trigger && trigger.getAttribute && trigger.getAttribute('data-from') === 'order';
       var per = PRICE * hours(S.s, S.e);
       var h = S.courts.map(function (c) {
-        return '<div class="prow"><span>' + c + ' 号场</span><span class="t">' + range(S.s, S.e) + '</span><span class="v">¥' + per + '</span></div>';
+        return '<div class="prow"><span>' + c + ' 号场</span><span class="t">' + hoursText(S.e - S.s) + ' × ¥' + PRICE + '</span><span class="v">¥' + per + '</span></div>';
       }).join('');
       if (fromOrder) {
         h += '<div class="prow"><span>代金券减免</span><span class="v">−¥' + VOUCHER + '</span></div>';

@@ -805,6 +805,7 @@
     frames.push({ x: x1, v: 0 });
     return frames;
   }
+  NN.springFrames = springFrames;   // 订场页「时长」选中块也用这组弹簧
   /* o.k / o.max：越快拉得越长；o.squash：拉长时顺带变扁的比例；o.bounds()：中心点不出界的范围（撞到两头改成轻轻压扁） */
   function lineMover(line, o) {
     o = o || {};

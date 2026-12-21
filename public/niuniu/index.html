@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=5da880d31b99">
+<link rel="stylesheet" href="css/style.css?v=df55b6a1ae8a">
 <link rel="stylesheet" href="css/notes.css?v=dff305d7b28a">
 <link rel="stylesheet" href="css/mine.css?v=fecdf251f882">
 <link rel="stylesheet" href="css/map.css?v=88fa9dc5fa0b">
@@ -686,27 +686,27 @@ Running Crew.</p>
   <!-- =================== 选择日期时间（订场页） =================== -->
   <section class="page sub" id="page-booking" data-page="booking" data-parent="venue">
     <div class="scroll">
-      <div class="content" style="height:700px">
-        <div class="card" style="left:16px;top:218px;width:343px;height:138px">
-          <button class="tcard-head" data-sheet="time" aria-label="选择时间">
+      <div class="content" id="bkSelContent" style="height:812px">
+        <div class="card" id="bkTimeCard" style="left:16px;top:268px;width:343px;height:224px">
+          <button class="tcard-head" data-sheet="time" aria-label="选择时间，精确到半小时">
             <span class="abs fs16 w7" style="left:16px;top:16px">选择时间</span>
             <span class="rng"><span id="bkRange">19:00–21:00</span><img class="chev" src="assets/icons/chev-12.svg" alt=""></span>
           </button>
-          <div class="bars" id="bkBars" style="left:16px;top:40px"></div>
-          <span class="axis" style="left:16px;top:78px">10:00</span>
-          <span class="axis" style="left:104px;top:78px">14:00</span>
-          <span class="axis" style="left:208px;top:78px">18:00</span>
-          <span class="axis" style="left:296px;top:78px">22:00</span>
-          <span class="axis" style="left:16px;top:104px">点或拖动时间条选开始时间</span>
-          <span class="axis" style="left:199px;top:104px">柱越高空场越多</span>
-          <i class="abs" style="left:291px;top:111px;width:8px;height:4px;border-radius:2px;background:#dcdee0"></i>
-          <span class="axis" style="left:303px;top:104px">已满</span>
+          <div class="hgrid" id="bkHours" role="group" aria-label="开始时间"></div>
+          <span class="abs fs14 w5 dur-lab">时长</span>
+          <div class="dur" id="bkDur" role="group" aria-label="时长">
+            <i class="dur-ind" aria-hidden="true"></i>
+            <button data-dur="2">1 小时</button>
+            <button data-dur="3">1.5 小时</button>
+            <button data-dur="4">2 小时</button>
+          </div>
         </div>
-        <div class="card" style="left:16px;top:368px;width:343px;height:216px">
+        <div class="card" id="bkCourtCard" style="left:16px;top:504px;width:343px;height:178px">
           <p class="abs fs16 w7" style="left:16px;top:16px">可选场地</p>
           <p class="abs fs12 c-ter" style="left:88px;top:20px" id="bkFree">2 片场整段空闲</p>
           <a class="abs row tap" style="left:245px;top:14px;height:28px;padding:0 16px 0 8px;gap:2px" data-sheet="court"><span class="fs12 c-ter">场地平面图</span><img class="chev" src="assets/icons/chev-12.svg" alt=""></a>
           <div class="courts" id="bkCourts"></div>
+          <div class="courts-off" id="bkCourtsOff"></div>
         </div>
       </div>
     </div>
@@ -718,14 +718,20 @@ Running Crew.</p>
         </button>
         <p class="nav-title" id="bkTitle">妞妞羽毛球馆</p>
       </div>
-      <p class="abs fs16 w7" style="left:16px;top:100px">选择日期</p>
-      <p class="abs fs12 c-ter" id="bkMonth" style="left:88px;top:104px">2026年12月</p>
+      <div class="bk-venue" id="bkVenue">
+        <img src="assets/icons/mappin-14.svg" alt="">
+        <span class="addr" id="bkAddr">浦东新区唐镇唐兴路288号</span>
+        <span class="dist" id="bkDist">4.3km</span>
+        <span class="fac" id="bkFac"></span>
+      </div>
+      <p class="abs fs16 w7" style="left:16px;top:144px">选择日期</p>
+      <p class="abs fs12 c-ter" id="bkMonth" style="left:88px;top:148px">2026年12月</p>
       <a class="bk-more tap" data-sheet="date">更多日期<img class="chev" src="assets/icons/chev-12.svg" alt=""></a>
       <div class="dates" id="bkDates" data-dragscroll></div>
     </header>
     <div class="bottombar bk-bar">
       <div class="sum"><span class="amt" id="bkAmt">¥100</span><a class="detail tap" data-sheet="price" data-from="booking">明细<img class="chev" src="assets/icons/chev-down-12.svg" alt=""></a></div>
-      <p class="desc" id="bkDesc">12月9日 19:00–21:00 · 1号场</p>
+      <p class="desc" id="bkDesc">2 小时 × ¥50</p>
       <a class="btn btn-primary btn-lg go tap" id="bkSubmit">提交订单</a>
     </div>
   </section>
@@ -2116,8 +2122,8 @@ Running Crew.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=53f560c175b4"></script>
-<script src="js/booking.js?v=bfff8e2505ce"></script>
+<script src="js/app.js?v=50448990d60f"></script>
+<script src="js/booking.js?v=a376723ddf55"></script>
 <script src="js/pages.js?v=93e42f77f063"></script>
 <script src="js/msg.js?v=65cf754b7e8c"></script>
 <script src="js/newyou.js?v=8805c93646d1"></script>
