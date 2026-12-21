@@ -246,6 +246,7 @@
     var b;
     if ((b = e.target.closest('#ntProfileEdit'))) { e.stopPropagation(); M.openPage('myprofile'); return; }
     if ((b = e.target.closest('#nyMe'))) { e.stopPropagation(); M.openPage('myprofile'); return; }   // New友页顶部头像 → 修改new友资料
+    if ((b = e.target.closest('#jnMe'))) { e.stopPropagation(); openMyProfile(); return; }   // 聚牛页左上角头像 → 社交主页（未登录先弹演示账号）
     if ((b = e.target.closest('[data-nt-profile-tab="played"]'))) {
       e.stopPropagation();
       S.profileTab = 'played';
@@ -253,6 +254,7 @@
       syncProfile();
     }
   }, true);
+  $('jnMe').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMyProfile(); } });
   // 其他标签由原逻辑重画后，这里补上
   app.addEventListener('click', function (e) {
     if (e.target.closest('[data-nt-profile-tab]') && NN.current() === 'noteprofile') syncProfile();
