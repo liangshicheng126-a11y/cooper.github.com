@@ -18,7 +18,7 @@
     evTab: 'intro',     // 赛事详情页签
     photo: [0, 0],      // 相册详情：第几组、第几张
     mm: 'm1',           // 主理人正在管理的成员
-    sport: 'all',       // 俱乐部广场筛选
+    cf: null,           // 俱乐部广场筛选条件（见第 4 节 emptyCF）
     juniuTab: 'all'     // 聚牛页：全部 / 俱乐部
   };
 
@@ -239,10 +239,33 @@
     if (r === 'pending') return '<span class="cl-tag is-warn">审核中</span>';
     return '';
   }
-  var SPORTS = [
-    { key: 'all', label: '全部运动' }, { key: 'run', label: '跑步' }, { key: 'badminton', label: '羽毛球' },
-    { key: 'tennis', label: '网球' }, { key: 'pickle', label: '匹克球' }
+  /* 俱乐部广场筛选：运动可多选，其余四组单选；多个条件一起生效 */
+  var CF_GROUPS = [
+    { key: 'sport', label: '运动类型', multi: true, opts: [['', '不限'], ['run', '跑步'], ['badminton', '羽毛球'], ['tennis', '网球'], ['pickle', '匹克球'], ['basketball', '篮球'], ['football', '足球'], ['ride', '骑行'], ['frisbee', '飞盘'], ['yoga', '瑜伽']] },
+    { key: 'dist', label: '距离', opts: [['', '不限'], ['3', '3 km 内'], ['5', '5 km 内'], ['10', '10 km 内']] },
+    { key: 'size', label: '规模', opts: [['', '不限'], ['s', '50 人以下'], ['m', '50–200 人'], ['l', '200+ 人']] },
+    { key: 'join', label: '加入方式', opts: [['', '不限'], ['free', '直接加入'], ['review', '需要审核']] },
+    { key: 'fee', label: '费用', opts: [['', '不限'], ['free', '免费'], ['paid', '收费']] }
   ];
+  function emptyCF() { return { sport: [], dist: '', size: '', join: '', fee: '' }; }
+  function cloneCF(f) { return { sport: f.sport.slice(), dist: f.dist, size: f.size, join: f.join, fee: f.fee }; }
+  function cfCount(f) { return f.sport.length + ['dist', 'size', 'join', 'fee'].filter(function (k) { return f[k]; }).length; }
+  S.cf = emptyCF();
+  function clubMatch(c, f) {
+    if (c.dissolved) return false;
+    if (f.sport.length && f.sport.indexOf(c.sport) < 0) return false;
+    if (f.dist && !(c.km <= +f.dist)) return false;
+    var n = memberCount(c);
+    if (f.size === 's' && n >= 50) return false;
+    if (f.size === 'm' && (n < 50 || n > 200)) return false;
+    if (f.size === 'l' && n <= 200) return false;
+    if (f.join === 'free' && c.settings.needReview) return false;
+    if (f.join === 'review' && !c.settings.needReview) return false;
+    if (f.fee === 'free' && c.fee) return false;
+    if (f.fee === 'paid' && !c.fee) return false;
+    return true;
+  }
+  function clubsFor(f) { return D.clubs.filter(function (c) { return clubMatch(c, f); }); }
   /* 俱乐部广场列表：只换掉内容真的变了的卡片，没变的卡片原样留着。
      以前每次回到广场（比如从俱乐部详情返回）都会把整列卡片删掉重建，新建的图片要重新解码，
      iPhone Safari 上会先空白一下再出图，看起来就是返回时「跳闪」一下 */
@@ -269,19 +292,72 @@
   }
   function renderSquare() {
     squareVer = ver;
-    var list = D.clubs.filter(function (c) { return !c.dissolved && (S.sport === 'all' || c.sport === S.sport); });
-    var countText = S.sport === 'all' ? '共 ' + list.length + ' 个俱乐部' : SPORTS.filter(function (s) { return s.key === S.sport; })[0].label + ' · ' + list.length + ' 个';
+    var list = clubsFor(S.cf), nf = cfCount(S.cf);
+    var countText = '共 ' + list.length + ' 个俱乐部';
     if (el('clSquareCount').textContent !== countText) el('clSquareCount').textContent = countText;
-    el('clSquareFilter').classList.toggle('is-on', S.sport !== 'all');
+    var fb = el('clSquareFilter'), fbHTML = '<img src="assets/club/filter-16.svg" alt="">' + (nf ? '筛选 ' + nf : '筛选');
+    fb.classList.toggle('is-on', nf > 0);
+    if (fb.innerHTML !== fbHTML) fb.innerHTML = fbHTML;
+    fb.setAttribute('aria-label', nf ? '筛选，已选 ' + nf + ' 项' : '筛选');
     patchList(el('clSquareList'), list.map(function (c) {
       return { key: c.id, html: '<button class="cl-sq-card" data-cl="open-club" data-id="' + c.id + '" aria-label="' + esc(c.name) + '">' +
         '<span class="cover"><img decoding="sync" src="' + c.card + '" alt=""></span>' +
         '<span class="tx"><span class="nm"><b>' + esc(c.name) + '</b>' + sqTag(c.id) + '</span>' +
         '<span class="ds cl-clamp2">' + esc(c.desc) + '</span>' +
-        '<span class="mt"><span>' + memberCount(c) + ' 位' + c.unit + ' · ' + esc(c.area) + '</span><span>本周 ' + c.weekActs + ' 场活动</span></span></span>' +
+        '<span class="mt"><span>' + memberCount(c) + ' 位' + c.unit + ' · ' + esc(c.area) + '</span><span>' + c.km + ' km</span></span></span>' +
         '<span class="cl-sport" aria-hidden="true"><i><img decoding="sync" src="' + D.SPORT_ICON[c.sport] + '" alt=""></i></span></button>' };
-    }), '<div class="cl-empty"><p>这个运动还没有俱乐部，换个运动看看</p></div>');
+    }), '<div class="cl-empty cf-empty"><p>没有符合条件的俱乐部</p><button class="cl-btn is-s is-pri" data-cl="cf-clear">清除筛选</button></div>');
   }
+
+  /* 筛选弹层：先改草稿，点「确定」才生效；按钮实时显示能筛出几个 */
+  var cfDraft = emptyCF();
+  function paintCF() {
+    var body = el('cfBody');
+    if (!body.firstChild) {
+      body.innerHTML = CF_GROUPS.map(function (g) {
+        return '<div class="nf-sec"><p class="nf-lab">' + g.label + (g.multi ? '<span>可多选</span>' : '') + '</p>' +
+          '<div class="nf-grid" data-key="' + g.key + '"' + (g.multi ? ' data-multi' : '') + ' role="group" aria-label="' + g.label + '">' +
+          g.opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+      }).join('');
+    }
+    Array.prototype.forEach.call(body.querySelectorAll('.nf-grid'), function (g) {
+      var key = g.getAttribute('data-key'), multi = g.hasAttribute('data-multi');
+      Array.prototype.forEach.call(g.children, function (b) {
+        var v = b.getAttribute('data-v');
+        var on = multi ? (v ? cfDraft[key].indexOf(v) >= 0 : !cfDraft[key].length) : v === cfDraft[key];
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    });
+    var n = clubsFor(cfDraft).length, ok = el('cfOk');
+    ok.textContent = n ? '确定 · ' + n + ' 个俱乐部' : '没有符合的俱乐部';
+    ok.classList.toggle('is-none', !n);
+    ok.setAttribute('aria-disabled', String(!n));
+    el('cfReset').classList.toggle('is-none', !cfCount(cfDraft));
+  }
+  el('cfBody').addEventListener('click', function (e) {
+    var b = e.target.closest('.nf-grid button');
+    if (!b) return;
+    var g = b.parentNode, key = g.getAttribute('data-key'), v = b.getAttribute('data-v');
+    if (g.hasAttribute('data-multi')) {
+      var i = cfDraft[key].indexOf(v);
+      if (!v) cfDraft[key] = []; else if (i >= 0) cfDraft[key].splice(i, 1); else cfDraft[key].push(v);
+    } else cfDraft[key] = v;
+    paintCF();
+  });
+  el('cfReset').addEventListener('click', function () { cfDraft = emptyCF(); paintCF(); });
+  el('cfOk').addEventListener('click', function () {
+    if (!clubsFor(cfDraft).length) { NN.toast('换个条件试试'); return; }
+    S.cf = cloneCF(cfDraft);
+    NN.closeSheet(true);
+    renderSquare();
+    var sc = juniu.querySelector('.scroll'), head = el('clSquare') && el('clSquare').querySelector('.cl-sq-head');
+    if (sc && head && head.getBoundingClientRect().top < 0) sc.scrollTop = Math.max(0, sc.scrollTop + head.getBoundingClientRect().top - 120);
+    if (!reduceMQ.matches) el('clSquareList').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  });
+  NN.hooks['sheet-clfilter'] = {
+    enter: function () { cfDraft = cloneCF(S.cf); paintCF(); el('cfBody').scrollTop = 0; }
+  };
 
   var squareVer = -1;
   R.juniu = function () { if (S.juniuTab === 'club') renderSquare(); };
@@ -458,9 +534,8 @@
     'jn-all': function () { if (S.juniuTab === 'club') setJuniuTab('all', true); },   // 已经在这一栏时是下拉菜单，见 js/juniu.js
     'jn-club': function () { if (S.juniuTab !== 'club') setJuniuTab('club', true); },
     'open-club': function (t) { openClub(t.getAttribute('data-id')); },
-    filter: function () {
-      optSheet({ title: '筛选俱乐部', sub: '按运动类型查看', options: SPORTS, value: S.sport, onPick: function (k) { S.sport = k; renderSquare(); } });
-    },
+    filter: function () { NN.openSheet('clfilter'); },
+    'cf-clear': function () { S.cf = emptyCF(); renderSquare(); },
     go: function (t) { NN.go(t.getAttribute('data-to')); },
     acts: function () { NN.go('clacts'); },
     events: function () { NN.go('clevents'); },
@@ -559,7 +634,7 @@
       'mascot-av.webp', 'av-runner.jpg', 'av-tennis.jpg', 'av-hoop.jpg', 'av-racket.jpg', 'card-bg-a.png', 'back-photo.svg', 'back-photo-pressed.svg', 'route-map.svg',
       'entry-act.svg', 'entry-event.svg', 'entry-member.svg', 'entry-album.svg', 'entry-lock-badge.svg', 'cal-10.svg', 'pin-10.svg', 'cal-13.svg', 'pin-13.svg', 'globe-9.svg', 'lock-9.svg',
       'chev-10.svg', 'chev-11.svg', 'chev-16.svg', 'chev-r-16.svg', 'share-16.svg', 'clock-15.svg', 'bag-16.svg', 'gift-16.svg', 'sport-run.svg', 'sport-badminton.svg', 'sport-tennis.svg',
-      'sport-pickle.svg', 'filter-16.svg', 'search-16.svg', 'notice-16.svg', 'smile-20.svg', 'plus-20.svg'];
+      'sport-pickle.svg', 'sport-basketball.svg', 'sport-football.svg', 'sport-ride.svg', 'sport-frisbee.svg', 'sport-yoga.svg', 'filter-16.svg', 'search-16.svg', 'notice-16.svg', 'smile-20.svg', 'plus-20.svg'];
     var i = 0;
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(function () { cb({ timeRemaining: function () { return 8; } }); }, 60); };
     function next(dl) {

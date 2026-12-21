@@ -33,6 +33,7 @@
     tags: ['新手友好', '每周三 / 六', '5–10 KM'],
     tagPool: ['滨江夜跑', '不卷配速'],
     city: '上海', province: '上海市', district: '徐汇区', area: '徐汇滨江',
+    km: 3.4, fee: 0,                         // 离「我」的距离（km）、入会费（0 = 免费），俱乐部广场筛选用
     schedule: '每周三、周六 19:00 夜跑', founded: '2023.04', freq: '每周 2 次',
     weekActs: 4, activeRate: '86%', weekTodo: '本周 2 场活动',
     top: { name: '小乔', text: '本周参加活动 3 次' },
@@ -252,7 +253,7 @@
     o.moments = [{ photo: 0, text: o.desc, who: o.owner + ' · 11月', img: o.card, at: [0, 0] }];
     o.chat = { notice: '', msgs: [] };
     o.apply = { pending: [], approved: [], rejected: [] };
-    o.settings = { needReview: true, searchable: true, aa: true, deadline: '活动前 3 小时', nNew: true, nSign: true, nStart: true, nResult: false };
+    o.settings = { needReview: o.join !== 'free', searchable: true, aa: true, deadline: '活动前 3 小时', nNew: true, nSign: true, nStart: true, nResult: false };
     o.top = { name: o.topName, text: '本周参加活动 2 次' };
     o.cover = o.card;
     o.founded = '2024.06'; o.freq = '每周 ' + Math.max(1, o.weekActs - 1) + ' 次';
@@ -270,26 +271,47 @@
   }
 
   var others = [
-    lite({ id: 'badminton', name: '国展羽毛球俱乐部', sport: 'badminton', sportName: '羽毛球', unit: '球友', count: 54, area: '浦东新区', district: '浦东新区', province: '上海市', city: '上海', weekActs: 3,
+    lite({ id: 'badminton', name: '国展羽毛球俱乐部', sport: 'badminton', sportName: '羽毛球', unit: '球友', count: 54, km: 2.6, fee: 60, feeText: '¥60 / 年', area: '浦东新区', district: '浦东新区', province: '上海市', city: '上海', weekActs: 3,
       card: A + 'cover-badminton.jpg', desc: '下班挥拍，快乐双打，新手也能轻松上场。', intro: '每周四晚上在国展体育公园打双打，\n新手也能很快上场。',
       tags: ['新手友好', '每周四', '双打'], tagPool: ['球馆AA'], schedule: '每周四 20:00 双打', owner: 'MoFish', ownerTitle: '羽毛球教练', topName: '阿伟',
       acts: [{ id: 'b1', title: '国展周四 · 羽毛球', status: 'open', date: '12.10 周四', time: '20:00–22:00', place: '国展体育公园', price: 0, cap: 30, signed: 24, level: '双打 · 新手友好', cover: 'assets/img/act-badminton.jpg', tags: ['新手友好', '双打'], badge: '报名中', provide: '比赛用球与场地。' }] }),
-    lite({ id: 'tennis', name: '周末网球俱乐部', sport: 'tennis', sportName: '网球', unit: '球友', count: 86, area: '徐汇区', district: '徐汇区', province: '上海市', city: '上海', weekActs: 2,
+    lite({ id: 'tennis', name: '周末网球俱乐部', sport: 'tennis', sportName: '网球', unit: '球友', count: 86, km: 4.2, fee: 0, join: 'free', area: '徐汇区', district: '徐汇区', province: '上海市', city: '上海', weekActs: 2,
       card: A + 'cover-tennis.jpg', desc: '从第一拍开始，把周末交给阳光和球场。', intro: '周末上午约在徐汇网球中心，\n双打轮转，打完一起吃早午餐。',
       tags: ['周末', '双打', 'NTRP 2.0+'], tagPool: ['新手友好'], schedule: '每周六 09:00 双打', owner: '小鹿', ownerTitle: '网球领队', topName: 'Coco',
       acts: [{ id: 't1', title: '周末网球双打局', status: 'open', date: '12.12 周六', time: '09:00–11:00', place: '徐汇网球中心 · 3 号场', price: 0, cap: 8, signed: 6, level: '双打轮转', cover: 'assets/img/act-tennis.jpg', tags: ['双打', '周末'], badge: '报名中' }] }),
-    lite({ id: 'pickle', name: '超级匹克球俱乐部', sport: 'pickle', sportName: '匹克球', unit: '球友', count: 62, area: '闵行区', district: '闵行区', province: '上海市', city: '上海', weekActs: 3,
+    lite({ id: 'pickle', name: '超级匹克球俱乐部', sport: 'pickle', sportName: '匹克球', unit: '球友', count: 62, km: 9.6, fee: 0, join: 'free', area: '闵行区', district: '闵行区', province: '上海市', city: '上海', weekActs: 3,
       card: A + 'cover-pickle.jpg', desc: '零基础也能上手，周末一起来打匹克球。', intro: '球拍和球都能借，\n零基础半小时就能打起来。',
       tags: ['零基础', '周末', '可借拍'], tagPool: ['亲子'], schedule: '每周日 14:00 体验局', owner: '大鹏', ownerTitle: '匹克球教练', topName: '豆豆',
       acts: [{ id: 'k1', title: '匹克球新手体验局', status: 'open', date: '12.13 周日', time: '14:00–16:00', place: '闵行体育公园 · 匹克球馆', price: 0, cap: 16, signed: 10, level: '零基础可报', cover: A + 'cover-pickle.jpg', tags: ['零基础', '可借拍'], badge: '报名中' }] }),
-    lite({ id: 'morning', name: '滨江晨跑团', sport: 'run', sportName: '跑步', unit: '跑友', count: 73, area: '徐汇滨江', district: '徐汇区', province: '上海市', city: '上海', weekActs: 5,
+    lite({ id: 'morning', name: '滨江晨跑团', sport: 'run', sportName: '跑步', unit: '跑友', count: 73, km: 3.8, fee: 0, join: 'free', area: '徐汇滨江', district: '徐汇区', province: '上海市', city: '上海', weekActs: 5,
       card: A + 'photo-sunrise.jpg', desc: '早起 5 公里，和日出一起开启新一天。', intro: '工作日早上 6:30 滨江见，\n跑完 5 公里刚好去上班。',
       tags: ['晨跑', '工作日', '5 KM'], tagPool: ['新手友好'], schedule: '工作日 06:30 晨跑', owner: '晨晨', ownerTitle: '晨跑领队', topName: '阿岚',
       acts: [{ id: 'r1', title: '日出 5KM · 滨江晨跑', status: 'open', date: '12.11 周五', time: '06:30–07:30', place: '徐汇滨江 · 龙美术馆南广场', price: 0, cap: 30, signed: 15, level: '配速 6′30″–7′30″ / KM', cover: A + 'photo-sunrise.jpg', tags: ['晨跑', '新手友好'], badge: '报名中' }] }),
-    lite({ id: 'track', name: '田径进阶训练营', sport: 'run', sportName: '跑步', unit: '跑友', count: 41, area: '静安区', district: '静安区', province: '上海市', city: '上海', weekActs: 2,
+    lite({ id: 'track', name: '田径进阶训练营', sport: 'run', sportName: '跑步', unit: '跑友', count: 41, km: 5.8, fee: 199, feeText: '¥199 / 季', area: '静安区', district: '静安区', province: '上海市', city: '上海', weekActs: 2,
       card: A + 'photo-track.jpg', desc: '教练带练，间歇跑与配速课一次学会。', intro: '每周两次教练带练，\n用间歇跑和配速课帮你跑得更快。',
       tags: ['教练带练', '间歇跑', '进阶'], tagPool: ['配速课'], schedule: '每周二、五 19:00 训练', owner: '刘教练', ownerTitle: '田径教练', topName: '阿成',
-      acts: [{ id: 'k2', title: '400 米间歇训练课', status: 'open', date: '12.11 周五', time: '19:00–20:30', place: '静安体育中心 · 田径场', price: 0, cap: 20, signed: 12, level: '能连续跑 5 公里', cover: A + 'photo-track.jpg', tags: ['进阶', '间歇跑'], badge: '报名中' }] })
+      acts: [{ id: 'k2', title: '400 米间歇训练课', status: 'open', date: '12.11 周五', time: '19:00–20:30', place: '静安体育中心 · 田径场', price: 0, cap: 20, signed: 12, level: '能连续跑 5 公里', cover: A + 'photo-track.jpg', tags: ['进阶', '间歇跑'], badge: '报名中' }] }),
+    /* 篮球、足球、骑行、飞盘、瑜伽：俱乐部广场筛选新加的运动，各补一个俱乐部（封面先借用现有图片） */
+    lite({ id: 'hoop', name: '星跃篮球俱乐部', sport: 'basketball', sportName: '篮球', unit: '球友', count: 236, km: 4.6, fee: 0, join: 'free', area: '普陀区', district: '普陀区', province: '上海市', city: '上海', weekActs: 4,
+      card: 'assets/img/note-hoop.jpg', desc: '下班来打半场，3V3 随到随打。', intro: '每周二、四、六晚上在星跃篮球馆，\n人多分队打全场，人少打半场。',
+      tags: ['随到随打', '3V3', '每周三次'], tagPool: ['新手友好'], schedule: '每周二、四、六 19:00', owner: '大伟', ownerTitle: '篮球队长', topName: '老周',
+      acts: [{ id: 'h1', title: '周六篮球半场局', status: 'open', date: '12.12 周六', time: '14:00–16:00', place: '星跃篮球馆', price: 20, cap: 10, signed: 8, level: '有一定基础', cover: 'assets/img/vd-photo-3.jpg', tags: ['半场', '3V3'], badge: '报名中' }] }),
+    lite({ id: 'soccer', name: '源深周末足球队', sport: 'football', sportName: '足球', unit: '球友', count: 45, km: 7.4, fee: 50, feeText: '¥50 / 月', area: '浦东新区', district: '浦东新区', province: '上海市', city: '上海', weekActs: 1,
+      card: 'assets/img/banner-football.jpg', desc: '固定周日上午踢八人制，缺人随时补位。', intro: '每周日上午在源深体育中心踢八人制，\n会费用来订场和买队服。',
+      tags: ['八人制', '每周日', '有队服'], tagPool: ['业余联赛'], schedule: '每周日 09:30 八人制', owner: '小满', ownerTitle: '足球队长', topName: '阿杰',
+      acts: [{ id: 's1', title: '周日足球凑一队', status: 'open', date: '12.13 周日', time: '09:30–11:30', place: '源深体育中心', price: 30, cap: 16, signed: 11, level: '能完整踢一场', cover: 'assets/img/note-stadium.jpg', tags: ['八人制'], badge: '报名中' }] }),
+    lite({ id: 'ride', name: '滨江骑行社', sport: 'ride', sportName: '骑行', unit: '骑友', count: 312, km: 12.5, fee: 0, join: 'free', area: '浦东前滩', district: '浦东新区', province: '上海市', city: '上海', weekActs: 3,
+      card: A + 'cover-ride.jpg', desc: '沿着黄浦江骑 30 公里，看日落也看城市灯光。', intro: '周末傍晚从前滩出发沿江骑行，\n公路车、山地车、通勤车都欢迎。',
+      tags: ['周末', '30 KM', '看日落'], tagPool: ['新手友好'], schedule: '每周六 16:30 江边骑行', owner: '阿骁', ownerTitle: '骑行领队', topName: '小川',
+      acts: [{ id: 'y1', title: '周六日落 30KM 江边骑', status: 'open', date: '12.12 周六', time: '16:30–18:30', place: '前滩休闲公园', price: 0, cap: 40, signed: 26, level: '均速 20 KM/H', cover: A + 'cover-ride.jpg', tags: ['日落', '30 KM'], badge: '报名中', provide: '领骑、补给点与收队车。' }] }),
+    lite({ id: 'disc', name: '城市飞盘俱乐部', sport: 'frisbee', sportName: '飞盘', unit: '盘友', count: 38, km: 1.8, fee: 0, join: 'free', area: '徐汇区', district: '徐汇区', province: '上海市', city: '上海', weekActs: 2,
+      card: A + 'cover-frisbee.jpg', desc: '零基础教学 + 分队对抗，一起在草地上奔跑。', intro: '每周六上午草地见，先教传接盘，\n再分队打一场。',
+      tags: ['零基础', '分队对抗', '每周六'], tagPool: ['新手友好'], schedule: '每周六 10:00 草地飞盘', owner: 'Momo', ownerTitle: '飞盘教练', topName: '阿乐',
+      acts: [{ id: 'f1', title: '飞盘新手教学局', status: 'open', date: '12.12 周六', time: '10:00–12:00', place: '徐汇滨江草坪', price: 0, cap: 24, signed: 15, level: '零基础可报', cover: A + 'cover-frisbee.jpg', tags: ['零基础'], badge: '报名中', provide: '飞盘与分队背心。' }] }),
+    lite({ id: 'yoga', name: '晨光瑜伽社', sport: 'yoga', sportName: '瑜伽', unit: '成员', count: 156, km: 2.2, fee: 168, feeText: '¥168 / 月', area: '静安区', district: '静安区', province: '上海市', city: '上海', weekActs: 6,
+      card: A + 'cover-yoga.jpg', desc: '老师带练流瑜伽和拉伸，下班放松一小时。', intro: '每周六节小班课，\n会费包含老师课时和场地。',
+      tags: ['老师带练', '小班课', '拉伸放松'], tagPool: ['新手友好'], schedule: '工作日 19:30 小班课', owner: 'Yuki', ownerTitle: '瑜伽老师', topName: '安安',
+      acts: [{ id: 'g1', title: '下班流瑜伽 · 小班课', status: 'open', date: '12.10 周四', time: '19:30–20:30', place: '静安 · 晨光瑜伽馆', price: 0, cap: 12, signed: 9, level: '零基础可练', cover: A + 'cover-yoga.jpg', tags: ['小班', '零基础'], badge: '报名中', provide: '瑜伽垫与拉伸带。' }] })
   ];
 
   var clubs = [night].concat(others);
@@ -311,6 +333,7 @@
     A: A, MASCOT: MASCOT, AV: AV,
     clubs: clubs, byId: byId, role: role, reg: reg,
     STATUS: { open: '报名中', soon: '待举办', full: '已满员', ended: '已结束', draft: '草稿', recruit: '待招募' },
-    SPORT_ICON: { run: A + 'sport-run.svg', badminton: A + 'sport-badminton.svg', tennis: A + 'sport-tennis.svg', pickle: A + 'sport-pickle.svg' }
+    SPORT_ICON: { run: A + 'sport-run.svg', badminton: A + 'sport-badminton.svg', tennis: A + 'sport-tennis.svg', pickle: A + 'sport-pickle.svg',
+      basketball: A + 'sport-basketball.svg', football: A + 'sport-football.svg', ride: A + 'sport-ride.svg', frisbee: A + 'sport-frisbee.svg', yoga: A + 'sport-yoga.svg' }
   };
 })();
