@@ -187,13 +187,17 @@
   /* ---------- 4. 「全部」下拉菜单 ----------
      按下按钮就滑出（按住不放可以直接滑到选项上，松开即选中）；
      面板大小由弹簧驱动，和底部导航同一组参数，到位时轻轻弹一下；
+     点一下某个选项：绿色选中块用和底部导航完全相同的弹簧滑过去（跑快时略拉长、到站轻轻回弹），
+     块到站时文字和勾才换过去，弹完再收起菜单、换列表；
      关闭时用同一条路径缩回按钮，不回弹；中途再点会从当前位置接着走。 */
   var btn = page.querySelector('.juniu-all-tab'), labelEl = $('jnTypeLabel');
   var menu = $('jnMenu'), panel = $('jnMenuPanel'), bar = $('jnMenuBar'), back = $('jnMenuBack');
   var ROW = 44, PAD = 6, W = 148, H = PAD * 2 + ROW * TYPES.length;
   var W0 = 56, H0 = 20, RISE = 22;               // 收起时的大小，以及藏进按钮里的高度
   var K_OPEN = 420, Z_OPEN = 0.72, K_CLOSE = 560, Z_CLOSE = 1;
-  var HOLD = 260;                                 // 换勾之后停一下再缩回
+  var K_BAR = 420, Z_BAR = 0.72;                  // 绿色选中块：和底部导航同一组弹簧（硬度、阻尼）
+  var CLOSE_AFTER = 340;                          // 点选后等选中块滑到、弹完再缩回
+  var TAP_SLOP = 6;                               // 手指挪动超过这么多才算「拖」，否则算「点」
 
   $('jnMenuList').innerHTML = TYPES.map(function (t, i) {
     return '<div class="it" role="menuitemradio" tabindex="-1" data-i="' + i + '" style="--i:' + i + '"><span>' + t.label + '</span>' +
@@ -212,7 +216,18 @@
     panel.style.transform = 'translate3d(-50%,' + (-(1 - q) * RISE).toFixed(2) + 'px,0)';
     panel.style.opacity = Math.min(1, p / 0.22).toFixed(3);
   }
-  function paintBar() { bar.style.transform = 'translate3d(0,' + B.y.toFixed(2) + 'px,0)'; }
+  var BAR_MAX = (TYPES.length - 1) * ROW;
+  function paintBar() {
+    // 同底部导航：跑得快时沿滑动方向略拉长、另一边略变扁；到两头不出界，改成轻轻压扁
+    var y = B.y, v = B.mode === 'spring' ? B.v : 0;
+    var sy = 1 + Math.min(0.28, Math.abs(v) * 0.00013), sx = 1 - (sy - 1) * 0.35;
+    if (y < 0 || y > BAR_MAX) {
+      var over = y < 0 ? -y : y - BAR_MAX;
+      y = y < 0 ? 0 : BAR_MAX;
+      sy = Math.max(0.9, 1 - over / 60); sx = 1 + over / 120;
+    }
+    bar.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+  }
   function step(o, to, k, z, dt) { o.v += (-k * (o.x - to) - 2 * z * Math.sqrt(k) * o.v) * dt; o.x += o.v * dt; }
   function tick(now) {
     var dt = Math.min(0.032, (now - M.last) / 1000) || 0.016, n = Math.max(1, Math.round(dt * 240)), h = dt / n, i, o;
@@ -227,8 +242,9 @@
     if (B.mode === 'follow') { B.off *= Math.exp(-dt / B.tau); B.y = B.to + B.off; paintBar(); }
     else if (B.mode === 'spring') {
       o = { x: B.y, v: B.v };
-      for (i = 0; i < n; i++) step(o, B.to, K_OPEN * 1.6, 0.8, h);
+      for (i = 0; i < n; i++) step(o, B.to, K_BAR, Z_BAR, h);
       B.y = o.x; B.v = o.v;
+      if (B.arrive && Math.abs(B.y - B.from) >= Math.abs(B.to - B.from) * 0.7) { var f = B.arrive; B.arrive = null; f(); }
       if (Math.abs(B.y - B.to) < 0.15 && Math.abs(B.v) < 4) { B.y = B.to; B.v = 0; B.mode = 'rest'; }
       paintBar();
     }
@@ -264,6 +280,7 @@
     wake();
   }
   function openMenu() {
+    G = null;                                     // 上一次手势万一没收到松手，这里清掉，避免菜单点不动
     if (M.open) return;
     clearTimeout(M.timer);
     M.busy = false;
@@ -321,23 +338,30 @@
     B.off = B.y - i * ROW; B.to = i * ROW; B.tau = 0.06; B.docked = true;
     wake();
   }
-  function settle(i) {
+  /* 选中块弹到第 i 行；onArrive：块走过七成路程（看上去「到站」）时再执行，和底部导航文字变色的节奏一致 */
+  function settle(i, onArrive) {
     clearTimeout(B.timer);
-    B.to = i * ROW; B.v = 0; B.mode = 'spring';
-    if (NN.reduced()) { B.y = B.to; B.mode = 'rest'; paintBar(); } else wake();
-    hot(i);
+    if (B.mode !== 'spring') B.v = 0;           // 正在弹的话保留速度，从当前位置接着走
+    B.from = B.y; B.to = i * ROW; B.mode = 'spring';
+    if (B.arrive) { var prev = B.arrive; B.arrive = null; prev(); }
+    if (NN.reduced() || Math.abs(B.to - B.from) < 0.5) {
+      if (NN.reduced()) { B.y = B.to; B.v = 0; B.mode = 'rest'; paintBar(); } else wake();
+      hot(i); if (onArrive) onArrive();
+      return;
+    }
+    if (onArrive) B.arrive = function () { hot(i); onArrive(); }; else hot(i);
+    wake();
   }
   function pick(i) {
     if (M.busy) return;
     M.busy = true;
     var changed = TYPES[i].key !== S.type;
     S.type = TYPES[i].key;
-    settle(i);
-    markRows();                                 // 松开这一刻才换勾
+    settle(i, markRows);                        // 块到站时才换勾
     M.timer = setTimeout(function () {
       closeMenu();
       if (changed) { swapLabel(); render(true); }
-    }, HOLD);
+    }, NN.reduced() ? 200 : CLOSE_AFTER);
   }
   function swapLabel() {
     var t = typeLabel(S.type);
@@ -351,17 +375,21 @@
   }
 
   /* 手势：在按钮上按下，或在菜单里按下 */
-  var G = null;
+  var G = null, lastDown = 0;
   function down(e, src) {
+    if (G && G.id !== e.pointerId) G = null;    // 上一根手指早就抬起了（松手没收到），不让它卡住
     if (e.button || G || M.busy) return;
-    G = { id: e.pointerId, src: src, over: -1, drag: src === panel };
+    G = { id: e.pointerId, src: src, over: -1, drag: false, x: e.clientX, y: e.clientY };
     try { src.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
-    if (src === panel) G.over = follow(e, true);
+    if (src === panel) { lastDown = Date.now(); G.over = rowAt(e).i; }
   }
   function move(e) {
     if (!G || e.pointerId !== G.id) return;
-    if (!G.drag) {                              // 从按钮一路滑下来，进到菜单里才开始跟手
-      if (rowAt(e).i < 0) return;
+    if (!G.drag) {
+      if (G.src === panel) {                    // 在菜单里按下：挪动超过一点点才算拖，亮条开始跟手
+        var s = NN.scale();
+        if (Math.abs(e.clientX - G.x) / s < TAP_SLOP && Math.abs(e.clientY - G.y) / s < TAP_SLOP) return;
+      } else if (rowAt(e).i < 0) return;        // 从按钮一路滑下来，进到菜单里才开始跟手
       G.drag = true;
       G.over = follow(e, true);
       return;
@@ -371,10 +399,20 @@
   function up(e) {
     if (!G || e.pointerId !== G.id) return;
     var g = G; G = null;
-    if (!g.drag) return;                        // 只是点了一下按钮：菜单留着
+    if (!g.drag) {
+      // 在菜单里点了一下：选中块用底部导航的弹簧滑过去；只是点了一下按钮：菜单留着
+      if (g.src === panel && e.type === 'pointerup' && M.open) {
+        var at = rowAt(e).i;
+        if (at >= 0) pick(at);
+      }
+      return;
+    }
     if (e.type === 'pointerup' && g.over >= 0) pick(g.over);
     else settle(curIndex());                    // 滑到外面松开：退回原来那一项，菜单不关
   }
+  // 松手事件万一没送到按钮或菜单上（手机浏览器偶尔会这样），在整页上兜底收一下
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
   btn.addEventListener('pointerdown', function (e) {
     if (e.button || btn.getAttribute('aria-selected') !== 'true') return;   // 正在看「俱乐部」时，点它只是切回来
     openMenu();
@@ -410,7 +448,8 @@
   });
   $('jnMenuList').addEventListener('click', function (e) {     // 读屏软件的「双击」没有手势，只有 click
     var it = e.target.closest('.it');
-    if (it && e.detail === 0 && M.open) pick(+it.getAttribute('data-i'));
+    // 读屏的双击；或者这次点击没有收到按下事件（个别手机浏览器），也照样选中
+    if (it && M.open && (e.detail === 0 || Date.now() - lastDown > 700)) pick(+it.getAttribute('data-i'));
   });
 
   /* ---------- 5. 筛选弹层 ---------- */
