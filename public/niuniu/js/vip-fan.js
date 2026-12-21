@@ -373,7 +373,7 @@
       '<b class="vf-face-name">' + esc(c.name) + '</b>' +
       '<span class="vf-face-until">' + untilText(c) + '</span>' +
       (c.expired ? '<span class="vf-face-tag">已过期</span>'
-        : '<span class="vf-face-badge"><svg viewBox="0 0 24 24">' + (SPORT[c.sport] || '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/>') + '</svg>权益</span>') +
+        : '<span class="vf-face-badge"><svg viewBox="0 0 24 24">' + (SPORT[c.sport] || '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/>') + '</svg></span>') +
       '<span class="vf-face-no">MC20261117146606' + c.no + '</span>' +
       '<span class="vf-face-rule">规则/明细<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/><path d="M4.6 4.6a1.4 1.4 0 1 1 1.4 1.5v.7M6 8.6v.1"/></svg></span>' +
       '</span>';

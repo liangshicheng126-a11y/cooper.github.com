@@ -72,8 +72,8 @@
 .vf-face-logo { position: absolute; left: 16px; top: 14px; width: 32px; height: 30px; filter: brightness(0) invert(1); }
 .vf-face-name { position: absolute; left: 58px; right: 64px; top: 8px; font-size: 16px; line-height: 22px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vf-face-until { position: absolute; left: 58px; top: 32px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); white-space: nowrap; }
-.vf-face-badge { position: absolute; right: 10px; top: 8px; width: 36px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
-.vf-face-badge svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } /* 每张卡自己的运动图标 */
+.vf-face-badge { position: absolute; right: 16px; top: 15px; width: 28px; height: 28px; } /* 只放运动图标（不写字），和 logo、卡名两行在顶部那条里上下居中 */
+.vf-face-badge svg { display: block; width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .vf-face-tag { position: absolute; right: 16px; top: 17px; height: 24px; padding: 0 8px; border-radius: 12px; background: rgba(255, 255, 255, .22); font-size: 12px; line-height: 24px; }
 .vf-face-no { position: absolute; left: 16px; bottom: 10px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); font-family: var(--font-din); letter-spacing: .2px; }
 .vf-face-rule { position: absolute; right: 16px; bottom: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .92); }
