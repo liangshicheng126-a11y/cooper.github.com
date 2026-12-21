@@ -420,7 +420,7 @@
     var p = b.getAttribute('data-date').split('-');
     var dt = { y: +p[0], m: +p[1], d: +p[2] };
     if (b.classList.contains('is-full')) {
-      NN.toast(status(dt) === 'closed' ? '场馆当天不营业，换一天试试' : '当天场地已订满，换一天试试');
+      NN.toast(status(dt) === 'closed' ? '当天不营业，换一天试试' : '当天已订满，换一天试试');
       return;
     }
     S.date = dt;
