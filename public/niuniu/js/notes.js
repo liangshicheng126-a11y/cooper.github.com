@@ -18,11 +18,13 @@
 
   function mediaHTML(m, detail) {
     if (m.type === 'video') return '<video ' + (detail ? 'controls ' : 'muted ') + 'playsinline preload="metadata" src="' + esc(m.src) + '" aria-label="笔记视频"' + (detail ? '' : ' class="nt-thumbnail"') + '></video>';
-    return '<img' + (detail ? '' : ' class="nt-thumbnail"') + ' src="' + esc(m.src) + '" alt="笔记图片" draggable="false">';
+    if (!detail) return '<img class="nt-thumbnail" src="' + esc(m.src) + '" alt="笔记图片" draggable="false">';
+    // 高清图没到之前，先用卡片上的小图垫着，打开时不会白一下
+    return '<img src="' + esc(m.full || m.src) + '" alt="笔记图片" draggable="false" style="' + (m.full ? 'background-image:url(' + esc(m.src) + ');' : '') + (m.pos ? 'object-position:' + esc(m.pos) + ';' : '') + '">';
   }
   function cardHTML(n, label) {
     var person = N.person(n.authorId), cover = n.media[0];
-    return '<article class="note tap" data-note-id="' + esc(n.id) + '" tabindex="0" role="button" aria-label="查看笔记：' + esc(n.title) + '"><div class="pic">' + (cover ? (cover.type === 'video' ? '<video class="nt-feed-video" muted playsinline preload="metadata" src="' + esc(cover.src) + '"></video>' : '<img src="' + esc(cover.src) + '" alt="">') : '') + '</div>' + (label ? '<p class="tag">' + esc(label) + '</p>' : '') + '<div class="panel"><p class="title">' + esc(n.title) + '</p><div class="meta"><span class="avatar"><img src="' + esc(person.avatar) + '" alt=""></span><p class="author">' + esc(person.name) + '</p><span class="like' + (n.liked ? ' is-liked' : '') + '" role="button" tabindex="0" aria-label="点赞" aria-pressed="' + n.liked + '"><img src="assets/icons/like-16' + (n.liked ? '-on' : '') + '.svg" alt=""><span>' + n.likes + '</span></span></div></div></article>';
+    return '<article class="note tap" data-note-id="' + esc(n.id) + '" tabindex="0" role="button" aria-label="查看笔记：' + esc(n.title) + '"><div class="pic">' + (cover ? (cover.type === 'video' ? '<video class="nt-feed-video" muted playsinline preload="metadata" src="' + esc(cover.src) + '"></video>' : '<img src="' + esc(cover.src) + '" alt="">') : '') + '</div>' + (label ? '<p class="tag">' + esc(label) + '</p>' : '') + '<div class="panel"><p class="title">' + esc(n.title) + '</p><div class="meta"><span class="avatar"><img src="' + esc(person.avatar) + '" alt=""></span><p class="author">' + esc(person.name) + '</p><span class="like' + (n.liked ? ' is-liked' : '') + '" role="button" tabindex="0" aria-label="点赞" aria-pressed="' + n.liked + '"><img src="assets/icons/heart-16' + (n.liked ? '-on' : '') + '.svg" alt=""><span>' + n.likes + '</span></span></div></div></article>';
   }
   function decorateCards(root) {
     each(root.querySelectorAll('.note:not([data-note-id])'), function (card) {
@@ -37,7 +39,7 @@
       var n = N.find(card.getAttribute('data-note-id')); if (!n) return;
       card.setAttribute('aria-label', '查看笔记：' + n.title);
       var like = card.querySelector('.like');
-      if (like) { like.classList.toggle('is-liked', n.liked); like.setAttribute('aria-pressed', String(n.liked)); like.querySelector('img').src = 'assets/icons/like-16' + (n.liked ? '-on' : '') + '.svg'; like.querySelector('span').textContent = n.likes; }
+      if (like) { like.classList.toggle('is-liked', n.liked); like.setAttribute('aria-pressed', String(n.liked)); like.querySelector('img').src = 'assets/icons/heart-16' + (n.liked ? '-on' : '') + '.svg'; like.querySelector('span').textContent = n.likes; }
     });
   }
   function syncFeeds() {
@@ -59,11 +61,14 @@
     found.forEach(function (n, i) { html[i % 2] += cardHTML(n); }); each(columns, function (c, i) { c.innerHTML = html[i]; });
     pane.style.height = Math.max(300, Math.ceil(found.length / 2) * 310) + 'px'; return found.length;
   };
+  // 头像有两种：assets/notes 里的公仔图自带投影和圆形；其余是普通照片，要裁成圆形
+  function isPhoto(src) { return !/^assets\/notes\//.test(src); }
   function followState(person) { return !!(person.msgId && NN.msg && NN.msg.isFollowing(person.msgId)); }
   function syncDetail() {
     var n = N.current(), person = N.person(n.authorId), place = N.place(n.placeId);
-    $('ntAvatar').src = person.avatar; $('ntAuthorName').textContent = person.name; $('ntTitle').textContent = n.title; $('ntBody').textContent = n.body;
-    $('ntTopics').innerHTML = n.topics.map(function (t) { return '<button data-nt-search-topic="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('');
+    $('ntAvatar').src = person.avatar; $('ntAuthorName').textContent = person.name; $('ntTitle').textContent = n.title; $('ntBodyText').textContent = n.body;
+    $('ntAvatar').classList.toggle('is-photo', isPhoto(person.avatar));
+    $('ntTopics').innerHTML = n.topics.map(function (t) { return ' <button data-nt-search-topic="' + esc(t) + '">#' + esc(t) + '</button>'; }).join('');
     $('ntPlace').hidden = !place; if (place) $('ntPlace').querySelector('span').textContent = place.name;
     $('ntTime').textContent = n.time + (n.privacy !== 'public' ? ' · ' + N.privacyLabels[n.privacy] : '');
     $('ntEdit').hidden = n.authorId !== 'me'; $('ntFollow').hidden = n.authorId === 'me'; $('ntFollow').textContent = followState(person) ? '已关注' : '＋关注'; $('ntFollow').setAttribute('aria-pressed', String(followState(person)));
@@ -73,8 +78,8 @@
     $('ntCommentJump').querySelector('span').textContent = N.commentCount(n);
   }
   function commentHTML(comment, parentId) {
-    var person = N.person(comment.authorId), nested = !!parentId;
-    return '<div class="nt-comment-row' + (nested ? ' nt-reply' : '') + '"><button data-nt-author="' + person.id + '" aria-label="查看' + esc(person.name) + '的主页"><img src="' + esc(nested && person.id === 'akai' ? 'assets/notes/reply-avatar.png' : person.avatar) + '" alt=""></button><div class="nt-comment-content"><button class="nt-comment-name" data-nt-author="' + person.id + '">' + esc(person.name) + '</button><p class="nt-comment-text">' + esc(comment.text) + '</p><div class="nt-comment-meta"><span>' + esc(comment.time) + '</span><button data-nt-reply="' + esc(parentId || comment.id) + '" data-name="' + esc(person.name) + '">回复</button></div>' + (!nested ? '<div class="nt-comment-replies">' + comment.replies.map(function (r) { return commentHTML(r, comment.id); }).join('') + '</div>' : '') + '</div></div>';
+    var person = N.person(comment.authorId), nested = !!parentId, avatar = nested && person.id === 'akai' ? 'assets/notes/reply-avatar.png' : person.avatar;
+    return '<div class="nt-comment-row' + (nested ? ' nt-reply' : '') + '"><button data-nt-author="' + person.id + '" aria-label="查看' + esc(person.name) + '的主页"><img' + (isPhoto(avatar) ? ' class="is-photo"' : '') + ' src="' + esc(avatar) + '" alt=""></button><div class="nt-comment-content"><button class="nt-comment-name" data-nt-author="' + person.id + '">' + esc(person.name) + '</button><p class="nt-comment-text">' + esc(comment.text) + '</p><div class="nt-comment-meta"><span>' + esc(comment.time) + '</span><button data-nt-reply="' + esc(parentId || comment.id) + '" data-name="' + esc(person.name) + '">回复</button></div>' + (!nested ? '<div class="nt-comment-replies">' + comment.replies.map(function (r) { return commentHTML(r, comment.id); }).join('') + '</div>' : '') + '</div></div>';
   }
   function renderComments() { $('ntComments').innerHTML = N.current().comments.length ? N.current().comments.map(function (c) { return commentHTML(c); }).join('') : '<p class="nt-no-comments">还没有评论，来聊聊吧</p>'; }
   function renderDetail(reset) {
@@ -259,8 +264,7 @@
   window.addEventListener('beforeunload', N.dispose);
   window.addEventListener('nn:followchange', function () { if (NN.current() === 'note') syncDetail(); if (NN.current() === 'noteprofile') renderProfile(); });
 
-  // 复用原有我的、社牛头像入口，不改变原有按钮位置。
-  var avatar = document.querySelector('#page-shequ [aria-label="我的头像"]'); avatar.removeAttribute('data-toast'); avatar.addEventListener('click', function () { N.profile('me'); });
+  // 复用原有「我的」菜单入口，不改变原有按钮位置（社牛、聚牛头像入口在 profile.js 的 #sqMe / #jnMe）。
   each(document.querySelectorAll('#page-mine .menu-item'), function (item) { var label = item.querySelector('.label'); if (!label) return; if (label.textContent === '我的收藏' || label.textContent === '草稿箱') { item.removeAttribute('data-toast'); item.addEventListener('click', function () { if (label.textContent === '草稿箱') N.openDrafts(); else N.profile('me', 'saved'); }); } });
   N.subscribe(function () { syncCards(); if (NN.current() === 'note') { syncDetail(); renderComments(); } if (NN.current() === 'noteprofile') renderProfile(); if (NN.current() === 'notedrafts') renderDrafts(); });
   var shequHooks = NN.hooks.shequ || {}, originalShequShow = shequHooks.show;

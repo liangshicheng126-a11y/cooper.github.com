@@ -19,14 +19,60 @@
   var privacyLabels = { public: '公开可见', mutual: '仅互关好友可见', private: '仅自己可见' };
   function uid(prefix) { return prefix + '-' + (++serial); }
   function media(src, type) { return { id: uid('media'), src: src, type: type || 'image' }; }
-  function comments() { return [{ id: uid('comment'), authorId: 'akai', text: '评论了你的笔记', time: '14小时前 ｜ 上海', replies: [{ id: uid('reply'), authorId: 'akai', text: '评论了你的笔记', time: '14小时前 ｜ 上海' }] }]; }
+  // full：详情页用的高清图（卡片、分享等小图仍用 src）；pos：横图放进竖版大图时对准的位置
+  function photo(src, full, pos) { var m = media(src); if (full) m.full = full; if (pos) m.pos = pos; return m; }
+  // 评论：[作者, 内容, 时间, [回复…]]
+  function thread(list) {
+    return list.map(function (c) {
+      return { id: uid('comment'), authorId: c[0], text: c[1], time: c[2] + ' ｜ 上海', replies: (c[3] || []).map(function (r) { return { id: uid('reply'), authorId: r[0], text: r[1], time: r[2] + ' ｜ 上海' }; }) };
+    });
+  }
   var defaultTitle = '我的天！刚刚发现一个宝藏足球场馆，爽爆了！';
   var notes = [
-    { id: 'hoop', title: '下班投篮一小时，出了一身汗，太爽了！', authorId: 'akai', body: '下班后来学校球场投了一小时篮。第一次在这个平台上订场，流程很丝滑，一分钟就搞定～', topics: ['篮球', '下班运动'], media: [media('assets/img/note-hoop.jpg'), media('assets/img/note-stadium.jpg'), media('assets/img/note-run.jpg')], likes: 250, saves: 50, liked: false, saved: false, privacy: 'public', placeId: 'sanlin', time: '14小时前 ｜ 上海', comments: comments() },
-    { id: 'run', title: '追着晚风跑完西岸 8 公里，今天也打卡', authorId: 'lin', body: '下班后留一点时间给自己。沿着滨江慢慢跑，吹吹晚风，今天也完成了运动计划。', topics: ['运动日常', '跑步'], media: [media('assets/img/note-run.jpg'), media('assets/img/act-run.jpg')], likes: 250, saves: 12, liked: false, saved: false, privacy: 'public', placeId: 'riverside', time: '昨天 ｜ 上海', comments: comments() },
-    { id: 'tennis', title: '第一次打周末网球双打，认识一群新球友', authorId: 'akai', body: '第一次参加周末网球局，认识了一群喜欢运动的新朋友。下次一起球场见！', topics: ['网球', '球场见'], media: [media('assets/img/note-tennis.jpg'), media('assets/img/act-tennis.jpg')], likes: 250, saves: 18, liked: false, saved: false, privacy: 'public', placeId: 'school', time: '2天前 ｜ 上海', comments: comments() },
-    { id: 'stadium', title: defaultTitle, authorId: 'akai', body: '新发现的场馆，灯光和草皮都很舒服。约上朋友踢一场，一起把周末过得热热闹闹。', topics: ['宝藏场馆', '足球'], media: [media('assets/img/note-stadium.jpg'), media('assets/img/vd-hero.jpg')], likes: 250, saves: 28, liked: false, saved: false, privacy: 'public', placeId: 'sanlin', time: '3天前 ｜ 上海', comments: comments() },
-    { id: 'my-first', title: '发现一个宝藏场馆', authorId: 'me', body: '今天玩的好开心！虽然是第一次在这个平台上订场，流程很丝滑，整体体验非常好～', topics: ['飞盘小白局', '飞盘'], media: [media('assets/notes/hero.webp'), media('assets/img/note-tennis.jpg'), media('assets/img/note-stadium.jpg')], likes: 133, saves: 50, liked: false, saved: false, privacy: 'public', placeId: 'niuniu', time: '14小时前 ｜ 上海', comments: comments(), profileOnly: true }
+    { id: 'hoop', title: '下班投篮一小时，出了一身汗，太爽了！', authorId: 'akai',
+      body: '下班直接冲去球场，一个人投了一小时。前二十分钟手感冰凉，三分一个没进；出了汗才慢慢找回感觉，最后连中 6 个，收工！\n工作日傍晚场上人不多，一个人也能占到半个筐，想练投篮的可以这个点来。',
+      topics: ['篮球', '下班运动'],
+      media: [photo('assets/img/note-hoop.jpg', 'assets/notes/detail-hoop.webp'), photo('assets/img/banner-basketball.jpg', '', '60% 50%')],
+      likes: 250, saves: 50, liked: false, saved: false, privacy: 'public', placeId: 'sanlin', time: '14小时前 ｜ 上海',
+      comments: thread([
+        ['jie', '这个点还有空场吗？我一般七点才下班', '12小时前', [['akai', '七点后人会多一点，提前一天订比较稳', '11小时前']]],
+        ['lin', '连中 6 个可以啊，下次带我一个', '9小时前']
+      ]) },
+    { id: 'run', title: '追着晚风跑完西岸 8 公里，今天也打卡', authorId: 'lin',
+      body: '沿着江边一路往南，再折返回来，正好 8 公里。配速 6 分出头，边跑边看日落，一点都不觉得累。\n这段路比较平，路灯也亮，刚开始夜跑的朋友可以先从 3 公里试试。',
+      topics: ['运动日常', '跑步'],
+      media: [photo('assets/img/note-run.jpg', 'assets/notes/detail-run.webp'), photo('assets/club/photo-sunrise.jpg'), photo('assets/club/photo-shoe.jpg')],
+      likes: 250, saves: 12, liked: false, saved: false, privacy: 'public', placeId: 'riverside', time: '昨天 ｜ 上海',
+      comments: thread([
+        ['qiao', '日落那张好好看！是几点拍的？', '昨天', [['lin', '五点左右，再晚天就黑了', '昨天']]],
+        ['jie', '我现在 3 公里就喘了，向你学习', '8小时前']
+      ]) },
+    { id: 'tennis', title: '第一次打周末网球双打，认识一群新球友', authorId: 'akai',
+      body: '报名的时候谁都不认识，到场发现大家水平差不多，抽签配对打了三盘，输了两盘，但笑了一下午。\n新手双打小提醒：先说好谁守网前、谁守底线，不然两个人会一起去追同一个球。',
+      topics: ['网球', '球场见'],
+      media: [photo('assets/img/note-tennis.jpg', 'assets/notes/detail-tennis.webp'), photo('assets/img/ny-xiaoyu.jpg'), photo('assets/notes/profile-bg.webp')],
+      likes: 250, saves: 18, liked: false, saved: false, privacy: 'public', placeId: 'school', time: '2天前 ｜ 上海',
+      comments: thread([
+        ['yu', '哈哈哈那个球我也在追，下周还来吗？', '2天前', [['akai', '来！这次我守网前', '2天前']]],
+        ['zhou', '求带，我也是刚学双打', '昨天']
+      ]) },
+    { id: 'stadium', title: defaultTitle, authorId: 'akai',
+      body: '朋友带我来的，一进门就被震住了：草皮踩上去很软，灯光打得也匀，晚上踢球一样看得清。\n我们凑了 10 个人踢 5 对 5，两个小时刚刚好。周末场比较抢手，想踢的话早点约。',
+      topics: ['宝藏场馆', '足球'],
+      media: [photo('assets/img/note-stadium.jpg', 'assets/notes/detail-stadium.webp'), photo('assets/img/banner-football.jpg', '', '84% 50%')],
+      likes: 250, saves: 28, liked: false, saved: false, privacy: 'public', placeId: 'sanlin', time: '3天前 ｜ 上海',
+      comments: thread([
+        ['fly', '这块草皮可以借来打飞盘吗？', '3天前', [['akai', '可以问问场馆，工作日白天空场比较多', '2天前']]],
+        ['lin', '下次凑人算我一个，我可以守门', '2天前']
+      ]) },
+    { id: 'my-first', title: '发现一个宝藏场馆', authorId: 'me',
+      body: '今天玩的好开心！虽然是第一次在这个平台上订场，流程很丝滑，整体体验非常好～',
+      topics: ['飞盘小白局', '飞盘'],
+      media: [photo('assets/notes/hero.webp'), photo('assets/club/photo-hands.jpg'), photo('assets/profile/played-frisbee.jpg')],
+      likes: 133, saves: 50, liked: false, saved: false, privacy: 'public', placeId: 'niuniu', time: '14小时前 ｜ 上海',
+      comments: thread([
+        ['akai', '看着就想去！周末的飞盘局还缺人吗？', '13小时前', [['me', '缺！周六下午三点，直接来就行', '12小时前']]]
+      ]), profileOnly: true }
   ];
   var state = { notes: notes, drafts: [], currentId: 'my-first', editor: null, profileId: 'me', profileTab: 'notes' };
   function clone(value) { return JSON.parse(JSON.stringify(value)); }

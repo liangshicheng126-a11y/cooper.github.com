@@ -267,7 +267,7 @@
     var img = like.querySelector('img');
     var on = !like.classList.contains('is-liked');
     like.classList.toggle('is-liked', on);
-    img.src = 'assets/icons/' + (on ? 'like-16-on' : 'like-16') + '.svg';
+    img.src = 'assets/icons/' + (on ? 'heart-16-on' : 'heart-16') + '.svg';
     num.textContent = (parseInt(num.textContent, 10) || 0) + (on ? 1 : -1);
     if (on) NN.pop(img);
   }, true);

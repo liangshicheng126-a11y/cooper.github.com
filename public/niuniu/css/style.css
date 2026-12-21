@@ -398,7 +398,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .note .avatar-mascot { position: absolute; left: -4px; top: 0; width: 33px; height: 33px; }
 .note .author { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--note-author, var(--text-tertiary)); }   /* 名字太长时显示「…」 */
 .note .like { position: relative; flex: none; margin-left: 6px; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
-.note .like img { width: 16px; height: 16px; transform: rotate(180deg); }
+.note .like img { width: 16px; height: 16px; }
 .note .like span { font-size: 12px; line-height: 18px; color: var(--note-like, var(--text-tertiary)); }
 .note .like::before { content: ""; position: absolute; inset: -13px -8px; }   /* 点赞的点击范围扩到 44px 高 */
 
