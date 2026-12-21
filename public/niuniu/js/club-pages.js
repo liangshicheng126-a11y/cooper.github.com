@@ -493,7 +493,7 @@
     var c = K.C();
     var pubs = c.acts.filter(function (a) { return a.vis === 'pub' && a.status !== 'draft' && a.status !== 'ended'; }).slice(0, 2);
     setHTML('clPubBody', '<div class="cl-col g12">' + sumCard(c) +
-      '<div class="cl-card cl-kv"><h3>俱乐部简介</h3>' + kv([['成立时间', c.founded], ['活动频率', c.freq], ['加入方式', c.settings.needReview ? '主理人审核' : '直接加入']]) + '</div>' +
+      '<div class="cl-card cl-kv"><h3>俱乐部简介</h3>' + kv([['成立时间', c.founded], ['活动频率', c.freq], ['加入方式', c.settings.needReview ? '主理人审核' : '直接加入'], ['入会费用', c.fee ? (c.feeText || '¥' + c.fee) : '免费']]) + '</div>' +
       '<div class="cl-card cl-kv"><h3>近期公开活动</h3>' + pubs.map(function (a) {
         return '<button class="r" data-cl="open-act" data-id="' + a.id + '"><span>' + esc(a.title) + '</span><b>' + esc(a.date.split(' ')[0]) + ' ' + esc(a.time.split('–')[0]) + '</b></button>';
       }).join('') + '</div>' +
