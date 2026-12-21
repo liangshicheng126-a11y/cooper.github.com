@@ -268,19 +268,6 @@
     }
   };
 
-  /* 聚牛「全部」里的活动卡片：发起人是俱乐部时，点名字进入俱乐部 */
-  Array.prototype.forEach.call(juniu.querySelectorAll('.act .org'), function (org) {
-    var who = org.querySelector('.who');
-    if (!who) return;
-    var c = D.clubs.filter(function (x) { return x.name === who.textContent.trim(); })[0];
-    if (!c) return;
-    org.setAttribute('data-cl', 'open-club');
-    org.setAttribute('data-id', c.id);
-    org.setAttribute('role', 'button');
-    org.setAttribute('aria-label', '查看' + c.name);
-    org.classList.add('tap', 'cl-org-link');
-  });
-
   /* ---------- 5. 俱乐部详情 ---------- */
   function miniCard(a) {
     var st = actStatus(a);
@@ -436,7 +423,7 @@
 
   /* ---------- 7. 点击：所有 data-cl 操作 ---------- */
   var ACTIONS = {
-    'jn-all': function () { if (S.juniuTab === 'club') setJuniuTab('all', true); else NN.toast(); },
+    'jn-all': function () { if (S.juniuTab === 'club') setJuniuTab('all', true); },   // 已经在这一栏时是下拉菜单，见 js/juniu.js
     'jn-club': function () { if (S.juniuTab !== 'club') setJuniuTab('club', true); },
     'open-club': function (t) { openClub(t.getAttribute('data-id')); },
     filter: function () {

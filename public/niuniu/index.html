@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="css/vip-wallet.css?v=3ecfc2e8b544">
 <link rel="stylesheet" href="css/vip-tilt.css?v=670f2646c787">
 <link rel="stylesheet" href="css/club.css?v=1ad3b52a26fc">
+<link rel="stylesheet" href="css/juniu.css?v=0190e1e9595e">
 </head>
 <body>
 <div class="viewport">
@@ -404,77 +405,19 @@ Running Crew.</p>
   <!-- =================== 聚牛首页 =================== -->
   <section class="page" id="page-juniu" data-page="juniu">
     <div class="scroll">
-      <div class="content grad-lime" style="height:1068px">
-        <div class="date-row" data-choice>
-          <button class="date-chip"><p class="d1">今天</p><p class="d2">12.08</p></button>
-          <button class="date-chip"><p class="d1">明天</p><p class="d2">12.09</p></button>
-          <button class="date-chip is-on"><p class="d1">12.10</p><p class="d2">周四</p></button>
-          <a class="date-chip cal tap" data-toast><img src="assets/icons/calendar-16.svg" style="width:16px;height:16px" alt=""><p class="d2">日历</p></a>
-        </div>
-
-        <div class="feed" style="top:220px">
+      <!-- 活动广场：卡片、日期条由 js/juniu.js 生成 -->
+      <div class="content jn-content grad-lime">
+        <div class="date-row" id="jnDates" role="group" aria-label="选择日期"></div>
+        <div class="feed" id="jnFeed">
           <div class="feed-head">
             <p class="fs16 w7">活动广场</p>
-            <div style="display:flex;align-items:center;gap:8px">
-              <p class="fs12 c-sec">共 3 场活动</p>
-              <a class="tap" style="display:flex;align-items:center;justify-content:center;gap:4px;width:60px;height:28px" data-toast><img src="assets/icons/filter-16.svg" style="width:16px;height:16px" alt=""><span class="fs12 w5">筛选</span></a>
+            <div class="ops">
+              <p class="fs12 c-sec" id="jnCount" aria-live="polite">共 0 场</p>
+              <button class="jn-filter" id="jnFilter" data-sheet="jnfilter"><img src="assets/icons/filter-16.svg" alt=""><span id="jnFilterText">筛选</span></button>
             </div>
           </div>
-          <article class="act tap" data-toast>
-            <div class="cover"><img src="assets/img/act-badminton-cover.jpg" width="342" height="510" alt=""></div>
-            <div class="info">
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="t-row"><p class="fs16 w7">国展周四 · 羽毛球</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
-                <div class="line" style="gap:6px"><p class="w5 c-sec">#羽毛球</p><p class="c-sec">9999+ 人玩过</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="line"><img src="assets/icons/calendar-14.svg" style="width:14px;height:14px" alt=""><p class="c-primary">12.10 周四&nbsp;&nbsp;20:00–22:00</p></div>
-                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">国展体育公园</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:8px">
-                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w7">MoFish</p><p class="fs12 c-sec">发起</p></div>
-                <div class="act-row"><p><span class="fs14 w7">24/30</span><span class="fs12 c-sec"> 人已上车</span></p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="feed" style="top:474px">
-          <article class="act tap" data-toast>
-            <div class="cover"><img src="assets/img/act-run-cover.jpg" width="342" height="510" alt=""></div>
-            <div class="info">
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="t-row"><p class="fs16 w7">追着晚风，跑过西岸</p><span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
-                <div class="line" style="gap:6px"><p class="w5 c-sec">#跑步</p><p class="c-sec">1200+ 人玩过</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="line"><img src="assets/icons/calendar-14b.svg" style="width:14px;height:14px" alt=""><p class="c-primary">12.10 周四&nbsp;&nbsp;19:30–21:00</p></div>
-                <div class="line"><img src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">西岸滨江 · 龙腾大道集合</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:8px">
-                <div class="org"><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w5">夜行跑步俱乐部</p><p class="fs12 c-sec">发起</p></div>
-                <div class="act-row"><p><span class="fs14 w7">18/20</span><span class="fs12 c-sec"> 人已上车</span></p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
-              </div>
-            </div>
-          </article>
-          <article class="act tap" data-toast>
-            <div class="cover"><img loading="lazy" decoding="async" src="assets/img/act-tennis.jpg" width="342" height="512" alt=""></div>
-            <div class="info">
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="t-row"><p class="fs16 w7">周末网球双打局</p><span class="status-pill"><img loading="lazy" decoding="async" src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span></div>
-                <div class="line" style="gap:6px"><p class="w5 c-sec">#网球</p><p class="c-sec">860+ 人玩过</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <div class="line"><img loading="lazy" decoding="async" src="assets/icons/calendar-14b.svg" style="width:14px;height:14px" alt=""><p class="c-primary">12.12 周六&nbsp;&nbsp;09:00–11:00</p></div>
-                <div class="line"><img loading="lazy" decoding="async" src="assets/icons/mappin-14b.svg" style="width:14px;height:14px" alt=""><p class="c-sec">徐汇网球中心 · 3 号场</p></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:8px">
-                <div class="org"><span class="logo"><img loading="lazy" decoding="async" src="assets/img/org-logo.png" alt=""></span><p class="who w5">周末网球俱乐部</p><p class="fs12 c-sec">发起</p></div>
-                <div class="act-row"><p class="fs14 w7">6/8 人已上车</p><a class="btn btn-primary btn-on tap" data-toast>上车</a></div>
-              </div>
-            </div>
-          </article>
-          <div class="feed-end"><i></i><p class="fs12 c-sec">好局不赶场，喜欢就上车</p><i></i></div>
+          <div class="jn-chips" id="jnChips" role="group" aria-label="已选条件" hidden></div>
+          <div id="jnList"></div>
         </div>
       </div>
         <div class="cl-square grad-lime" id="clSquare">
@@ -506,8 +449,8 @@ Running Crew.</p>
       <div class="juniu-tabs">
         <a class="top-avatar tap" data-toast aria-label="我的头像"><img src="assets/img/avatar-me-44.png" alt=""></a>
         <div class="juniu-tab-group" role="tablist" aria-label="聚牛分类">
-          <a class="top-tab juniu-all-tab tap" data-cl="jn-all" role="tab" aria-selected="true">
-            <span class="juniu-all-label"><span class="fs16 w7" style="color:#000">全部</span><img src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
+          <a class="top-tab juniu-all-tab tap" data-cl="jn-all" role="tab" aria-selected="true" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-controls="jnMenu">
+            <span class="juniu-all-label"><span class="fs16 w7" style="color:#000" id="jnTypeLabel">全部</span><img class="jn-caret" src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
             <i class="bar" aria-hidden="true"></i>
           </a>
           <a class="top-tab juniu-club-tab tap" data-cl="jn-club" role="tab" aria-selected="false"><span class="fs16 w7">俱乐部</span><i class="bar" aria-hidden="true"></i></a>
@@ -1855,6 +1798,12 @@ Running Crew.</p>
   </nav>
 
   <!-- =================== 底部弹层 =================== -->
+  <!-- 聚牛：「全部」下拉菜单 -->
+  <div class="jn-menu" id="jnMenu" role="menu" aria-label="选择类型">
+    <div class="jn-menu-back" id="jnMenuBack"></div>
+    <div class="jn-menu-panel" id="jnMenuPanel"><div class="jn-menu-in"><i class="jn-menu-bar" id="jnMenuBar"></i><div id="jnMenuList"></div></div></div>
+  </div>
+
   <div class="sheet-mask" id="sheetMask"></div>
 
   <!-- 选择日期 -->
@@ -2008,6 +1957,60 @@ Running Crew.</p>
     </div>
   </section>
 
+  <!-- 聚牛 · 筛选活动广场 -->
+  <section class="sheet nf-sheet jf-sheet" id="sheet-jnfilter" aria-hidden="true" aria-labelledby="jfTitle">
+    <i class="nf-grab"></i>
+    <p class="nf-title" id="jfTitle">筛选活动广场</p>
+    <p class="jf-scope" id="jfScope"></p>
+    <button class="nf-close tap" data-sheet-close aria-label="关闭">×</button>
+    <div class="scroll nf-body" id="jfBody">
+      <div class="nf-sec">
+        <p class="nf-lab">运动项目<span>可多选</span></p>
+        <div class="nf-grid" data-key="sport" data-multi><button data-v="">不限</button><button data-v="羽毛球">羽毛球</button><button data-v="跑步">跑步</button><button data-v="网球">网球</button><button data-v="篮球">篮球</button><button data-v="匹克球">匹克球</button><button data-v="足球">足球</button></div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">时间段<span>可多选</span></p>
+        <div class="nf-grid" data-key="time" data-multi><button data-v="">不限</button><button data-v="上午">上午</button><button data-v="下午">下午</button><button data-v="晚上">晚上</button></div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">距离范围</p>
+        <div class="nf-grid" data-key="dist"><button data-v="">不限</button><button data-v="3">3 km</button><button data-v="5">5 km</button><button data-v="10">10 km</button></div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">费用</p>
+        <div class="nf-grid" data-key="fee"><button data-v="">不限</button><button data-v="free">免费</button><button data-v="50">50 元内</button><button data-v="100">100 元内</button></div>
+      </div>
+      <div class="nf-sec">
+        <p class="nf-lab">运动水平</p>
+        <div class="nf-grid" data-key="level"><button data-v="">不限</button><button data-v="新手">新手</button><button data-v="进阶">进阶</button><button data-v="高手">高手</button></div>
+      </div>
+      <div class="nf-sec">
+        <button class="jf-open" id="jfOpenRow" type="button" role="switch" aria-checked="false"><span><b>只看有空位的</b><small>不显示已满员、只能候补的场次</small></span><i class="cl-switch" id="jfOpen" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="nf-foot">
+      <button class="btn btn-outline btn-lg nf-reset tap" id="jfReset">重置</button>
+      <button class="btn btn-primary btn-lg nf-ok tap" id="jfOk">查看 5 场</button>
+    </div>
+  </section>
+
+  <!-- 聚牛 · 日历 -->
+  <section class="sheet jc-sheet" id="sheet-jndate" aria-hidden="true" aria-labelledby="jcSheetTitle">
+    <p class="sheet-title" id="jcSheetTitle">选择日期</p>
+    <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
+    <p class="sheet-sub" id="jcSub" style="color:var(--text-secondary)"></p>
+    <button class="cal-nav" id="jcPrev" style="left:16px" aria-label="上个月"><img src="assets/icons/cal-prev-off.svg" alt=""></button>
+    <p class="abs fs14 w7" id="jcTitle" style="left:60px;top:94px;width:255px;text-align:center" aria-live="polite"></p>
+    <button class="cal-nav" id="jcNext" style="left:315px" aria-label="下个月"><img src="assets/icons/cal-next.svg" alt=""></button>
+    <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="cal-grid" id="jcGrid"></div>
+    <p class="abs fs14 w5" id="jcPicked" style="left:16px;top:448px"></p>
+    <div class="jc-foot">
+      <button class="btn btn-outline btn-lg tap" id="jcAll">全部日期</button>
+      <button class="btn btn-primary btn-lg tap" id="jcOk">查看</button>
+    </div>
+  </section>
+
   <!-- 微信支付（微信系统弹层样式） -->
   <section class="sheet wxsheet" id="sheet-wxpay" aria-hidden="true" aria-label="微信支付">
     <button class="wx-x" data-sheet-close aria-label="关闭"><img src="assets/icons/wx-x.svg" style="width:16px;height:16px" alt=""></button>
@@ -2110,10 +2113,11 @@ Running Crew.</p>
 <script src="js/vip-wallet.js?v=f5ca628c106a"></script>
 <script src="js/vip-tilt.js?v=c7cb05348171"></script>
 <script src="js/club-data.js?v=5a2b2f261214"></script>
-<script src="js/club.js?v=bec6f18eec09"></script>
+<script src="js/club.js?v=f0144aa87a0d"></script>
 <script src="js/club-pages.js?v=71701f51702a"></script>
 <script src="js/club-admin.js?v=d74bd8c58f6c"></script>
 <script src="js/club-create.js?v=b59b235d416f"></script>
+<script src="js/juniu.js?v=53dcf1abf142"></script>
 <script>NN.start();</script>
 </body>
 </html>

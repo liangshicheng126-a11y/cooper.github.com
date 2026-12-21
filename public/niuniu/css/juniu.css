@@ -1,0 +1,109 @@
+/* =========================================================
+   聚牛页 · 活动广场：列表、「全部」下拉菜单、筛选弹层、日历弹层（配合 js/juniu.js）
+   ========================================================= */
+
+/* ---------- 列表 ---------- */
+.jn-content { min-height: 100%; padding: 220px 16px 148px; }
+.jn-content .feed { position: relative; left: 0; }
+.jn-content .feed-head .ops { display: flex; align-items: center; gap: 8px; }
+#jnList { display: flex; flex-direction: column; gap: 12px; }
+.date-chip.cal.is-on { border-color: transparent; }
+.jn-g4 { display: flex; flex-direction: column; gap: 4px; }
+.jn-g8 { display: flex; flex-direction: column; gap: 8px; }
+.act .cover { position: relative; }
+.jn-type { position: absolute; left: 7px; top: 7px; height: 20px; padding: 0 6px; border-radius: var(--r-8); background: var(--overlay-strong); font-size: 12px; line-height: 20px; font-weight: 500; color: #fff; }
+#jnList .t-row > p { min-width: 0; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#jnList .jn-place { flex: 1; min-width: 0; white-space: nowrap; }
+#jnList .jn-km { flex: none; }
+.status-pill.is-full { background: #e8eaed; }
+.status-pill.is-full p { color: var(--text-secondary); }
+
+.jn-filter { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 60px; height: 28px; padding: 0 8px; border-radius: var(--r-full); font-size: 12px; line-height: 18px; font-weight: 500; transition: background-color var(--dur-press) var(--ease-out); }
+.jn-filter::before { content: ''; position: absolute; inset: -8px -4px; }           /* 点击范围扩到 44px 高 */
+.jn-filter img { width: 16px; height: 16px; }
+.jn-filter:active { background: rgba(255, 255, 255, 0.7); }
+.jn-filter.is-on { background: var(--bg-inverse); color: var(--brand); font-weight: 700; }
+.jn-filter.is-on img { filter: brightness(0) saturate(100%) invert(91%) sepia(47%) saturate(845%) hue-rotate(10deg) brightness(104%) contrast(91%); }
+
+/* 已选条件：点 × 去掉一项 */
+.jn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.jn-chips[hidden] { display: none; }
+.jn-chips button { position: relative; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: var(--r-full); background: var(--brand); font-size: 12px; line-height: 18px; font-weight: 700; color: var(--text-primary); transition: background-color var(--dur-press) var(--ease-out); }
+.jn-chips button::before { content: ''; position: absolute; inset: -6px -4px; }
+.jn-chips button:active { background: var(--brand-pressed); }
+.jn-chips svg { width: 8px; height: 8px; }
+
+/* 没有结果 */
+.jn-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px 24px; border-radius: var(--r-card-lg); background: #fff; box-shadow: inset 0 0 0 0.535px #e9ebe5, 0 3px 8px rgba(0, 0, 0, 0.12); text-align: center; }
+.jn-empty > i { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 4px; border-radius: 50%; background: var(--brand); }
+.jn-empty > i img { width: 24px; height: 24px; }
+.jn-empty .ops { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 16px; }
+.jn-empty .ops .btn { height: 44px; font-size: 14px; line-height: 20px; font-weight: 700; }
+
+/* ---------- 「全部」下拉菜单 ---------- */
+.juniu-all-tab { touch-action: none; outline: none; }
+.juniu-all-tab:focus-visible, .jn-menu .it:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: var(--r-12); }
+#jnTypeLabel { display: block; }
+.jn-caret { flex: none; transition: transform 240ms var(--ease-out); }
+.juniu-all-tab.is-open .jn-caret { transform: rotate(180deg); }
+
+.jn-menu { position: absolute; inset: 0; z-index: 45; visibility: hidden; pointer-events: none; }
+.jn-menu.is-shown { visibility: visible; }
+.jn-menu-back { position: absolute; inset: 0; touch-action: none; }
+.jn-menu.is-open .jn-menu-back, .jn-menu.is-open .jn-menu-panel { pointer-events: auto; }
+/* 宽高、位移、透明度由 js 里的弹簧逐帧写入；里面的选项位置固定，不会跟着重新排版 */
+.jn-menu-panel {
+  position: absolute; width: 148px; height: 188px; overflow: hidden;
+  border-radius: var(--r-card-lg); background: #fff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  touch-action: none; cursor: pointer; will-change: width, height, transform;
+}
+.jn-menu-in { position: absolute; left: 50%; top: 6px; width: 136px; margin-left: -68px; }
+.jn-menu-bar { position: absolute; left: 0; top: 0; width: 136px; height: 44px; border-radius: 14px; background: var(--brand); opacity: 0; will-change: transform; transition: opacity 100ms var(--ease-out); }
+.jn-menu.is-open .jn-menu-bar { opacity: 1; transition: opacity 200ms var(--ease-out) 90ms; }
+.jn-menu .it {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  height: 44px; padding: 0 14px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-body);
+  opacity: 0; transform: translate3d(0, -10px, 0);
+  transition: opacity 100ms var(--ease-out), transform 160ms var(--ease-out);
+  outline: none;
+}
+/* 从上到下依次浮现：每项晚 45 毫秒；收起时一起淡掉 */
+.jn-menu.is-open .it { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out) calc(70ms + var(--i) * 45ms), transform 280ms var(--ease-out) calc(70ms + var(--i) * 45ms); }
+.jn-menu .it.is-hot { color: var(--text-primary); font-weight: 700; }
+.jn-menu .ck { width: 16px; height: 16px; opacity: 0; transition: opacity 100ms var(--ease-out); }
+.jn-menu .ck path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0ms linear 100ms; }
+.jn-menu .is-checked .ck { opacity: 1; }
+.jn-menu .is-checked .ck path { stroke-dashoffset: 0; transition: stroke-dashoffset 200ms var(--ease-out) 40ms; }
+
+/* ---------- 筛选弹层（沿用 New友 筛选的选项样式） ---------- */
+.jf-sheet { height: min(716px, calc(var(--H) - 88px)); }
+.jf-sheet .nf-title { top: 26px; }
+.jf-scope { position: absolute; left: 24px; top: 52px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.jf-sheet .nf-close svg { width: 12px; height: 12px; }
+.jf-sheet .nf-body.scroll { top: 80px; }
+.jf-sheet .nf-lab { margin-bottom: 12px; }
+.jf-sheet .nf-sec { margin-bottom: 20px; }
+.jf-sheet .nf-grid button { position: relative; }
+.jf-sheet .nf-grid button::before { content: ''; position: absolute; inset: -4px; }  /* 32px 高的选项，点击范围补到 40px */
+.jf-open { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; text-align: left; }
+.jf-open b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-primary); }
+.jf-open small { display: block; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.nf-ok.is-none { background: var(--divider); color: var(--text-tertiary); }
+.nf-reset.is-none { color: var(--text-tertiary); }
+
+/* ---------- 日历弹层（沿用订场「选择日期」的格子） ---------- */
+.jc-sheet { height: 562px; }
+.jc-sheet .cal-cell.has .s { color: var(--brand-emphasis); }
+.jc-sheet .cal-cell.has:not(.is-on) { background: var(--brand-soft); }
+.jc-foot { position: absolute; left: 16px; right: 16px; top: 480px; display: flex; gap: 12px; }
+.jc-foot .btn-outline { width: 112px; }
+.jc-foot .btn-primary { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jn-menu { opacity: 0; transition: opacity 160ms linear; }
+  .jn-menu.is-open { opacity: 1; }
+  .jn-menu .it, .jn-menu.is-open .it { opacity: 1; transform: none; transition: none; }
+  .jn-menu-bar, .jn-menu.is-open .jn-menu-bar { opacity: 1; transition: none; }
+  .jn-caret, .jn-menu .ck path, .jn-menu .is-checked .ck path { transition: none; }
+}
