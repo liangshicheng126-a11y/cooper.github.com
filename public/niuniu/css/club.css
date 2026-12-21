@@ -93,6 +93,12 @@
 .cl-seg.is-shadow { box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); }
 .cl-seg button { flex: 1; min-width: 0; height: 32px; border-radius: 999px; font-size: 12px; line-height: 18px; color: var(--text-secondary); white-space: nowrap; transition: background-color var(--dur-tab) var(--ease-out), color var(--dur-tab) var(--ease-out); }
 .cl-seg button.is-on { background: var(--brand); color: var(--text-primary); font-size: 14px; line-height: 20px; font-weight: 700; }
+.cl-seg { position: relative; }
+.cl-seg button { text-align: center; padding: 0 4px; }   /* 文字在每一格里居中 */
+/* 会滑动的绿色块（app.js 的 NN.segPills 生成）；有它时，选中格自己的底色去掉 */
+.cl-seg-pill { position: absolute; left: 0; top: 4px; height: 32px; border-radius: 999px; background: var(--brand); pointer-events: none; will-change: transform; }
+.cl-seg.has-pill button.is-on { background: transparent; }
+.cl-seg.has-pill button { position: relative; z-index: 1; }
 
 /* 栏目标题 */
 .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }

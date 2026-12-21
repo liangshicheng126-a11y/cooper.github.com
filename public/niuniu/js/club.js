@@ -78,7 +78,7 @@
   }
   function rerender() { var cur = NN.current(); if (R[cur]) R[cur]('refresh'); }
   function el(id) { return document.getElementById(id); }
-  function setHTML(id, html) { var e = el(id); if (e) e.innerHTML = html; return e; }
+  function setHTML(id, html) { var e = el(id); if (e) { e.innerHTML = html; if (NN.segPills) NN.segPills(e); } return e; }
 
   /* 所有俱乐部页面（点微信胶囊「···」打开演示身份切换） */
   var CLUB_PAGES = { club: 1, clacts: 1, clact: 1, clevents: 1, clevent: 1, clmembers: 1, clalbum: 1, clphoto: 1, clchat: 1, clmine: 1, clapplied: 1, clpublic: 1, clremoved: 1, clmanage: 1, clmore: 1, clmm: 1, clmember: 1, clreview: 1, clinfo: 1, clnotify: 1 };

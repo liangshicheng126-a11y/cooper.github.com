@@ -805,12 +805,20 @@
     frames.push({ x: x1, v: 0 });
     return frames;
   }
-  function lineMover(line) {
-    var st = { cx: null, w: 0, anim: null, frames: null };
+  /* o.k / o.max：越快拉得越长；o.squash：拉长时顺带变扁的比例；o.bounds()：中心点不出界的范围（撞到两头改成轻轻压扁） */
+  function lineMover(line, o) {
+    o = o || {};
+    var K = o.k || LINE_STRETCH_K, MAX = o.max || LINE_STRETCH_MAX, SQ = o.squash || 0;
+    var st = { cx: null, w: 0, anim: null, frames: null, lo: -Infinity, hi: Infinity };
     line.style.transformOrigin = '50% 50%';
     function pose(cx, w, wEnd, v) {
-      var s = 1 + Math.min(LINE_STRETCH_MAX, Math.abs(v) * LINE_STRETCH_K);
-      return { transform: 'translate3d(' + (cx - wEnd / 2).toFixed(2) + 'px,0,0) scaleX(' + (w / wEnd * s).toFixed(4) + ')' };
+      var sx = 1 + Math.min(MAX, Math.abs(v) * K), sy = 1 - (sx - 1) * SQ;
+      if (cx < st.lo || cx > st.hi) {                       // 同底部导航：到头不出界，轻轻压扁
+        var over = cx < st.lo ? st.lo - cx : cx - st.hi;
+        cx = cx < st.lo ? st.lo : st.hi;
+        sx = Math.max(0.9, 1 - over / 60); sy = 1 + over / 120;
+      }
+      return { transform: 'translate3d(' + (cx - wEnd / 2).toFixed(2) + 'px,0,0) scale(' + (w / wEnd * sx).toFixed(4) + ',' + sy.toFixed(4) + ')' };
     }
     function now() {
       if (st.anim && st.frames && st.anim.playState === 'running') {
@@ -824,6 +832,7 @@
       var from = now();
       if (st.anim) { st.anim.onfinish = null; st.anim.cancel(); st.anim = null; }
       st.cx = cx; st.w = w;
+      if (o.bounds) { var b = o.bounds(); st.lo = b[0]; st.hi = b[1]; }
       line.style.width = w + 'px';
       line.style.transform = pose(cx, w, w, 0).transform;
       if (!animate || from.cx === null || typeof line.animate !== 'function' || html.classList.contains('no-anim')) return;
@@ -881,6 +890,51 @@
     if (window.ResizeObserver) new ResizeObserver(function () { update(false); }).observe(root);
     update(false);
     return { update: update, line: line };
+  };
+
+  /* 俱乐部页的胶囊切换（活动 / 赛事 / 成员 / 审核）：绿色块和底部导航一样弹簧滑过去。
+     这些切换栏每点一次整页重画，所以滑块按「页面 + 切换栏」记住上次位置，重画后从那里接着滑。 */
+  var segState = {}, segClickAt = 0;
+  window.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.cl-seg')) segClickAt = performance.now();
+  }, true);
+  NN.segPills = function (container) {
+    if (!container || !container.querySelectorAll) return;
+    Array.prototype.forEach.call(container.querySelectorAll('.cl-seg'), function (seg) {
+      var first = seg.querySelector('button[data-cl]');
+      if (!first) return;
+      var pg = seg.closest('.page');
+      var key = (pg ? pg.id : '') + ':' + first.getAttribute('data-cl');
+      var s = segState[key];
+      if (!s) {
+        var pill = document.createElement('i');
+        pill.className = 'cl-seg-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        s = segState[key] = { pill: pill, seg: null };
+        s.move = lineMover(pill, {
+          k: 0.00013, max: 0.28, squash: 0.35,
+          bounds: function () {
+            var bs = s.seg.querySelectorAll('button');
+            if (!bs.length) return [-Infinity, Infinity];
+            var a = bs[0], z = bs[bs.length - 1];
+            return [a.offsetLeft + a.offsetWidth / 2, z.offsetLeft + z.offsetWidth / 2];
+          }
+        });
+      }
+      s.seg = seg;
+      seg.classList.add('has-pill');
+      seg.insertBefore(s.pill, seg.firstChild);   // 放在最底层，文字在上面
+      function place(animate) {
+        if (s.seg !== seg) return;
+        var on = seg.querySelector('button.is-on');
+        if (!on || !on.offsetWidth) { s.pill.style.visibility = 'hidden'; return; }
+        s.pill.style.visibility = '';
+        s.move(on.offsetLeft + on.offsetWidth / 2, on.offsetWidth, animate);
+      }
+      place(performance.now() - segClickAt < 600);   // 只有刚点过切换栏才滑，进页面时直接到位
+      if (s.ro) s.ro.disconnect();                  // 旧的切换栏已经被换掉，不再盯着它
+      if (window.ResizeObserver) (s.ro = new ResizeObserver(function () { place(false); })).observe(seg);
+    });
   };
 
   /* 页内 Tab（订场、消息、搜索、赛事等）：下划线弹簧滑到选中项 */
