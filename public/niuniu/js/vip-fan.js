@@ -53,6 +53,21 @@
     whistle: '<path d="M3 10h11a5 5 0 1 1-5 5H3zM14 10l6-4"/>',
     users: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4.5 4.5 0 0 1 6.5-4"/>'
   };
+  /* 卡面右上角的运动图标（24×24 线性，和原来的角标图标同粗细；2026-12-21 起每张卡用自己的运动） */
+  var SPORT = {
+    snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5M4.3 10.3l2.6-.1-1.3-2.4M19.7 13.7l-2.6.1 1.3 2.4M4.3 13.7l2.6.1-1.3 2.4M19.7 10.3l-2.6-.1 1.3-2.4"/>',
+    basketball: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.7c2.3 1.6 3.7 3.8 3.7 6.3s-1.4 4.7-3.7 6.3M18.4 5.7c-2.3 1.6-3.7 3.8-3.7 6.3s1.4 4.7 3.7 6.3"/>',
+    badminton: '<path d="M9.2 16.5 5.5 3.5h13l-3.7 13M12 3.5v13M7.4 10h9.2M9 16.5h6v1.2a3 3 0 0 1-6 0z"/>',
+    swim: '<circle cx="17" cy="6.5" r="2"/><path d="M3.5 12.5 9 8.5l3.5 3 2.5-1.5M2 16.5c1.7 0 1.7-1.3 3.3-1.3s1.7 1.3 3.4 1.3 1.6-1.3 3.3-1.3 1.7 1.3 3.3 1.3 1.7-1.3 3.4-1.3 1.6 1.3 3.3 1.3M2 20.5c1.7 0 1.7-1.3 3.3-1.3s1.7 1.3 3.4 1.3 1.6-1.3 3.3-1.3 1.7 1.3 3.3 1.3 1.7-1.3 3.4-1.3 1.6 1.3 3.3 1.3"/>',
+    tennis: '<ellipse cx="9.5" cy="9.5" rx="5.2" ry="6.4" transform="rotate(-45 9.5 9.5)"/><path d="M6.2 6.2l6.6 6.6M9.5 4.8l-4.7 4.7M14.2 9.5l-4.7 4.7M13.6 13.6 20 20"/><circle cx="19" cy="5" r="2"/>',
+    football: '<circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 3v5.2M15.6 10.8l4.9-1.6M14.2 15l3 4.1M9.8 15l-3 4.1M8.4 10.8 3.5 9.2"/>',
+    gym: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+    yoga: '<circle cx="12" cy="4.6" r="2"/><path d="M12 7.8V16M12 9.8c-2.2.4-3.8 2-4.8 4.4l2.3.6M12 9.8c2.2.4 3.8 2 4.8 4.4l-2.3.6M4.5 19.5h15c-1.6-2.2-4.4-3.4-7.5-3.4s-5.9 1.2-7.5 3.4z"/>',
+    climb: '<path d="M2.5 20.5 9 9.5l4 6.5 2.8-4 5.7 8.5zM9 9.5V3.5l4 1.6-4 1.6"/>',
+    pingpong: '<circle cx="9.5" cy="10" r="6.5"/><path d="M14.2 14.5 19 19.3"/><circle cx="19" cy="6" r="2"/>',
+    pickle: '<rect x="4.5" y="2.5" width="10" height="12.5" rx="4.5"/><path d="M9.5 15v6"/><circle cx="18" cy="17.5" r="3.2"/><path d="M17.2 16.6h.01M18.9 18.4h.01"/>',
+    archery: '<circle cx="10.5" cy="13.5" r="7.5"/><circle cx="10.5" cy="13.5" r="3.5"/><path d="M10.5 13.5 20.5 3.5M17 3.5h3.5V7"/>'
+  };
   /* 卡面上的大号运动图形（占位卡面用） */
   var ART = {
     swim: '<path d="M4 30c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 8 4 4-4 8-4M4 40c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 8 4 4-4 8-4"/><circle cx="34" cy="12" r="4"/><path d="M12 22l10-8 8 6 6-4"/>',
@@ -74,7 +89,7 @@
   var DRINK = ['drink', '饮品补给', '运动饮料每次 1 瓶', '赠'];
   function venue(o) { o.notes = o.notes || NOTES_GENERIC; o.glow = o.glow || o.c1; return o; }
   var CARDS = [
-    venue({ name: '牛牛雪怪权益卡', detail: 'vipbenefit', img: 'assets/vip/face/benefit-snow.jpg', c1: '#7EC8FF', c2: '#2F6FB5', until: '2026-12-01', no: '6058',
+    venue({ name: '牛牛雪怪权益卡', sport: 'snow', detail: 'vipbenefit', img: 'assets/vip/face/benefit-snow.jpg', c1: '#7EC8FF', c2: '#2F6FB5', until: '2026-12-01', no: '6058',
       glow: '#7EC8FF', slogan: '雪季畅玩 · 一卡尽享',
       rows: [
         ['coach', '专业教练', '10 年以上教龄教练指导', '9.1折'],
@@ -91,28 +106,28 @@
         '如遇极端天气、雪场临时关闭等不可抗力，可按平台规则申请延期或赔付。',
         '本次活动为限时活动，结束时间以实际告知为准；权益最终解释权归牛牛运动所有。'
       ] }),
-    venue({ name: '篮球权益卡', img: 'assets/vip/face/benefit-basketball.jpg', c1: '#F08A3C', c2: '#7A3A12', until: '2027-11-16', no: '6073', glow: '#FFB061', slogan: '约球不愁 · 场场有份',
+    venue({ name: '篮球权益卡', sport: 'basketball', img: 'assets/vip/face/benefit-basketball.jpg', c1: '#F08A3C', c2: '#7A3A12', until: '2027-11-16', no: '6073', glow: '#FFB061', slogan: '约球不愁 · 场场有份',
       rows: [['court', '场地预订', '合作篮球馆全时段', '9折'], ['coach', '专业陪练', '教练一对一陪练', '8.5折'], ['ball', '装备租借', '篮球、护具免费借用', '免费'], ['trophy', '赛事报名', '牛牛赛事优先报名', '优先'], SHIELD, DRINK] }),
-    venue({ name: '羽毛球权益卡', img: 'assets/vip/face/benefit-badminton.jpg', c1: '#5FC79A', c2: '#1E6B52', until: '2027-11-16', no: '6091', glow: '#7FE0B0', slogan: '挥拍自由 · 越打越省',
+    venue({ name: '羽毛球权益卡', sport: 'badminton', img: 'assets/vip/face/benefit-badminton.jpg', c1: '#5FC79A', c2: '#1E6B52', until: '2027-11-16', no: '6091', glow: '#7FE0B0', slogan: '挥拍自由 · 越打越省',
       rows: [['court', '场地预订', '合作羽毛球馆全时段', '9折'], ['coach', '教练课程', '基础到进阶团课', '8.8折'], ['ball', '比赛用球', '每月赠送 1 筒用球', '赠'], ['clock', '黄金时段', '晚间高峰时段优先约', '优先'], SHIELD, DRINK] }),
     /* ---- 以下为新场馆：img 为空 = 代码画的占位插画，拿到正式卡面图（不带字）后填图片路径 ---- */
-    venue({ name: '游泳权益卡', img: 'assets/vip/face/benefit-swim.jpg', art: 'swim', c1: '#2AA7E0', c2: '#0B4F93', until: '2027-12-20', no: '6127', slogan: '畅游一夏 · 随到随游',
+    venue({ name: '游泳权益卡', sport: 'swim', img: 'assets/vip/face/benefit-swim.jpg', art: 'swim', c1: '#2AA7E0', c2: '#0B4F93', until: '2027-12-20', no: '6127', slogan: '畅游一夏 · 随到随游',
       rows: [['waves', '泳池入场', '合作泳馆单次入场', '9折'], ['coach', '游泳教练', '成人 / 儿童私教课', '8.8折'], ['key', '储物柜', '恒温更衣区储物柜', '免费'], ['drop', '淋浴毛巾', '每次赠送 1 条毛巾', '赠'], SHIELD, DRINK] }),
-    venue({ name: '网球权益卡', img: 'assets/vip/face/benefit-tennis.jpg', art: 'tennis', c1: '#9FB82C', c2: '#3E7A25', until: '2027-11-30', no: '6138', slogan: '红土硬地 · 一卡通打',
+    venue({ name: '网球权益卡', sport: 'tennis', img: 'assets/vip/face/benefit-tennis.jpg', art: 'tennis', c1: '#9FB82C', c2: '#3E7A25', until: '2027-11-30', no: '6138', slogan: '红土硬地 · 一卡通打',
       rows: [['court', '场地预订', '室内外网球场全时段', '9折'], ['coach', '网球陪练', '教练陪打 1 小时', '8.5折'], ['paddle', '球拍租借', '专业球拍免费借用', '免费'], ['clock', '发球机练习', '发球机按小时计', '8折'], SHIELD, DRINK] }),
-    venue({ name: '足球权益卡', img: 'assets/vip/face/benefit-football.jpg', art: 'football', c1: '#34A35A', c2: '#165233', until: '2027-12-31', no: '6142', slogan: '五人七人 · 随时开踢',
+    venue({ name: '足球权益卡', sport: 'football', img: 'assets/vip/face/benefit-football.jpg', art: 'football', c1: '#34A35A', c2: '#165233', until: '2027-12-31', no: '6142', slogan: '五人七人 · 随时开踢',
       rows: [['court', '场地预订', '5 / 7 / 11 人制球场', '9折'], ['trophy', '赛事报名', '牛牛联赛优先报名', '优先'], ['users', '队服背心', '对抗背心免费借用', '免费'], ['whistle', '裁判服务', '专业裁判按场预约', '8.5折'], SHIELD, DRINK] }),
-    venue({ name: '健身权益卡', img: 'assets/vip/face/benefit-gym.jpg', art: 'gym', c1: '#4A4A58', c2: '#121216', until: '2027-12-31', no: '6155', slogan: '练出状态 · 随练随走',
+    venue({ name: '健身权益卡', sport: 'gym', img: 'assets/vip/face/benefit-gym.jpg', art: 'gym', c1: '#4A4A58', c2: '#121216', until: '2027-12-31', no: '6155', slogan: '练出状态 · 随练随走',
       rows: [['dumbbell', '健身房入场', '合作健身房单次入场', '8折'], ['coach', '私教体验', '每月 1 节私教体验课', '赠'], ['chart', '体测评估', '体脂、围度专业体测', '免费'], ['key', '储物柜', '更衣区储物柜', '免费'], SHIELD, DRINK] }),
-    venue({ name: '瑜伽权益卡', img: 'assets/vip/face/benefit-yoga.jpg', art: 'yoga', c1: '#D98FB2', c2: '#7552B0', until: '2027-12-31', no: '6163', slogan: '舒展身心 · 每周一练',
+    venue({ name: '瑜伽权益卡', sport: 'yoga', img: 'assets/vip/face/benefit-yoga.jpg', art: 'yoga', c1: '#D98FB2', c2: '#7552B0', until: '2027-12-31', no: '6163', slogan: '舒展身心 · 每周一练',
       rows: [['lotus', '瑜伽团课', '流瑜伽、阴瑜伽等团课', '8.5折'], ['coach', '私教课程', '一对一体式调整', '9折'], ['gear', '瑜伽垫租借', '瑜伽垫、瑜伽砖免费用', '免费'], ['drop', '淋浴毛巾', '课后淋浴赠毛巾', '赠'], SHIELD, ['drink', '饮品补给', '课后花草茶 1 杯', '赠']] }),
-    venue({ name: '攀岩权益卡', img: 'assets/vip/face/benefit-climb.jpg', art: 'climb', c1: '#E08245', c2: '#7A3E22', until: '2027-12-31', no: '6171', slogan: '向上一步 · 越爬越勇',
+    venue({ name: '攀岩权益卡', sport: 'climb', img: 'assets/vip/face/benefit-climb.jpg', art: 'climb', c1: '#E08245', c2: '#7A3E22', until: '2027-12-31', no: '6171', slogan: '向上一步 · 越爬越勇',
       rows: [['mountain', '抱石入场', '室内抱石馆单次入场', '9折'], ['coach', '定级课程', '新手入门与定级课', '8.5折'], ['gear', '攀岩鞋租借', '攀岩鞋、粉袋免费借用', '免费'], ['gift', '镁粉', '每次赠送镁粉 1 份', '赠'], ['shield', '安全保障', '含攀岩专项意外险', '已含'], DRINK] }),
-    venue({ name: '乒乓球权益卡', img: 'assets/vip/face/benefit-pingpong.jpg', art: 'pingpong', c1: '#E2474E', c2: '#7E1B2A', until: '2027-12-31', no: '6184', slogan: '小球大乐 · 随约随打',
+    venue({ name: '乒乓球权益卡', sport: 'pingpong', img: 'assets/vip/face/benefit-pingpong.jpg', art: 'pingpong', c1: '#E2474E', c2: '#7E1B2A', until: '2027-12-31', no: '6184', slogan: '小球大乐 · 随约随打',
       rows: [['court', '球台预订', '合作球馆全时段球台', '9折'], ['coach', '教练陪练', '多球训练与陪练', '8.5折'], ['paddle', '球拍租借', '成品拍免费借用', '免费'], ['clock', '发球机练习', '发球机按小时计', '8折'], SHIELD, DRINK] }),
-    venue({ name: '匹克球权益卡', img: '', art: 'pickle', c1: '#3FC3B4', c2: '#1A5F82', until: '2027-11-16', no: '6196', slogan: '新手友好 · 一学就会',
+    venue({ name: '匹克球权益卡', sport: 'pickle', img: '', art: 'pickle', c1: '#3FC3B4', c2: '#1A5F82', until: '2027-11-16', no: '6196', slogan: '新手友好 · 一学就会',
       rows: [['court', '场地预订', '匹克球场全时段', '9折'], ['coach', '入门课程', '每月赠送 1 节入门课', '赠'], ['paddle', '球拍租借', '球拍、用球免费借用', '免费'], ['users', '约球匹配', '同水平球友优先匹配', '优先'], SHIELD, DRINK] }),
-    venue({ name: '射箭权益卡', img: 'assets/vip/face/benefit-archery.jpg', art: 'archery', c1: '#D2A64B', c2: '#6E4E17', until: '2027-12-31', no: '6203', slogan: '一箭入心 · 专注当下',
+    venue({ name: '射箭权益卡', sport: 'archery', img: 'assets/vip/face/benefit-archery.jpg', art: 'archery', c1: '#D2A64B', c2: '#6E4E17', until: '2027-12-31', no: '6203', slogan: '一箭入心 · 专注当下',
       rows: [['target', '射箭体验', '室内射箭馆单次体验', '9折'], ['coach', '教练指导', '持证教练一对一指导', '8.5折'], ['gear', '弓箭护具', '反曲弓、护臂免费借用', '免费'], ['gift', '靶纸纪念', '每次赠送成绩靶纸', '赠'], ['shield', '安全保障', '含场馆安全保险', '已含'], DRINK] })
   ];
   /* 权益明细统一用牛牛品牌色（设计规范：--brand / --brand-emphasis） */
@@ -358,7 +373,7 @@
       '<b class="vf-face-name">' + esc(c.name) + '</b>' +
       '<span class="vf-face-until">' + untilText(c) + '</span>' +
       (c.expired ? '<span class="vf-face-tag">已过期</span>'
-        : '<span class="vf-face-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/></svg>权益</span>') +
+        : '<span class="vf-face-badge"><svg viewBox="0 0 24 24">' + (SPORT[c.sport] || '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l1-6 4 3 4-3 1 6zM7.5 17.5h9"/>') + '</svg>权益</span>') +
       '<span class="vf-face-no">MC20261117146606' + c.no + '</span>' +
       '<span class="vf-face-rule">规则/明细<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/><path d="M4.6 4.6a1.4 1.4 0 1 1 1.4 1.5v.7M6 8.6v.1"/></svg></span>' +
       '</span>';
