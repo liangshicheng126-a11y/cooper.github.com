@@ -164,6 +164,9 @@
 .cl-sq-head .filter { display: flex; align-items: center; justify-content: center; gap: 4px; width: 60px; height: 28px; font-size: 12px; line-height: 18px; font-weight: 500; }
 .cl-sq-head .filter img { width: 16px; height: 16px; }
 .cl-sq-head .filter.is-on { border-radius: 999px; background: rgba(255, 255, 255, 0.7); }
+.cl-sq-head .filter.is-on { width: auto; min-width: 60px; padding: 0 10px; }   /* 「筛选 3」带数字时按内容加宽 */
+/* 筛选俱乐部弹层：选项文字较长，数字和单位之间用窄空格，选中加粗后也不顶边 */
+.cf-sheet .nf-grid button { padding: 0 2px; }
 .cl-sq-list { display: flex; flex-direction: column; gap: 16px; }
 .cl-sq-card { position: relative; display: flex; align-items: center; gap: 12px; width: 349.322px; min-height: 112px; padding: 12px; text-align: left; }
 .cl-sq-card::before { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 62px 64px 30px 28px; border-image: url("../assets/club/card-bg-a.png") 186 192 90 84 fill / 62px 64px 30px 28px / 0 4px 8px 4px stretch; pointer-events: none; transition: filter var(--dur-press) var(--ease-out); }
