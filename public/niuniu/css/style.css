@@ -1684,18 +1684,36 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 #mineCopyId::before { content: ""; position: absolute; inset: -13px -6px; }
 
 /* ---------- 关注按钮（所有页面共用，js/app.js NN.followFx） ----------
-   按下缩到 0.94；底色、文字色、描边 180ms 渐变；换字和回弹由脚本按底部导航同一组弹簧来做 */
-html .ff-btn.ff-btn {
-  transition: background-color var(--dur-tab) var(--ease-out), color var(--dur-tab) var(--ease-out),
-    box-shadow var(--dur-tab) var(--ease-out), border-color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out);
-  white-space: nowrap;
+   未关注：品牌绿底 + 深色字 + 「+」；已关注：浅灰底 + 灰字 + 「✓」
+   绿色是按钮底下单独一层（::before）：关注时往中间收拢淡出，取消关注时从中间铺开 */
+.cl-follow.ff-btn, .cl-btn.ff-btn { position: relative; }
+html .ff-btn.ff-btn.ff-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  isolation: isolate; white-space: nowrap;
+  background: var(--bg-subtle); box-shadow: none; border-color: transparent; color: var(--text-secondary);
+  transition: color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out);
 }
+html .ff-btn.ff-btn.ff-btn[data-ff="off"] { color: var(--text-primary); }
 html .ff-btn.ff-btn:active { scale: 0.94; }
-.ff-btn .ff-lab { display: inline-block; }
-.ff-btn .ff-ghost {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  white-space: nowrap; pointer-events: none;
+.ff-btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--brand);
+  opacity: 0; transform: scale(0.3);
+  transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out), background-color var(--dur-press) var(--ease-out);
 }
+.ff-btn[data-ff="off"]::before { opacity: 1; transform: none; transition: transform 280ms var(--ease-out), opacity 120ms var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.ff-btn[data-ff="off"]:active::before { background: var(--brand-pressed); }
+.ff-btn .ff-ic { position: relative; flex: none; width: 10px; height: 10px; }
+.ff-btn .ff-ic svg { position: absolute; inset: 0; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ff-btn .ff-ic .p { opacity: 0; transform: rotate(90deg) scale(0.5); transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out); }
+.ff-btn[data-ff="off"] .ff-ic .p { opacity: 1; transform: none; }
+.ff-btn .ff-ic .k path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ease-out) 60ms; }
+.ff-btn .ff-ic .k { transition: opacity 120ms var(--ease-out) 60ms; }
+.ff-btn[data-ff="off"] .ff-ic .k { opacity: 0; transition-delay: 0ms; }
+.ff-btn[data-ff="off"] .ff-ic .k path { stroke-dashoffset: 1; transition: stroke-dashoffset 120ms var(--ease-out); }
+.ff-btn .ff-lab { display: inline-block; }
+.ff-btn .ff-ghost { position: absolute; white-space: nowrap; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   html .ff-btn.ff-btn:active { scale: 1; }
+  .ff-btn::before, .ff-btn[data-ff="off"]::before { transform: none; transition-property: opacity, background-color; }
+  .ff-btn .ff-ic .p, .ff-btn[data-ff="off"] .ff-ic .p { transform: none; }
 }

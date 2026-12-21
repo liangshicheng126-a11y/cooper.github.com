@@ -682,7 +682,7 @@
     dialog({
       title: '确定不再关注？',
       html: '<div class="who">' + (who.av ? '<img decoding="async" class="cl-av" src="' + esc(who.av) + '" alt="">' : '') + '<div><b>' + esc(who.name) + '</b><span>取消后，Ta 的新动态不会再出现在你的关注里</span></div></div>',
-      cancelText: '取消', okText: '不再关注', okClass: 'is-dark', focusCancel: true,
+      cancelText: '取消', okText: '不再关注', okClass: 'is-pri', focusCancel: true,
       onOk: onOk
     });
   };

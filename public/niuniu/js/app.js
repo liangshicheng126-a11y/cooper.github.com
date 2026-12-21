@@ -1074,16 +1074,42 @@
       { duration: 320, easing: EASE_OUT });
   };
 
-  /* ---------- 12b. 关注按钮：关注 / 取消关注的过渡（所有页面共用一套） ----------
-     - 按下：按钮缩到 0.94（CSS .ff-btn:active，120ms）
-     - 松手换状态：按钮用底部导航同一组弹簧弹回 1（轻轻回弹一下）；底色、文字色、描边 180ms 渐变
-     - 文字：关注时旧字往上淡出、新字从下面弹上来；取消关注方向相反
+  /* ---------- 12b. 关注按钮：品牌色 + 关注 / 取消关注的过渡（所有页面共用一套） ----------
+     - 未关注：品牌绿底、深色字、前面一个「+」；已关注：浅灰底、灰字、前面一个「✓」
+     - 按下：按钮缩到 0.94（CSS），松手按底部导航同一组弹簧弹回，带一点回弹
+     - 关注：「+」转 90° 淡出、「✓」一笔画出来；绿色往中间收拢淡出，露出浅灰底；文字旧字往上、新字从下弹上来
+     - 取消关注：反过来，「✓」退回「+」，绿色从中间铺开；文字往下换
      - 宽度变了（如「回关」→「互相关注」）：宽度跟着同一组弹簧变过去
-     - 连点：每次都从当前画面接着动，不会跳回起点或叠出两层字
-     - 减少动态效果：不缩放、不移动，文字原地淡入淡出
-     用法：NN.followFx(按钮, function () { 改状态、改文字、改样式 }, 现在是否已关注) */
-  function springAnim(el, prop, from, to, fmt) {   // 复用 springFrames（按百分之一放大，让收尾阈值同样适用）
-    var frames = springFrames(from * 100, 0, to * 100);
+     - 连点：每次都从当前画面接着动，不跳不叠字；减弱动态效果：不缩放、不移动，只淡入淡出
+     按钮文字由各页面照常设置（「＋关注」「已关注」「回关」「互相关注」…），这里统一拆成图标 + 文字：
+     文字是「已关注」「互相关注」就算已关注，其他算未关注。
+     用法：NN.followFx(按钮, function () { 改状态、改文字 }, 现在是否已关注) */
+  var FF_ON = { '已关注': 1, '互相关注': 1 };
+  var FF_ICON = '<i class="ff-ic" aria-hidden="true"><svg class="p" viewBox="0 0 10 10"><path d="M5 1.2v7.6M1.2 5h7.6"/></svg>' +
+    '<svg class="k" viewBox="0 0 10 10"><path pathLength="1" d="M1.6 5.3 4 7.6l4.4-5"/></svg></i>';
+  function ffText(b) { var l = b.querySelector('.ff-lab'); return (l ? l.textContent : b.textContent).replace(/^[＋+]\s*/, '').trim(); }
+  function ffDecorate(b, text) {
+    text = text == null ? ffText(b) : text;
+    b.innerHTML = FF_ICON + '<span class="ff-lab"></span>';
+    b.lastChild.textContent = text;
+    b.setAttribute('data-ff', FF_ON[text] ? 'on' : 'off');
+  }
+  function ffScan() {
+    Array.prototype.forEach.call(app.querySelectorAll('.ff-btn'), function (b) {
+      var lab = b.querySelector(':scope > .ff-lab'), ic = b.querySelector(':scope > .ff-ic');
+      if (lab && ic && b.childNodes.length <= 3) {          // 已经拆好：只核对状态
+        var on = FF_ON[lab.textContent] ? 'on' : 'off';
+        if (b.getAttribute('data-ff') !== on && !b.querySelector('.ff-ghost')) b.setAttribute('data-ff', on);
+        return;
+      }
+      ffDecorate(b);
+    });
+  }
+  ffScan();
+  if (window.MutationObserver) new MutationObserver(ffScan).observe(app, { childList: true, subtree: true, characterData: true });
+
+  function springAnim(el, prop, from, to, fmt, v0) {   // 复用 springFrames（按百分之一放大，让收尾阈值同样适用）；v0：起始速度（每秒百分之几）
+    var frames = springFrames(from * 100, v0 || 0, to * 100);
     return el.animate(frames.map(function (f) { var k = {}; k[prop] = fmt(f.x / 100); return k; }),
       { duration: (frames.length - 1) * 1000 / 60, easing: 'linear' });
   }
@@ -1092,44 +1118,41 @@
     var st = b._ff || (b._ff = { anims: [] });
     var lab = b.querySelector('.ff-lab'), canAnim = typeof b.animate === 'function' && !html.classList.contains('no-anim');
     // 1. 记下此刻画面上的样子（可能正在上一次动画中途）
-    var w0 = parseFloat(getComputedStyle(b).width) || b.offsetWidth;   // 宽度（含正在跑的宽度动画）
-    var cs = getComputedStyle(b), s0 = parseFloat(cs.scale);
+    var w0 = parseFloat(getComputedStyle(b).width) || b.offsetWidth;
+    var s0 = parseFloat(getComputedStyle(b).scale);
     if (!(s0 > 0)) s0 = 1;
-    var oldText = lab ? lab.textContent : b.textContent, labCs = lab ? getComputedStyle(lab) : null;
+    var oldText = ffText(b), labCs = lab ? getComputedStyle(lab) : null;
     var ghostFrom = labCs ? { transform: labCs.transform === 'none' ? 'translateY(0px)' : labCs.transform, opacity: labCs.opacity } : { transform: 'translateY(0px)', opacity: '1' };
     st.anims.forEach(function (a) { a.cancel(); });
     st.anims = [];
-    Array.prototype.forEach.call(b.querySelectorAll('.ff-ghost'), function (g) { g.remove(); });
-    // 2. 改状态
+    // 2. 改状态，再拆成图标 + 文字（同一个按钮元素，底色、图标靠 CSS 过渡）
     apply();
-    var newText = b.textContent;
+    var newText = ffText(b);
+    ffDecorate(b, newText);
     if (!canAnim || newText === oldText) return;
-    b.innerHTML = '<span class="ff-lab"></span><span class="ff-ghost" aria-hidden="true"></span>';
-    lab = b.firstChild; lab.textContent = newText;
-    var ghost = b.lastChild; ghost.textContent = oldText;
-    b.classList.add('ff-btn');
-    if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+    lab = b.querySelector('.ff-lab');
+    var ghost = document.createElement('span');
+    ghost.className = 'ff-ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.textContent = oldText;
+    ghost.style.left = lab.offsetLeft + 'px'; ghost.style.top = lab.offsetTop + 'px';
+    b.appendChild(ghost);
     var D = 8 * (on ? 1 : -1);   // 关注：往上换；取消：往下换
     function track(a) { st.anims.push(a); return a; }
+    function dropGhost() { if (ghost.parentNode) ghost.remove(); }
     if (reduceMQ.matches) {
-      track(ghost.animate([{ opacity: ghostFrom.opacity }, { opacity: 0 }], { duration: DUR_TAB, easing: EASE_OUT, fill: 'forwards' }))
-        .onfinish = function () { ghost.remove(); };
+      track(ghost.animate([{ opacity: ghostFrom.opacity }, { opacity: 0 }], { duration: DUR_TAB, easing: EASE_OUT, fill: 'forwards' })).onfinish = dropGhost;
       track(lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR_TAB, easing: EASE_OUT }));
       return;
     }
-    // 旧字：从当前位置淡出、移开
     track(ghost.animate([ghostFrom, { transform: 'translateY(' + (-D) + 'px)', opacity: 0 }],
-      { duration: 160, easing: EASE_OUT, fill: 'forwards' })).onfinish = function () { ghost.remove(); };
-    // 新字：弹簧弹到位（透明度前 40% 就到 1）
+      { duration: 160, easing: EASE_OUT, fill: 'forwards' })).onfinish = dropGhost;
     var frames = springFrames(D * 100, 0, 0), n = frames.length - 1;
     track(lab.animate(frames.map(function (f, i) {
       return { transform: 'translateY(' + (f.x / 100).toFixed(2) + 'px)', opacity: Math.min(1, i / (n * 0.4)).toFixed(3) };
     }), { duration: n * 1000 / 60, easing: 'linear' }));
-    // 整个按钮：从当前缩放弹回 1；回弹途中再按下，交还给 CSS 的按下缩放
-    var sa = track(springAnim(b, 'scale', s0, 1, function (v) { return v.toFixed(4); }));
+    // 整个按钮：从当前缩放弹回 1；关注时带一点冲劲弹过头再回来（更活泼），回弹途中再按下交还给 CSS 的按下缩放
+    var sa = track(springAnim(b, 'scale', s0, 1, function (v) { return v.toFixed(4); }, on ? 300 : 0));   // 关注：弹到约 1.03 再回到 1
     if (!st.down) { st.down = true; b.addEventListener('pointerdown', function () { if (st.scale) st.scale.cancel(); }); }
     st.scale = sa;
-    // 宽度：自动宽度的按钮才会变
     var w1 = parseFloat(getComputedStyle(b).width) || b.offsetWidth;
     if (Math.abs(w1 - w0) > 0.5) track(springAnim(b, 'width', w0, w1, function (v) { return v.toFixed(2) + 'px'; }));
   };
