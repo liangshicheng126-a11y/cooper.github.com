@@ -243,19 +243,44 @@
     { key: 'all', label: '全部运动' }, { key: 'run', label: '跑步' }, { key: 'badminton', label: '羽毛球' },
     { key: 'tennis', label: '网球' }, { key: 'pickle', label: '匹克球' }
   ];
+  /* 俱乐部广场列表：只换掉内容真的变了的卡片，没变的卡片原样留着。
+     以前每次回到广场（比如从俱乐部详情返回）都会把整列卡片删掉重建，新建的图片要重新解码，
+     iPhone Safari 上会先空白一下再出图，看起来就是返回时「跳闪」一下 */
+  var tplBox = document.createElement('template');
+  function patchList(box, items, emptyHTML) {
+    if (!items.length) {
+      if (box._nnEmpty !== emptyHTML) { box.innerHTML = emptyHTML; box._nnEmpty = emptyHTML; }
+      return;
+    }
+    if (box._nnEmpty) { box.innerHTML = ''; box._nnEmpty = null; }
+    var old = {};
+    Array.prototype.forEach.call(box.children, function (n) { if (n._nnKey) old[n._nnKey] = n; });
+    var next = items.map(function (it) {
+      var n = old[it.key];
+      if (n && n._nnHTML === it.html) return n;          // 没变：沿用原来的卡片（图片不用重新加载）
+      tplBox.innerHTML = it.html;
+      n = tplBox.content.firstElementChild;
+      n._nnKey = it.key; n._nnHTML = it.html;
+      return n;
+    });
+    // 按新顺序摆好：已经在对的位置上的卡片不动，多出来的删掉
+    next.forEach(function (n, i) { if (box.children[i] !== n) box.insertBefore(n, box.children[i] || null); });
+    while (box.children.length > next.length) box.removeChild(box.lastElementChild);
+  }
   function renderSquare() {
     squareVer = ver;
     var list = D.clubs.filter(function (c) { return !c.dissolved && (S.sport === 'all' || c.sport === S.sport); });
-    el('clSquareCount').textContent = S.sport === 'all' ? '共 ' + list.length + ' 个俱乐部' : SPORTS.filter(function (s) { return s.key === S.sport; })[0].label + ' · ' + list.length + ' 个';
+    var countText = S.sport === 'all' ? '共 ' + list.length + ' 个俱乐部' : SPORTS.filter(function (s) { return s.key === S.sport; })[0].label + ' · ' + list.length + ' 个';
+    if (el('clSquareCount').textContent !== countText) el('clSquareCount').textContent = countText;
     el('clSquareFilter').classList.toggle('is-on', S.sport !== 'all');
-    setHTML('clSquareList', list.map(function (c) {
-      return '<button class="cl-sq-card" data-cl="open-club" data-id="' + c.id + '" aria-label="' + esc(c.name) + '">' +
-        '<span class="cover"><img decoding="async" src="' + c.card + '" alt=""></span>' +
+    patchList(el('clSquareList'), list.map(function (c) {
+      return { key: c.id, html: '<button class="cl-sq-card" data-cl="open-club" data-id="' + c.id + '" aria-label="' + esc(c.name) + '">' +
+        '<span class="cover"><img decoding="sync" src="' + c.card + '" alt=""></span>' +
         '<span class="tx"><span class="nm"><b>' + esc(c.name) + '</b>' + sqTag(c.id) + '</span>' +
         '<span class="ds cl-clamp2">' + esc(c.desc) + '</span>' +
         '<span class="mt"><span>' + memberCount(c) + ' 位' + c.unit + ' · ' + esc(c.area) + '</span><span>本周 ' + c.weekActs + ' 场活动</span></span></span>' +
-        '<span class="cl-sport" aria-hidden="true"><i><img decoding="async" src="' + D.SPORT_ICON[c.sport] + '" alt=""></i></span></button>';
-    }).join('') || '<div class="cl-empty"><p>这个运动还没有俱乐部，换个运动看看</p></div>');
+        '<span class="cl-sport" aria-hidden="true"><i><img decoding="sync" src="' + D.SPORT_ICON[c.sport] + '" alt=""></i></span></button>' };
+    }), '<div class="cl-empty"><p>这个运动还没有俱乐部，换个运动看看</p></div>');
   }
 
   var squareVer = -1;
