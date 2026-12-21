@@ -267,13 +267,32 @@
   }
   var X = function (v) { return { transform: 'translate3d(' + v + 'px,0,0)' }; };
   // 动画先停在第 0 帧，等浏览器把新页面排好版、画出来（两帧）再播放。
-  // 进页面那一帧的重活（生成内容、排版、绘制图片和阴影）就不会让动画跳帧，iPhone Safari 上尤其明显
-  function playAfterPaint(anims) {
+  // 进页面那一帧的重活（生成内容、排版、绘制图片和阴影）就不会让动画跳帧，iPhone Safari 上尤其明显。
+  // 还会先把要露出来的页面里、屏幕范围内的图片解码好再开始动（最多等 150ms）：
+  // iPhone Safari 会把藏起来的页面的图片解码数据丢掉，图片用的是异步解码，直接动的话会先空白一下再出图，看起来就是「闪一下」
+  function warmImages(list) {
+    var jobs = [];
+    var vw = window.innerWidth, vh = window.innerHeight;
+    list.forEach(function (p) {
+      if (!p) return;
+      Array.prototype.forEach.call(p.getElementsByTagName('img'), function (im) {
+        if (!im.complete || !im.naturalWidth || typeof im.decode !== 'function') return;
+        var r = im.getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > vh || r.right < -vw || r.left > vw * 2) return;
+        jobs.push(im.decode().catch(function () { /* 忽略 */ }));
+      });
+    });
+    if (!jobs.length) return null;
+    return Promise.race([Promise.all(jobs), new Promise(function (res) { setTimeout(res, 150); })]);
+  }
+  function playAfterPaint(anims, warm) {
     var list = anims.filter(Boolean);
     list.forEach(function (a) { try { a.pause(); } catch (e) { /* 忽略 */ } });
+    var go = function () { list.forEach(function (a) { if (a.playState === 'paused') a.play(); }); };
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        list.forEach(function (a) { if (a.playState === 'paused') a.play(); });
+        var w = warm ? warmImages(warm) : null;
+        if (w) w.then(go); else go();
       });
     });
     return anims;
@@ -296,12 +315,29 @@
   }
   function showPage(p) {
     p.classList.add('is-visible');
+    if (p.classList.contains('is-under')) { p.classList.remove('is-under'); p.removeAttribute('inert'); }
     var saved = p._nnScroll;
     p._nnScroll = null;
     if (saved) saved.forEach(function (r) {
       if (r[0].scrollTop !== r[1]) r[0].scrollTop = r[1];
       if (r[0].scrollLeft !== r[2]) r[0].scrollLeft = r[2];
     });
+  }
+
+  /* 「垫底页」：当前二级页面下面、点返回就会回到的那一页，一直保持渲染（被当前页盖住，看不见也点不到）。
+     以前它和别的页面一样被跳过渲染，返回时要临时重新排版、绘制、解码图片，iPhone Safari 上会白一下 / 闪一下。
+     只留一层（返回目标），其余页面照旧跳过渲染，省内存 */
+  function syncUnder() {
+    var u = (KIND[current] === 'sub' && stack.length > 1) ? stack[stack.length - 2] : null;
+    if (u === current || !pages[u]) u = null;
+    for (var n in pages) {
+      var p = pages[n], on = n === u && !p.classList.contains('is-visible');
+      if (p.classList.contains('is-under') === on) continue;
+      p.classList.toggle('is-under', on);
+      if (on) p.setAttribute('inert', ''); else p.removeAttribute('inert');
+    }
+    // 垫底页是底部导航的主页面时，导航也留着（它本来就被二级页面盖住）
+    if (KIND[current] === 'sub') tabbar.classList.toggle('is-covered', !(u && KIND[u] !== 'sub'));
   }
 
   // 底部导航之间、进出地图：淡入淡出（沿用第一版）
@@ -320,6 +356,7 @@
     applyStatusBar(pageStatusBar(to));
     var hideOthers = function () {
       for (var n in pages) if (n !== to) hidePage(pages[n]);
+      syncUnder();
     };
     if (!animate_ || !prev) { hideOthers(); return; }
     var duration = reduceMQ.matches ? DUR_TAB : (parseFloat(getComputedStyle(html).getPropertyValue(mapMove ? '--dur-map' : '--dur-nav')) || 360);
@@ -358,11 +395,12 @@
         fromTab ? animate(tabbar, [X(0), X(PARALLAX)], DUR_PAGE, EASE_STD) : null
       ];
     }
-    run(playAfterPaint(anims), function () {
+    run(playAfterPaint(anims, [next]), function () {
       next.classList.remove('is-moving');
       hidePage(prev);
       prev.style.zIndex = '';
       tabbar.classList.add('is-covered');
+      syncUnder();
     });
   }
 
@@ -393,13 +431,54 @@
         toTab ? animate(tabbar, [X(PARALLAX), X(0)], DUR_PAGE, EASE_STD) : null
       ];
     }
-    run(playAfterPaint(anims), function () {
+    run(playAfterPaint(anims, [under]), function () {
       top.classList.remove('is-moving');
       hidePage(top);
       top.style.zIndex = '';
       under.style.zIndex = KIND[to] === 'sub' ? '45' : '';
       hook(from, 'leave');
+      syncUnder();
     });
+  }
+
+  /* 返回上一页时，各页面会在「恢复显示」时重新渲染一遍（为了拿到最新数据）。
+     大多数时候数据根本没变，但以前照样把整块内容删掉重建：图片元素换成新的，要重新加载、解码，
+     iPhone Safari 上会先空白一下再出图，就是返回时那一下「闪」（排查时 82 个页面里约 38 个会这样）。
+     这里统一处理：只在返回的那一刻，写入的内容和上次一模一样、页面上也没被改过，就跳过不写；
+     同一张图片重设同一个地址也跳过。内容真的变了照常更新。带输入框的区域不跳过（输入的文字不在 HTML 里，跳过会留下旧文字） */
+  var keepSame = false;
+  (function () {
+    var hd = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    if (hd && hd.get && hd.set) {
+      var tpl = document.createElement('template');
+      Object.defineProperty(Element.prototype, 'innerHTML', {
+        configurable: true, enumerable: hd.enumerable, get: hd.get,
+        set: function (v) {
+          var str = String(v);
+          if (keepSame && this._nnHTML === str && !this.querySelector('input, textarea, select')) {
+            hd.set.call(tpl, str);
+            if (hd.get.call(tpl) === hd.get.call(this)) return;   // 和上次写的一样，页面上也没被改过：不动
+          }
+          hd.set.call(this, str);
+          this._nnHTML = str;
+        }
+      });
+    }
+    var sd = window.HTMLImageElement && Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (sd && sd.get && sd.set) {
+      var a = document.createElement('a');
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true, enumerable: sd.enumerable, get: sd.get,
+        set: function (v) {
+          if (keepSame) { a.href = String(v); if (a.href === sd.get.call(this)) return; }
+          sd.set.call(this, v);
+        }
+      });
+    }
+  })();
+  function hookKeep(name, type, arg) {
+    keepSame = true;
+    try { hook(name, type, arg); } finally { keepSame = false; }
   }
 
   function transition(from, to, mode, animate_) {
@@ -414,7 +493,7 @@
       slideIn(from, to);
       if (mode === 'replace') hook(from, 'leave');
     } else if (mode === 'pop' && kf === 'sub') {
-      hook(to, 'resume');
+      hookKeep(to, 'resume');
       slideOut(from, to);
     } else {
       if (kt === 'sub' && mode !== 'pop') { resetScroll(pages[to]); hook(to, 'enter', 'push'); }
@@ -424,7 +503,7 @@
         tabbar.classList.add('is-covered');
       }
     }
-    hook(to, 'show', mode);
+    if (mode === 'pop') hookKeep(to, 'show', mode); else hook(to, 'show', mode);
   }
 
   /* ---------- 6. 路由：地址栏 # 记录当前页面，浏览器返回键也能用 ---------- */

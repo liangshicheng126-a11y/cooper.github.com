@@ -162,6 +162,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .page.is-visible { visibility: visible; }
 /* 不在屏幕上的页面：跳过排版和绘制（滚动位置会保留），只有当前页和转场中的页面才渲染 */
 .page:not(.is-visible) { content-visibility: hidden; }
+/* 垫底页（点返回会回到的那一页）：被当前二级页面盖着，但保持渲染，返回时直接露出来，不用临时重画（见 js/app.js syncUnder） */
+.page.is-under:not(.is-visible) { visibility: visible; content-visibility: visible; pointer-events: none; }
 .scroll {
   position: absolute; inset: 0;
   overflow-x: hidden; overflow-y: auto;

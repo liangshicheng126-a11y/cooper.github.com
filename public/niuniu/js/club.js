@@ -78,7 +78,17 @@
   }
   function rerender() { var cur = NN.current(); if (R[cur]) R[cur]('refresh'); }
   function el(id) { return document.getElementById(id); }
-  function setHTML(id, html) { var e = el(id); if (e) { e.innerHTML = html; if (NN.segPills) NN.segPills(e); } return e; }
+  /* 写入一块内容：和上次写的一模一样、页面上也没被改过，就什么都不做。
+     返回上一页时各页面会重新渲染一次，以前每次都把整块删掉重建，图片要重新解码，iPhone 上会先空白一下（跳闪） */
+  function setHTML(id, html) {
+    var e = el(id);
+    if (!e) return e;
+    if (e._nnHTML === html && e._nnOut === e.innerHTML) return e;
+    e.innerHTML = html;
+    if (NN.segPills) NN.segPills(e);
+    e._nnHTML = html; e._nnOut = e.innerHTML;
+    return e;
+  }
 
   /* 所有俱乐部页面（点微信胶囊「···」打开演示身份切换） */
   var CLUB_PAGES = { club: 1, clacts: 1, clact: 1, clevents: 1, clevent: 1, clmembers: 1, clalbum: 1, clphoto: 1, clchat: 1, clmine: 1, clapplied: 1, clpublic: 1, clremoved: 1, clmanage: 1, clmore: 1, clmm: 1, clmember: 1, clreview: 1, clinfo: 1, clnotify: 1 };
@@ -406,7 +416,7 @@
   function renderClub() {
     var c = C(), r = role(), o = ownerOf(c);
     var locked = !(r === 'owner' || r === 'member');
-    el('clDtCover').src = c.cover;
+    if (el('clDtCover').getAttribute('src') !== c.cover) el('clDtCover').src = c.cover;   // 同一张图不重设，免得重新加载
     el('clDtTitle').textContent = c.name;
     var h = '';
     h += '<div class="cl-prof"><div class="logo"><img decoding="async" src="' + c.logo + '" alt=""></div><h1>' + esc(c.name) + '</h1>' +
@@ -449,8 +459,10 @@
 
     var list = upcomingActs(c);
     el('clDtLatest').hidden = !list.length;
-    setHTML('clDtActs', list.map(miniCard).join(''));
-    requestAnimationFrame(function () { el('clDtActs').scrollLeft = 0; });
+    var actsHTML = list.map(miniCard).join('');
+    var actsSame = el('clDtActs')._nnHTML === actsHTML;
+    setHTML('clDtActs', actsHTML);
+    if (!actsSame) requestAnimationFrame(function () { el('clDtActs').scrollLeft = 0; });   // 内容没变（比如从活动详情返回）就留在刚才滑到的位置
     setHTML('clDtDots', list.length > 1 ? list.map(function (a, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') : '');
     el('clDtHint').hidden = list.length < 2;
     el('clDtHintText').textContent = '左右滑动，发现更多' + (c.sport === 'run' ? '夜跑' : '活动') + ' →';
