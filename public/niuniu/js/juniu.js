@@ -282,6 +282,7 @@
   function openMenu() {
     G = null;                                     // 上一次手势万一没收到松手，这里清掉，避免菜单点不动
     if (M.open) return;
+    M.openedAt = Date.now();
     clearTimeout(M.timer);
     M.busy = false;
     if (!menu.classList.contains('is-shown')) {   // 从完全收起开始；正在缩回时再按，就接着当前大小张开
@@ -418,14 +419,24 @@
     openMenu();
     down(e, btn);
   });
-  panel.addEventListener('pointerdown', function (e) { if (M.open) down(e, panel); });
-  [btn, panel].forEach(function (el) {
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
+  panel.addEventListener('pointerdown', function (e) { if (M.open && !echoOfTouch(e)) down(e, panel); });
+  window.addEventListener('pointermove', move);   // 跟手、松手都在整页上听：手指滑到挡板上也不会丢
+  /* 点外面取消。iPhone 上点一下「全部」，手指抬起后 Safari 还会在同一位置补发一次「鼠标」按下和抬起；
+     这时菜单的挡板已经盖住了按钮，那次补发就落在挡板上，被当成「点外面」，菜单刚弹出就缩回去。
+     所以只认：在挡板上按下、又在挡板上抬起的同一次点击，并且不是触摸后补发的那一次、也不是刚打开的一瞬间。 */
+  var lastTouch = 0, backDown = null;
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' || e.pointerType === 'pen') lastTouch = Date.now(); }, true);
+  window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch' || e.pointerType === 'pen') lastTouch = Date.now(); }, true);
+  function echoOfTouch(e) { return e.pointerType === 'mouse' && Date.now() - lastTouch < 800; }
+  back.addEventListener('pointerdown', function (e) {
+    backDown = (echoOfTouch(e) || Date.now() - (M.openedAt || 0) < 250) ? null : e.pointerId;
   });
-  // 点外面取消：等这次点击结束再撤掉挡板，避免点到下面的卡片
-  back.addEventListener('pointerup', function () { if (!M.busy) setTimeout(closeMenu, 30); });
+  // 等这次点击结束再撤掉挡板，避免点到下面的卡片
+  back.addEventListener('pointerup', function (e) {
+    var ok = backDown !== null && e.pointerId === backDown && !echoOfTouch(e);
+    backDown = null;
+    if (ok && !M.busy) setTimeout(closeMenu, 30);
+  });
   // 键盘和读屏：回车 / 空格打开，上下键移动，回车选中，Esc 取消
   btn.addEventListener('click', function (e) {
     if (e.detail === 0 && btn.getAttribute('aria-selected') === 'true') { if (M.open) closeMenu(); else openMenu(); }
@@ -449,7 +460,7 @@
   $('jnMenuList').addEventListener('click', function (e) {     // 读屏软件的「双击」没有手势，只有 click
     var it = e.target.closest('.it');
     // 读屏的双击；或者这次点击没有收到按下事件（个别手机浏览器），也照样选中
-    if (it && M.open && (e.detail === 0 || Date.now() - lastDown > 700)) pick(+it.getAttribute('data-i'));
+    if (it && M.open && (e.detail === 0 || (Date.now() - lastDown > 700 && Date.now() - lastTouch > 800))) pick(+it.getAttribute('data-i'));
   });
 
   /* ---------- 5. 筛选弹层 ---------- */
@@ -681,7 +692,9 @@
 
   /* ---------- 7. 离开聚牛页时，菜单直接收起 ---------- */
   window.addEventListener('hashchange', closeNow);
-  window.addEventListener('resize', closeNow);
+  // 只在宽度变了（转屏、换窗口）时收起；iPhone 上地址栏伸缩只改高度，不该把刚打开的菜单关掉
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; closeNow(); } });
 
   render(false);
 })();
