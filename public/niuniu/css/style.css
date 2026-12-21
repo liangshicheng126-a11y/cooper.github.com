@@ -772,7 +772,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* 时长：三选一，选中块用底部导航同一组弹簧滑过去 */
 .dur-lab { left: 16px; top: 178px; line-height: 20px; color: var(--text-body); }
 .dur { position: absolute; left: 60px; top: 168px; width: 267px; height: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.dur button { position: relative; z-index: 1; height: 40px; border-radius: var(--r-8); background: var(--bg-subtle); font-size: 14px; line-height: 20px; color: var(--text-body); transition: color var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out); }
+.dur button { position: relative; z-index: 1; height: 40px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: var(--r-8); background: var(--bg-subtle); font-size: 14px; line-height: 20px; color: var(--text-body); transition: color var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out), scale var(--dur-press) var(--ease-out); }
 .dur button:active { scale: 0.96; }
 .dur button.is-on { background: #fff; font-weight: 700; color: var(--text-primary); }
 .dur button.is-off { color: var(--text-disabled); }

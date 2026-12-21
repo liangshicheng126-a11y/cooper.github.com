@@ -392,13 +392,13 @@
     var c = e.target.closest('.hcell');
     if (!c) return;
     var k = +c.getAttribute('data-h'), s = 2 * k;
-    if (c.classList.contains('is-full')) { NN.toast(hm(s) + ' 这一小时已订满，换个时间试试'); return; }
+    if (c.classList.contains('is-full')) { NN.toast(hm(s) + ' 已订满，换个时间试试'); return; }
     var d = S.e - S.s;
     if (d < 2 || d > 4) d = 4;
     if (rangeOk(s, s + d)) { setRange(s, s + d); return; }
     var m = maxDur(s);
     setRange(s, s + m);
-    NN.toast(hm(s) + ' 开始最多能订 ' + hoursText(m) + '，已帮你改好');
+    NN.toast(hm(s) + ' 起只能订 ' + hoursText(m) + '，已帮你改好');
   });
   // 再选时长
   durEl.addEventListener('click', function (e) {
@@ -407,7 +407,7 @@
     var d = +b.getAttribute('data-dur');
     if (b.classList.contains('is-off')) {
       var m = maxDur(S.s);
-      NN.toast(hm(S.s) + ' 开始最多能订 ' + hoursText(m) + (S.s + d > 24 ? '，22:00 闭馆' : '，后面的时段已订满'));
+      NN.toast(hm(S.s) + ' 起只能订 ' + hoursText(m) + (S.s + d > 24 ? '，22:00 闭馆' : '，后面已订满'));
       return;
     }
     if (d === S.e - S.s) return;
