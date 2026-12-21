@@ -851,6 +851,8 @@
       st.anim.onfinish = function () { st.anim = null; };
     };
   }
+  NN.lineMover = lineMover;   // 聚牛日期条的绿色选中块也用它
+
   /* root：页签容器；o.on：选中项选择器；o.line：已有的下划线元素（不传就新建）；
      o.w / o.cx / o.top：下划线宽度、中心点、顶部位置；o.auto：页签被点后自动跟过去 */
   NN.tabLine = function (root, o) {

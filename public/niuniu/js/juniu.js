@@ -161,7 +161,7 @@
     listEl.innerHTML = rows.length
       ? rows.map(card).join('') + '<div class="feed-end"><i></i><p class="fs12 c-sec">好局不赶场，喜欢就上车</p><i></i></div>'
       : emptyHTML();
-    paintDates();
+    paintDates(animate);
     if (animate) {
       scroller.scrollTop = 0;
       if (!NN.reduced() && feedEl.animate) listEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: NN.EASE_OUT });
@@ -472,7 +472,30 @@
     var r = relDay(d);
     return '<button class="date-chip" data-d="' + d + '"><p class="d1">' + (r || md(d)) + '</p><p class="d2">' + (r ? md(d) : week(d)) + '</p></button>';
   }).join('') + '<button class="date-chip cal" id="jnCal" data-sheet="jndate"><img src="assets/icons/calendar-16.svg" style="width:16px;height:16px" alt=""><p class="d2" id="jnCalText">日历</p></button>';
-  function paintDates() {
+  /* 选中底色：单独一块绿色，和底部导航的选中块同一组弹簧（滑动、跑快时略微拉长、到站轻轻回弹，
+     中途再点会从当前位置接着滑）。去「日历」按钮时宽度从 88 跟着变到 55。
+     取消选中时原地淡出；从「没选」到「选中」时直接在新位置淡入，不从旧位置滑过来。 */
+  var pill = document.createElement('i');
+  pill.className = 'date-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  dateRow.insertBefore(pill, dateRow.firstChild);
+  dateRow.classList.add('has-pill');
+  var movePillTo = NN.lineMover(pill, {
+    k: 0.00013, max: 0.28, squash: 0.35,           // 和底部导航、俱乐部切换栏一样的拉长幅度
+    bounds: function () {
+      var bs = dateRow.querySelectorAll('.date-chip');
+      var a = bs[0], z = bs[bs.length - 1];
+      return [a.offsetLeft + a.offsetWidth / 2, z.offsetLeft + z.offsetWidth / 2];
+    }
+  });
+  var pillOn = false;
+  function movePill(chip, animate) {
+    if (!chip || !chip.offsetWidth) { pillOn = false; pill.classList.remove('is-on'); return; }
+    movePillTo(chip.offsetLeft + chip.offsetWidth / 2, chip.offsetWidth, animate && pillOn);
+    pillOn = true;
+    pill.classList.add('is-on');
+  }
+  function paintDates(animate) {
     each(dateRow.querySelectorAll('[data-d]'), function (b) {
       var on = b.getAttribute('data-d') === S.date;
       b.classList.toggle('is-on', on);
@@ -482,6 +505,7 @@
     $('jnCal').classList.toggle('is-on', other);
     $('jnCal').setAttribute('aria-label', other ? '日历，已选 ' + longDay(S.date) : '日历');
     $('jnCalText').textContent = other ? md(S.date) : '日历';
+    movePill(dateRow.querySelector('.date-chip.is-on'), animate);
   }
   dateRow.addEventListener('click', function (e) {
     var b = e.target.closest('[data-d]');

@@ -490,6 +490,19 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .date-chip.is-on .d1 { font-weight: 700; }
 .date-chip.is-on .d2 { color: var(--text-primary); }
 .date-chip.cal { width: 55px; gap: 4px; border: 0.535px solid #e9ebe5; }
+/* 选中底色单独一块（js/juniu.js 生成），在按钮底色之上、文字之下，切换时从旧按钮滑到新按钮 */
+.date-row.has-pill { isolation: isolate; }
+.date-row.has-pill .date-chip.is-on { background: #f5f6f3; }
+.date-row.has-pill .date-chip > * { position: relative; z-index: 1; }
+.date-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; width: 88px; height: 52px;
+  border-radius: var(--r-card-lg); background: var(--brand);
+  will-change: transform; pointer-events: none;
+  opacity: 0; scale: 0.92;
+  transition: opacity var(--dur-tab) var(--ease-out), scale var(--dur-tab) var(--ease-out);
+}
+.date-pill.is-on { opacity: 1; scale: 1; }
+.date-row.has-pill .date-chip .d2 { transition: color var(--dur-tab) var(--ease-out); }
 .feed { position: absolute; left: 16px; width: 343px; display: flex; flex-direction: column; gap: 12px; }
 .feed-head { display: flex; align-items: center; justify-content: space-between; height: 28px; }
 .act {
@@ -548,6 +561,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   .tab-icon, .tab-label, .center-icon .map-glyph, .center-icon .publish { transition-property: opacity; }
   .tab-label { transform: none; }
   .carousel-track.is-snapping { transition-duration: 0ms; }
+  .date-pill { transition-property: opacity; scale: 1; }
 }
 
 /* =========================================================
