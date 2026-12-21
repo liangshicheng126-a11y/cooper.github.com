@@ -96,6 +96,16 @@
 .jc-sheet { height: 562px; }
 .jc-sheet .cal-cell.has .s { color: var(--brand-emphasis); }
 .jc-sheet .cal-cell.has:not(.is-on) { background: var(--brand-soft); }
+/* 月历左右滑动：三屏轨道（上月 / 本月 / 下月），横着拖才切月，竖着拖、轻点不受影响 */
+.jc-view { position: absolute; left: 16px; top: 160px; width: 343px; height: 280px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.jc-track { display: flex; width: 1029px; transform: translate3d(-343px, 0, 0); }
+.jc-track.is-anim { transition: transform var(--dur-swipe) var(--ease-out); }
+.jc-view .cal-grid { position: relative; left: 0; top: 0; flex: 0 0 343px; }
+.jc-view .cal-cell[disabled] { pointer-events: none; }
+.jc-view.is-dragging { cursor: grabbing; }
+.jc-view.is-dragging .cal-cell { pointer-events: none; }
+@keyframes jc-fade { from { opacity: 0; } }
+.jc-view .cal-grid.is-fade { animation: jc-fade var(--dur-tab) var(--ease-out); }
 .jc-foot { position: absolute; left: 16px; right: 16px; top: 480px; display: flex; gap: 12px; }
 .jc-foot .btn-outline { width: 112px; }
 .jc-foot .btn-primary { flex: 1; }
