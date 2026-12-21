@@ -416,8 +416,11 @@
   /* ---------- 5. 筛选弹层 ---------- */
   var draft = emptyF(), okMode = '';
   var body = $('jfBody'), ok = $('jfOk'), openSw = $('jfOpen');
-  function scopeText() { return (S.date ? (relDay(S.date) || longDay(S.date)) : '全部日期') + ' · ' + (S.type === 'all' ? '全部类型' : typeLabel(S.type)); }
+  /* 类型（活动 / 组局 / 赛事）也能在这里选，和顶部「全部」菜单是同一个条件：草稿里记在 draft.type，点「查看」才生效 */
+  function dType() { return draft.type || 'all'; }
+  function scopeText() { return S.date ? (relDay(S.date) ? relDay(S.date) + ' · ' + longDay(S.date) : longDay(S.date)) : '全部日期'; }
   function paintFilter() {
+    $('jfTitle').textContent = dType() === 'all' ? '筛选活动广场' : '筛选' + typeLabel(dType());
     each(body.querySelectorAll('.nf-grid'), function (g) {
       var key = g.getAttribute('data-key'), multi = g.hasAttribute('data-multi');
       each(g.children, function (b) {
@@ -429,12 +432,12 @@
     openSw.classList.toggle('is-on', draft.open);
     $('jfOpenRow').setAttribute('aria-checked', String(draft.open));
     // 按钮实时告诉用户有几场；当天没有但别的日期有，就直接带过去，不走进死胡同
-    var n = find(S.type, S.date, draft).length, m = n || !S.date ? 0 : find(S.type, '', draft).length;
+    var n = find(dType(), S.date, draft).length, m = n || !S.date ? 0 : find(dType(), '', draft).length;
     okMode = n ? 'go' : m ? 'all-date' : '';
     ok.textContent = n ? '查看 ' + n + ' 场' : m ? '当天没有，看其他日期 ' + m + ' 场' : '没有符合的场次';
     ok.classList.toggle('is-none', !okMode);
     ok.setAttribute('aria-disabled', String(!okMode));
-    $('jfReset').classList.toggle('is-none', !chipsOf(draft).length);
+    $('jfReset').classList.toggle('is-none', !chipsOf(draft).length && dType() === 'all');
   }
   body.addEventListener('click', function (e) {
     if (e.target.closest('.jf-open')) { draft.open = !draft.open; paintFilter(); return; }
@@ -450,15 +453,18 @@
   $('jfReset').addEventListener('click', function () { draft = emptyF(); paintFilter(); });
   ok.addEventListener('click', function () {
     if (!okMode) { NN.toast('换个条件试试'); return; }
+    var typeChanged = dType() !== S.type;
     S.F = cloneF(draft);
+    S.type = dType();
     if (okMode === 'all-date') S.date = '';
     NN.closeSheet(true);
+    if (typeChanged) swapLabel();
     render(true);
   });
   NN.hooks['sheet-jnfilter'] = {
     enter: function () {
       draft = cloneF(S.F);
-      $('jfTitle').textContent = S.type === 'all' ? '筛选活动广场' : '筛选' + typeLabel(S.type);
+      draft.type = S.type === 'all' ? '' : S.type;
       $('jfScope').textContent = scopeText();
       paintFilter();
       body.scrollTop = 0;
