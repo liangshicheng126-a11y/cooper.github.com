@@ -296,12 +296,16 @@
     h += '<div class="cl-prof"><div class="logo"><img decoding="async" src="' + c.logo + '" alt=""></div><h1>' + esc(c.name) + '</h1>' +
       '<div class="tags">' + c.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<p class="intro">' + esc(c.intro) + '</p></div>';
-    var avs = c.members.filter(function (m) { return m.role !== 'owner'; }).slice(0, 3);
+    // 成员小头像：先用真实成员，不够 3 个时用几张示意头像补齐（只有主理人的俱乐部也能看出「有人」）
+    var avs = c.members.filter(function (m) { return m.role !== 'owner'; }).map(function (m) { return m.av; });
+    ['av-runner.jpg', 'av-tennis.jpg', 'av-racket.jpg'].forEach(function (f) { if (avs.length < 3) avs.push(A + f); });
+    avs = avs.slice(0, 3);
     h += '<div class="cl-mrow">' +
       '<div class="col"><p class="ttl">主理人</p><div class="owner"><img decoding="async" class="cl-av" src="' + o.av + '" alt=""><div><b>' + esc(o.name) + (r === 'owner' ? '<span class="cl-me">我</span>' : '') + '</b><span class="cl-sec">' + esc(o.title) + '</span></div></div></div>' +
       '<i class="sep"></i>' +
-      '<button class="col" data-cl="' + (locked ? 'locked' : 'members') + '" aria-label="成员 ' + memberCount(c) + ' 人"><p class="ttl">成员<span class="num">' + memberCount(c) + '</span><span class="unit">人</span></p>' +
-      '<span class="avrow">' + avs.map(function (m) { return '<img decoding="async" class="cl-av" src="' + m.av + '" alt="">'; }).join('') + '<img decoding="async" src="' + ic('chev-11') + '" alt=""></span></button>' +
+      '<button class="col" data-cl="' + (locked ? 'locked' : 'members') + '" aria-label="成员 ' + memberCount(c) + ' 人"><p class="ttl">成员<img decoding="async" src="' + ic('chev-10') + '" alt=""></p>' +
+      '<span class="mem"><span class="avrow">' + avs.map(function (src) { return '<img decoding="async" class="cl-av" src="' + src + '" alt="">'; }).join('') + '</span>' +
+      '<span class="cnt"><b>' + memberCount(c) + '</b>人</span></span></button>' +
       '<i class="sep"></i>' +
       '<button class="col" data-cl="rank" aria-label="活跃榜"><p class="ttl">活跃榜<img decoding="async" src="' + ic('chev-10') + '" alt=""></p><span class="top"><b>TOP&nbsp;&nbsp;' + esc(c.top.name) + '</b><span class="cl-sec">' + esc(c.top.text) + '</span></span></button>' +
       '</div>';
@@ -315,13 +319,15 @@
         (n ? n + ' 条入会申请待审核' : '入会申请已全部处理') + ' · ' + esc(c.weekTodo || '本周 2 场活动') + '</span></span>' +
         '<span class="cl-btn is-xs is-pri">' + (n ? '去处理' : '查看') + '</span></button>';
     }
+    // 成员、相册：一直用各自的图标；未加入时右上角压一个小锁，表示加入后才能看
     var ents = [
       ['acts', '活动', 'entry-act', true], ['events', '赛事', 'entry-event'],
-      [locked ? 'locked' : 'members', '成员', locked ? 'entry-lock' : 'entry-member'],
-      [locked ? 'locked' : 'album', '相册', locked ? 'entry-lock' : 'entry-album']
+      [locked ? 'locked' : 'members', '成员', 'entry-member', false, locked],
+      [locked ? 'locked' : 'album', '相册', 'entry-album', false, locked]
     ];
     h += '<div class="cl-entries">' + ents.map(function (e) {
-      return '<button class="cl-entry" data-cl="' + e[0] + '"><i' + (e[3] ? ' class="is-on"' : '') + '><img decoding="async" src="' + ic(e[2]) + '" alt=""></i>' + e[1] + '</button>';
+      return '<button class="cl-entry" data-cl="' + e[0] + '"' + (e[4] ? ' aria-label="' + e[1] + '（加入后可看）"' : '') + '><i' + (e[3] ? ' class="is-on"' : '') + '><img decoding="async" src="' + ic(e[2]) + '" alt="">' +
+        (e[4] ? '<span class="lk"><img decoding="async" src="' + ic('entry-lock-badge') + '" alt=""></span>' : '') + '</i>' + e[1] + '</button>';
     }).join('') + '</div>';
     setHTML('clDtTop', h);
 
@@ -355,7 +361,8 @@
     el('clDtHead').classList.toggle('is-solid', on);
     NN.setStatusBar('club', on ? 'dark' : 'light');
   }
-  el('clDtScroll').addEventListener('scroll', function () { setSolid(this.scrollTop > 132); }, { passive: true });
+  // 滑过顶图（顶图高度 - 标题栏 88px）才换成白色标题栏；顶图高度跟着屏幕变，所以每次量一下
+  el('clDtScroll').addEventListener('scroll', function () { setSolid(this.scrollTop > el('clDtCover').parentNode.offsetHeight - 88); }, { passive: true });
   reg('club', function () { renderClub(); }, {
     enter: function () { solid = false; resetPhotoHead('club', 'clDtHead'); restrictCheck(); }
   }, function () { return S.club; });
@@ -525,7 +532,7 @@
   (function () {
     var files = ['photo-hands.jpg', 'photo-nightrun.jpg', 'photo-shoe.jpg', 'photo-sunrise.jpg', 'photo-track.jpg', 'cover-badminton.jpg', 'cover-tennis.jpg', 'cover-pickle.jpg',
       'mascot-av.webp', 'av-runner.jpg', 'av-tennis.jpg', 'av-hoop.jpg', 'av-racket.jpg', 'card-bg-a.png', 'back-photo.svg', 'back-photo-pressed.svg', 'route-map.svg',
-      'entry-act.svg', 'entry-event.svg', 'entry-member.svg', 'entry-album.svg', 'entry-lock.svg', 'cal-10.svg', 'pin-10.svg', 'cal-13.svg', 'pin-13.svg', 'globe-9.svg', 'lock-9.svg',
+      'entry-act.svg', 'entry-event.svg', 'entry-member.svg', 'entry-album.svg', 'entry-lock-badge.svg', 'cal-10.svg', 'pin-10.svg', 'cal-13.svg', 'pin-13.svg', 'globe-9.svg', 'lock-9.svg',
       'chev-10.svg', 'chev-11.svg', 'chev-16.svg', 'chev-r-16.svg', 'share-16.svg', 'clock-15.svg', 'bag-16.svg', 'gift-16.svg', 'sport-run.svg', 'sport-badminton.svg', 'sport-tennis.svg',
       'sport-pickle.svg', 'filter-16.svg', 'search-16.svg', 'notice-16.svg', 'smile-20.svg', 'plus-20.svg'];
     var i = 0;

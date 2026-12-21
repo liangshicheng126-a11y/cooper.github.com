@@ -183,8 +183,9 @@
 .cl-sport img { width: 20px; height: 20px; }
 
 /* ---------- 俱乐部详情 ---------- */
-.cl-dt { position: relative; width: 375px; min-height: 100%; padding: 175px 16px 136px; }
-.cl-dt-cover { position: absolute; left: 0; top: 0; width: 375px; height: 220px; overflow: hidden; background: #ddd; }
+/* 顶图高度：接近半屏（手机上最上面 44px 是藏起来的假状态栏，所以先补回 44px 再取剩下屏幕的 46%）；头像中心压在顶图底边 */
+.cl-dt { --cl-cover: clamp(300px, calc(44px + (var(--H) - 44px) * 0.46), 420px); position: relative; width: 375px; min-height: 100%; padding: calc(var(--cl-cover) - 45px) 16px 136px; }
+.cl-dt-cover { position: absolute; left: 0; top: 0; width: 375px; height: var(--cl-cover); overflow: hidden; background: #ddd; }
 .cl-dt-cover img { width: 100%; height: 100%; object-fit: cover; }
 .cl-dt-cover::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 120px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
 .cl-dt-main { position: relative; display: flex; flex-direction: column; gap: 12px; }
@@ -200,15 +201,16 @@
 .cl-mrow .sep { width: 1px; height: 78px; background: #d1d1d6; flex: none; }
 .cl-mrow .ttl { display: flex; align-items: center; gap: 4px; height: 24px; font-size: 12px; line-height: 18px; font-weight: 700; }
 .cl-mrow .ttl img { width: 10px; height: 10px; }
-.cl-mrow .num { font-size: 16px; line-height: 24px; font-weight: 700; }
-.cl-mrow .unit { font-weight: 400; color: var(--text-secondary); }
 .cl-mrow .owner { display: flex; align-items: center; gap: 8px; text-align: left; }
 .cl-mrow .owner .cl-av { width: 25px; height: 25px; }
 .cl-mrow .owner b { display: flex; align-items: center; gap: 4px; height: 20px; font-size: 12px; line-height: 18px; }
 .cl-mrow .owner .cl-tag { height: 20px; }
-.cl-mrow .avrow { display: flex; align-items: center; gap: 4px; }
-.cl-mrow .avrow .cl-av { width: 21px; height: 21px; }
-.cl-mrow .avrow > img:last-child { width: 11px; height: 11px; box-shadow: none; background: none; }
+/* 成员一栏：和主理人、活跃榜同一种排法：标题（带箭头）/ 叠在一起的小头像 / 人数 */
+.cl-mrow .mem { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cl-mrow .avrow { display: flex; align-items: center; height: 22px; padding-left: 6px; }
+.cl-mrow .avrow .cl-av { width: 22px; height: 22px; margin-left: -6px; border: 1.5px solid #fff; box-shadow: none; }
+.cl-mrow .cnt { display: flex; align-items: baseline; gap: 2px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.cl-mrow .cnt b { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--text-primary); }
 .cl-mrow .top b { display: block; font-size: 12px; line-height: 18px; font-weight: 500; }
 .cl-mrow .top { display: flex; flex-direction: column; gap: 4px; }
 .cl-btn2 { display: flex; gap: 8px; }
@@ -224,6 +226,10 @@
 .cl-entry i.is-on { background: var(--brand); }
 .cl-entry:active i { transform: scale(0.94); }
 .cl-entry img { width: 19px; height: 19px; }
+/* 未加入时：主图标照常显示（成员 / 相册），右上角压一个小锁，表示加入后才能看 */
+.cl-entry i { position: relative; }
+.cl-entry i .lk { position: absolute; right: -4px; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-primary, #111); border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; }
+.cl-entry i .lk img { width: 8px; height: 8px; }
 .cl-hs { display: flex; gap: 8px; padding: 4px 4px 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 4px; scrollbar-width: none; }
 .cl-hs::-webkit-scrollbar { display: none; }
 .cl-mini { position: relative; flex: none; width: 320px; height: 131px; padding: 12px; display: flex; gap: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); scroll-snap-align: start; text-align: left; }
