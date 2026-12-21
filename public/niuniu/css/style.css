@@ -516,7 +516,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .act .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .act .t-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .status-pill { display: flex; align-items: center; gap: 4px; height: 18px; padding: 4px; border-radius: var(--r-full); background: var(--bg-inverse); flex: none; }
-.status-pill p { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--brand); }
+.status-pill p { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--brand); transform: translateY(-1px); }   /* 中文字形天生偏下，上移 1px 让文字在黑框里上下居中（圆点不动） */
 .act .line { display: flex; align-items: center; gap: 4px; }
 .act .line p { font-size: 12px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; }
 .org { display: flex; align-items: center; gap: 6px; }
@@ -1022,7 +1022,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .ch-card .cv { position: absolute; left: 13px; top: 17px; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .ch-card .t { position: absolute; left: 81px; top: 13px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-body); }
 .ch-card .s { position: absolute; left: 81px; top: 37px; width: 251px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; }
-.ch-card .tag { position: absolute; left: 81px; top: 59px; height: 18px; padding: 0 4px; border-radius: 4px; background: var(--brand-soft); font-size: 12px; line-height: 18px; font-weight: 500; color: #2ba471; }
+.ch-card .tag { position: absolute; left: 81px; top: 59px; height: 18px; padding: 0 4px; border-radius: 4px; background: var(--brand-soft); font-size: 12px; line-height: 16px; font-weight: 500; color: #2ba471; }
 .ch-card .x { position: absolute; left: 129px; top: 59px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
 .ch-notice { position: absolute; left: 0; top: 88px; width: 375px; height: 36px; background: #f7fce4; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
 #page-chat.no-notice .ch-notice { display: none; }

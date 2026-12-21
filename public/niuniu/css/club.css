@@ -65,9 +65,9 @@
 .cl-tag.is-gray { background: rgba(0, 0, 0, 0.05); color: var(--text-primary); font-weight: 400; }
 
 /* 胶囊状态：报名中 / 待举办 / 已满员 / 已结束 / 待招募 */
-.cl-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.cl-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; height: 22px; padding: 0 8px 2px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
 .cl-pill.is-26 { height: 26px; }
-.cl-pill img { width: 9px; height: 9px; }
+.cl-pill img { width: 9px; height: 9px; margin-bottom: -2px; }   /* 底部 2px 让中文上移 1px 居中；图标抵消回框中心 */
 .cl-pill.st-open, .cl-pill.v-pub { background: #c5ff00; color: #000; }
 .cl-pill.st-soon { background: #ffdc74; color: #000; }
 .cl-pill.st-full, .cl-pill.v-pri { background: #000; color: #c5ff00; }
@@ -242,7 +242,7 @@
 .cl-mini .ft { display: flex; justify-content: space-between; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
 .cl-mini .ft b { padding: 0; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-primary); }
 .cl-mini .ft b.is-done { color: var(--text-secondary); }
-.cl-mini > .cl-tag { position: absolute; right: 12px; top: 17px; }
+.cl-mini > .cl-tag { position: absolute; right: 12px; top: 17px; padding-bottom: 2px; }   /* 状态标签文字上移 1px，在框里上下居中 */
 .cl-hint { display: flex; align-items: center; justify-content: space-between; height: 18px; }
 .cl-dots { display: flex; gap: 4px; }
 .cl-dots i { width: 6px; height: 3px; border-radius: 2px; background: #d9d9d9; transition: width var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out); }
