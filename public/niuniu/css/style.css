@@ -232,23 +232,35 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 
 /* 滑动时，内容在固定顶部下缘逐渐变模糊，并融入顶部的原有颜色。 */
 @supports ((-webkit-mask-image: linear-gradient(#000, transparent)) or (mask-image: linear-gradient(#000, transparent))) {
-  .fixed-top::before,
-  .fixed-top::after {
-    content: "";
+  /* 模糊层最底下那一行像素，iPhone 上不跟着遮罩淡出（38px 按屏幕宽度放大后落在半个像素上），会露出一条横贯屏幕的灰线。
+     所以模糊层比看得见的范围多做 10px，多出来的部分（连同那一行）由外层 .top-blur 裁掉；渐变的位置和浓淡不变。
+     淡入淡出放在里面的 ::before 上：外层一旦带透明度，模糊就取不到后面的页面内容。 */
+  .fixed-top > .top-blur {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     height: 38px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .top-blur::before,
+  .fixed-top::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
     pointer-events: none;
     opacity: 0;
     transition: opacity 160ms var(--ease-out);
   }
-  .fixed-top::before {
+  .top-blur::before {
+    top: 0;
+    height: 48px;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 22%, #0009 53%, #0002 80%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 22%, #0009 53%, #0002 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 8.36px, #0009 20.14px, #0002 30.4px, transparent 38px);
+    mask-image: linear-gradient(180deg, #000 0, #000 8.36px, #0009 20.14px, #0002 30.4px, transparent 38px);
   }
   .fixed-top::after {
     top: calc(100% - 4px);
@@ -258,10 +270,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000d 26%, #0007 53%, #0002 78%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000d 26%, #0007 53%, #0002 78%, transparent 100%);
   }
-  .fixed-top.is-scrolled::before,
+  .fixed-top.is-scrolled > .top-blur::before,
   .fixed-top.is-scrolled::after { opacity: 1; }
   @media (prefers-reduced-motion: reduce) {
-    .fixed-top::before, .fixed-top::after { transition: none; }
+    .top-blur::before, .fixed-top::after { transition: none; }
   }
 }
 
