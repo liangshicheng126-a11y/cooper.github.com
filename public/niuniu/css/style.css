@@ -550,7 +550,7 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 .notes.is-flow { position: relative; }
 
 /* ---------- 统一页脚：首页 / 社牛 / 聚牛（全部、俱乐部）/ 我的 共用 ----------
-   牛头 40 宽 + 一行 12px 小字，图和字间距 8。
+   牛头 48 宽 + 一行 12px 小字，图和字间距 8。
    最后一张卡片到牛头 24，文字到底部导航上沿 24，四页一样；只改这里就四页一起变。
    --tab-clear = 导航上沿到页面底边的距离（导航高 56 + 导航离底边的距离）。 */
 .tab-foot {
@@ -559,7 +559,7 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
   font-size: 12px; line-height: 18px; text-align: center;
   color: var(--text-tertiary);
 }
-.tab-foot::before { content: ""; display: block; width: 40px; height: 38.75px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
+.tab-foot::before { content: ""; display: block; width: 48px; height: 46.5px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
 html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
 
 /* =========================================================
@@ -1188,15 +1188,16 @@ html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离�
 .chat-act { position: absolute; right: 0; top: 0; height: 76px; z-index: 2; display: flex; transform: translate3d(100%, 0, 0); transition: transform 260ms var(--ease-out); }
 .chat.is-open .chat-act { transform: none; }
 .chat-act button { min-width: 48px; height: 76px; padding: 0 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 18px; font-weight: 500; color: #fff; white-space: nowrap; }
-.chat-act [data-act="pin"] { background: var(--brand); color: var(--text-primary); }
-.chat-act [data-act="mute"] { background: #2468ff; }
-.chat-act [data-act="hide"] { background: #ffb31a; color: var(--text-primary); min-width: 54px; }   /* 品牌绿、橙黄底上白字看不清，用深字 */
-.chat-act [data-act="del"] { background: #e6231d; }
-/* 按下：只把底色压深一点，文字不跟着变暗，对比度始终在 4.5:1 以上 */
-.chat-act [data-act="pin"]:active { background: var(--brand-pressed); }
-.chat-act [data-act="mute"]:active { background: #1c5aeb; }
-.chat-act [data-act="hide"]:active { background: #eba20c; }
-.chat-act [data-act="del"]:active { background: #cf1c17; }
+/* 很淡的底色配同色系深字，和上面私信 / 互动 / 服务的图标底色一个风格；文字对比度都在 5:1 以上 */
+.chat-act [data-act="pin"] { background: #eef9c6; color: #465a00; }
+.chat-act [data-act="mute"] { background: #e3edff; color: #1d56c9; }
+.chat-act [data-act="hide"] { background: #fff0d2; color: #8a4a00; min-width: 54px; }
+.chat-act [data-act="del"] { background: #ffe6e4; color: #c0221e; }
+/* 按下：底色压深一点，文字不变，对比度始终在 4.5:1 以上 */
+.chat-act [data-act="pin"]:active { background: #e0f0a6; }
+.chat-act [data-act="mute"]:active { background: #cddeff; }
+.chat-act [data-act="hide"]:active { background: #ffe3b0; }
+.chat-act [data-act="del"]:active { background: #ffd8d5; }
 .msg-search { position: absolute; left: 22px; top: 184px; width: 235px; height: 24px; border-radius: var(--r-full); background: #eee; }
 .msg-search input { position: absolute; left: 38px; top: 3px; width: 185px; height: 18px; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 12px; line-height: 18px; color: var(--text-primary); -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
 .msg-search input::placeholder { color: var(--text-tertiary); }
