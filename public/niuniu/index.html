@@ -15,6 +15,19 @@
   document.documentElement.classList.add('native-fit');
 })();
 </script>
+<script>
+/* 手机上第一帧就按手机全屏的样子排版（不等 js/app.js 下载完），和 app.js 的 layout() 算法一致。
+   以前脚本没下载完时，手机先按「电脑外框」显示一下，iPhone Safari 会因此把底部工具栏那块涂成实心并记住，刷新后有时底部空白 */
+(function () {
+  var vw = window.innerWidth; if (!vw || vw > 500) return;
+  var vv = window.visualViewport, vh = vv && vv.height > 0 ? vv.height : window.innerHeight;
+  var s = vw / 375, r = document.documentElement;
+  r.setAttribute('data-mode', 'full');
+  r.style.setProperty('--visible-height', vh + 'px');
+  r.style.setProperty('--s', String(s));
+  r.style.setProperty('--H', (vh / s + 44) + 'px');
+})();
+</script>
 <meta name="theme-color" content="#cff434">
 <title>牛牛运动 · 小程序演示</title>
 <link rel="icon" href="assets/icons/logo-bull.svg" type="image/svg+xml">
@@ -26,7 +39,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=2f449f2dy1040">
+<link rel="stylesheet" href="css/style.css?v=7c1e5ab0z1051">
 <link rel="stylesheet" href="css/notes.css?v=62eae56f3b6f">
 <link rel="stylesheet" href="css/mine.css?v=d148843ceac1">
 <link rel="stylesheet" href="css/map.css?v=1b32e164132e">

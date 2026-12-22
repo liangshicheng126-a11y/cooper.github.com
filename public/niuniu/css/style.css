@@ -92,8 +92,11 @@ p { white-space: nowrap; }
 .c-inv { color: var(--text-inverse); }
 
 /* ---------- 手机外壳（电脑上显示） ---------- */
+/* 默认也不用 position: fixed：手机上脚本还没下载完的那一瞬间，页面先按「电脑外框」显示，
+   一个固定在屏幕上的整屏外框会让 iPhone Safari 把底部工具栏那块涂成实心并记住（刷新后有时底部空白）。
+   html/body 本身不滚动，absolute 和 fixed 看起来完全一样。 */
 .viewport {
-  position: fixed; inset: 0;
+  position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
 }
 .device {
