@@ -243,6 +243,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
     height: 38px;
     overflow: hidden;
     pointer-events: none;
+    z-index: -1;
   }
   .top-blur::before,
   .fixed-top::after {
@@ -262,7 +263,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 8.36px, #0009 20.14px, #0002 30.4px, transparent 38px);
     mask-image: linear-gradient(180deg, #000 0, #000 8.36px, #0009 20.14px, #0002 30.4px, transparent 38px);
   }
+  /* 绿色渐变往上搭进顶栏 4px。模糊层和它都放在顶栏内容下面（z-index: -1，仍在顶栏底色上面），
+     否则会盖住社牛 / 聚牛选中标签下的短横线和头像阴影的底边。两层的先后顺序不变：先模糊，再盖绿色。 */
   .fixed-top::after {
+    z-index: -1;
     top: calc(100% - 4px);
     height: 42px;
     background: inherit;
