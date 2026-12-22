@@ -253,7 +253,6 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
-.tabbar-inset { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
 .tab-capsule {
   position: absolute; left: 6px; top: 5px; width: 74px; height: 46px;
   border-radius: var(--r-full);
