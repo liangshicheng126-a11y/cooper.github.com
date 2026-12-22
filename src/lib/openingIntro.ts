@@ -81,6 +81,8 @@ try {
   var path = location.pathname;
   var isHome = path === "/" || path === base + "/" || (base && path === base);
   if (!isHome) throw 0;
+  // A link straight to a chapter opens there, like the separate pages did.
+  if (!forced && window.__cooperStartHash) throw 0;
   document.documentElement.setAttribute("data-intro-active", "");
   document.documentElement.setAttribute("data-intro-needed", "");
   document.addEventListener("animationstart", function onIntroStart(event) {

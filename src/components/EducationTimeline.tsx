@@ -41,10 +41,10 @@ export default function EducationTimeline() {
   return (
     <section aria-labelledby="education-title" className="mb-16 sm:mb-24">
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-8 sm:mb-12">
-        <h2 id="education-title" className="text-2xl sm:text-4xl font-bold flex items-center gap-4">
+        <h3 id="education-title" className="text-2xl sm:text-4xl font-bold flex items-center gap-4">
           <span aria-hidden className="w-12 h-1 bg-indigo-500 rounded-full" />
           <span>{title}</span>
-        </h2>
+        </h3>
         <div aria-hidden className="hidden sm:block flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
         <span className="text-foreground/40 text-sm">{subtitle}</span>
       </div>
@@ -97,7 +97,7 @@ export default function EducationTimeline() {
 
                 <div className="p-6 sm:p-7">
                   <p className="text-sm font-semibold text-indigo-400 tabular-nums">{item.period}</p>
-                  <h3 className="mt-2 text-xl font-bold leading-snug">{item.school}</h3>
+                  <h4 className="mt-2 text-xl font-bold leading-snug">{item.school}</h4>
                   {"major" in item && item.major ? (
                     <p className="mt-1 text-base text-foreground/75">{item.major}</p>
                   ) : null}

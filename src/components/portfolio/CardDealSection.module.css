@@ -174,6 +174,15 @@
     rgba(76, 29, 149, 0.12) 66%,
     transparent 82%
   );
+  /* The page clips this light at the content edge and the stage's end: fade it out before both. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 14.5%, #000 21%, #000 79%, transparent 85.5%),
+    linear-gradient(to bottom, #000 78%, transparent 89%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 14.5%, #000 21%, #000 79%, transparent 85.5%),
+    linear-gradient(to bottom, #000 78%, transparent 89%);
+  mask-composite: intersect;
 }
 
 /* ---------- Cards ---------- */
@@ -371,6 +380,13 @@
     rgba(76, 29, 149, 0.1) 66%,
     transparent 84%
   );
+}
+
+/* The page clips this light at the content edge: fade it out before that. */
+.column .glow,
+.static .glow {
+  -webkit-mask-image: linear-gradient(to right, transparent 19%, #000 26%, #000 74%, transparent 81%);
+  mask-image: linear-gradient(to right, transparent 19%, #000 26%, #000 74%, transparent 81%);
 }
 
 .static .glow {

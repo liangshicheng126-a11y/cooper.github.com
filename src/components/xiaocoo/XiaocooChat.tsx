@@ -211,6 +211,8 @@ export default function XiaocooChat() {
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Set when the visitor just entered their name, so the chat can scroll into view once. */
   const justJoinedRef = useRef(false);
+  /** Set when the visitor asked to change their name, so the name field gets the focus. */
+  const renamingRef = useRef(false);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -238,10 +240,12 @@ export default function XiaocooChat() {
     persistMessages(messages);
   }, [messages, hydrated]);
 
+  /* Only after "change name": focusing on load would pull the long page down to the chat. */
   useEffect(() => {
-    if (visitorName) return;
+    if (visitorName || !renamingRef.current) return;
+    renamingRef.current = false;
     nameInputRef.current?.focus();
-  }, [visitorName, mounted]);
+  }, [visitorName]);
 
   useEffect(() => {
     const transcript = transcriptRef.current;
@@ -439,6 +443,7 @@ export default function XiaocooChat() {
 
   const changeName = () => {
     setNameDraft(visitorName ?? "");
+    renamingRef.current = true;
     setVisitorName(null);
     try {
       sessionStorage.removeItem(VISITOR_NAME_KEY);
@@ -500,9 +505,9 @@ export default function XiaocooChat() {
               </p>
             </div>
           </div>
-          <h2 className="text-xl font-bold tracking-tight mb-2">
+          <h3 className="text-xl font-bold tracking-tight mb-2">
             {t.xiaocoo.gateTitle}
-          </h2>
+          </h3>
           <p className="mb-6 text-base leading-relaxed text-foreground/75">
             {t.xiaocoo.gateHint}
           </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
@@ -23,7 +23,13 @@ import {
   CONTACT_PHONE_TEL,
   mailtoHref,
 } from "@/lib/contactInfo";
-import { isNavActive } from "@/lib/nav";
+import { sectionForPathname, sectionHref, type PageSectionId } from "@/lib/pageSections";
+import {
+  goToSection,
+  handleSectionLinkClick,
+  isSectionClick,
+  useActiveSection,
+} from "@/lib/sectionSpy";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { AnimatedGroup } from "@/components/ui/animated-group";
@@ -42,14 +48,20 @@ export default function SiteHeader() {
   const introRevealReady = useIntroRevealReady();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
+  const scrolledSection = useActiveSection();
+  // On the long page the highlight follows the scroll; project pages belong to the portfolio.
+  const activeSection = pathname === "/" ? scrolledSection : sectionForPathname(pathname);
+  /** A chapter picked in the phone menu: scroll there once the menu has unlocked the page. */
+  const pendingSectionRef = useRef<PageSectionId | null>(null);
 
   const navItems = [
-    { name: t.nav.home, href: "/", icon: Home },
-    { name: t.nav.portfolio, href: "/portfolio", icon: Briefcase },
-    { name: t.nav.about, href: "/about", icon: User },
-    { name: t.nav.xiaocoo, href: "/xiaocoo", icon: MessageCircle },
-    { name: t.nav.contactMe, href: "/contact", icon: Mail },
-  ];
+    { id: "home", name: t.nav.home, icon: Home },
+    { id: "portfolio", name: t.nav.portfolio, icon: Briefcase },
+    { id: "about", name: t.nav.about, icon: User },
+    { id: "xiaocoo", name: t.nav.xiaocoo, icon: MessageCircle },
+    { id: "contact", name: t.nav.contactMe, icon: Mail },
+  ] as const satisfies ReadonlyArray<{ id: PageSectionId; name: string; icon: typeof Home }>;
+  const activeName = navItems.find((item) => item.id === activeSection)?.name ?? "";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -64,6 +76,21 @@ export default function SiteHeader() {
       document.body.style.overflow = previous;
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const pending = pendingSectionRef.current;
+    if (menuOpen || !pending) return;
+    pendingSectionRef.current = null;
+    const frame = requestAnimationFrame(() => goToSection(pending, { focus: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [menuOpen]);
+
+  const pickFromMenu = (event: MouseEvent<HTMLAnchorElement>, id: PageSectionId) => {
+    if (!isSectionClick(event, id)) return;
+    event.preventDefault();
+    pendingSectionRef.current = id;
+    setMenuOpen(false);
+  };
 
   // Phone menu behaves as a dialog: focus moves into it, Tab stays inside it
   // (together with the close button), and Esc closes it and returns focus to the button.
@@ -124,7 +151,12 @@ export default function SiteHeader() {
       }
     >
       <div className="site-header__inner">
-        <Link href="/" className="site-wordmark" aria-label={`COOPER. · ${t.nav.home}`}>
+        <Link
+          href="/"
+          className="site-wordmark"
+          aria-label={`COOPER. · ${t.nav.home}`}
+          onClick={(event) => handleSectionLinkClick(event, "home")}
+        >
           <span className="site-wordmark__dot" aria-hidden />
           <span>COOPER.</span>
         </Link>
@@ -154,13 +186,14 @@ export default function SiteHeader() {
           <LayoutGroup id="site-primary-navigation">
             <nav className="site-nav flex" aria-label={t.ui.navigation}>
               {navItems.map((item) => {
-                const active = isNavActive(pathname, item.href);
+                const active = item.id === activeSection;
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={item.id}
+                    href={sectionHref(item.id)}
                     className={cn("site-nav__link", active && "is-active")}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={active ? "location" : undefined}
+                    onClick={(event) => handleSectionLinkClick(event, item.id)}
                   >
                     {active && (
                       <motion.span
@@ -198,16 +231,27 @@ export default function SiteHeader() {
             ref={menuButtonRef}
             type="button"
             variant="outline"
-            size="icon"
             onClick={() => {
               setLanguageMenuOpen(false);
               setMenuOpen((value) => !value);
             }}
-            className="h-11 w-11 lg:hidden"
+            className="site-menu-button lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="site-mobile-menu"
-            aria-label={menuOpen ? t.ui.closeMenu : t.ui.openMenu}
+            aria-label={`${menuOpen ? t.ui.closeMenu : t.ui.openMenu} · ${activeName}`}
           >
+            {/* Every name shares one cell, so the button keeps its width while the current one changes. */}
+            <span className="site-menu-button__names" aria-hidden>
+              {navItems.map((item) => (
+                <span
+                  key={item.id}
+                  className="site-menu-button__name"
+                  data-active={item.id === activeSection}
+                >
+                  {item.name}
+                </span>
+              ))}
+            </span>
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
@@ -242,13 +286,14 @@ export default function SiteHeader() {
             >
               <nav className="grid gap-2" aria-label={t.ui.mobileNavigation}>
                 {navItems.map((item) => {
-                  const active = isNavActive(pathname, item.href);
+                  const active = item.id === activeSection;
                   return (
                     <Link
-                      key={item.href}
-                      href={item.href}
+                      key={item.id}
+                      href={sectionHref(item.id)}
                       className={cn("site-mobile-menu__link", active && "is-active")}
-                      aria-current={active ? "page" : undefined}
+                      aria-current={active ? "location" : undefined}
+                      onClick={(event) => pickFromMenu(event, item.id)}
                     >
                       <item.icon className={navIconClassName} />
                       <span>{item.name}</span>

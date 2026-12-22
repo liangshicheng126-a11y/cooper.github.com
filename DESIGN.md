@@ -279,7 +279,7 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **Character:** compact screening-room chrome that remains present without becoming a sidebar.
 - **Shape and material:** centered `88rem` maximum, `3.75rem` minimum height, `14px` radius, one-pixel translucent border, floating-obsidian fill, `22px` blur, and the Floating Chrome shadow.
 - **Wordmark:** cold white, heavy Archivo, tracked lettering, preceded by one indigo signal dot.
-- **Navigation:** small rounded links; default labels are muted, hover and active states become white. One shared translucent active surface and its one-pixel indigo-white underline travel between route positions with a tightly damped spring, preserving spatial continuity across navigation. Explicit reduced motion resolves the shared surface immediately.
+- **Navigation:** small rounded links; default labels are muted, hover and active states become white. One shared translucent active surface and its one-pixel indigo-white underline follow the chapter on screen with a tightly damped spring, preserving spatial continuity across navigation. A navigation click scrolls for `0.8s` on desktop, natively on touch screens, and the highlight goes straight to the target. Explicit reduced motion resolves the shared surface immediately.
 - **Mobile:** preserve the language control, menu toggle, body scroll lock, backdrop close target, `aria-expanded`, `aria-controls`, modal semantics, and current-route state.
 - **Locale readiness:** keep the header visually hidden, inert, and hidden from assistive technology until the initial language is resolved; do not briefly expose labels from the default language.
 

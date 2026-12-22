@@ -7,6 +7,7 @@ import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
+import { registerLenis } from "@/lib/pageScroll";
 
 /**
  * Site-wide smooth wheel scrolling (Lenis), in the spirit of theneue.academy:
@@ -35,12 +36,12 @@ export default function SmoothScroll() {
       wheelMultiplier: 1,
       smoothWheel: true,
       autoRaf: false,
-      anchors: true,
       allowNestedScroll: true,
       stopInertiaOnNavigate: true,
       prevent: (node) => node.getAttribute?.("aria-modal") === "true",
     });
     lenisRef.current = lenis;
+    registerLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -60,6 +61,7 @@ export default function SmoothScroll() {
       observer.disconnect();
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
+      registerLenis(null);
       lenis.destroy();
       lenisRef.current = null;
     };

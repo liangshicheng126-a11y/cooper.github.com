@@ -66,7 +66,7 @@ export default function P2HubClient() {
     <div className="flex flex-col flex-1 pb-8 w-full min-w-0">
       <div className="mb-8 sm:mb-12">
         <Link
-          href="/portfolio"
+          href="/#portfolio-project-p2"
           className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />

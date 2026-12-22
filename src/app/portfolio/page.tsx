@@ -1,102 +1,10 @@
-"use client";
+import type { Metadata } from "next";
 
-import { motion } from "framer-motion";
-import { useTranslation } from "@/locales/LanguageProvider";
-import { ArrowRight, Camera, Clapperboard, Layout, Palette } from "lucide-react";
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import CardDealSection, { type DealWork } from "@/components/portfolio/CardDealSection";
-import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
-import { shouldUseGsap } from "@/lib/motion";
+import RedirectToSection from "@/components/RedirectToSection";
 
-export default function Portfolio() {
-  const { t, mounted } = useTranslation();
-  const reduced = usePrefersReducedMotion();
-  const useGsap = shouldUseGsap(reduced);
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-  if (!mounted) return null;
-
-  const works: DealWork[] = [
-    {
-      id: "p1",
-      title: t.portfolio.projects.p1.title,
-      category: t.portfolio.categories.graphic,
-      imgSrc: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80",
-      icon: <Palette className="h-5 w-5" />,
-      href: "/portfolio/p1/",
-      linkLabel: t.portfolio.viewProject,
-    },
-    {
-      id: "p2",
-      title: t.portfolio.projects.p2.title,
-      category: t.portfolio.categories.uiux,
-      imgSrc: "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=1200&q=80",
-      icon: <Layout className="h-5 w-5" />,
-      href: "/portfolio/p2/",
-      linkLabel: t.portfolio.viewProject,
-    },
-    {
-      id: "p3",
-      title: t.portfolio.projects.p3.title,
-      category: t.portfolio.categories.photography,
-      imgSrc: "https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=1200&q=80",
-      icon: <Camera className="h-5 w-5" />,
-      href: "/portfolio/p3/",
-      linkLabel: t.portfolio.viewProject,
-    },
-    {
-      id: "p4",
-      title: t.portfolio.projects.p4.title,
-      category: t.portfolio.categories.video,
-      imgSrc: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&q=80",
-      icon: <Clapperboard className="h-5 w-5" />,
-      href: "/portfolio/p4/",
-      linkLabel: t.portfolio.viewProject,
-    },
-  ];
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, scale: 0.95 },
-    show: { opacity: 1, scale: 1, transition: { duration: 0.4 } },
-  };
-
-  return (
-    <div className={cn("flex flex-col flex-1 pb-4 sm:pb-6 w-full", !mounted && "opacity-0")}>
-      <motion.div variants={container} initial={useGsap ? "show" : "hidden"} animate="show">
-        {/* The four works: dealt into a grid as you scroll (self-contained section). */}
-        <CardDealSection
-          heading={t.portfolio.title}
-          description={t.portfolio.description}
-          works={works}
-          headingLevel="h1"
-          bleedTop
-        />
-
-        {/* CTA Section */}
-        <motion.section
-          variants={item}
-          className="mt-16 sm:mt-24 p-8 sm:p-12 lg:p-16 rounded-[40px] glass border-white/10 flex flex-col items-center text-center"
-        >
-          <h2 className="text-2xl sm:text-4xl font-bold mb-6 sm:mb-8">{t.portfolio.ctaTitle}</h2>
-          <Link
-            href="/about"
-            className="px-10 py-5 bg-indigo-500 text-white rounded-2xl font-bold flex items-center space-x-3 hover:bg-indigo-600 transition-all hover:scale-105 shadow-xl shadow-indigo-500/20"
-          >
-            <span>{t.portfolio.ctaButton}</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </motion.section>
-      </motion.div>
-    </div>
-  );
+/** Old address of the portfolio page; it now opens that chapter of the long page. */
+export default function PortfolioPage() {
+  return <RedirectToSection section="portfolio" />;
 }

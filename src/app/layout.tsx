@@ -19,6 +19,7 @@ import {
 } from "@/lib/openingIntro";
 import { getClientAssetRecoveryScript } from "@/lib/clientRecovery";
 import { INTRO_ENABLED } from "@/lib/motion";
+import { getStartHashScript } from "@/lib/pageSections";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ const openingGateScript = getOpeningIntroEarlyGateScript(
   INTRO_ENABLED
 );
 const clientAssetRecoveryScript = getClientAssetRecoveryScript();
+const startHashScript = getStartHashScript();
 
 export const viewport = {
   width: "device-width",
@@ -82,6 +84,10 @@ export default function RootLayout({
         <script
           id="cooper-client-asset-recovery"
           dangerouslySetInnerHTML={{ __html: clientAssetRecoveryScript }}
+        />
+        <script
+          id="cooper-start-chapter"
+          dangerouslySetInnerHTML={{ __html: startHashScript }}
         />
         <script
           id="cooper-opening-gate"

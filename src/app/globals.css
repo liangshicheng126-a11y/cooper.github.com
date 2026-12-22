@@ -1024,7 +1024,6 @@ body.lightbox-open {
 
 html {
   min-width: 320px;
-  scroll-behavior: smooth;
   background: var(--background);
 }
 
@@ -1160,6 +1159,13 @@ select option {
   -webkit-backdrop-filter: blur(22px) saturate(135%);
 }
 
+/* Phones and tablets: light buttons scroll right under the bar, so it is nearly solid. */
+@media (max-width: 1023px) {
+  .site-header__inner {
+    background: rgba(9, 9, 12, 0.96);
+  }
+}
+
 .site-wordmark {
   display: inline-flex;
   align-items: center;
@@ -1229,6 +1235,58 @@ select option {
   background: rgba(199, 210, 254, 0.75);
 }
 
+/* Phones and tablets: the menu button also names the chapter on screen. */
+.site-menu-button {
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding: 0 0.7rem 0 0.85rem;
+  border-color: var(--night-line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.site-menu-button__names {
+  display: grid;
+  justify-items: end;
+}
+
+.site-menu-button__name {
+  grid-area: 1 / 1;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-menu-button__name[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Small phones: trim the names first, then the wordmark's dot, so the bar never overflows. */
+@media (max-width: 374px) {
+  .site-menu-button__name {
+    max-width: 4.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 345px) {
+  .site-wordmark__dot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-button__name {
+    transform: none;
+  }
+}
+
 .site-mobile-menu {
   position: fixed;
   inset: 0;
@@ -1276,6 +1334,32 @@ select option {
   min-height: 100dvh;
   margin-inline: auto;
   padding: 8.5rem 1rem 1.5rem;
+}
+
+/* One-page home: five chapters in one scroll. The margin keeps a chapter's title clear of the fixed bar. */
+.page-section {
+  position: relative;
+  scroll-margin-top: 8.5rem;
+}
+
+.page-section + .page-section {
+  margin-top: clamp(6rem, 11vw, 10rem);
+}
+
+/* The works stage fills the screen by itself and centres its own title (CardDealSection). */
+.page-section + .page-section:has([data-mode="pinned"]) {
+  margin-top: 0;
+  scroll-margin-top: 0;
+}
+
+.page-section:focus {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .page-section {
+    scroll-margin-top: 7.5rem;
+  }
 }
 
 :where(.site-main h1, .site-main h2, .site-footer__brand) {
@@ -3068,20 +3152,6 @@ select option {
   margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
-/* While chatting, the intro steps back so the composer stays on the first screen. */
-.xiaocoo-page:has(.xiaocoo-layout) .screening-page-intro {
-  margin-bottom: 1.25rem;
-}
-
-.xiaocoo-page:has(.xiaocoo-layout) .screening-page-intro h1 {
-  margin-bottom: 0.35rem;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-}
-
-.xiaocoo-page:has(.xiaocoo-layout) .screening-page-intro p:not(.sr-only) {
-  font-size: 1rem;
-}
-
 .xiaocoo-eyebrow {
   color: rgba(199, 210, 254, 0.72);
   font-size: 0.75rem;
@@ -3308,7 +3378,6 @@ select option {
   min-height: 0;
   padding: 1.25rem 1rem;
   overflow-y: auto;
-  overscroll-behavior: contain;
   background: linear-gradient(180deg, rgba(14, 14, 18, 0.42), rgba(5, 5, 7, 0.2));
   scrollbar-color: rgba(165, 180, 252, 0.42) transparent;
 }

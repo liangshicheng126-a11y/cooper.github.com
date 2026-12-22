@@ -73,6 +73,8 @@ export default function GsapAboutAvatar({
           key={photo.file}
           src={`/photos/about-stack/${photo.file}.webp`}
           alt={t.media.aboutPhotos[photo.altIndex]}
+          loading="lazy"
+          decoding="async"
         />
       )),
     [mobileGallery, t.media.aboutPhotos],

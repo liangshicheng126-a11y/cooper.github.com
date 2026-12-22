@@ -68,7 +68,7 @@ export default function ProjectDetailClient({
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
         <h2 className="text-2xl font-bold mb-4">{t.media.projectNotFound}</h2>
-        <Link href="/portfolio" className="text-indigo-500 hover:underline">
+        <Link href="/#portfolio" className="text-indigo-500 hover:underline">
           {t.portfolio.projectDetail.back}
         </Link>
       </div>
@@ -179,7 +179,7 @@ export default function ProjectDetailClient({
     <div className="flex flex-col flex-1 pb-8 w-full min-w-0">
       <div className="mb-8 sm:mb-12">
         <Link
-          href="/portfolio"
+          href={`/#portfolio-project-${id}`}
           className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
