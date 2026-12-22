@@ -183,7 +183,7 @@
       return '<button data-k="' + c.k + '" data-v="' + (c.v || '') + '" aria-label="去掉「' + c.t + '」">' + c.t + X_SVG + '</button>';
     }).join('');
     listEl.innerHTML = rows.length
-      ? rows.map(card).join('') + '<div class="feed-end"><i></i><p class="fs12 c-sec">好局不赶场，喜欢就上车</p><i></i></div>'
+      ? rows.map(card).join('')
       : emptyHTML();
     paintDates(animate);
     if (animate) {

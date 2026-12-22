@@ -3,7 +3,7 @@
    ========================================================= */
 
 /* ---------- 列表 ---------- */
-.jn-content { min-height: 100%; padding: 220px 16px 148px; }
+.jn-content { min-height: 100%; padding: 220px 16px 0; }   /* 底部留白由统一页脚 .tab-foot 负责（style.css） */
 .jn-content .feed { position: relative; left: 0; }
 .jn-content .feed-head .ops { display: flex; align-items: center; gap: 8px; }
 #jnList { display: flex; flex-direction: column; gap: 12px; }

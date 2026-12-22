@@ -39,7 +39,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=7c5a42a790d2020">
+<link rel="stylesheet" href="css/style.css?v=13d75daf812bft3">
 <link rel="stylesheet" href="css/notes.css?v=62eae56f3b6f">
 <link rel="stylesheet" href="css/mine.css?v=d148843ceac1">
 <link rel="stylesheet" href="css/map.css?v=1b32e164132e">
@@ -48,9 +48,9 @@
 <link rel="stylesheet" href="css/vip-fan.css?v=516281ad9965">
 <link rel="stylesheet" href="css/vip-wallet.css?v=3ecfc2e8b544">
 <link rel="stylesheet" href="css/vip-tilt.css?v=670f2646c787">
-<link rel="stylesheet" href="css/club.css?v=b915f6ac367e">
+<link rel="stylesheet" href="css/club.css?v=773f59af812bft3">
 <link rel="stylesheet" href="css/orders.css?v=172edec71b9a">
-<link rel="stylesheet" href="css/juniu.css?v=85682c7d5bfb">
+<link rel="stylesheet" href="css/juniu.css?v=c70434af812bft3">
 </head>
 <body>
 <div class="viewport">
@@ -60,7 +60,7 @@
   <!-- =================== 首页 =================== -->
   <section class="page" id="page-home" data-page="home">
     <div class="scroll">
-      <div class="content" style="height:1550px">
+      <div class="content" style="padding-top:620.6px"><!-- 笔记列表从 620.6px 开始；页脚跟在列表后面，页面高度由内容决定 -->
         <div class="home-hero"></div>
         <div class="home-court"></div>
         <div class="home-court-line"></div>
@@ -135,7 +135,7 @@ Running Crew.</p>
         <!-- 指示点：当前项拉长成短条，位置由 app.js 按滑动进度逐帧计算 -->
         <div class="dots is-stretch" id="trip-dots" style="top:592px" aria-hidden="true"></div>
 
-        <div class="notes" style="top:620.6px">
+        <div class="notes is-flow">
           <div class="notes-col" style="gap:24px">
             <div class="note tap" data-toast>
               <div class="pic"><img src="assets/img/note-hoop.jpg" alt=""></div>
@@ -190,11 +190,7 @@ Running Crew.</p>
           </div>
         </div>
 
-        <div class="home-footer">
-          <img loading="lazy" decoding="async" src="assets/icons/footer-logo.svg" alt="">
-          <p>Get Moving<br>Play Now</p>
-        </div>
-        <div class="abs" style="left:0;top:1440px;width:375px;height:110px;background:#fff"></div>
+        <p class="tab-foot" lang="en">Get Moving, Play Now</p>
       </div>
     </div>
     <header class="fixed-top home-top">
@@ -207,8 +203,8 @@ Running Crew.</p>
   <!-- =================== 社牛首页 =================== -->
   <section class="page" id="page-shequ" data-page="shequ">
     <div class="scroll">
-      <div class="content grad-lime" style="height:1205px">
-        <div class="notes shequ-notes" style="top:155px">
+      <div class="content grad-lime" style="padding-top:155px">
+        <div class="notes shequ-notes is-flow">
           <div class="notes-col">
             <div class="note tap" data-toast>
               <div class="pic"><img loading="lazy" src="assets/img/note-hoop.jpg" alt=""></div>
@@ -286,6 +282,7 @@ Running Crew.</p>
             </div>
           </div>
         </div>
+        <p class="tab-foot" lang="en">Get Moving, Play Now</p>
       </div>
     </div>
     <header class="fixed-top shequ-top grad-lime-head">
@@ -369,6 +366,7 @@ Running Crew.</p>
           <div class="jn-chips" id="jnChips" role="group" aria-label="已选条件" hidden></div>
           <div id="jnList"></div>
         </div>
+        <p class="tab-foot" lang="en">Get Moving, Play Now</p>
       </div>
         <div class="cl-square grad-lime" id="clSquare">
           <div class="cl-banner">
@@ -380,7 +378,7 @@ Running Crew.</p>
             <div class="ops"><p class="cl-sec" id="clSquareCount">共 6 个俱乐部</p><button class="filter" id="clSquareFilter" data-cl="filter"><img src="assets/club/filter-16.svg" alt="">筛选</button></div>
           </div>
           <div class="cl-sq-list" id="clSquareList"></div>
-          <p class="cl-foot">找到同好，让每一次运动都有伴。</p>
+          <p class="tab-foot" lang="en">Get Moving, Play Now</p>
         </div>
     </div>
     <header class="fixed-top juniu-top grad-lime-head">
@@ -414,7 +412,7 @@ Running Crew.</p>
   <!-- =================== 我的 =================== -->
   <section class="page" id="page-mine" data-page="mine">
     <div class="scroll">
-      <div class="content grad-soft" style="height:934px">
+      <div class="content grad-soft" style="padding-top:820px"><!-- 菜单卡片到 820px 结束，页脚跟在后面 -->
         <div class="mine-avatar tap" id="mineAvatar" role="button" tabindex="0" aria-label="进入个人主页">
           <img class="abs" src="assets/icons/avatar-bg.svg" style="left:-12px;top:-24px;width:89px;height:89px" alt="">
           <img loading="lazy" class="abs" src="assets/img/mine-mascot.png" style="left:8px;top:6px;width:43px;height:54.33px" alt="">
@@ -495,6 +493,7 @@ Running Crew.</p>
             <a class="menu-item tap" data-toast><img loading="lazy" decoding="async" src="assets/icons/menu-settings.svg?v=74046f47e72e" style="width:24px;height:24px" alt=""><span class="label">系统设置</span><span class="grow"></span><span class="hint" style="margin-right:-4px">版本更新</span><img loading="lazy" decoding="async" src="assets/icons/red-dot.svg" style="width:7px;height:7px" alt=""><img loading="lazy" decoding="async" src="assets/icons/chevron-right-24.svg" style="width:24px;height:24px" alt=""></a>
           </div>
         </div>
+        <p class="tab-foot" lang="en">Get Moving, Play Now</p>
       </div>
     </div>
     <header class="fixed-top mine-top grad-soft-head">
@@ -2061,7 +2060,7 @@ Running Crew.</p>
 <script src="js/newyou.js?v=8805c93646d1"></script>
 <script src="js/newyou-pages.js?v=1d7a682d8e6e"></script>
 <script src="js/notes-data.js?v=a193a6ee4bc8"></script>
-<script src="js/notes.js?v=fcba364716e7"></script>
+<script src="js/notes.js?v=070c46af812bft3"></script>
 <script src="js/mine-data.js?v=aeaf92523873"></script>
 <script src="js/mine.js?v=7b8c46312d6e"></script>
 <script src="js/mine-content.js?v=d06896b40507"></script>
@@ -2078,7 +2077,7 @@ Running Crew.</p>
 <script src="js/club-pages.js?v=a9dac1835ba5"></script>
 <script src="js/club-admin.js?v=b944109efe78"></script>
 <script src="js/club-create.js?v=4a63cc0aaea9"></script>
-<script src="js/juniu.js?v=29a2a51a38b1"></script>
+<script src="js/juniu.js?v=8fb028af812bft3"></script>
 <script src="js/orders.js?v=e9a14c650137"></script>
 <script>NN.start();</script>
 </body>

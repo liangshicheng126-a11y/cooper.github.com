@@ -536,9 +536,21 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 .note .like span { font-size: 12px; line-height: 18px; color: var(--note-like, var(--text-tertiary)); }
 .note .like::before { content: ""; position: absolute; inset: -13px -8px; }   /* 点赞的点击范围扩到 44px 高 */
 
-.home-footer { position: absolute; left: 126.68px; top: 1254px; width: 120px; height: 90.24px; }
-.home-footer img { position: absolute; left: 44.82px; top: 0; width: 32px; height: 31px; }
-.home-footer p { position: absolute; left: 0; top: 35.24px; width: 120px; text-align: center; font-size: 18px; line-height: 26px; font-weight: 700; color: #d8d8d8; white-space: normal; }
+/* 主页面的笔记列表按正常顺序排（不再写死页面高度），多发几条笔记时页脚自动往下走 */
+.notes.is-flow { position: relative; }
+
+/* ---------- 统一页脚：首页 / 社牛 / 聚牛（全部、俱乐部）/ 我的 共用 ----------
+   小牛头 24 宽 + 一行 12px 小字，图和字间距 4。
+   最后一张卡片到牛头 24，文字到底部导航上沿 24，四页一样；只改这里就四页一起变。
+   --tab-clear = 导航上沿到页面底边的距离（导航高 56 + 导航离底边的距离）。 */
+.tab-foot {
+  --tab-clear: 90px;
+  padding: 24px 0 calc(24px + var(--tab-clear));
+  font-size: 12px; line-height: 18px; text-align: center;
+  color: var(--text-tertiary);
+}
+.tab-foot::before { content: ""; display: block; width: 24px; height: 23.25px; margin: 0 auto 4px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
+html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
 
 /* =========================================================
    社牛首页
@@ -661,8 +673,6 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 .org .who { font-size: 12px; line-height: 18px; color: var(--text-primary); max-width: 97px; overflow: hidden; text-overflow: ellipsis; }
 .act .act-row { display: flex; align-items: center; justify-content: space-between; }
 .act .btn-on { width: 64px; height: 32px; padding: 0 16px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text-primary); }
-.feed-end { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 0; }
-.feed-end i { width: 24px; height: 1px; background: #e9ebe5; }
 
 /* =========================================================
    我的
