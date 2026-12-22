@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Mail, MapPin, Phone } from "lucide-react";
 
 import WeChatIcon from "@/components/icons/WeChatIcon";
-import MetallicPaint from "@/components/ui/MetallicPaint";
+import FooterWordmark from "@/components/ui/FooterWordmark";
 import { copyText } from "@/lib/clipboard";
 import {
   CONTACT_EMAIL,
@@ -77,27 +77,9 @@ export default function SiteFooter() {
       aria-hidden={!mounted || undefined}
     >
       <div>
-        <MetallicPaint
-          imageSrc="/cooper-wordmark-mask.svg"
-          fallbackText="COOPER."
+        <FooterWordmark
+          text="COOPER."
           className="site-footer__brand site-footer__brand-effect"
-          seed={42}
-          scale={3.5}
-          patternSharpness={1}
-          noiseScale={0.45}
-          speed={0.18}
-          liquid={0.48}
-          brightness={1.65}
-          contrast={0.72}
-          refraction={0.012}
-          blur={0.012}
-          chromaticSpread={1.5}
-          fresnel={1}
-          angle={0}
-          waveAmplitude={0.7}
-          distortion={0.58}
-          contour={0.2}
-          tintColor="#a5b4fc"
         />
         <p className="site-footer__note">{t.hero.subtitle}</p>
       </div>
