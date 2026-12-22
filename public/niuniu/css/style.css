@@ -1178,11 +1178,15 @@ html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离�
 .chat-act { position: absolute; right: 0; top: 0; height: 76px; z-index: 2; display: flex; transform: translate3d(100%, 0, 0); transition: transform 260ms var(--ease-out); }
 .chat.is-open .chat-act { transform: none; }
 .chat-act button { min-width: 48px; height: 76px; padding: 0 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 18px; font-weight: 500; color: #fff; white-space: nowrap; }
-.chat-act [data-act="pin"] { background: #1a6fd1; }
-.chat-act [data-act="mute"] { background: #6b7280; }
-.chat-act [data-act="hide"] { background: #a85c00; min-width: 54px; }
-.chat-act [data-act="del"] { background: #cc3340; }
-.chat-act button:active { filter: brightness(0.92); }
+.chat-act [data-act="pin"] { background: #2468ff; }
+.chat-act [data-act="mute"] { background: #6e56ff; }
+.chat-act [data-act="hide"] { background: #ffb31a; color: var(--text-primary); min-width: 54px; }   /* 橙黄底上白字看不清，用深字 */
+.chat-act [data-act="del"] { background: #e6231d; }
+/* 按下：只把底色压深一点，文字不跟着变暗，对比度始终在 4.5:1 以上 */
+.chat-act [data-act="pin"]:active { background: #1c5aeb; }
+.chat-act [data-act="mute"]:active { background: #5f47eb; }
+.chat-act [data-act="hide"]:active { background: #eba20c; }
+.chat-act [data-act="del"]:active { background: #cf1c17; }
 .msg-search { position: absolute; left: 22px; top: 184px; width: 235px; height: 24px; border-radius: var(--r-full); background: #eee; }
 .msg-search input { position: absolute; left: 38px; top: 3px; width: 185px; height: 18px; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 12px; line-height: 18px; color: var(--text-primary); -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
 .msg-search input::placeholder { color: var(--text-tertiary); }
