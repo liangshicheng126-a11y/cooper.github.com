@@ -59,7 +59,9 @@
      看起来像页面一直铺到屏幕边上，而不是上下各被切掉一块 */
   var tintEl = document.createElement('div');
   tintEl.className = 'sb-tint';
+  tintEl.setAttribute('aria-hidden', 'true');
   document.body.appendChild(tintEl);
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
   function solidBg(x, y) {
     var list = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
     for (var i = 0; i < list.length; i++) {
@@ -87,7 +89,12 @@
   var tintTop = '', tintBottom = '';
   function paintTint(top, bottom) {
     // 颜色没变就不写，避免无谓的重绘
-    if (top !== tintTop) { tintTop = top; tintEl.style.background = top; }
+    if (top !== tintTop) {
+      tintTop = top;
+      // 只改颜色，保留 CSS 的背景裁切；旧版 Safari 和其他浏览器使用主题色作为补充。
+      tintEl.style.backgroundColor = top;
+      if (themeMeta) themeMeta.setAttribute('content', top);
+    }
     if (bottom !== tintBottom) { tintBottom = bottom; document.body.style.backgroundColor = bottom; html.style.backgroundColor = bottom; }
   }
   var tintRaf = 0;

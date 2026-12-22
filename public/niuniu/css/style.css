@@ -137,9 +137,13 @@ html.native-fit[data-mode="full"] .device { transform: none; margin-top: -44px; 
 html[data-mode="full"] .statusbar,
 html[data-mode="full"] .home-indicator { display: none; }
 html[data-mode="full"] body { background: var(--bg-page); }
-/* 顶部一条和页面同色的细条：iPhone Safari 会用它的颜色去染状态栏那一块 */
+/* 顶部取色层：Safari 26 需要足够高的固定元素才能把背景色延伸至状态栏。 */
 .sb-tint { display: none; }
-html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 100; pointer-events: none; background: var(--bg-page); }
+html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 100; pointer-events: none; background-color: var(--bg-page); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  /* 空元素的背景裁切到文字后不会覆盖 Logo 或胶囊，但 Safari 仍可读取其背景色。 */
+  html[data-mode="full"] .sb-tint { height: 12px; -webkit-background-clip: text; background-clip: text; }
+}
 
 /* ---------- 系统层：状态栏 / 微信胶囊 / 底部横条 ---------- */
 .statusbar { position: absolute; left: 0; top: 0; width: 375px; height: 44px; z-index: 50; pointer-events: none; }
