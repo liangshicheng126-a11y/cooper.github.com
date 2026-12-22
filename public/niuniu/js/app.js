@@ -39,8 +39,6 @@
     !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches;
   var documentPage = null;
   if (iphoneBrowser && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // 标记 iPhone 浏览器（会用整页滚动的那种），样式里用来让主页面在切换动画期间也画到 Safari 工具栏后面
-  if (iphoneBrowser && window.CSS && CSS.supports('zoom', '1')) html.classList.add('nn-iphone');
 
   function documentScrollAllowed() {
     return iphoneBrowser && html.getAttribute('data-mode') === 'full' &&
@@ -53,6 +51,7 @@
     if (!documentPage) return;
     var page = documentPage;
     var top = Math.max(0, window.scrollY / scale);
+    page._docTop = null;
     documentPage = null;
     html.removeAttribute('data-document-scroll');
     page.classList.remove('is-document-scroll');
@@ -64,7 +63,8 @@
     if (documentPage || !documentScrollAllowed() || KIND[current] !== 'tab') return;
     var page = pages[current];
     var scroll = page.querySelector('.scroll');
-    var top = scroll.scrollTop;
+    var top = page._docTop != null ? page._docTop : scroll.scrollTop;
+    page._docTop = null;
     documentPage = page;
     page.classList.add('is-document-scroll');
     html.setAttribute('data-document-scroll', '');
@@ -401,6 +401,12 @@
       if (r[0].scrollTop !== r[1]) r[0].scrollTop = r[1];
       if (r[0].scrollLeft !== r[2]) r[0].scrollLeft = r[2];
     });
+    // 上次是在整页滚动下离开的（docFadeSwap），位置记在 _docTop；这次不是整页滚动时显示，就还给内部滚动区
+    if (p._docTop != null && !html.hasAttribute('data-document-scroll')) {
+      var sc = p.querySelector('.scroll');
+      if (sc) sc.scrollTop = p._docTop;
+      p._docTop = null;
+    }
   }
 
   /* 「垫底页」：当前二级页面下面、点返回就会回到的那一页，一直保持渲染（被当前页盖住，看不见也点不到）。
@@ -450,6 +456,62 @@
       return;
     }
     run(playAfterPaint([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)]), hideOthers);
+  }
+
+  /* iPhone 浏览器里主页面之间切换：全程保持整页滚动。
+     以前切换时先退回内部滚动、动画结束再切回整页滚动，动画期间页面只画到 Safari 工具栏上沿，
+     工具栏后面那一块要等动画结束才出现（晚一步）。现在：旧页面原样「钉」在屏幕上（position: fixed，保持当前滚动位置）淡出，
+     新页面直接成为整页滚动的页面，从一开始就铺到工具栏后面。 */
+  function savedTop(p) {
+    if (p._docTop != null) return p._docTop;
+    var sc = p.querySelector('.scroll');
+    if (p._nnScroll) for (var i = 0; i < p._nnScroll.length; i++) if (p._nnScroll[i][0] === sc) return p._nnScroll[i][1];
+    return sc ? sc.scrollTop : 0;
+  }
+  function docFadeSwap(from, to) {
+    var prev = pages[from], next = pages[to];
+    var yPrev = Math.max(0, window.scrollY / scale);
+    var yNext = savedTop(next);
+    next._docTop = null;
+    var prevHead = prev.querySelector('.fixed-top'), nextHead = next.querySelector('.fixed-top');
+    for (var k in pages) pages[k].style.zIndex = '';
+    prev.style.zIndex = '1';
+    next.style.zIndex = '2';
+    // 旧页面：钉在屏幕上，看起来和离开前一样；顶部栏放回屏幕顶端
+    prev._docTop = yPrev;
+    prev.classList.add('is-doc-leaving');
+    prev.classList.remove('is-document-scroll');
+    prev.style.top = (-44 - yPrev) + 'px';
+    if (prevHead) prevHead.style.top = yPrev + 'px';
+    // 新页面：直接成为整页滚动的页面，滚回它上次的位置
+    showPage(next);
+    next.classList.add('is-document-scroll');
+    documentPage = next;
+    window.scrollTo(0, yNext * scale);
+    if (nextHead) nextHead.classList.toggle('is-scrolled', yNext > 1);
+    tabbar.classList.remove('is-covered');
+    setTabbar(to, false);
+    applyStatusBar(pageStatusBar(to));
+    var done = function () {
+      prev.classList.remove('is-doc-leaving');
+      prev.style.top = '';
+      if (prevHead) prevHead.style.top = '';
+      if (nextHead) nextHead.style.top = '';
+      for (var n in pages) if (n !== to) hidePage(pages[n]);
+      syncUnder();
+    };
+    var duration = reduceMQ.matches ? DUR_TAB : (parseFloat(getComputedStyle(html).getPropertyValue('--dur-nav')) || 360);
+    var dir = reduceMQ.matches ? 0 : (TAB_INDEX[to] > TAB_INDEX[from] ? 1 : -1);
+    if (dir) {
+      // 动画里新页面带位移，位移期间它的固定顶部栏会跟着页面走，这里先把顶部栏放到对应位置，保持在屏幕顶端
+      if (nextHead) nextHead.style.top = yNext + 'px';
+      run(playAfterPaint([
+        animate(next, [{ opacity: 0, transform: 'translate3d(' + (dir * TAB_SHIFT) + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], duration, EASE_OUT),
+        animate(prev, [X(0), X(-dir * TAB_SHIFT / 2)], duration, EASE_OUT)
+      ]), done);
+      return;
+    }
+    run(playAfterPaint([animate(next, [{ opacity: 0 }, { opacity: 1 }], duration, EASE_OUT)]), done);
   }
 
   // 推入：新页面从右侧滑入，旧页面（和底部导航）左移 30%
@@ -563,10 +625,9 @@
 
   function transition(from, to, mode, animate_) {
     endTransition();
-    // 切到底部导航的主页面时：转场期间（暂时不是整页滚动）页面也往下多画一截，铺到 Safari 工具栏后面，
-    // 不然要等转场结束切回整页滚动，工具栏后面那一块才「跳」出来。要先设好再离开整页滚动，第一帧就是对的
-    if (KIND[to] === 'tab') html.setAttribute('data-tab-ext', ''); else html.removeAttribute('data-tab-ext');
-    leaveDocumentScroll();
+    // 主页面之间切换（且正在整页滚动）：全程保持整页滚动，见 docFadeSwap
+    var docSwap = !!documentPage && documentPage === pages[from] && KIND[from] === 'tab' && KIND[to] === 'tab' && animate_;
+    if (!docSwap) leaveDocumentScroll();
     fetchImages(to);
     if (NN.closeSheet) NN.closeSheet(true);
     if (NN.hideLoading) NN.hideLoading(true);
@@ -582,7 +643,7 @@
       slideOut(from, to);
     } else {
       if (kt === 'sub' && mode !== 'pop') { resetScroll(pages[to]); hook(to, 'enter', 'push'); }
-      fadeSwap(from, to, animate_);
+      if (docSwap) docFadeSwap(from, to); else fadeSwap(from, to, animate_);
       if (kt === 'sub') {
         pages[to].style.zIndex = '45';
         tabbar.classList.add('is-covered');
