@@ -3,7 +3,7 @@
    - 一条横贯屏幕的海报带，匀速从右往左流动，首尾相接；中间平整，左右两边朝人弯过来，像一条弧形丝带
    - 海报保持原来的 284×144：屏幕中间一段完全不变形，只在靠近左右边缘时弯起来
    - 手指按住就停，松开继续；可以左右拖，松手后带一点惯性再回到匀速；上下滑动页面不受影响
-   - 弯曲由显卡在一张画布上逐像素算出来（WebGL），边缘圆滑、没有接缝；手机不支持时自动退回不弯的普通海报，照样流动
+   - 弯曲由显卡在一张画布上逐像素算出来（WebGL），边缘圆滑、没有接缝；浏览器不支持 WebGL 时改用普通画布一列一列地画，样子一样
    - 每帧不触发重新排版
    坐标都是 375 宽的设计稿单位（整页另外按屏幕宽度缩放）
    ========================================================= */
@@ -50,7 +50,7 @@
   canvas.className = 'ribbon-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   root.insertBefore(canvas, root.querySelector('.ribbon-fade'));
-  var gl = null, loc = null, tex = [], K = 0, topPx = 0, ready = false;
+  var gl = null, flat2d = null, loc = null, tex = [], K = 0, topPx = 0, ready = false;
 
   var VERT = 'attribute vec2 p;uniform vec2 span;uniform vec2 box;varying vec2 at;' +
     'void main(){at=vec2(mix(span.x,span.y,p.x),p.y*box.y);gl_Position=vec4(at.x/box.x*2.-1.,1.-p.y*2.,0.,1.);}';
@@ -62,7 +62,7 @@
 
   function startGL() {
     gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
-    if (!gl) return false;
+    if (!gl) { flat2d = canvas.getContext('2d'); K = 0; return !!flat2d; }
     var prog = gl.createProgram();
     [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (d) {
       var sh = gl.createShader(d[0]); gl.shaderSource(sh, d[1]); gl.compileShader(sh); gl.attachShader(prog, sh);
@@ -120,7 +120,7 @@
 
   // 画布和屏幕像素一一对应；屏幕宽度变了（旋转、换窗口大小）就重画
   function fit() {
-    if (!gl || gl.isContextLost()) return;
+    if (!flat2d && (!gl || gl.isContextLost())) return;
     var dpr = Math.min(3, window.devicePixelRatio || 1), k = scale() * dpr;
     if (Math.abs(k - K) < 0.0001) return;
     K = k;
@@ -129,6 +129,7 @@
     canvas.style.top = off / K + 'px';
     canvas.style.width = canvas.width / K + 'px'; canvas.style.height = canvas.height / K + 'px';
     topPx = Math.round(TOP * K - off);
+    if (flat2d) { tex = items.map(function (item) { return paintCard(item.querySelector('.banner')); }); return; }
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(loc.box, canvas.width, canvas.height);
     gl.uniform2f(loc.bend, FLAT, BEND);
@@ -156,7 +157,7 @@
       });
     });
     Promise.all(waits).then(function () {
-      if (!gl || gl.isContextLost()) return;
+      if (!flat2d && (!gl || gl.isContextLost())) return;
       ready = true;
       fit(); render();
       root.classList.add('is-gl');
@@ -166,8 +167,38 @@
   canvas.addEventListener('webglcontextrestored', prepare);
 
   /* ---------- 画一帧 ---------- */
+  function clear() {
+    if (flat2d) flat2d.clearRect(0, 0, canvas.width, canvas.height);
+    else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+  }
+  function drawGL(i, x, o) {
+    gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+    gl.uniform2f(loc.span, x * K - PAD, (x + CARD_W) * K + PAD);
+    gl.uniform4f(loc.card, x * K, topPx, CARD_W * K, CARD_H * K);
+    gl.uniform1f(loc.alpha, o);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // 没有 WebGL 时：中间平整的一段整块画，两边弯的部分每 2 个像素一列，各自按那里的高度拉长
+  function draw2D(i, x, o) {
+    var W = canvas.width, H = canvas.height, m = W / 2, mid = topPx + CARD_H * K / 2;
+    var f0 = Math.ceil(m * (1 - FLAT)), f1 = Math.floor(m * (1 + FLAT)), left = x * K - PAD, right = (x + CARD_W) * K + PAD;
+    function strip(a, b, f) {
+      if (b <= left || a >= right) return;
+      flat2d.save();
+      flat2d.beginPath(); flat2d.rect(a, 0, b - a, H); flat2d.clip();
+      flat2d.setTransform(1, 0, 0, f, 0, mid * (1 - f));
+      flat2d.drawImage(tex[i], left, topPx - PAD);
+      flat2d.restore();
+    }
+    function tall(c) { var e = (Math.abs(c / m - 1) - FLAT) / (1 - FLAT); return e > 0 ? 1 + BEND * e * e : 1; }
+    flat2d.globalAlpha = o;
+    strip(f0, f1, 1);
+    for (var a = f0; a > 0; a -= 2) strip(Math.max(0, a - 2), a, tall(a - 1));
+    for (var b = f1; b < W; b += 2) strip(b, Math.min(W, b + 2), tall(b + 1));
+  }
+
   function render() {
-    if (ready) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    if (ready) clear();
     for (var i = 0; i < N; i++) {
       var d = (i * PITCH - pos) % LOOP;                     // 离屏幕中心多远；绕圈，首尾无缝
       if (d < -LOOP / 2) d += LOOP; else if (d >= LOOP / 2) d -= LOOP;
@@ -176,14 +207,9 @@
       if (!show) continue;
       var x = MID + d - HALF, t = d / MID;
       var o = t > FADE_FROM ? 1 : Math.max(0, (t - FADE_TO) / (FADE_FROM - FADE_TO));
-      item.style.transform = 'translate3d(' + x.toFixed(3) + 'px,0,0)';   // 页面上的那张跟着走：负责点击和读屏，画布不能用时直接显示它
+      item.style.transform = 'translate3d(' + x.toFixed(3) + 'px,0,0)';   // 页面上的那张跟着走：负责点击和读屏，画布没准备好时直接显示它
       if (item._o !== o) { item._o = o; item.style.setProperty('--fade', o.toFixed(3)); }
-      if (!ready) continue;
-      gl.bindTexture(gl.TEXTURE_2D, tex[i]);
-      gl.uniform2f(loc.span, x * K - PAD, (x + CARD_W) * K + PAD);
-      gl.uniform4f(loc.card, x * K, topPx, CARD_W * K, CARD_H * K);
-      gl.uniform1f(loc.alpha, o);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (ready) (flat2d ? draw2D : drawGL)(i, x, o);
     }
   }
 
