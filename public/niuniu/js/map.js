@@ -3,8 +3,8 @@
   'use strict';
   var NN=window.NN,M=NN.map,U=NN.mine.ui,$=U.$,esc=U.esc,img=U.image;
   var activeGroup=null,draft=null,locationTab='radius',filterFocus=null,pendingFilter=null,lastFilter='location',locationId=null,recognition=null;
-  var AREAS=['','浦东新区','黄浦区','徐汇区','静安区','杨浦区'];
-  var METROS=['','学林路','三林路','东方体育中心','世纪大道'];
+  var AREAS=['','浦东新区','黄浦区','徐汇区','闵行区','杨浦区'];
+  var METROS=['','学林路','三林路','东方体育中心','世纪大道','莘庄','五角场'];
   function action(name,id){return' data-mp-action="'+name+'"'+(id?' data-mp-id="'+esc(id)+'"':'');}
   function currentVenue(){return M.current();}
   function showResults(){if(!M.rows().length&&NN.current()==='map')NN.go('mapempty');}

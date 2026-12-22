@@ -103,13 +103,13 @@
 .my-payee p { margin-bottom:8px; }
 .my-payee span { color:rgba(0,0,0,.66); margin-right:12px; }
 .my-payee-edit { position:absolute; right:25px; top:228px; border:.5px solid #111; border-radius:999px; padding:4px 12px; font-size:12px; min-height:27px; }
-.my-wallet-summary { position:relative; height:337px; width:342px; margin-top:16px; padding:24px 20px; background:#fff; border-radius:20px; box-shadow:0 3px 12px #0000000d; }
+.my-wallet-summary { position:relative; min-height:337px; width:342px; margin-top:16px; padding:24px 20px; background:#fff; border-radius:20px; box-shadow:0 3px 12px #0000000d; }
 .my-wallet-totals { display:flex; gap:68px; font-size:14px; line-height:20px; }
 .my-wallet-totals strong { display:block; margin-top:7px; font-size:16px; line-height:24px; }
 .my-wallet-summary-line { position:absolute; left:20px; top:102px; width:302px; }
 .my-wallet-ledger-head { display:flex; align-items:center; justify-content:space-between; margin:50px 0 12px; font-size:12px; }
 .my-ledger-row { width:302px; display:flex; gap:10px; position:relative; height:96px; text-align:left; border-bottom:.5px solid #f3f3f3; }
-.my-ledger-row:last-child { border-bottom:0; }
+.my-ledger-row:last-child { height:72px; border-bottom:0; }
 .my-ledger-row .avatar { width:36px; height:36px; object-fit:cover; border-radius:50%; }
 .my-ledger-text { display:flex; flex-direction:column; gap:1px; font-size:12px; line-height:18px; }
 .my-ledger-text strong { font-weight:500; }

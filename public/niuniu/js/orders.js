@@ -286,11 +286,7 @@
     code: function (o) { openCode(o.id); },
     refund: function (o) { openRefund(o.id); },
     pay: function (o) {
-      NN.pay({
-        amount: o.pay, title: o.name, order: o,
-        onOk: function () { ST.set(o.id, { st: 'use', payEnd: 0 }); NN.toast('支付成功', 'ok'); openOrder(o.id); },
-        onCancel: function () { NN.toast('还没付款，订单先给你留着'); }
-      });
+      NN.payOrder(o, function () { NN.toast('支付成功', 'ok'); openOrder(o.id); });
     },
     cancel: function (o) {
       ask({ title: '取消这笔订单？', text: '取消后可以在订单详情查看状态。', okText: '确认取消', cancelText: '保留订单', focusCancel: true,
@@ -305,6 +301,7 @@
     },
     again: function (o) {
       if (o.kind === 'join') { if (o.ref && (!o.ref.ev || NN.juniu.get(o.ref.ev))) openEvent(o); else NN.go('juniu', 'tab'); return; }
+      if (o.deal) { NN.deals.openKey(o.deal); return; }
       if (o.v != null) { NN.booking.S.v = NN.booking.VENUES[o.v]; NN.booking.S.sport = o.sport; NN.go('venue'); return; }
       NN.go('book');
     },

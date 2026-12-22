@@ -37,7 +37,7 @@
   }
   function benefitCount() { return NN.vipFan ? NN.vipFan.count : BENEFITS.length; }
   function couponPane() {
-    var list = M.state.coupons.filter(function (c) { return !c.expired; });
+    var list = M.state.coupons.filter(function (c) { return !c.expired && !c.used; });
     return '<div class="vip-coupon-pane">' + (list.length ? list.map(M.couponHTML).join('') : U.empty('暂无可用的优惠券')) +
       '<button class="vip-history-link" data-go="viphistory">历史记录<img src="assets/icons/chev-12-dark.svg" alt=""></button></div>';
   }
@@ -130,8 +130,8 @@
       '<span class="vip-hc-expires">' + esc(c.expires) + '</span><span class="vip-hc-note">*仅限购买指定商品</span></article>';
   }
   function renderHistory() {
-    var expired = M.state.coupons.filter(function (c) { return c.expired; }).map(function (c) {
-      return { value: c.value, min: c.min, title: c.title, expires: c.expires, state: '已失效' };
+    var expired = M.state.coupons.filter(function (c) { return c.expired || c.used; }).map(function (c) {
+      return { value: c.value, min: c.min, title: c.title, expires: c.expires, state: c.used ? '已使用' : '已失效' };
     });
     $('vipHistoryList').innerHTML = HISTORY.concat(expired).map(historyHTML).join('');
   }
