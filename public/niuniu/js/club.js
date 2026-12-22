@@ -248,7 +248,7 @@
     allTab.setAttribute('aria-selected', String(!on));
     clubTab.setAttribute('aria-selected', String(on));
     var sc = juniu.querySelector('.scroll');
-    if (animate) sc.scrollTop = 0;
+    if (animate) NN.pageScrollTop(sc, 0);
     if (on) renderSquare();
     var panel = on ? el('clSquare') : juniu.querySelector('.content');
     if (animate && panel && !reduceMQ.matches) {
@@ -377,7 +377,7 @@
     NN.closeSheet(true);
     renderSquare();
     var sc = juniu.querySelector('.scroll'), head = el('clSquare') && el('clSquare').querySelector('.cl-sq-head');
-    if (sc && head && head.getBoundingClientRect().top < 0) sc.scrollTop = Math.max(0, sc.scrollTop + head.getBoundingClientRect().top - 120);
+    if (sc && head && head.getBoundingClientRect().top < 0) NN.pageScrollTop(sc, Math.max(0, NN.pageScrollTop(sc) + head.getBoundingClientRect().top / NN.scale() - 120));
     if (!reduceMQ.matches) el('clSquareList').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
   });
   NN.hooks['sheet-clfilter'] = {

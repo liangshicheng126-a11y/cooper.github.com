@@ -163,7 +163,7 @@
       : emptyHTML();
     paintDates(animate);
     if (animate) {
-      scroller.scrollTop = 0;
+      NN.pageScrollTop(scroller, 0);
       if (!NN.reduced() && feedEl.animate) listEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: NN.EASE_OUT });
     }
   }
@@ -261,7 +261,7 @@
   function hot(i) { each(rows, function (r, k) { r.classList.toggle('is-hot', k === i); }); }
   function place() {
     // 用按钮在屏幕上的实际位置来定位（手机全屏时整页会上移、缩放）
-    var a = app.getBoundingClientRect(), b = btn.getBoundingClientRect(), s = NN.scale();
+    var a = menu.getBoundingClientRect(), b = btn.getBoundingClientRect(), s = NN.scale();
     panel.style.left = ((b.left + b.width / 2 - a.left) / s).toFixed(2) + 'px';
     panel.style.top = ((b.bottom - a.top) / s + 2).toFixed(2) + 'px';
   }

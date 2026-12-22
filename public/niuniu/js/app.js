@@ -34,10 +34,58 @@
 
   /* ---------- 1. 适配：电脑上显示手机外壳，手机上全屏 ---------- */
   var scale = 1;
+  var visual = window.visualViewport;
+  var iphoneBrowser = /iPhone|iPod/i.test(navigator.userAgent) &&
+    !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches;
+  var documentPage = null;
+  if (iphoneBrowser && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function documentScrollAllowed() {
+    return iphoneBrowser && html.getAttribute('data-mode') === 'full' &&
+      window.CSS && CSS.supports('zoom', '1');
+  }
+
+  // 主页面用浏览器滚动，二级页面及转场继续使用原有的内部滚动。
+  // 切换时把滚动位置带过去，返回上一页仍停留在离开时的位置。
+  function leaveDocumentScroll() {
+    if (!documentPage) return;
+    var page = documentPage;
+    var top = Math.max(0, window.scrollY / scale);
+    documentPage = null;
+    html.removeAttribute('data-document-scroll');
+    page.classList.remove('is-document-scroll');
+    window.scrollTo(0, 0);
+    page.querySelector('.scroll').scrollTop = top;
+  }
+
+  function enterDocumentScroll() {
+    if (documentPage || !documentScrollAllowed() || KIND[current] !== 'tab') return;
+    var page = pages[current];
+    var scroll = page.querySelector('.scroll');
+    var top = scroll.scrollTop;
+    documentPage = page;
+    page.classList.add('is-document-scroll');
+    html.setAttribute('data-document-scroll', '');
+    window.scrollTo(0, top * scale);
+    page.querySelector('.fixed-top').classList.toggle('is-scrolled', top > 1);
+  }
+
+  NN.pageScrollTop = function (scroll, top) {
+    if (documentPage && scroll === documentPage.querySelector('.scroll')) {
+      if (top === undefined) return Math.max(0, window.scrollY / scale);
+      window.scrollTo(0, top * scale);
+    } else {
+      if (top === undefined) return scroll.scrollTop;
+      scroll.scrollTop = top;
+    }
+  };
+
   function layout() {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
     var H;
+    if (vw <= 500 && visual && visual.height > 0) vh = visual.height;
+    if (vw > 500) leaveDocumentScroll();
     if (vw <= 500) {
       html.setAttribute('data-mode', 'full');
       scale = vw / 375;
@@ -47,11 +95,16 @@
       H = 812;
       scale = Math.min(1, (vh - 40) / (812 + 24), (vw - 40) / (375 + 24));
     }
+    html.style.setProperty('--visible-height', vh + 'px');
     html.style.setProperty('--s', String(scale));
     html.style.setProperty('--H', H + 'px');
   }
   layout();
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', function () {
+    layout();
+    if (!active) enterDocumentScroll();
+  });
+  if (visual) visual.addEventListener('resize', layout);
   NN.scale = function () { return scale; };
 
   /* 手机上：让 Safari 顶部（状态栏）和底部（地址栏后面）的颜色跟着当前页面走，
@@ -153,7 +206,10 @@
   ['home', 'shequ', 'juniu', 'mine'].forEach(function (name) {
     var scroll = pages[name].querySelector('.scroll');
     var head = pages[name].querySelector('.fixed-top');
-    function syncEdge() { head.classList.toggle('is-scrolled', scroll.scrollTop > 1); }
+    function syncEdge() { head.classList.toggle('is-scrolled', NN.pageScrollTop(scroll) > 1); }
+    window.addEventListener('scroll', function () {
+      if (documentPage === pages[name]) syncEdge();
+    }, { passive: true });
     scroll.addEventListener('scroll', syncEdge, { passive: true });
     syncEdge();
   });
@@ -359,6 +415,7 @@
     }
     // 垫底页是底部导航的主页面时，导航也留着（它本来就被二级页面盖住）
     if (KIND[current] === 'sub') tabbar.classList.toggle('is-covered', !(u && KIND[u] !== 'sub'));
+    enterDocumentScroll();
   }
 
   // 底部导航之间、进出地图：淡入淡出（沿用第一版）
@@ -504,6 +561,7 @@
 
   function transition(from, to, mode, animate_) {
     endTransition();
+    leaveDocumentScroll();
     if (NN.closeSheet) NN.closeSheet(true);
     if (NN.hideLoading) NN.hideLoading(true);
     current = to;
@@ -738,6 +796,7 @@
       if (stretch) { if (snap) followSnap(); else paintDots(-v / step()); }
     }
     function goTo(i) {
+      if (!items.length) return;
       index = Math.max(0, Math.min(maxIndex(), i));
       setX(-index * step(), true);
       if (dotsBox && !stretch) {

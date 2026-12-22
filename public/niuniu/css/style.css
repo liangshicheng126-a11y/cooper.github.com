@@ -121,7 +121,7 @@ p { white-space: nowrap; }
   contain: layout paint;
 }
 /* 手机上全屏，不画外壳 */
-html[data-mode="full"] .viewport { display: block; }
+html[data-mode="full"] .viewport { display: block; bottom: auto; height: var(--visible-height, 100dvh); }
 html[data-mode="full"] .device {
   --bezel: 0px;
   border-radius: 0; box-shadow: none; background: none;
@@ -137,6 +137,47 @@ html.native-fit[data-mode="full"] .device { transform: none; margin-top: -44px; 
 html[data-mode="full"] .statusbar,
 html[data-mode="full"] .home-indicator { display: none; }
 html[data-mode="full"] body { background: var(--bg-page); }
+/* iPhone 浏览器中的主页面使用文档本身滚动，让 Safari 的浮动工具栏
+   可以随滚动收起，内容延伸至工具栏后方。固定控件保留原设计坐标。 */
+html[data-document-scroll], html[data-document-scroll] body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  overflow-x: clip;
+  scrollbar-width: none;
+}
+html[data-document-scroll] .viewport { position: relative; inset: auto; display: flow-root; height: auto; }
+html[data-document-scroll] .device {
+  height: auto;
+  margin-top: -44px;
+  zoom: var(--s);
+  transform: none;
+}
+html[data-document-scroll] #app {
+  height: auto;
+  min-height: var(--H);
+  overflow: visible;
+  contain: none;
+}
+html[data-document-scroll] .page:not(.is-document-scroll) { display: none; }
+html[data-document-scroll] .page.is-document-scroll {
+  position: relative;
+  inset: auto;
+  min-height: var(--H);
+  overflow: visible;
+}
+html[data-document-scroll] .is-document-scroll > .scroll {
+  position: relative;
+  inset: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+html[data-document-scroll] .is-document-scroll > .fixed-top { position: fixed; top: -44px; }
+html[data-document-scroll] #app > :not(.page) { position: fixed; }
+html[data-document-scroll] .wx-capsule { top: 6px; }
+html[data-document-scroll] .jn-menu { top: -44px; }
+html[data-document-scroll] .sheet-mask { touch-action: none; }
+
 /* 顶部取色层：Safari 26 需要足够高的固定元素才能把背景色延伸至状态栏。 */
 .sb-tint { display: none; }
 html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 100; pointer-events: none; background-color: var(--bg-page); }
