@@ -448,21 +448,18 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 .icon-btn::after { content: ""; position: absolute; inset: -10px; }
 .icon-btn.has-dot::before { content: ""; position: absolute; right: 0.5px; top: 0.5px; width: 10px; height: 10px; border-radius: 50%; background: #cc3340; box-shadow: inset 0 0 0 1.5px #fff; z-index: 1; }
 
-/* 顶部海报：弯曲流动带。每张的位置和变形由 js/poster-ribbon.js 逐帧写入；这里是脚本运行前的第一眼（第一张居中，左右各露半张） */
+/* 顶部海报：弯曲流动带。每张海报由 js/poster-ribbon.js 竖着分成几片，逐帧写入位置和变形；.is-ready 之前是脚本运行前的第一眼 */
 .poster-ribbon { position: absolute; left: 0; top: 151.38px; width: 375px; height: 180px; overflow: hidden; touch-action: pan-y; contain: strict; }   /* 上下比海报各多 18px，给两边变高的部分留位置 */
 .poster-ribbon.is-dragging { cursor: grabbing; }
-/* 外层比海报大一圈透明边（3px）：整块斜着画时，锯齿落在透明边上，海报的边缘是平滑的 */
-.ribbon-item { position: absolute; left: -95px; top: 15px; width: 190px; height: 150px; padding: 3px; visibility: hidden; will-change: transform, opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.ribbon-item:nth-child(1) { visibility: visible; transform: translate3d(187.5px, 0, 0); }
-.ribbon-item:nth-child(2) { visibility: visible; transform: translate3d(383.5px, 0, 0); }
-.ribbon-item:nth-child(6) { visibility: visible; transform: translate3d(-8.5px, 0, 0); }
-.ribbon-edge { position: absolute; left: 0; top: 0; width: 375px; height: 180px; z-index: 1; pointer-events: none; fill: var(--brand); transform: translateZ(0); }
-.ribbon-fade { position: absolute; left: 0; top: 0; width: 60px; height: 180px; z-index: 2; pointer-events: none; transform: translateZ(0); background: linear-gradient(90deg, #cff434 0%, rgba(207, 244, 52, 0.86) 16%, rgba(207, 244, 52, 0.5) 44%, rgba(207, 244, 52, 0.16) 74%, rgba(207, 244, 52, 0) 100%); }
+.ribbon-item { position: absolute; left: 0; top: 18px; width: 0; height: 144px; visibility: hidden; }
+.ribbon-item:nth-child(1) { visibility: visible; }
+.poster-ribbon:not(.is-ready) .ribbon-item { left: 45.5px; }
+.ribbon-slice { position: absolute; top: -3px; height: 150px; overflow: hidden; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ribbon-slice .banner { position: absolute; top: 3px; }
+.ribbon-fade { position: absolute; left: 0; top: 0; width: 40px; height: 180px; z-index: 1; pointer-events: none; transform: translateZ(0); background: linear-gradient(90deg, #cff434 0%, rgba(207, 244, 52, 0.86) 16%, rgba(207, 244, 52, 0.5) 44%, rgba(207, 244, 52, 0.16) 74%, rgba(207, 244, 52, 0) 100%); }
 
-.banner { position: relative; width: 184px; height: 144px; border-radius: 16px; overflow: hidden; background: #2d3b2a; }
-.banner img { position: absolute; left: 0; top: 0; width: 184px; height: 144px; object-fit: cover; object-position: calc(var(--px, 0) * 1%) 50%; }
-/* 海报变窄后，字可能压在鞋、球拍这些亮色上：垫一层很淡的投影保证看得清 */
-.banner .b-title, .banner .b-sub { text-shadow: 0 0 1px rgba(0, 0, 0, 0.35), 0 1px 6px rgba(0, 0, 0, 0.5); }
+.banner { position: relative; flex: none; width: 284px; height: 144px; border-radius: 16px; overflow: hidden; background: #2d3b2a; }
+.banner img { position: absolute; left: 0; top: 0; width: 284px; height: 144px; object-fit: cover; }
 .banner .b-title { position: absolute; left: 14.3px; top: 10.23px; font-size: 18px; line-height: 26px; font-weight: 700; color: #fff; white-space: pre; }
 .banner .b-sub { position: absolute; left: 16.22px; top: 70.29px; font-size: 12px; line-height: 18px; color: #fff; }
 
