@@ -39,6 +39,8 @@
     return e > 0 ? 1 + BEND * e * e : 1;
   }
 
+  function scale() { return NN && NN.scale ? NN.scale() : 1; }   // 整页按屏幕宽度放大了多少
+
   var pos = 0;                  // 已经流过的距离，对一整圈取余
   var vel = 0;                  // 当前速度
   var raf = 0, last = 0;
@@ -46,31 +48,46 @@
 
   /* ---------- 把每张海报分成几片 ----------
      整张海报只能变成直边的梯形，弯不出弧；分成几片，每片各自变形，连起来就是一条真正的弧，图片也不用裁。
-     每片里是同一张完整海报的复制，只露出自己那一段，右边多露 1px 垫在下一片底下，接缝看不出来 */
-  var slices = [];
-  items.forEach(function (item) {
+     每片里是同一张完整海报的复制，只露出自己那一段，右边多露一点垫在下一片底下 */
+  var slices = items.map(function (item) {
     var card = item.querySelector('.banner'), list = [];
     var words = Array.prototype.map.call(card.querySelectorAll('p'), function (p) { return p.textContent.replace(/\s+/g, ' '); });
     item.setAttribute('role', 'img');
     item.setAttribute('aria-label', words.join('，'));       // 读屏只读一遍，不会把每一片都念出来
     for (var j = 0; j < SLICES; j++) {
-      var u0 = Math.round(j * CARD_W / SLICES), u1 = Math.round((j + 1) * CARD_W / SLICES);
-      var from = j ? u0 : -PAD, to = j < SLICES - 1 ? u1 + 1 : CARD_W + PAD, half = (u1 - u0) / 2;
       var el = document.createElement('div');
       el.className = 'ribbon-slice';
       el.setAttribute('aria-hidden', 'true');
-      el.style.left = (from - u0 - half) + 'px';
-      el.style.width = (to - from) + 'px';
-      el.style.transformOrigin = (u0 + half - from) + 'px 50%';
-      var copy = card.cloneNode(true);
-      copy.style.left = -from + 'px';
-      el.appendChild(copy);
-      list.push({ el: el, at: u0 + half - HALF, half: half });
+      el.appendChild(card.cloneNode(true));
+      list.push({ el: el, at: 0, half: 0 });
     }
     item.removeChild(card);
     list.forEach(function (s) { item.appendChild(s.el); });
-    slices.push(list);
+    return list;
   });
+
+  /* 每一片的左右边都落在屏幕的整数像素上：落在半个像素上时，相邻两片里的图和字会错开一丝，看起来像一条很细的竖线。
+     屏幕宽度变了（旋转、换窗口大小）就重新对一次 */
+  var grid = 0;
+  function cut() {
+    var g = scale() * (window.devicePixelRatio || 1);       // 1 个设计稿单位是多少个屏幕像素
+    if (Math.abs(g - grid) < 0.0001) return;
+    grid = g;
+    function snap(v) { return Math.round(v * g) / g; }
+    var pad = Math.ceil(PAD * g) / g;
+    slices.forEach(function (list) {
+      list.forEach(function (s, j) {
+        var u0 = j ? snap(j * CARD_W / SLICES) : 0, u1 = j < SLICES - 1 ? snap((j + 1) * CARD_W / SLICES) : CARD_W;
+        var from = j ? u0 : -pad, to = u1 + pad, st = s.el.style;
+        s.half = (u1 - u0) / 2;
+        s.at = u0 + s.half - HALF;
+        st.left = (from - u0 - s.half) + 'px';
+        st.width = (to - from) + 'px';
+        st.transformOrigin = (u0 + s.half - from) + 'px 50%';
+        s.el.firstChild.style.left = -from + 'px';
+      });
+    });
+  }
   root.classList.add('is-ready');
 
   /* ---------- 画一帧 ----------
@@ -118,7 +135,6 @@
   /* ---------- 手指 ---------- */
   var down = false, decided = false, pid = null;
   var startX = 0, startY = 0, startPos = 0, downAt = 0, trail = [];
-  function scale() { return NN && NN.scale ? NN.scale() : 1; }
 
   root.addEventListener('pointerdown', function (e) {
     if (down || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -175,8 +191,9 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; sync(); }).observe(root);
   function onReduce() { if (reduceMQ.matches) { rest(); vel = 0; settle(); } sync(); }
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
-  window.addEventListener('resize', render);
+  window.addEventListener('resize', function () { cut(); render(); });
 
+  cut();
   render();
   sync();
 
