@@ -103,16 +103,17 @@ export default function ContactSection() {
             </div>
           </article>
 
-          {/* WeChat: the QR code is shown directly, so phones need no hover. */}
-          <article className={cardClass}>
+          {/* WeChat: the QR code is shown directly, so phones need no hover.
+              Computers: text and button on the left, the QR code on the right. */}
+          <article className={`${cardClass} lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_auto_1fr]`}>
             <div className="flex items-center gap-3">
               <span className={iconBoxClass} aria-hidden>
                 <WeChatIcon className="h-5 w-5" />
               </span>
               <h3 className="text-sm font-semibold">{t.contact.wechatTitle}</h3>
             </div>
-            <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
-              <div className="mx-auto w-40 shrink-0 rounded-2xl bg-white p-2 sm:mx-0">
+            <div className="flex flex-col gap-6 sm:flex-row-reverse sm:items-center sm:justify-between lg:contents">
+              <div className="mx-auto w-40 shrink-0 rounded-2xl bg-white p-2 sm:mx-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={CONTACT_WECHAT_QR}
@@ -124,14 +125,14 @@ export default function ContactSection() {
                   className="block h-auto w-full"
                 />
               </div>
-              <div className="flex min-w-0 flex-col gap-2">
+              <div className="flex min-w-0 flex-col gap-2 lg:col-start-1 lg:row-start-2">
                 <p className="text-base sm:text-xl font-semibold tracking-tight break-all">
                   {CONTACT_WECHAT_ID}
                 </p>
                 <p className="text-sm leading-relaxed text-foreground/60">{t.contact.wechatHint}</p>
               </div>
             </div>
-            <div className="mt-auto flex flex-col sm:flex-row gap-3">
+            <div className="mt-auto flex flex-col sm:flex-row gap-3 lg:col-start-1 lg:row-start-3">
               <button
                 type="button"
                 className={primaryAction}
