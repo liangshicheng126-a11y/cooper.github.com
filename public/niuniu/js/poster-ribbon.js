@@ -18,8 +18,6 @@
   var GAP = 12;                 // 海报间距
   var FLAT = 0.67;              // 屏幕中间这一段完全不变形（0 是正中，1 是屏幕边缘）：居中的海报和标题保持横平竖直
   var BEND = 0.11;              // 屏幕边缘处高出多少：过了 FLAT 才平滑地弯起来，到边缘时高 11%
-  var FADE_FROM = -1.6;         // 海报中心越过这里开始整张变淡
-  var FADE_TO = -1.78;          // 到这里完全看不见（此时整张刚好滑出左边）
   var RELEASE_TAU = 0.4;        // 松手后，从手速回到匀速用的时间（秒）
   var FLING_MAX = 1400;         // 惯性最快多少（每秒走的距离）
   var HOLD_MS = 350;            // 按住超过这么久算「按住暂停」，松开时不当成点击
@@ -49,16 +47,16 @@
   var canvas = document.createElement('canvas');
   canvas.className = 'ribbon-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  root.insertBefore(canvas, root.querySelector('.ribbon-fade'));
+  root.appendChild(canvas);
   var gl = null, flat2d = null, loc = null, tex = [], K = 0, topPx = 0, ready = false;
 
   var VERT = 'attribute vec2 p;uniform vec2 span;uniform vec2 box;varying vec2 at;' +
     'void main(){at=vec2(mix(span.x,span.y,p.x),p.y*box.y);gl_Position=vec4(at.x/box.x*2.-1.,1.-p.y*2.,0.,1.);}';
-  var FRAG = 'precision highp float;varying vec2 at;uniform sampler2D img;uniform vec2 box;uniform vec4 card;uniform vec2 bend;uniform float alpha;' +
+  var FRAG = 'precision highp float;varying vec2 at;uniform sampler2D img;uniform vec2 box;uniform vec4 card;uniform vec2 bend;' +
     'void main(){float e=min(1.3,(abs(at.x/box.x*2.-1.)-bend.x)/(1.-bend.x));float f=e>0.?1.+bend.y*e*e:1.;' +
     'float mid=card.y+card.w*.5;vec2 q=vec2(at.x-card.x,(at.y-mid)/f+card.w*.5);' +
     'vec2 pad=vec2(' + PAD + '.);vec2 uv=(q+pad)/(ceil(card.zw)+2.*pad);' +
-    'gl_FragColor=(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)?vec4(0.):texture2D(img,uv)*alpha;}';
+    'gl_FragColor=(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)?vec4(0.):texture2D(img,uv);}';
 
   function startGL() {
     gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
@@ -79,7 +77,7 @@
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     loc = {};
-    ['span', 'box', 'card', 'bend', 'alpha'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ['span', 'box', 'card', 'bend'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     tex = items.map(function () { return gl.createTexture(); });
     K = 0;
     return true;
@@ -171,15 +169,14 @@
     if (flat2d) flat2d.clearRect(0, 0, canvas.width, canvas.height);
     else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
   }
-  function drawGL(i, x, o) {
+  function drawGL(i, x) {
     gl.bindTexture(gl.TEXTURE_2D, tex[i]);
     gl.uniform2f(loc.span, x * K - PAD, (x + CARD_W) * K + PAD);
     gl.uniform4f(loc.card, x * K, topPx, CARD_W * K, CARD_H * K);
-    gl.uniform1f(loc.alpha, o);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   // 没有 WebGL 时：中间平整的一段整块画，两边弯的部分每 2 个像素一列，各自按那里的高度拉长
-  function draw2D(i, x, o) {
+  function draw2D(i, x) {
     var W = canvas.width, H = canvas.height, m = W / 2, mid = topPx + CARD_H * K / 2;
     var f0 = Math.ceil(m * (1 - FLAT)), f1 = Math.floor(m * (1 + FLAT)), left = x * K - PAD, right = (x + CARD_W) * K + PAD;
     function strip(a, b, f) {
@@ -191,7 +188,6 @@
       flat2d.restore();
     }
     function tall(c) { var e = (Math.abs(c / m - 1) - FLAT) / (1 - FLAT); return e > 0 ? 1 + BEND * e * e : 1; }
-    flat2d.globalAlpha = o;
     strip(f0, f1, 1);
     for (var a = f0; a > 0; a -= 2) strip(Math.max(0, a - 2), a, tall(a - 1));
     for (var b = f1; b < W; b += 2) strip(b, Math.min(W, b + 2), tall(b + 1));
@@ -205,11 +201,9 @@
       var item = items[i], show = Math.abs(d) < MID + HALF + 2;
       if (item._show !== show) { item._show = show; item.style.visibility = show ? 'visible' : 'hidden'; }
       if (!show) continue;
-      var x = MID + d - HALF, t = d / MID;
-      var o = t > FADE_FROM ? 1 : Math.max(0, (t - FADE_TO) / (FADE_FROM - FADE_TO));
+      var x = MID + d - HALF;
       item.style.transform = 'translate3d(' + x.toFixed(3) + 'px,0,0)';   // 页面上的那张跟着走：负责点击和读屏，画布没准备好时直接显示它
-      if (item._o !== o) { item._o = o; item.style.setProperty('--fade', o.toFixed(3)); }
-      if (ready) (flat2d ? draw2D : drawGL)(i, x, o);
+      if (ready) (flat2d ? draw2D : drawGL)(i, x);
     }
   }
 

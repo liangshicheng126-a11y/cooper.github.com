@@ -451,12 +451,11 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 /* 顶部海报：弯曲流动带，由 js/poster-ribbon.js 逐帧移动；弯曲画在 .ribbon-canvas 上，画好后（.is-gl）页面上的海报变透明，只负责点击和读屏 */
 .poster-ribbon { position: absolute; left: 0; top: 151.38px; width: 375px; height: 180px; overflow: hidden; touch-action: pan-y; contain: strict; }   /* 上下比海报各多 18px，给两边变高的部分留位置 */
 .poster-ribbon.is-dragging { cursor: grabbing; }
-.ribbon-item { position: absolute; left: 0; top: 18px; opacity: var(--fade, 1); visibility: hidden; will-change: transform; }
+.ribbon-item { position: absolute; left: 0; top: 18px; visibility: hidden; will-change: transform; }
 .ribbon-item:nth-child(1) { visibility: visible; transform: translate3d(45.5px, 0, 0); }   /* 脚本运行前的第一眼 */
 .poster-ribbon.is-gl .ribbon-item { opacity: 0; }
 .ribbon-canvas { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
 .poster-ribbon.is-gl .ribbon-canvas { opacity: 1; }
-.ribbon-fade { position: absolute; left: 0; top: 0; width: 40px; height: 180px; z-index: 1; pointer-events: none; transform: translateZ(0); background: linear-gradient(90deg, #cff434 0%, rgba(207, 244, 52, 0.86) 16%, rgba(207, 244, 52, 0.5) 44%, rgba(207, 244, 52, 0.16) 74%, rgba(207, 244, 52, 0) 100%); }
 
 .banner { position: relative; flex: none; width: 284px; height: 144px; border-radius: 16px; overflow: hidden; background: #2d3b2a; }
 .banner img { position: absolute; left: 0; top: 0; width: 284px; height: 144px; object-fit: cover; }
