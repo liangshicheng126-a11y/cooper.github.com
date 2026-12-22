@@ -48,19 +48,22 @@
     var url='https://uri.amap.com/search?keyword='+encodeURIComponent(v.name+' '+v.addr)+'&city='+encodeURIComponent('上海')+'&view=map&src=niuniu&callnative=0';
     $('mpExternalMap').href=url;$('mpLocationImage').href=url;
   }
-  function radio(name,value,label,on){return'<label class="mp-radio"><input type="radio" name="'+name+'" value="'+esc(value)+'"'+(on?' checked':'')+'><span class="mp-radio-symbol">'+img('assets/map/radio.svg')+img('assets/map/dot.svg')+'</span><span>'+esc(label)+'</span></label>';}
+  function radio(name,value,label,on){return'<label class="mp-radio"><input type="radio" name="'+name+'" value="'+esc(value)+'"'+(on?' checked':'')+'><span>'+esc(label)+'</span></label>';}
   function locationOptions(){
-    var choices=locationTab==='radius'?[['','不限'],['walk','步行10分钟'],['0.5','500 米'],['1','1000米'],['3','3000米']]:locationTab==='area'?AREAS.map(function(a){return[a,a||'不限'];}):METROS.map(function(m){return[m,m?m+'站附近':'不限'];});
+    var choices=locationTab==='radius'?[['','不限'],['walk','步行10分钟'],['0.5','500米'],['1','1000米'],['3','3000米']]:locationTab==='area'?AREAS.map(function(a){return[a,a||'不限'];}):METROS.map(function(m){return[m,m?m+'站附近':'不限'];});
     var value=locationTab==='radius'?(draft.walk?'walk':draft.radius):draft[locationTab];
     return'<fieldset class="mp-radio-list"><legend>'+(locationTab==='radius'?'距离':locationTab==='area'?'行政区':'地铁')+'</legend>'+choices.map(function(c){return radio('mp-location',c[0],c[1],String(value)===c[0]);}).join('')+'</fieldset>';
   }
   function moreOptions(){
     var qualities=[['4','4分以上',img('assets/map/quality4.svg')],['5','5分场地',img('assets/map/quality5.svg')],['strict','牛牛严选',img('assets/map/qualityStrict.svg')],['chain','连锁品牌','<span class="mp-diamond">'+img('assets/map/diamond.svg')+'</span>']];
-    return'<div class="mp-more-content"><fieldset class="mp-more-group mp-quality-group"><legend>品质</legend><div class="mp-quality-options">'+qualities.map(function(q){var on=draft.quality===q[0];return'<button type="button" class="mp-quality'+(on?' is-on':'')+'" data-mp-quality="'+q[0]+'" aria-pressed="'+on+'"><span class="mp-quality-icon">'+q[2]+'</span><span>'+q[1]+'</span></button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>优惠</legend><div class="mp-offers">'+[['voucher','可用代金券'],['limited','限时场地']].map(function(o){return'<button type="button" class="mp-offer'+(draft[o[0]]?' is-on':'')+'" data-mp-offer="'+o[0]+'" aria-pressed="'+!!draft[o[0]]+'">'+o[1]+'</button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>价格</legend><div class="mp-price-inputs"><input type="text" inputmode="decimal" maxlength="10" name="mp-min-price" aria-label="最低价格" placeholder="0" value="'+esc(draft.minPrice)+'"><span>－</span><input type="text" inputmode="decimal" maxlength="10" name="mp-max-price" aria-label="最高价格" placeholder="不限" value="'+esc(draft.maxPrice)+'"></div><p class="mp-filter-error" id="mpFilterError" role="alert" hidden></p></fieldset>'+'<i class="mp-rule"></i>'+'</div>';
+    return'<div class="mp-more-content"><fieldset class="mp-more-group mp-quality-group"><legend>品质</legend><div class="mp-quality-options">'+qualities.map(function(q){var on=draft.quality===q[0];return'<button type="button" class="mp-quality'+(on?' is-on':'')+'" data-mp-quality="'+q[0]+'" aria-pressed="'+on+'"><span class="mp-quality-icon">'+q[2]+'</span><span>'+q[1]+'</span></button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>优惠</legend><div class="mp-offers">'+[['voucher','可用代金券'],['limited','限时场地']].map(function(o){return'<button type="button" class="mp-offer'+(draft[o[0]]?' is-on':'')+'" data-mp-offer="'+o[0]+'" aria-pressed="'+!!draft[o[0]]+'">'+o[1]+'</button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>价格</legend><div class="mp-price-inputs"><input type="text" inputmode="decimal" maxlength="10" name="mp-min-price" aria-label="最低价格" placeholder="0" value="'+esc(draft.minPrice)+'"><span>－</span><input type="text" inputmode="decimal" maxlength="10" name="mp-max-price" aria-label="最高价格" placeholder="不限" value="'+esc(draft.maxPrice)+'"></div><p class="mp-filter-error" id="mpFilterError" role="alert" hidden></p></fieldset></div>';
   }
   function renderFilter(){
     var tabs=$('mpFilterTabs');tabs.hidden=activeGroup!=='location';tabs.innerHTML=activeGroup==='location'?[['radius','距离'],['area','行政区'],['metro','地铁']].map(function(t){var on=locationTab===t[0];return'<button type="button" role="tab" data-mp-location-tab="'+t[0]+'" class="'+(on?'is-on':'')+'" aria-selected="'+on+'">'+t[1]+'</button>';}).join('')+'<i></i>':'';
-    $('mpFilterOptions').innerHTML=activeGroup==='location'?locationOptions():moreOptions();
+    var box=$('mpFilterOptions');box.innerHTML=activeGroup==='location'?locationOptions():moreOptions();
+    /* 选中的那行在下面被挡住时，滚到中间，打开就能看到选了哪个 */
+    var on=box.querySelector('input:checked'),row=on&&on.parentNode,top=row?row.offsetTop-box.offsetTop:0;
+    box.scrollTop=row&&top+row.offsetHeight>box.clientHeight?top-(box.clientHeight-row.offsetHeight)/2:0;
   }
   function closeFilter(restore){
     if(!activeGroup)return;activeGroup=null;draft=null;$('mpFilterPanel').hidden=true;$('mpFilterDismiss').hidden=true;
@@ -68,7 +71,7 @@
     if(restore!==false&&filterFocus&&filterFocus.isConnected)filterFocus.focus({preventScroll:true});
   }
   function openFilter(group){
-    if(activeGroup===group){closeFilter();return;}closeFilter(false);activeGroup=group;lastFilter=group;draft=M.draft(group);filterFocus=document.querySelector('[data-mp-group="'+group+'"]');
+    if(activeGroup===group){closeFilter();return;}$('mpFilterDismiss').classList.toggle('is-still',!!activeGroup);closeFilter(false);activeGroup=group;lastFilter=group;draft=M.draft(group);filterFocus=document.querySelector('[data-mp-group="'+group+'"]');
     $('mpFilterPanel').setAttribute('aria-label',group==='location'?'距离和区域筛选':'品质优惠和价格筛选');$('mpFilterPanel').hidden=false;$('mpFilterDismiss').hidden=false;filterFocus.classList.add('is-open');filterFocus.setAttribute('aria-expanded','true');renderFilter();renderMap();
     var first=$('mpFilterPanel').querySelector('[aria-selected="true"]')||$('mpFilterPanel').querySelector('button,input');if(first)first.focus({preventScroll:true});
   }
