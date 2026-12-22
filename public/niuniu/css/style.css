@@ -121,7 +121,10 @@ p { white-space: nowrap; }
   contain: layout paint;
 }
 /* 手机上全屏，不画外壳 */
-html[data-mode="full"] .viewport { display: block; bottom: auto; height: var(--visible-height, 100dvh); }
+/* 手机上不用 position: fixed：一个「固定在屏幕上、整屏大小」的外框会被 iPhone Safari 当成底栏，
+   把底部工具栏那一块涂成实心底色（而且页面一打开就记住，之后整页滚动也不恢复），内容就透不到工具栏后面。
+   手机上 html/body 本身不滚动，用 absolute 看起来和 fixed 完全一样。 */
+html[data-mode="full"] .viewport { position: absolute; display: block; bottom: auto; height: var(--visible-height, 100dvh); }
 html[data-mode="full"] .device {
   --bezel: 0px;
   border-radius: 0; box-shadow: none; background: none;
