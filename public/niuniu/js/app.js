@@ -788,6 +788,7 @@
     var name = t.getAttribute('data-tab');
     if (name === 'map' && tabbar.getAttribute('data-center') === 'publish') {
       if (current === 'shequ' && NN.notes) { NN.notes.compose(); return; }
+      if (NN.publish) { NN.publish.choose(); return; }
       toast('发布功能' + DEFAULT_TOAST);
       return;
     }

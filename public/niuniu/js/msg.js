@@ -14,7 +14,7 @@
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
   var EASE_IO = 'cubic-bezier(0.77, 0, 0.175, 1)';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function img(name) { return 'assets/img/' + name + '.jpg'; }
+  function img(name) { return name.indexOf('/') >= 0 ? name : 'assets/img/' + name + '.jpg'; }
 
   /* ---------- 1. 数据：人和会话 ---------- */
   var USERS = {
@@ -570,7 +570,7 @@
     setQuote(null);
     requestAnimationFrame(function () { toBottom(false); });
   }
-  NN.hooks.chat = { enter: renderChat };
+  NN.hooks.chat = { enter: renderChat, resume: function () { if (NM.cur && NM.cur.kind === 'group' && CHATS.indexOf(NM.cur) < 0) { NN.toast('你已退出这个群聊'); NN.back(); } } };
 
   // 发出一条消息：会话挪到最前（置顶的除外），被隐藏 / 删除的会话重新出现
   function pushMsg(c, m) {
@@ -773,6 +773,43 @@
     NN.go('chat');
   }
   NM.chatWith = chatWith;
+  /* 联系活动负责人 / 组局发起人：没聊过就新开一个私信，顺手把这一场的卡片带上 */
+  NM.askHost = function (name, av, card) {
+    var id = 'h-' + name, c = byId(id);
+    if (!c) {
+      c = { id: id, name: name, av: av, kind: 'pm', time: '刚刚', msgs: [{ s: '你可以在这里问' + name + '活动相关的问题' }, { me: 1, share: card }, { who: name, text: '你好，关于这一场想了解什么？时间、水平、装备都可以问我。' }] };
+      var at = 0; while (at < CHATS.length && CHATS[at].pin) at++;
+      CHATS.splice(at, 0, c);
+    }
+    openChat(c);
+  };
+  /* 报名成功自动进群、取消报名自动退群 */
+  NM.joinGroup = function (o, type, meet) {
+    if (byId('g-' + o.id)) return;
+    var word = { act: '活动群', game: '组局群', match: '赛事群' }[type], role = { act: '群主', game: '发起人', match: '主办方' }[type], done = type === 'game' ? '已加入 ' : '已报名 ';
+    var c = {
+      id: 'g-' + o.id, order: o.id, name: (o.name.length > 9 ? o.name.slice(0, 9) + '…' : o.name) + ' · ' + word, title: (o.name.length > 8 ? o.name.slice(0, 8) + '…' : o.name) + ' (' + o.n + ')', av: type === 'game' ? 'av-people' : 'av-court', kind: 'group', time: '刚刚', badge: 1,
+      notice: C.day(o.date) + ' ' + meet + ' ' + o.place + '集合', card: [o.img, o.name, C.day(o.date) + ' ' + o.s + '–' + o.e + ' · ' + o.place, type === 'game' ? '已加入' : '已报名', done + o.n + '/' + o.cap + ' 人'],
+      msgs: [{ t: '刚刚' }, { s: '你已报名「' + o.name + '」，已自动加入本群' }, { who: o.org, role: role, text: type === 'match' ? '欢迎参赛！请 ' + meet + ' 前到场签到，分组和赛程会在群里公布。' : '欢迎新朋友！' + C.day(o.date) + ' ' + meet + ' 在' + o.place + '集合，有问题随时在群里说。' }]
+    };
+    var at = 0; while (at < CHATS.length && CHATS[at].pin) at++;
+    CHATS.splice(at, 0, c);
+    renderPm(); syncBadges();
+  };
+  function groupOf(orderId) { var o = NN.store.get(orderId); return byId('g-' + orderId) || CHATS.filter(function (c) { return c.key && o && c.key === o.key; })[0]; }
+  NM.leaveGroup = function (o) {
+    var c = groupOf(o.id), i = CHATS.indexOf(c);
+    if (i >= 0) CHATS.splice(i, 1);
+    renderPm(); syncBadges();
+  };
+  NM.openGroup = function (orderId) { var c = groupOf(orderId); if (c) openChat(c); else NN.toast('群聊已经解散了'); };
+  /* 群里的活动卡片：自己报过名的看订单，没报名的看活动 */
+  $('chCard').addEventListener('click', function () {
+    var c = NM.cur, o = c && (c.order ? NN.store.get(c.order) : c.key ? NN.store.byKey(c.key) : null);
+    if (o) { NN.orders.open(o.id); return; }
+    var it = c && NN.juniu.items.filter(function (x) { return x.title === c.card[1]; })[0];
+    if (it) NN.event.open(it.id); else NN.toast('这一场已经结束了');
+  });
   NM.openSupport = function (orderId) { if (orderId) kf.order = orderId; openChat(byId('kefu')); };
 
   /* ---------- 6. 牛牛客服 ---------- */
@@ -1086,6 +1123,7 @@
     NN.openSheet('share');
   }
   NM.openShare = openShare;
+  NM.sendCard = function (uid, card) { pushMsg(pmWith(uid), { me: 1, share: card }); };
   $('shFriends').addEventListener('click', function (e) {
     var b = e.target.closest('[data-f]');
     if (!b) return;

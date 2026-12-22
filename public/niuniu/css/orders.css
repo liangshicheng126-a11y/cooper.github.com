@@ -80,7 +80,15 @@
 .od-card { padding: 20px; border-radius: 20px; background: #fff; }
 .od-card h3 { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 700; }
 .od-title { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-.od-title b { font-size: 16px; line-height: 24px; font-weight: 700; }
+.od-title b { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; font-weight: 700; }
+.od-go { position: relative; flex: none; display: flex; align-items: center; gap: 2px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.od-go::after { content: ""; position: absolute; inset: -13px -8px; }
+.od-go img { width: 12px; height: 12px; }
+.od-pub { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--brand-soft); }
+.od-pub > div { flex: 1; min-width: 0; }
+.od-pub b { display: block; font-size: 14px; line-height: 20px; font-weight: 700; }
+.od-pub span { display: block; margin-top: 2px; font-size: 12px; line-height: 18px; color: #5f6672; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.od-pub .or-btn { flex: none; }
 .od-kv { display: flex; gap: 16px; font-size: 12px; line-height: 18px; }
 .od-kv + .od-kv { margin-top: 14px; }
 .od-kv > span { flex: none; width: 60px; color: var(--text-secondary); }

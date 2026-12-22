@@ -141,7 +141,8 @@
   }
   function kv(k, v, cls) { return '<div class="od-kv' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><div>' + v + '</div></div>'; }
   function info(o) {
-    var h = '<div class="od-title">' + (o.kind === 'book' || o.kind === 'deal' ? sportBox(o.sport) : photo(o)) + '<b>' + esc(o.kind === 'book' ? o.sport : o.kind === 'deal' ? o.pack : o.name) + '</b></div>';
+    var h = '<div class="od-title">' + (o.kind === 'book' || o.kind === 'deal' ? sportBox(o.sport) : photo(o)) + '<b>' + esc(o.kind === 'book' ? o.sport : o.kind === 'deal' ? o.pack : o.name) + '</b>' +
+      (o.ref && (!o.ref.ev || NN.juniu.get(o.ref.ev)) ? '<button class="od-go" data-oa="event" data-id="' + o.id + '">查看活动<img src="assets/icons/chev-12-g6.svg" alt=""></button>' : '') + '</div>';
     var d = o.date ? o.date + '（' + C.week(o.date) + '）' : '';
     if (o.kind === 'book') h += kv('预订日期', d) + kv('时间场地', esc(o.court) + ' · ' + o.s + '–' + o.e) + (o.note ? kv('场地类型', esc(o.note)) : '');
     else if (o.kind === 'deal') h += kv('有效期至', C.full(o.until) + ' 23:59') + kv('购买数量', (o.count || 1) + ' 张');
@@ -156,7 +157,7 @@
       var tip = { refund: '到账时间以支付渠道通知为准', refunded: '退款完成时间 ' + (o.refundAt || ''), refundfail: '原支付账户异常，无法入账', expired: '到账时间以支付渠道通知为准' }[o.st];
       h += '<i class="od-line"></i>' + kv('退款金额', yuan(o.back || o.pay) + ' · ' + { refund: '原路退回', refunded: '已原路退回', refundfail: '原路退回失败', expired: '过期自动原路退回' }[o.st] + '<small>' + tip + '</small>');
     } else if (o.kind === 'book' && (o.st === 'use' || o.st === 'review' || o.st === 'done')) {
-      h += '<i class="od-line"></i>' + kv('预订人手机', '139 **** <b class="od-ok">9876</b>' + (o.st === 'use' ? '<small>到场报后四位，或出示下方二维码</small>' : ''));
+      h += '<i class="od-line"></i>' + kv('预订人手机', '138 **** <b class="od-ok">9807</b>' + (o.st === 'use' ? '<small>到场报后四位，或出示下方二维码</small>' : ''));
     }
     return '<section class="od-card">' + h + '</section>';
   }
@@ -183,7 +184,7 @@
     else if (o.kind === 'course') t = r.ok ? [['未上的课可退', 'ok']] : [['课时已用完', 'warn']];
     else if (!o.pay) t = [['免费取消', 'ok']];
     else t = [['提前退', 'ok'], ['不支持改签', 'warn']];
-    var line = o.kind === 'deal' || o.kind === 'course' ? r.rule : !o.pay ? '开始前都可以取消，把名额让给别人' : C.cn(C.add(o.date, -1)) + ' ' + o.s + ' 前全额退款，之后到开始前收 20% 手续费';
+    var line = o.kind === 'deal' || o.kind === 'course' ? r.rule : !o.pay ? '开始前都可以取消，把名额让给别人' : o.wait ? '没有补上位置全额退回；补上以后，开始前 24 小时以上取消全额退' : C.past(C.add(o.date, -1), o.s) ? '离开始已经不到 24 小时，取消收 20% 手续费' : C.cn(C.add(o.date, -1)) + ' ' + o.s + ' 前全额退款，之后到开始前收 20% 手续费';
     return '<section class="od-card">' + kv('退改规则', line + '<span class="od-tags">' + t.map(function (x) { return '<i class="is-' + x[1] + '">' + x[0] + '</i>'; }).join('') + '</span>') + '</section>';
   }
   function myReview(o) {
@@ -194,7 +195,7 @@
   function renderDetail() {
     var o = cur && ST.get(cur);
     if (!o) return;
-    $('odBody').innerHTML = banner(o) + info(o) + qrCard(o) + progress(o) + myReview(o) + place(o) + rule(o);
+    $('odBody').innerHTML = banner(o) + info(o) + gameCard(o) + qrCard(o) + progress(o) + myReview(o) + place(o) + rule(o);
     var b = opsHTML(o, true);
     $('odBar').innerHTML = '<button class="od-act" data-oa="kefu" data-id="' + o.id + '"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 10V8.5a6 6 0 0112 0V10M3 9.5h1.5a.8.8 0 01.8.8v2.4a.8.8 0 01-.8.8H4.2A1.2 1.2 0 013 12.3V9.5zM15 9.5h-1.5a.8.8 0 00-.8.8v2.4a.8.8 0 00.8.8h.3A1.2 1.2 0 0015 12.3V9.5zM14.5 13.5c-.6 1.5-2 2-3.9 2" stroke="#323233" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>联系客服</button>' +
       '<button class="od-act" data-oa="share" data-id="' + o.id + '"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M10.5 3.5L16 8.2l-5.5 4.7V10C6.5 10 4 11.2 2 14.3 2.6 9.8 5.5 6.9 10.5 6.5v-3z" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>分享</button><div class="od-ops">' + b + '</div>';
@@ -227,7 +228,7 @@
     $('ocName').textContent = o.kind === 'deal' || o.kind === 'course' ? o.name + ' · ' + (o.kind === 'deal' ? o.pack : '课包') : o.name;
     $('ocWhen').textContent = o.date ? C.long(o.date) + ' ' + o.s + '–' + o.e + (o.court ? ' · ' + o.court : '') : '有效期至 ' + C.full(o.until);
     $('ocCode').textContent = ST.code(o);
-    $('ocTip').textContent = sign ? '到场后给组织者扫码签到' : '给工作人员扫码，或报手机号后四位 9876';
+    $('ocTip').textContent = sign ? '到场后给组织者扫码签到' : '给工作人员扫码，或报手机号后四位 9807';
     $('ocOpen').setAttribute('data-order', o.id);
     NN.openSheet('ordcode');
   }
@@ -253,6 +254,20 @@
 
   /* ---------- 6. 各个按钮 ---------- */
   function ask(cfg) { NN.club.dialog(cfg); }
+  /* 报名订单 → 回到那一场：聚牛的去活动详情，俱乐部的去俱乐部活动页 */
+  function openEvent(o) {
+    if (o.ref.ev) { NN.event.open(o.ref.ev); return; }
+    NN.club.S.club = o.ref.club;
+    if (o.ref.type === 'ev') { NN.club.S.ev = o.ref.id; NN.club.S.evTab = 'intro'; NN.go('clevent'); } else { NN.club.S.act = o.ref.id; NN.go('clact'); }
+  }
+  /* 已经付款、还没开始的订场：可以拿来发布组局；发布过的显示报名进度 */
+  function gameCard(o) {
+    if (o.kind !== 'book' || o.st !== 'use') return '';
+    var it = o.pub && NN.juniu.get(o.pub);
+    if (it) return '<section class="od-card od-pub" data-ev="' + it.id + '" role="button"><div><b>已发布组局 · ' + it.n + '/' + it.cap + ' 人</b><span>' + esc(it.title) + '</span></div><button class="or-btn">查看</button></section>';
+    if (!NN.publish.canUse(o)) return '';
+    return '<section class="od-card od-pub"><div><b>缺人一起打？</b><span>用这片场地发布组局，招募球友一起分摊</span></div><button class="or-btn is-pri" data-oa="pub" data-id="' + o.id + '">发布组局</button></section>';
+  }
   function placeOf(o) {
     if (o.v != null) return NN.map.find('venue-' + o.v);
     return { name: o.place || o.name, sports: [o.sport || '运动'], addr: addrOf(o), dist: o.km || '', walk: '', hours: '' };
@@ -266,6 +281,8 @@
   }
   var act = {
     open: function (o) { openOrder(o.id); },
+    event: openEvent,
+    pub: function (o) { NN.publish.fromOrder(o.id); },
     code: function (o) { openCode(o.id); },
     refund: function (o) { openRefund(o.id); },
     pay: function (o) {
@@ -287,7 +304,7 @@
         onOk: function () { ST.cancel(o.id, o.wait ? '你已退出候补' : '你已取消报名'); NN.toast(o.wait ? '已退出候补' : '已取消报名'); if (NN.current() === 'orderd') renderDetail(); } });
     },
     again: function (o) {
-      if (o.kind === 'join') { NN.go('juniu', 'tab'); return; }
+      if (o.kind === 'join') { if (o.ref && (!o.ref.ev || NN.juniu.get(o.ref.ev))) openEvent(o); else NN.go('juniu', 'tab'); return; }
       if (o.v != null) { NN.booking.S.v = NN.booking.VENUES[o.v]; NN.booking.S.sport = o.sport; NN.go('venue'); return; }
       NN.go('book');
     },
@@ -447,5 +464,6 @@
     if (page === 'orderd') renderDetail();
   });
 
-  NN.orders = { open: openOrder, list: openList, code: openCode, reviewHTML: reviewHTML, sportBox: sportBox, tagText: tagText };
+  NN.orders = {
+    event: openEvent, open: openOrder, list: openList, code: openCode, reviewHTML: reviewHTML, sportBox: sportBox, tagText: tagText };
 })();

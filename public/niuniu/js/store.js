@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var NN = window.NN, C = NN.clock;
-  var I = 'assets/img/', O = 'assets/order/', subs = [], serial = 0;
+  var I = 'assets/img/', O = 'assets/order/', subs = [], undo = [], serial = 0;
 
   /* 状态：pay 待付款 / use 待使用 / review 待评价 / done 已完成 / refund 退款中 / refunded 已退款 / refundfail 退款失败 / cancel 已取消 / expired 已过期 */
   function stamp(day, hm) { return day + ' ' + hm; }
@@ -42,15 +42,15 @@
       img: I + 'act-tennis.jpg', made: stamp(C.at(-2), '21:40') },
     { kind: 'book', st: 'use', name: '星跃篮球馆', v: 1, sport: '篮球', court: '2号场', date: C.at(8), s: '18:00', e: '20:00', km: 2.1, total: 160, off: 10,
       img: I + 'venue-xingyue.jpg', made: stamp(C.at(-3), '09:52') },
-    { kind: 'join', st: 'use', name: C.week(run) + '滨江夜跑', sport: '跑步', group: '轻松组', org: '小乔', n: 14, cap: 20, place: '徐汇滨江跑道', addr: '徐汇区龙腾大道3398号',
+    { key: 'run', chat: true, kind: 'join', st: 'use', name: C.week(run) + '滨江夜跑', sport: '跑步', group: '轻松组', org: '小乔', n: 14, cap: 20, place: '徐汇滨江跑道', addr: '徐汇区龙腾大道3398号',
       date: run, s: '19:30', e: '21:00', km: 5.6, total: 29, img: I + 'act-run.jpg', made: stamp(C.at(-3), '22:05') },
     { key: 'later', kind: 'book', st: 'use', name: '妞妞羽毛球馆', v: 0, sport: '羽毛球', court: '3号场', date: C.at(12), s: '16:00', e: '18:00', km: 4.3, total: 100, off: 10,
       img: I + 'venue-niuniu.jpg', made: stamp(C.at(-4), '11:30') },
-    { key: 'badminton', kind: 'join', st: 'use', name: '周末羽毛球 · 快乐挥拍', sport: '羽毛球', group: '轻对抗组', org: '牛牛', n: 12, cap: 16, place: '唐镇体育公园 · 羽毛球馆', addr: '浦东新区唐镇顾唐路1688号',
+    { key: 'badminton', chat: true, kind: 'join', st: 'use', name: '周末羽毛球 · 快乐挥拍', sport: '羽毛球', group: '轻对抗组', org: '牛牛', n: 12, cap: 16, place: '唐镇体育公园 · 羽毛球馆', addr: '浦东新区唐镇顾唐路1688号',
       date: sat, s: '10:00', e: '12:00', km: 4.8, total: 39, img: 'assets/mine/draft-cover.webp', made: stamp(C.at(-4), '19:12') },
-    { key: 'easy', kind: 'join', st: 'use', name: '轻松局 全场免费 找搭子', sport: '羽毛球', group: '组局', org: '阿凯', n: 7, cap: 8, place: '妞妞羽毛球馆', addr: '浦东新区王桥路299号', v: 0,
+    { key: 'easy', chat: true, kind: 'join', st: 'use', name: '轻松局 全场免费 找搭子', sport: '羽毛球', group: '组局', org: '阿凯', n: 7, cap: 8, place: '妞妞羽毛球馆', addr: '浦东新区王桥路299号', v: 0,
       date: C.next(0, 1), s: '10:00', e: '12:00', km: 4.3, total: 0, img: I + 'act-badminton.jpg', made: stamp(C.at(-1), '10:35') },
-    { key: 'relay', kind: 'join', st: 'use', name: '周末羽毛球多人转', sport: '羽毛球', group: '混双组', org: '同金体育中心', n: 16, cap: 16, place: '同金体育中心', addr: '浦东新区金桥路666号',
+    { key: 'relay', chat: true, kind: 'join', st: 'use', name: '周末羽毛球多人转', sport: '羽毛球', group: '混双组', org: '同金体育中心', n: 16, cap: 16, place: '同金体育中心', addr: '浦东新区金桥路666号',
       date: C.add(sat, 7), s: '09:30', e: '12:30', km: 5.2, total: 59, img: I + 'act-badminton-cover.jpg', made: stamp(C.at(-1), '10:31') },
     // 团购券、课包、体旅
     { kind: 'deal', st: 'use', name: '妞妞羽毛球馆', v: 0, sport: '羽毛球', pack: '新人体验卡', count: 1, until: C.at(27), total: 39.6, img: I + 'venue-niuniu.jpg', made: stamp(C.at(-3), '11:45') },
@@ -91,7 +91,7 @@
     var hit = false, now = C.now().getTime();
     orders.forEach(function (o) {
       if (o.st === 'use' && o.date && o.e && C.past(o.date, o.e)) { o.st = o.wait ? 'cancel' : 'review'; if (o.wait) o.why = '候补没有排到，报名费已原路退回'; hit = true; }
-      if (o.st === 'pay' && o.payEnd && now >= o.payEnd) { o.st = 'cancel'; o.why = '超时未支付，订单已自动取消'; hit = true; }
+      if (o.st === 'pay' && o.payEnd && now >= o.payEnd) { undo.forEach(function (fn) { fn(o); }); o.st = 'cancel'; o.why = '超时未支付，订单已自动取消'; hit = true; }
     });
     return hit;
   }
@@ -125,7 +125,6 @@
   }
 
   /* 取消：付过钱的走退款，没付钱的直接取消。名额怎么还回去，由各模块用 onCancel 登记 */
-  var undo = [];
   function cancel(id, why) {
     var o = get(id);
     if (!o || (o.st !== 'use' && o.st !== 'pay')) return null;

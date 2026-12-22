@@ -9,8 +9,9 @@
   var savedActs = {};
   function toAct(o) {
     return { id:o.id, title:o.name, group:o.group||o.sport, people:o.people||1, time:C.day(o.date)+' '+o.s+'–'+o.e, place:o.place||o.name, cover:o.img,
-      status:o.st==='use'?'up':(o.st==='review'||o.st==='done')?'ended':o.st==='pay'?'pay':'cancelled', wait:!!o.wait, saved:!!savedActs[o.id] };
+      status:o.st==='use'?'up':(o.st==='review'||o.st==='done')?'ended':o.st==='pay'?'pay':'cancelled', wait:!!o.wait, saved:!!savedActs[actKey(o.id)] };
   }
+  function actKey(id){var o=ST.get(id);return o&&o.ref&&o.ref.ev?o.ref.ev:id;}   // 收藏记在「这一场」上，报名前后是同一个
   function acts() {
     var rank={pay:0,up:1,ended:2,cancelled:3};
     return ST.all().filter(function(o){return o.kind==='join';}).sort(function(a,b){
@@ -56,13 +57,14 @@
     if (type==='note') { item=NN.notes.find(id); if(!item)return null; return {id:type+':'+id,type:type,target:id,title:item.title,sub:'笔记 · '+(item.topics[0]||'运动日常'),cover:item.media[0]&&item.media[0].type!=='video'?item.media[0].src:'',saved:item.saved}; }
     if (type==='venue') { item=NN.booking.VENUES[+id]; if(!item)return null; return {id:type+':'+id,type:type,target:String(id),title:item.name,sub:'场馆 · '+item.area,cover:item.photo,saved:!!item.fav}; }
     item=acts().find(function(a){return a.id===id;});
+    if (!item&&NN.juniu&&(item=NN.juniu.get(id))) return {id:type+':'+id,type:type,target:id,title:item.title,sub:NN.juniu.typeLabel(item.type)+' · '+C.day(item.date)+' '+item.s,cover:item.cover,saved:!!savedActs[id]};
     return item?{id:type+':'+id,type:type,target:id,title:item.title,sub:'活动 · '+item.group,cover:item.cover,saved:item.saved}:null;
   }
   var api=NN.mine={
     state:state, subscribe:function(fn){listeners.push(fn);}, notify:notify, resolve:resolve,
     money:function(cents){return(cents/100).toFixed(2);},
-    collections:function(type,q){var rows=[];NN.notes.state.notes.forEach(function(n){if(n.saved)rows.push(resolve('note',n.id));});NN.booking.VENUES.forEach(function(v,i){if(v.fav)rows.push(resolve('venue',String(i)));});acts().forEach(function(a){if(a.saved)rows.push(resolve('activity',a.id));});return rows.filter(function(r){return(!type||type==='all'||r.type===type)&&match(r.title+' '+r.sub,q);});},
-    toggleActivity:function(id){if(!ST.get(id))return;savedActs[id]=!savedActs[id];notify();return savedActs[id];},
+    collections:function(type,q){var rows=[];NN.notes.state.notes.forEach(function(n){if(n.saved)rows.push(resolve('note',n.id));});NN.booking.VENUES.forEach(function(v,i){if(v.fav)rows.push(resolve('venue',String(i)));});acts().forEach(function(a){if(a.saved)rows.push(resolve('activity',a.id));});Object.keys(savedActs).forEach(function(k){if(savedActs[k]&&NN.juniu.get(k)&&!ST.all().some(function(o){return actKey(o.id)===k;}))rows.push(resolve('activity',k));});return rows.filter(function(r){return(!type||type==='all'||r.type===type)&&match(r.title+' '+r.sub,q);});},
+    toggleActivity:function(id){id=actKey(id);if(!ST.get(id)&&!NN.juniu.get(id))return;savedActs[id]=!savedActs[id];notify();return savedActs[id];},isActSaved:function(id){return!!savedActs[actKey(id)];},
     record:function(type,id){var item=resolve(type,String(id));if(!item)return;state.history=state.history.filter(function(h){return h.id!==item.id;});state.history.unshift({id:item.id,type:type,target:String(id),at:Date.now(),clock:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});if(state.history.length>100)state.history.length=100;notify();},
     history:function(type,q){return state.history.map(function(h){var row=resolve(h.type,h.target);if(!row)return null;row.at=h.at;row.clock=h.clock;row.day=dayKey(h.at)===dayKey(Date.now())?'今天':dayKey(h.at)===dayKey(Date.now()-86400000)?'昨天':new Date(h.at).toLocaleDateString('zh-CN');return row;}).filter(function(r){return r&&(!type||type==='all'||r.type===type)&&match(r.title+' '+r.sub,q);});},
     clearHistory:function(){state.history=[];notify();},

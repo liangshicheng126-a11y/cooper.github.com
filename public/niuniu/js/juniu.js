@@ -60,6 +60,12 @@
     ref('match', 'night', 'e3', '跑步', '', '进阶', '1200+', C + 'photo-shoe.jpg'),
     ['match', '匹克球混双公开赛', '匹克球', addDay(SAT, 7), '10:00', '17:00', '闵行体育公园', 9.6, '牛牛运动', 22, 32, 88, '进阶', '640+', C + 'cover-pickle.jpg'],
     ['match', '新秀网球挑战赛', '网球', addDay(SUN, 7), '09:00', '17:00', '徐汇网球中心', 4.2, '徐汇网球中心', 11, 16, 120, '新手', '860+', I + 'act-tennis.jpg'],
+    mineRow('act', 'badminton', '新手', '3600+'),
+    mineRow('act', 'hold', '新手', '3600+'),
+    mineRow('game', 'easy', '新手', '9999+'),
+    mineRow('match', 'relay', '进阶', '9999+'),
+    mineRow('act', 'run', '新手', '1200+'),
+    ['act', '周末羽毛球友谊局', '羽毛球', addDay(SAT, 7), '19:00', '21:00', '唐镇体育公园', 4.8, '阿凯', 7, 8, 0, '新手', '3600+', I + 'venue-niuniu.jpg'],
     ['act', '元旦日出晨跑', '跑步', NEWYEAR, '06:30', '08:00', '徐汇滨江 · 龙美术馆', 3.8, '晨晨', 41, 100, 0, '新手', '1200+', C + 'photo-sunrise.jpg', '60% 50%']
   ];
   /* 俱乐部里已经有的活动、赛事：时间、地点、价格、人数直接读俱乐部那一份，两边报名后人数一起变 */
@@ -69,19 +75,77 @@
     row.src = src; row.club = club; row.act = id;
     return row;
   }
+  /* 我已经报名的几场（订单中心里有记录）：聚牛里也能看到，取消后人数跟着变 */
+  function mineRow(type, key, level, played) {
+    var o = NN.store.byKey(key), row = [type, o.name, o.sport, o.date, o.s, o.e, o.place, o.km, o.org, o.n, o.cap, o.total, level, played, o.img];
+    row.order = o;
+    return row;
+  }
+  /* 报名分组：收费的活动分早鸟票、正常票；免费活动分新手组、进阶组；组局、赛事只有一组 */
+  function makeGroups(it, n, cap) {
+    var c, e;
+    if (it.type === 'act' && it.price) {
+      c = Math.max(3, Math.round(cap / 3)); e = n >= cap ? c : Math.min(c - 1, n);
+      return [{ name: '早鸟票', n: e, cap: c, price: Math.round(it.price * 0.8) }, { name: '正常票', n: n - e, cap: cap - c, price: it.price }];
+    }
+    if (it.type === 'act' && cap >= 12) {
+      c = Math.round(cap / 3); e = n >= cap ? c : Math.min(c, Math.round(n / 3));
+      return [{ name: '新手组', n: n - e, cap: cap - c, price: 0 }, { name: '进阶组', n: e, cap: c, price: 0 }];
+    }
+    return [{ name: it.type === 'match' ? '公开组' : it.type === 'game' ? '一起上车' : '全部水平', n: n, cap: cap, price: it.price }];
+  }
   function sum(list, k) { return list.reduce(function (s, g) { return s + g[k]; }, 0); }
+  /* 普通场次（不是俱乐部的）：人数由各组加起来 */
+  function ready(it, groups) {
+    it.groups = groups;
+    Object.defineProperty(it, 'n', { enumerable: true, configurable: true, get: function () { return sum(it.groups, 'n'); } });
+    Object.defineProperty(it, 'cap', { enumerable: true, configurable: true, get: function () { return sum(it.groups, 'cap'); } });
+    return it;
+  }
   var ITEMS = ROWS.map(function (a, i) {
     var it = { id: 'j' + i, type: a[0], title: a[1], sport: a[2], date: a[3], s: a[4], e: a[5], place: a[6], km: a[7], org: a[8], price: a[11], level: a[12], played: a[13], cover: a[14], pos: a[15] || '' };
     if (a.src) {
       it.src = a.src; it.club = a.club; it.act = a.act;
       Object.defineProperty(it, 'n', { enumerable: true, get: function () { return a.src.groups ? sum(a.src.groups, 'signed') : a.src.signed; } });
       Object.defineProperty(it, 'cap', { enumerable: true, get: function () { return a.src.groups ? sum(a.src.groups, 'cap') : a.src.cap; } });
-    } else { it.n = a[9]; it.cap = a[10]; }
+    } else if (a.order) {
+      it.order = a.order.id; it.joined = 0; a.order.ref = { ev: it.id };
+      ready(it, [{ name: a.order.group, n: a[9], cap: a[10], price: a[11] }]);
+    } else ready(it, makeGroups(it, a[9], a[10]));
     return it;
-  }).filter(function (it) { return it.date <= LAST; })
-    .sort(function (a, b) { return a.date === b.date ? 0 : a.date < b.date ? -1 : 1; });   // 同一天按上面的先后（第三天保持设计稿的卡片顺序）
-  /* 今天的场次可能已经开始或结束：before 还没开始 / live 进行中 / over 已结束 */
-  function phase(it) { return CK.past(it.date, it.e) ? 'over' : CK.past(it.date, it.s) ? 'live' : 'before'; }
+  }).filter(function (it) { return it.date <= LAST; });
+  function sortItems() { ITEMS.sort(function (a, b) { return a.date === b.date ? 0 : a.date < b.date ? -1 : 1; }); }   // 同一天按上面的先后（第三天保持设计稿的卡片顺序）
+  sortItems();
+  function get(id) { return ITEMS.filter(function (it) { return it.id === id; })[0]; }
+  /* 报名截止：赛事是前一天中午（后天以后的场次），活动提前 2 小时，组局提前半小时 */
+  function deadline(it) {
+    if (it.until) return CK.when(it.until.slice(0, 10), it.until.slice(11));
+    if (it.type === 'match' && CK.diff(it.date) >= 2) return CK.when(addDay(it.date, -1), '12:00');
+    return new Date(CK.when(it.date, it.s).getTime() - (it.type === 'game' ? 18e5 : 72e5));
+  }
+  /* 场次进行到哪了：before 报名中 / closed 报名截止、还没开始 / live 进行中 / over 已结束 */
+  function phase(it) { return CK.past(it.date, it.e) ? 'over' : CK.past(it.date, it.s) ? 'live' : !it.src && CK.now() > deadline(it) ? 'closed' : 'before'; }
+  /* 我和这一场的关系：mine 我发起的 / pay 待付款 / wait 候补中 / in 已报名 / 空 没报名 */
+  function orderOf(it) { var id = it.src ? it.src.order : it.order; return id ? NN.store.get(id) : null; }
+  function stateOf(it) {
+    if (it.mine) return 'mine';
+    var o = orderOf(it);
+    return !o || (o.st !== 'use' && o.st !== 'pay') ? '' : o.st === 'pay' ? 'pay' : o.wait ? 'wait' : 'in';
+  }
+  function priceText(it) {
+    if (it.fee === 'aa') return '预计 ¥' + it.price + '–' + it.most;
+    if (it.src) return it.price ? '¥' + it.price : '免费';
+    var open = it.groups.filter(function (g) { return g.n < g.cap; }), p = (open.length ? open : it.groups).map(function (g) { return g.price; });
+    var lo = Math.min.apply(null, p);
+    return lo ? '¥' + lo + (lo < Math.max.apply(null, p) ? ' 起' : '') : '免费';
+  }
+  /* 取消报名、超时没付款：名额还回去 */
+  NN.store.onCancel(function (o) {
+    var it = o.ref && o.ref.ev && get(o.ref.ev);
+    if (!it || it.order !== o.id) return;
+    if (!o.wait) it.groups[it.joined].n -= 1;
+    it.order = null; it.joined = null;
+  });
 
   /* ---------- 2. 条件 ---------- */
   function emptyF() { return { sport: [], time: [], dist: 0, fee: '', level: '', open: false }; }
@@ -98,7 +162,7 @@
     if (F.time.length && F.time.indexOf(slot(it)) < 0) return false;
     if (F.dist && it.km > F.dist) return false;
     if (F.fee && it.price > (F.fee === 'free' ? 0 : +F.fee)) return false;
-    if (F.level && it.level !== F.level) return false;
+    if (F.level && it.level && it.level !== F.level) return false;          // 不限水平的场次，选哪个水平都能看到
     if (F.open && (it.n >= it.cap || phase(it) !== 'before')) return false;
     return true;
   }
@@ -126,24 +190,32 @@
   var scroller = page.querySelector('.scroll'), feedEl = $('jnFeed');
   var X_SVG = '<svg viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 
-  /* 右下角按钮：组局满员就是满员，没有候补；活动、赛事满员后可以候补 */
+  /* 右下角按钮：组局满员就是满员，没有候补；活动、赛事满员后可以候补；已经报名的直接去看订单 */
   function joinBtn(it, full, ph) {
-    if (ph !== 'before') return '<span class="btn btn-on is-off">' + (ph === 'over' ? '已结束' : '进行中') + '</span>';
-    if (full && it.type === 'game') return '<span class="btn btn-on is-off">已满员</span>';
-    return '<a class="btn btn-on tap ' + (full ? 'btn-outline' : 'btn-primary') + '" data-toast>' + (full ? '候补' : it.type === 'match' ? '报名' : '上车') + '</a>';
+    var st = stateOf(it), done = it.type === 'match' ? '已报名' : '已上车', oid = (orderOf(it) || {}).id;
+    function off(t) { return '<span class="btn btn-on is-off">' + t + '</span>'; }
+    function go(cls, t, attr) { return '<a class="btn btn-on tap ' + cls + '" role="button" ' + attr + '>' + t + '</a>'; }
+    if (ph === 'over' || ph === 'live') return off(ph === 'over' ? '已结束' : '进行中');
+    if (st === 'mine') return go('btn-outline', '我发起的', 'data-ev="' + it.id + '"');
+    if (st === 'pay') return go('btn-primary', '去支付', 'data-order="' + oid + '"');
+    if (st) return go('btn-outline', st === 'wait' ? '候补中' : done, 'data-order="' + oid + '"');
+    if (ph === 'closed') return off('已截止');
+    if (full && it.type === 'game') return off('已满员');
+    return go(full ? 'btn-outline' : 'btn-primary', full ? '候补' : it.type === 'match' ? '报名' : '上车', 'data-ev-join="' + it.id + '"');
   }
   function card(it, i) {
     var full = it.n >= it.cap, isMatch = it.type === 'match', ph = phase(it);
     var club = CLUB.clubs.filter(function (c) { return c.name === it.org; })[0];
     var lazy = i > 1 ? ' loading="lazy"' : '';
-    return '<article class="act tap" data-toast>' +
+    var over = { over: '已结束', live: '进行中', closed: '已截止' }[ph];
+    return '<article class="act tap" data-ev="' + it.id + '" role="button" tabindex="0" aria-label="' + esc(it.title) + '，' + longDay(it.date) + ' ' + it.s + '">' +
       '<div class="cover"><img decoding="async"' + lazy + ' src="' + it.cover + '"' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + ' alt=""><p class="jn-type">' + typeLabel(it.type) + '</p></div>' +
       '<div class="info">' +
         '<div class="jn-g4">' +
           '<div class="t-row"><p class="fs16 w7">' + esc(it.title) + '</p>' +
-            (ph !== 'before' ? '<span class="status-pill is-over"><p>' + (ph === 'over' ? '已结束' : '进行中') + '</p></span>' : full ? '<span class="status-pill is-full"><p>已满员</p></span>'
+            (over ? '<span class="status-pill is-over"><p>' + over + '</p></span>' : full ? '<span class="status-pill is-full"><p>已满员</p></span>'
               : '<span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span>') + '</div>' +
-          '<div class="line" style="gap:6px"><p class="w5 c-sec">#' + it.sport + '</p><p class="c-sec">' + it.played + ' 人玩过</p></div>' +
+          '<div class="line" style="gap:6px"><p class="w5 c-sec">#' + it.sport + '</p><p class="c-sec">' + (it.played ? it.played + ' 人玩过' : '刚刚发布') + '</p></div>' +
         '</div>' +
         '<div class="jn-g4">' +
           '<div class="line"><img src="assets/icons/calendar-14.svg" style="width:14px;height:14px" alt=""><p class="c-primary">' + md(it.date) + ' ' + week(it.date) + '&nbsp;&nbsp;' + it.s + '–' + it.e + '</p></div>' +
@@ -152,7 +224,7 @@
         '<div class="jn-g8">' +
           '<div class="org' + (club ? ' tap cl-org-link" data-cl="open-club" data-id="' + club.id + '" role="button" aria-label="查看' + esc(it.org) + '"' : '"') + '><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w5">' + esc(it.org) + '</p><p class="fs12 c-sec">发起</p></div>' +
           '<div class="act-row"><div><p><span class="fs14 w7">' + it.n + '/' + it.cap + '</span><span class="fs12 c-sec"> 人已' + (isMatch ? '报名' : '上车') + '</span></p>' +
-            '<p class="fs12 c-sec">' + (it.price ? '¥' + it.price : '免费') + ' · ' + LEVEL[it.level] + '</p></div>' +
+            '<p class="fs12 c-sec">' + priceText(it) + ' · ' + (LEVEL[it.level] || '不限水平') + '</p></div>' +
             joinBtn(it, full, ph) + '</div>' +
         '</div>' +
       '</div></article>';
@@ -720,7 +792,19 @@
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; closeNow(); } });
 
-  NN.juniu = { items: ITEMS, card: card, phase: phase, render: function () { render(false); }, state: S };
+  /* 发布的新场次加进来：回到聚牛时直接停在那一天 */
+  function add(it, groups) {
+    it.id = 'm' + (ITEMS.length + 1) + Date.now().toString(36).slice(-4);
+    it.mine = true;
+    ITEMS.unshift(ready(it, groups));
+    sortItems();
+    S.type = 'all'; labelEl.textContent = '全部'; S.F = emptyF(); S.date = it.date;
+    render(false);
+    return it;
+  }
+  function remove(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) { ITEMS.splice(i, 1); break; } render(false); }
+  NN.juniu = { items: ITEMS, card: card, phase: phase, render: function () { render(false); }, state: S, get: get, add: add, remove: remove,
+    stateOf: stateOf, orderOf: orderOf, deadline: deadline, priceText: priceText, typeLabel: typeLabel, LEVEL: LEVEL };
   render(false);
   NN.store.on(function () { render(false); });                 // 报名、取消后人数跟着变
 })();
