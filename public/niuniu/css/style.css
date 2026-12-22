@@ -316,7 +316,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tab[data-tab="map"] { left: 130px; }
 .tab[data-tab="juniu"] { left: 192px; }
 .tab[data-tab="mine"] { left: 254px; }
-/* 选中项加宽到 74px（黑色胶囊），和同侧的相邻项共享空间，相邻项点击区仍有 44px；中间地图入口始终居中。 */
+/* 选中项加宽到 74px（黑色胶囊），和同侧的相邻项共享空间，相邻项点击区仍有 44px；中间地图/发布入口始终居中。 */
 .tab.is-active { width: 74px; }
 .tabbar[data-active="home"] .tab[data-tab="shequ"] { left: 80px; width: 44px; }
 .tabbar[data-active="shequ"] .tab[data-tab="home"] { width: 44px; }

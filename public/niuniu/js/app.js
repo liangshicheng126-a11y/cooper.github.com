@@ -311,9 +311,8 @@
   function setTabbar(name, mapMove) {
     tabbar.classList.toggle('is-map-move', !!mapMove);
     tabbar.setAttribute('data-active', name);
-    // 每页底部导航统一成首页样式：中间一直是绿色地图入口（不再在社牛/聚牛换成「+」发布）
-    tabbar.setAttribute('data-center', 'map');
-    tabbar.querySelector('.tab-center').setAttribute('aria-label', '地图');
+    tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
+    tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'shequ' ? '发布笔记' : name === 'juniu' ? '发布' : '地图');
     if (name !== 'map') moveCapsule(CAP_X[name], !mapMove);
     Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
       t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
