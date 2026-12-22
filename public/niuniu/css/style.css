@@ -295,6 +295,10 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear 0s;
 }
+/* 手机上（无论 iPhone 还是安卓）手机/浏览器自己会在底部留出安全区和工具栏，
+   不需要再给演示里画的底部横条（34px）留位置，导航往下放 24px，离 Safari 工具栏约 25pt。
+   电脑上的手机外框仍按设计稿 34px。 */
+html[data-mode="full"] .tabbar { bottom: 10px; }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tab-capsule {
