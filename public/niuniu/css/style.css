@@ -324,10 +324,11 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
    电脑上的手机外框仍按设计稿 34px。 */
 html[data-mode="full"] .tabbar { bottom: 10px; }
 /* 微信里没有 Safari 那条工具栏，网页一直铺到屏幕最底，10px 会压到手机横条。
-   16px 打底，再加安全区的一半：有横条的 iPhone 安全区是 34，合起来约 32px（屏幕上 34pt，和设计稿一致，在横条上方约 21pt）；
+   16px 打底，再加整个安全区：有横条的 iPhone 安全区是 34，合起来约 48px（屏幕上约 51pt，在横条上方约 38pt；
+   只加一半时用户在真机上看过，觉得偏低）；
    安卓、没有横条的 iPhone 安全区是 0，就是 16px，不会飘高。env() 是屏幕上的尺寸，页面整体放大了 --s 倍，要除回来。
    html.in-wechat 由 index.html 开头的脚本加上；下面 .tab-foot 的留白用同一个数。 */
-html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-inset-bottom, 0px) * 0.5 / var(--s)); }
+html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-inset-bottom, 0px) / var(--s)); }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tab-capsule {
@@ -564,7 +565,7 @@ html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-ins
 }
 .tab-foot::before { content: ""; display: block; width: 48px; height: 46.5px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
 html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
-html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-area-inset-bottom, 0px) * 0.5 / var(--s)); }   /* 微信里导航更高，留白跟着走 */
+html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-area-inset-bottom, 0px) / var(--s)); }   /* 微信里导航更高，留白跟着走 */
 
 /* =========================================================
    社牛首页
