@@ -19,13 +19,22 @@
 /* 手机上第一帧就按手机全屏的样子排版（不等 js/app.js 下载完），和 app.js 的 layout() 算法一致。
    以前脚本没下载完时，手机先按「电脑外框」显示一下，iPhone Safari 会因此把底部工具栏那块涂成实心并记住，刷新后有时底部空白 */
 (function () {
+  var r = document.documentElement, hide = 44;
+  /* 微信自带一条标题栏，网页顶着它开始，顶部显得挤：少藏 10px，牛头标志和胶囊按钮离标题栏 16px。
+     底部导航在微信里也抬高一点，见 css/style.css 里的 html.in-wechat。只影响微信，别的浏览器仍是 44 */
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    hide = 34;
+    r.classList.add('in-wechat');
+    r.style.setProperty('--sb-hide', hide + 'px');
+  }
+  window.__nnHide = hide;   /* js/app.js 的 layout() 用同一个数 */
   var vw = window.innerWidth; if (!vw || vw > 500) return;
   var vv = window.visualViewport, vh = vv && vv.height > 0 ? vv.height : window.innerHeight;
-  var s = vw / 375, r = document.documentElement;
+  var s = vw / 375;
   r.setAttribute('data-mode', 'full');
   r.style.setProperty('--visible-height', vh + 'px');
   r.style.setProperty('--s', String(s));
-  r.style.setProperty('--H', (vh / s + 44) + 'px');
+  r.style.setProperty('--H', (vh / s + hide) + 'px');
 })();
 </script>
 <meta name="theme-color" content="#cff434">
@@ -39,7 +48,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=35aaffswipe5b2">
+<link rel="stylesheet" href="css/style.css?v=c71e9a4d22wx1">
 <link rel="stylesheet" href="css/notes.css?v=62eae56f3b6f">
 <link rel="stylesheet" href="css/mine.css?v=77a6717b8a3f">
 <link rel="stylesheet" href="css/map.css?v=1b32e164132e">
@@ -2198,7 +2207,7 @@ Running Crew.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=7d6b513a40f7"></script>
+<script src="js/app.js?v=c71e9a4d22wx1"></script>
 <script src="js/poster-ribbon.js?v=5e82f0c3nofade1"></script>
 <script src="js/clock.js?v=2179cfa475a6"></script>
 <script src="js/store.js?v=cb460a01532a"></script>

@@ -53,6 +53,7 @@
 
   --s: 1;          /* 整体缩放（脚本计算） */
   --H: 812px;      /* 手机屏幕高度（脚本计算） */
+  --sb-hide: 44px; /* 手机上整个画面往上藏多少（假状态栏的高度）；微信里少藏一点，由 index.html 开头的脚本写入 */
   --bezel: 12px;
 }
 
@@ -137,9 +138,9 @@ html[data-mode="full"] #app { border-radius: 0; }
 html[data-mode="full"] .island { display: none; }
 /* 手机上：手机自己有状态栏和底部横条，演示里画的那一份就不要了。
    整个画面上移 44px（假状态栏的高度），胶囊按钮正好贴在真状态栏下面。 */
-html[data-mode="full"] .device { transform: translateY(calc(-44px * var(--s))) scale(var(--s)); }
+html[data-mode="full"] .device { transform: translateY(calc(-1 * var(--sb-hide) * var(--s))) scale(var(--s)); }
 /* 测试（?native=1）：浏览器已经按 375 宽整体缩放好了，这里不再用 transform，只往上挪 44px */
-html.native-fit[data-mode="full"] .device { transform: none; margin-top: -44px; }
+html.native-fit[data-mode="full"] .device { transform: none; margin-top: calc(-1 * var(--sb-hide)); }
 html[data-mode="full"] .statusbar,
 html[data-mode="full"] .home-indicator { display: none; }
 html[data-mode="full"] body { background: var(--bg-page); }
@@ -155,7 +156,7 @@ html[data-document-scroll], html[data-document-scroll] body {
 html[data-document-scroll] .viewport { position: relative; inset: auto; display: flow-root; height: auto; }
 html[data-document-scroll] .device {
   height: auto;
-  margin-top: -44px;
+  margin-top: calc(-1 * var(--sb-hide));
   zoom: var(--s);
   transform: none;
 }
@@ -178,10 +179,10 @@ html[data-document-scroll] .is-document-scroll > .scroll {
   overflow: visible;
   overscroll-behavior: auto;
 }
-html[data-document-scroll] .is-document-scroll > .fixed-top { position: fixed; top: -44px; }
+html[data-document-scroll] .is-document-scroll > .fixed-top { position: fixed; top: calc(-1 * var(--sb-hide)); }
 html[data-document-scroll] #app > :not(.page) { position: fixed; }
-html[data-document-scroll] .wx-capsule { top: 6px; }
-html[data-document-scroll] .jn-menu { top: -44px; }
+html[data-document-scroll] .wx-capsule { top: calc(50px - var(--sb-hide)); }
+html[data-document-scroll] .jn-menu { top: calc(-1 * var(--sb-hide)); }
 html[data-document-scroll] .sheet-mask { touch-action: none; }
 
 /* 主页面之间切换时离开的那一页（js/app.js docFadeSwap）：钉在屏幕上淡出，样子和整页滚动时一样 */
@@ -322,6 +323,11 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
    不需要再给演示里画的底部横条（34px）留位置，导航往下放 24px，离 Safari 工具栏约 25pt。
    电脑上的手机外框仍按设计稿 34px。 */
 html[data-mode="full"] .tabbar { bottom: 10px; }
+/* 微信里没有 Safari 那条工具栏，网页一直铺到屏幕最底，10px 会压到手机横条。
+   16px 打底，再加安全区的一半：有横条的 iPhone 安全区是 34，合起来约 32px（屏幕上 34pt，和设计稿一致，在横条上方约 21pt）；
+   安卓、没有横条的 iPhone 安全区是 0，就是 16px，不会飘高。env() 是屏幕上的尺寸，页面整体放大了 --s 倍，要除回来。
+   html.in-wechat 由 index.html 开头的脚本加上；下面 .tab-foot 的留白用同一个数。 */
+html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-inset-bottom, 0px) * 0.5 / var(--s)); }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tab-capsule {
@@ -558,6 +564,7 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 }
 .tab-foot::before { content: ""; display: block; width: 48px; height: 46.5px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
 html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
+html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-area-inset-bottom, 0px) * 0.5 / var(--s)); }   /* 微信里导航更高，留白跟着走 */
 
 /* =========================================================
    社牛首页

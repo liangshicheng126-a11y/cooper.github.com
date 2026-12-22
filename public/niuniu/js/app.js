@@ -34,6 +34,7 @@
 
   /* ---------- 1. 适配：电脑上显示手机外壳，手机上全屏 ---------- */
   var scale = 1;
+  var SB_HIDE = window.__nnHide || 44; // 手机上整个画面往上藏多少：平时 44（假状态栏），微信里 34（index.html 开头的脚本定）
   var visual = window.visualViewport;
   var iphoneBrowser = /iPhone|iPod/i.test(navigator.userAgent) &&
     !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches;
@@ -91,7 +92,7 @@
     if (vw <= 500) {
       html.setAttribute('data-mode', 'full');
       scale = vw / 375;
-      H = vh / scale + 44; // 上移藏掉的假状态栏高度补回来，底部不被裁
+      H = vh / scale + SB_HIDE; // 上移藏掉的假状态栏高度补回来，底部不被裁
     } else {
       html.setAttribute('data-mode', 'frame');
       H = 812;
@@ -481,7 +482,7 @@
     prev._docTop = yPrev;
     prev.classList.add('is-doc-leaving');
     prev.classList.remove('is-document-scroll');
-    prev.style.top = (-44 - yPrev) + 'px';
+    prev.style.top = (-SB_HIDE - yPrev) + 'px';
     if (prevHead) prevHead.style.top = yPrev + 'px';
     // 新页面：直接成为整页滚动的页面，滚回它上次的位置
     showPage(next);
