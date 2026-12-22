@@ -91,7 +91,7 @@
     return null;
   }
   // 消息的文字形式（预览、复制、引用共用）
-  function msgText(m) { return m.invite ? '[运动邀请] ' + m.invite[0] : m.pic ? '[图片]' : m.share ? ({ note: '[笔记] ', order: '[行程] ', event: '[活动] ' }[m.share.kind] || '[主页] ') + m.share.title : m.text; }
+  function msgText(m) { return m.invite ? '[运动邀请] ' + m.invite[0] : m.pic ? '[图片]' : m.share ? ({ note: '[笔记] ', order: '[行程] ', event: '[活动] ', deal: '[团购] ' }[m.share.kind] || '[主页] ') + m.share.title : m.text; }
   function preview(c) {
     if (c.kind === 'kefu') return c.last;
     var m = lastMsg(c);
@@ -530,6 +530,7 @@
   var quote = null, replyTimer = 0;
   function avOf(c, m) {
     if (c.kind === 'pm' && c.user) return USERS[c.user].av;
+    if (c.kind === 'pm' && m.who === c.name) return c.av;                        // 活动负责人、场馆：用会话自己的头像
     return MEMBERS[m.who] ? MEMBERS[m.who][0] : 'av-mascot';
   }
   function chRow(c, m, i, fresh) {
@@ -774,10 +775,10 @@
   }
   NM.chatWith = chatWith;
   /* 联系活动负责人 / 组局发起人：没聊过就新开一个私信，顺手把这一场的卡片带上 */
-  NM.askHost = function (name, av, card) {
+  NM.askHost = function (name, av, card, tip, hello) {
     var id = 'h-' + name, c = byId(id);
     if (!c) {
-      c = { id: id, name: name, av: av, kind: 'pm', time: '刚刚', msgs: [{ s: '你可以在这里问' + name + '活动相关的问题' }, { me: 1, share: card }, { who: name, text: '你好，关于这一场想了解什么？时间、水平、装备都可以问我。' }] };
+      c = { id: id, name: name, av: av, kind: 'pm', time: '刚刚', msgs: [{ s: tip || '你可以在这里问' + name + '活动相关的问题' }, { me: 1, share: card }, { who: name, text: hello || '你好，关于这一场想了解什么？时间、水平、装备都可以问我。' }] };
       var at = 0; while (at < CHATS.length && CHATS[at].pin) at++;
       CHATS.splice(at, 0, c);
     }
@@ -1096,6 +1097,7 @@
   function openShared(kind, id) {
     if (kind === 'order') { NN.orders.open(id); return; }
     if (kind === 'event') { if (NN.event) NN.event.open(id); return; }
+    if (kind === 'deal') { NN.deals.openKey(id); return; }
     var N = NN.notes;
     if (!N) return;
     if (kind === 'note') { if (N.find(id)) N.open(id); else NN.toast('这篇笔记已不可见'); return; }

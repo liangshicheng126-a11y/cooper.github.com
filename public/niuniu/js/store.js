@@ -21,7 +21,7 @@
     o.total = o.total || 0;
     o.pay = Math.round((o.total - o.off) * 100) / 100;
     o.way = o.way || '微信支付';
-    o.img = o.img || I + ['venue-niuniu.jpg', 'venue-xingyue.jpg', 'trip-1.jpg', 'banner-football.jpg'][o.v || 0];   // 没带照片的订单用场馆自己的
+    o.img = o.img || I + ['venue-niuniu.jpg', 'venue-xingyue.jpg', 'trip-1.jpg', 'banner-football.jpg', '../venue/qingning-s.webp', '../venue/lvyin-s.webp', '../venue/xuejing-s.webp'][o.v || 0];   // 没带照片的订单用场馆自己的
     return o;
   }
 

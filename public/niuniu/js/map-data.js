@@ -8,7 +8,10 @@
     {point:[187,422],metro:'学林路',walkMinutes:65,strict:true,chain:false,voucher:true,limited:true},
     {point:[201,362],metro:'三林路',walkMinutes:32,strict:false,chain:true,voucher:true,limited:true},
     {point:[290,334],metro:'东方体育中心',walkMinutes:18,strict:false,chain:false,voucher:true,limited:false},
-    {point:[127,414],metro:'世纪大道',walkMinutes:68,strict:false,chain:false,voucher:true,limited:false}
+    {point:[127,414],metro:'世纪大道',walkMinutes:68,strict:false,chain:false,voucher:true,limited:false},
+    {point:[84,330],metro:'莘庄',walkMinutes:80,strict:false,chain:true,voucher:true,limited:false},
+    {point:[238,276],metro:'五角场',walkMinutes:85,strict:false,chain:false,voucher:true,limited:false},
+    {point:[334,268],metro:'滴水湖',walkMinutes:240,strict:true,chain:false,voucher:true,limited:true}
   ];
   var unregistered={id:'unregistered-football',name:'牛牛足球场',sports:['足球','飞盘'],addr:'浦东新区唐镇',area:'浦东新区',dist:4.3,point:[290,431],metro:'学林路',walkMinutes:65,registered:false,requested:false};
   function defaults(){return{radius:'',walk:false,area:'',metro:'',quality:'',voucher:false,limited:false,minPrice:'',maxPrice:''};}

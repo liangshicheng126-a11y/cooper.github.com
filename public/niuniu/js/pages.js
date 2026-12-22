@@ -157,6 +157,7 @@
       a.style.left = Math.max(32, n.offsetWidth + 4) + 'px';
     });
   }
+  NN.city = { get: function () { return city; }, set: function (name) { city = name; paintChips(); layoutCityWidgets(); } };
   function pickCity(name, from) {
     city = name;
     paintChips();

@@ -34,7 +34,8 @@
       {id:'person-zhou',name:'周悦',identity:'****************1268',phone:'136****0789'}
     ],
     get activities(){return acts();},
-    wallet:{available:8000,total:811000,month:2034,bank:'牛牛运动馆',receiver:'牛牛',account:'3221 **** **** 4562',withdrawals:[
+    shopCards:{0:3000},                                      // 商家卡余额（分）：第几家场馆 → 多少钱
+    wallet:{flow:[],available:8000,total:811000,month:2034,bank:'牛牛运动馆',receiver:'牛牛',account:'3221 **** **** 4562',withdrawals:[
       {id:'withdraw-demo-001',number:'DEMO'+C.at(-1).replace(/-/g,'')+'0001',amount:12000,fee:0,status:'处理中',statusCode:'processing',date:C.at(-1)+' 22:10:08',updatedAt:C.at(-1)+' 22:12:16',completedAt:'',bank:'示例银行',receiver:'牛牛',account:'3221 **** **** 4562',method:'银行卡提现',note:'模拟申请已受理，正在等待银行处理。'},
       {id:'withdraw-demo-002',number:'DEMO'+C.at(-2).replace(/-/g,'')+'0002',amount:26000,fee:0,status:'已到账',statusCode:'success',date:C.at(-2)+' 10:24:36',updatedAt:C.at(-2)+' 14:08:12',completedAt:C.at(-2)+' 14:08:12',bank:'示例银行',receiver:'牛牛',account:'3221 **** **** 4562',method:'银行卡提现',note:'本次模拟提现已完成，款项已到账。'},
       {id:'withdraw-demo-003',number:'DEMO'+C.at(-3).replace(/-/g,'')+'0003',amount:18000,fee:0,status:'提现失败',statusCode:'failed',date:C.at(-3)+' 16:42:05',updatedAt:C.at(-3)+' 16:44:31',completedAt:C.at(-3)+' 16:44:31',bank:'示例银行',receiver:'牛牛',account:'3221 **** **** 4562',method:'银行卡提现',note:'模拟收款账户状态异常，提现失败；金额已退回钱包，未收取手续费。'},
@@ -48,6 +49,7 @@
       return {id:o.id,title:o.name,place:o.place+' · '+o.pack,remaining:o.lessons[0],total:o.lessons[1],until:C.full(o.until),rule:o.rule||'使用规则以购课约定为准',status:o.st==='use'?'available':'completed'};});},
     prefs:{language:'zh-CN',font:'medium',theme:'light'}, signedIn:true
   };
+  function flow(title,label,cents){var t=C.now();state.wallet.flow.unshift({id:uid('flow'),title:title,label:label,amount:cents,date:C.today,clock:('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)});}
   function notify() { listeners.forEach(function (fn) { fn(); }); }
   ST.on(notify);                                             // 订单变了，「我的」相关页面跟着刷新
   function match(text, query) { return !query || text.toLowerCase().indexOf(query.trim().toLowerCase()) >= 0; }
@@ -79,6 +81,9 @@
     deletePerson:function(id){state.people=state.people.filter(function(p){return p.id!==id;});notify();},
     signupList:function(status,q){return acts().filter(function(a){return(!status||status==='all'||a.status===status||(status==='up'&&a.status==='pay'))&&match(a.title+' '+a.group+' '+a.place,q);});},
     cancelSignup:function(id){return !!ST.cancel(id,'你已取消报名');},
+    /* 用余额付款 / 退回余额，钱包里记一笔（金额单位：分） */
+    spend:function(way,v,cents,title){if(way==='card'){state.wallet.available-=cents;flow(title,'余额支付',-cents);}else state.shopCards[v]-=cents;notify();},
+    giveBack:function(way,v,cents,title){if(way==='card'){state.wallet.available+=cents;flow(title,'退回余额',cents);}else state.shopCards[v]+=cents;},
     withdraw:function(){
       if(state.wallet.available<=0)return{error:'暂无可提现余额'};
       var wallet=state.wallet,date=new Date().toLocaleString('zh-CN');
