@@ -177,7 +177,42 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 }
 .scroll::-webkit-scrollbar { display: none; }
 .content { position: relative; width: 375px; }
-.fixed-top { position: absolute; left: 0; top: 0; width: 375px; z-index: 5; }
+.fixed-top { position: absolute; left: 0; top: 0; width: 375px; z-index: 5; --head-height: 88px; }
+
+/* 滑动时，内容在固定顶部下缘逐渐变模糊，并融入顶部的原有颜色。 */
+@supports ((-webkit-mask-image: linear-gradient(#000, transparent)) or (mask-image: linear-gradient(#000, transparent))) {
+  .fixed-top::before,
+  .fixed-top::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 38px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out);
+  }
+  .fixed-top::before {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 22%, #0009 53%, #0002 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 22%, #0009 53%, #0002 80%, transparent 100%);
+  }
+  .fixed-top::after {
+    top: calc(100% - 4px);
+    height: 42px;
+    background: inherit;
+    background-position: 0 calc(4px - var(--head-height));
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000d 26%, #0007 53%, #0002 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000d 26%, #0007 53%, #0002 78%, transparent 100%);
+  }
+  .fixed-top.is-scrolled::before,
+  .fixed-top.is-scrolled::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .fixed-top::before, .fixed-top::after { transition: none; }
+  }
+}
 
 /* 品牌绿渐变（社牛 / 聚牛） */
 .grad-lime { background: linear-gradient(180deg, #cff434 0%, #fafafa 100%) top / 100% 368.92px no-repeat, var(--bg-page); }
@@ -314,7 +349,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* =========================================================
    首页
    ========================================================= */
-.home-top { height: 88px; background: var(--brand); }
+.home-top { height: var(--head-height); background: var(--brand); }
 .home-top .logo-bull { position: absolute; left: 19px; top: 52.58px; width: 28.51px; height: 26.84px; }
 .home-top .logo-word { position: absolute; left: 53px; top: 58.53px; width: 87.38px; height: 16.58px; }
 .home-hero { position: absolute; left: 0; top: 0; width: 375px; height: 370.11px; background: var(--brand); border-radius: 0 0 20px 20px; box-shadow: 0 0 0 6px #fff; }
@@ -413,7 +448,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* =========================================================
    社牛首页
    ========================================================= */
-.shequ-top { height: 140px; }
+.shequ-top { --head-height: 140px; height: var(--head-height); }
 .row-search { position: absolute; left: 0; top: 44px; width: 375px; height: 44px; }
 .small-search { left: 80px; top: 9px; width: 194px; height: 26px; padding: 0 16px; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); } /* 原 drop-shadow(0 4px 2px)，换成等效 box-shadow */
 .small-search .ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; color: var(--text-disabled); }
@@ -477,7 +512,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* =========================================================
    聚牛首页
    ========================================================= */
-.juniu-top { height: 140px; }
+.juniu-top { --head-height: 140px; height: var(--head-height); }
 .juniu-tabs { position: absolute; left: 0; top: 96px; width: 375px; height: 44px; }
 .juniu-tab-group { position: absolute; left: 84px; right: 84px; top: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .juniu-all-tab { position: relative; width: 64px; }
@@ -537,7 +572,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* =========================================================
    我的
    ========================================================= */
-.mine-top { height: 88px; }
+.mine-top { height: var(--head-height); }
 .mine-avatar { position: absolute; left: 21px; top: 96px; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 1px solid #fff; background: #edafaf; }
 .badge16 { position: absolute; width: 16px; height: 16px; }
 .round-btn { position: absolute; width: 38px; height: 38px; }

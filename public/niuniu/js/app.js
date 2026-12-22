@@ -150,6 +150,15 @@
   });
   NN.pages = pages;
 
+  // 主页面的滚动内容经过顶部边缘时才显示渐变模糊。
+  ['home', 'shequ', 'juniu', 'mine'].forEach(function (name) {
+    var scroll = pages[name].querySelector('.scroll');
+    var head = pages[name].querySelector('.fixed-top');
+    function syncEdge() { head.classList.toggle('is-scrolled', scroll.scrollTop > 1); }
+    scroll.addEventListener('scroll', syncEdge, { passive: true });
+    syncEdge();
+  });
+
   var current = null;
   var stack = [];
   var navMode = null;
