@@ -28,12 +28,18 @@
     var badge=v.badge?'<span class="mp-venue-badge"><span>'+img('assets/icons/venue-badge-flat.svg')+'</span></span>':'';
     $('mpVenueCard').innerHTML='<article class="venue-card mp-venue-card"><div class="mp-venue-main">'+photo+'<div class="mp-venue-info"><button class="mp-venue-name"'+action(mainAction,v.id)+'>'+esc(v.name)+'</button><div class="mp-venue-tags">'+tags+'</div>'+price+'</div></div><div class="mp-venue-contact"><div class="mp-venue-address"><p>'+esc(v.addr)+'</p><div class="mp-venue-meta">'+hours+'<span>'+img('assets/icons/mappin-14.svg')+'距离'+v.dist+'km</span></div></div><div class="mp-venue-quick">'+quick+'</div></div>'+favorite+'<button class="btn btn-primary mp-book"'+action(v.registered?'venue':'join',v.id)+(v.requested?' disabled':'')+'>'+(v.registered?'去预订':v.requested?'已收到':'期待入驻')+'</button>'+badge+'</article>';
   }
+  /* 两个筛选按钮：文字、是否高亮、箭头朝向 */
+  function renderPills(){
+    var label=M.locationLabel(),count=M.moreCount();
+    [['location',label,label!=='距离 / 区域',label],['more',count?'更多筛选('+count+')':'更多筛选',!!count,count?'已应用'+count+'项更多筛选':'更多筛选']].forEach(function(d){
+      var button=document.querySelector('[data-mp-group="'+d[0]+'"]'),open=activeGroup===d[0];
+      button.querySelector('p').textContent=d[1];button.title=d[3];button.classList.toggle('is-on',d[2]||open);button.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));
+    });
+  }
   function renderMap(){
     if(document.activeElement!==$('mpSearchInput'))$('mpSearchInput').value=M.state.query;
     document.querySelectorAll('[data-mp-sport]').forEach(function(button){var on=button.getAttribute('data-mp-sport')===M.state.sport;button.classList.toggle('is-on',on);button.setAttribute('aria-pressed',String(on));});
-    var locationButton=document.querySelector('[data-mp-group="location"]'),moreButton=document.querySelector('[data-mp-group="more"]'),label=M.locationLabel(),count=M.moreCount();
-    locationButton.querySelector('p').textContent=label;locationButton.title=label;locationButton.classList.toggle('is-on',label!=='距离 / 区域'||activeGroup==='location');
-    moreButton.querySelector('p').textContent=count?'更多筛选('+count+')':'更多筛选';moreButton.title=count?'已应用'+count+'项更多筛选':'更多筛选';moreButton.classList.toggle('is-on',!!count||activeGroup==='more');
+    renderPills();
     renderCard(currentVenue());renderMarkers();
   }
   function renderEmpty(){
@@ -58,22 +64,84 @@
     var qualities=[['4','4分以上',img('assets/map/quality4.svg')],['5','5分场地',img('assets/map/quality5.svg')],['strict','牛牛严选',img('assets/map/qualityStrict.svg')],['chain','连锁品牌','<span class="mp-diamond">'+img('assets/map/diamond.svg')+'</span>']];
     return'<div class="mp-more-content"><fieldset class="mp-more-group mp-quality-group"><legend>品质</legend><div class="mp-quality-options">'+qualities.map(function(q){var on=draft.quality===q[0];return'<button type="button" class="mp-quality'+(on?' is-on':'')+'" data-mp-quality="'+q[0]+'" aria-pressed="'+on+'"><span class="mp-quality-icon">'+q[2]+'</span><span>'+q[1]+'</span></button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>优惠</legend><div class="mp-offers">'+[['voucher','可用代金券'],['limited','限时场地']].map(function(o){return'<button type="button" class="mp-offer'+(draft[o[0]]?' is-on':'')+'" data-mp-offer="'+o[0]+'" aria-pressed="'+!!draft[o[0]]+'">'+o[1]+'</button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>价格</legend><div class="mp-price-inputs"><input type="text" inputmode="decimal" maxlength="10" name="mp-min-price" aria-label="最低价格" placeholder="0" value="'+esc(draft.minPrice)+'"><span>－</span><input type="text" inputmode="decimal" maxlength="10" name="mp-max-price" aria-label="最高价格" placeholder="不限" value="'+esc(draft.maxPrice)+'"></div><p class="mp-filter-error" id="mpFilterError" role="alert" hidden></p></fieldset></div>';
   }
+  /* ---------- 筛选面板的动效（样式在 css/map.css「筛选面板的动效」）----------
+     打开 / 收起、选中：只切换类名，由 CSS 过渡完成，动到一半再点会从当前样子接着走；
+     切标签、两个筛选直接互换：旧内容往一边淡出，新内容从另一边进来（swapOptions）。 */
+  var PANEL_GONE=240,SHIFT=16,closeTimer=0,swap=null;                    // PANEL_GONE：比收起动画（200ms）稍长，之后才真正隐藏
+  var TABS=[['radius','距离'],['area','行政区'],['metro','地铁']];
+  function tabIndex(key){return TABS.map(function(t){return t[0];}).indexOf(key);}
+  function renderTabs(){
+    var tabs=$('mpFilterTabs');tabs.hidden=activeGroup!=='location';
+    /* 三个标签只生成一次，之后只换高亮：短线能滑过去，焦点也不会丢 */
+    if(!tabs.querySelector('button'))tabs.insertAdjacentHTML('afterbegin',TABS.map(function(t){return'<button type="button" role="tab" data-mp-location-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'<i></i>');
+    tabs.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-mp-location-tab')===locationTab;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',String(on));});
+  }
   function renderFilter(){
-    var tabs=$('mpFilterTabs');tabs.hidden=activeGroup!=='location';tabs.innerHTML=activeGroup==='location'?[['radius','距离'],['area','行政区'],['metro','地铁']].map(function(t){var on=locationTab===t[0];return'<button type="button" role="tab" data-mp-location-tab="'+t[0]+'" class="'+(on?'is-on':'')+'" aria-selected="'+on+'">'+t[1]+'</button>';}).join('')+'<i></i>':'';
+    renderTabs();
     var box=$('mpFilterOptions');box.innerHTML=activeGroup==='location'?locationOptions():moreOptions();
     /* 选中的那行在下面被挡住时，滚到中间，打开就能看到选了哪个 */
-    var on=box.querySelector('input:checked'),row=on&&on.parentNode,top=row?row.offsetTop-box.offsetTop:0;
+    var on=box.querySelector('input:checked'),row=on&&on.parentNode,top=0,n=row;
+    while(n&&n!==box){top+=n.offsetTop;n=n.offsetParent;}
     box.scrollTop=row&&top+row.offsetHeight>box.clientHeight?top-(box.clientHeight-row.offsetHeight)/2:0;
   }
+  /* 重置：不重新生成内容，只把选中样子改回去，浅绿底和对勾才能淡出、淡入 */
+  function syncOptions(){
+    var box=$('mpFilterOptions');
+    if(activeGroup==='location'){var value=locationTab==='radius'?(draft.walk?'walk':draft.radius):draft[locationTab];box.querySelectorAll('input').forEach(function(i){i.checked=i.value===String(value);});if(box.scrollTo)box.scrollTo({top:0,behavior:NN.reduced()?'auto':'smooth'});else box.scrollTop=0;return;}
+    syncMore();box.querySelector('[name="mp-min-price"]').value=draft.minPrice;box.querySelector('[name="mp-max-price"]').value=draft.maxPrice;$('mpFilterError').hidden=true;
+  }
+  function syncMore(){
+    var box=$('mpFilterOptions'),chips=Array.prototype.slice.call(box.querySelectorAll('[data-mp-offer]')),move=!NN.reduced()&&chips[0]&&chips[0].animate,before=move?chips.map(function(c){return c.getBoundingClientRect().left;}):[];
+    function mark(b,on){b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));}
+    box.querySelectorAll('[data-mp-quality]').forEach(function(b){mark(b,b.getAttribute('data-mp-quality')===draft.quality);});
+    chips.forEach(function(b){mark(b,!!draft[b.getAttribute('data-mp-offer')]);});
+    /* 「可用代金券」打勾后会变宽：旁边的「限时场地」滑过去让位，不是一下跳开 */
+    if(move)chips.forEach(function(c,i){
+      if(c._mpMove){c._mpMove.cancel();c._mpMove=null;}
+      var dx=(before[i]-c.getBoundingClientRect().left)/NN.scale();
+      if(Math.abs(dx)>.5)c._mpMove=c.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:180,easing:NN.EASE_OUT});
+    });
+  }
+  function endSwap(){if(!swap)return;var s=swap;swap=null;s.anims.forEach(function(a){a.onfinish=null;a.cancel();});s.ghost.remove();}
+  /* 换内容。dir：1 = 新内容从右边进来，-1 = 从左边；withTabs：连同上面那排标签一起换（两个筛选互换时）；render：真正改内容 */
+  function swapOptions(dir,withTabs,render){
+    var panel=$('mpFilterPanel'),tabs=$('mpFilterTabs'),box=$('mpFilterOptions'),old=box.firstElementChild;
+    if(!old||!old.animate){render();return;}
+    /* 先记下旧内容此刻的样子：可能上一次还没换完 */
+    var cs=getComputedStyle(old),from={opacity:cs.opacity,transform:cs.transform==='none'?'translateX(0px)':cs.transform},scroll=box.scrollTop,top=box.offsetTop,height=box.offsetHeight,reduce=NN.reduced();
+    endSwap();
+    var ghost=document.createElement('div'),inner=document.createElement('div'),clip=document.createElement('div');
+    ghost.className='mp-filter-ghost';ghost.setAttribute('aria-hidden','true');ghost.setAttribute('inert','');
+    if(withTabs&&!tabs.hidden){var copy=tabs.cloneNode(true);copy.removeAttribute('id');inner.appendChild(copy);height+=top;top=0;}
+    ghost.style.top=top+'px';ghost.style.height=height+'px';
+    clip.className='mp-filter-ghost-clip';clip.style.height=box.offsetHeight+'px';
+    /* 换个名字，不然新内容里选中的那项会把旧内容的选中挤掉 */
+    old.querySelectorAll('[name]').forEach(function(i){i.name+='-old';});old.querySelectorAll('[id]').forEach(function(i){i.removeAttribute('id');});
+    clip.appendChild(old);old.style.marginTop=-scroll+'px';inner.appendChild(clip);ghost.appendChild(inner);panel.appendChild(ghost);
+    var tabsWere=!tabs.hidden;render();
+    var enter=[box.firstElementChild];if(withTabs&&!tabsWere&&!tabs.hidden)enter.push(tabs);
+    var s=swap={ghost:ghost,anims:[]};
+    s.anims.push(inner.animate([from,{opacity:0,transform:reduce?from.transform:'translateX('+(-dir*SHIFT)+'px)'}],{duration:120,easing:NN.EASE_OUT,fill:'forwards'}));
+    enter.forEach(function(el){s.anims.push(el.animate([{opacity:0,transform:reduce?'none':'translateX('+dir*SHIFT+'px)'},{opacity:1,transform:'none'}],{duration:200,delay:40,easing:NN.EASE_OUT,fill:'backwards'}));});
+    s.anims[1].onfinish=function(){if(swap===s)endSwap();};
+  }
+  /* 真正藏起来（display:none），不留东西挡住地图，也不会停在屏幕底边 */
+  function finishClose(){clearTimeout(closeTimer);closeTimer=0;if(activeGroup)return;endSwap();$('mpFilterPanel').hidden=true;$('mpFilterDismiss').hidden=true;}
   function closeFilter(restore){
-    if(!activeGroup)return;activeGroup=null;draft=null;$('mpFilterPanel').hidden=true;$('mpFilterDismiss').hidden=true;
-    document.querySelectorAll('[data-mp-group]').forEach(function(button){button.setAttribute('aria-expanded','false');button.classList.remove('is-open');});renderMap();
+    if(!activeGroup)return;activeGroup=null;draft=null;$('mpFilterPanel').classList.remove('is-open');$('mpFilterDismiss').classList.remove('is-open');renderPills();
+    clearTimeout(closeTimer);closeTimer=setTimeout(finishClose,PANEL_GONE);
     if(restore!==false&&filterFocus&&filterFocus.isConnected)filterFocus.focus({preventScroll:true});
   }
   function openFilter(group){
-    if(activeGroup===group){closeFilter();return;}$('mpFilterDismiss').classList.toggle('is-still',!!activeGroup);closeFilter(false);activeGroup=group;lastFilter=group;draft=M.draft(group);filterFocus=document.querySelector('[data-mp-group="'+group+'"]');
-    $('mpFilterPanel').setAttribute('aria-label',group==='location'?'距离和区域筛选':'品质优惠和价格筛选');$('mpFilterPanel').hidden=false;$('mpFilterDismiss').hidden=false;filterFocus.classList.add('is-open');filterFocus.setAttribute('aria-expanded','true');renderFilter();renderMap();
-    var first=$('mpFilterPanel').querySelector('[aria-selected="true"]')||$('mpFilterPanel').querySelector('button,input');if(first)first.focus({preventScroll:true});
+    if(activeGroup===group){closeFilter();return;}
+    var panel=$('mpFilterPanel'),dismiss=$('mpFilterDismiss'),switching=!!activeGroup;
+    clearTimeout(closeTimer);closeTimer=0;activeGroup=group;lastFilter=group;draft=M.draft(group);filterFocus=document.querySelector('[data-mp-group="'+group+'"]');
+    panel.setAttribute('aria-label',group==='location'?'距离和区域筛选':'品质优惠和价格筛选');
+    panel.style.setProperty('--mp-from',(filterFocus.offsetLeft+filterFocus.offsetWidth/2-18.657)+'px');   // 从哪个按钮下面展开
+    if(switching)swapOptions(group==='more'?1:-1,true,renderFilter);
+    else{panel.hidden=false;dismiss.hidden=false;endSwap();renderFilter();void panel.offsetWidth;panel.classList.add('is-open');dismiss.classList.add('is-open');}
+    renderPills();
+    var first=panel.querySelector('[aria-selected="true"]');if(!first||group!=='location')first=$('mpFilterOptions').querySelector('button,input');if(first)first.focus({preventScroll:true});
   }
   function phone(v){
     if(!v)return;closeFilter(false);
@@ -102,13 +170,14 @@
   var app=$('app');
   app.addEventListener('click',function(e){
     var sport=e.target.closest('[data-mp-sport]');if(sport){closeFilter(false);M.sport(sport.getAttribute('data-mp-sport'));showResults();return;}
-    var tab=e.target.closest('[data-mp-location-tab]');if(tab&&activeGroup){locationTab=tab.getAttribute('data-mp-location-tab');renderFilter();$('mpFilterTabs').querySelector('[data-mp-location-tab="'+locationTab+'"]').focus();return;}
-    var quality=e.target.closest('[data-mp-quality]');if(quality&&draft){var key=quality.getAttribute('data-mp-quality');draft.quality=draft.quality===key?'':key;document.querySelectorAll('[data-mp-quality]').forEach(function(b){var on=b.getAttribute('data-mp-quality')===draft.quality;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));});return;}
-    var offer=e.target.closest('[data-mp-offer]');if(offer&&draft){var offerKey=offer.getAttribute('data-mp-offer');draft[offerKey]=!draft[offerKey];offer.classList.toggle('is-on',draft[offerKey]);offer.setAttribute('aria-pressed',String(draft[offerKey]));return;}
+    var tab=e.target.closest('[data-mp-location-tab]');if(tab&&activeGroup){var toTab=tab.getAttribute('data-mp-location-tab'),dir=tabIndex(toTab)-tabIndex(locationTab);if(dir){locationTab=toTab;swapOptions(dir>0?1:-1,false,renderFilter);}tab.focus({preventScroll:true});return;}
+    var quality=e.target.closest('[data-mp-quality]');if(quality&&draft){var key=quality.getAttribute('data-mp-quality');draft.quality=draft.quality===key?'':key;syncMore();return;}
+    var offer=e.target.closest('[data-mp-offer]');if(offer&&draft){var offerKey=offer.getAttribute('data-mp-offer');draft[offerKey]=!draft[offerKey];syncMore();return;}
     var button=e.target.closest('[data-mp-action]');if(!button)return;var name=button.getAttribute('data-mp-action'),id=button.getAttribute('data-mp-id')||M.state.selectedId,v=M.find(id);
     if(name==='filter')openFilter(button.getAttribute('data-mp-group'));
     else if(name==='close-filter')closeFilter();
-    else if(name==='reset-filter'){draft=M.draft(activeGroup,true);renderFilter();NN.toast('已重置，确认后应用');}
+    else if((name==='reset-filter'||name==='apply-filter')&&!activeGroup)return;   // 正在收起时又点了一下
+    else if(name==='reset-filter'){draft=M.draft(activeGroup,true);syncOptions();NN.toast('已重置，确认后应用');}
     else if(name==='apply-filter'){var result=M.commit(activeGroup,draft);if(result.error){$('mpFilterError').textContent=result.error;$('mpFilterError').hidden=false;$('mpFilterError').scrollIntoView({block:'nearest'});return;}closeFilter();showResults();}
     else if(name==='marker'){if(id===M.state.selectedId)location(v);else M.select(id);}
     else if(name==='location')location(v);
@@ -127,7 +196,7 @@
   app.addEventListener('keydown',function(e){if(activeGroup&&e.key==='Escape'){e.preventDefault();closeFilter();return;}var tab=e.target.closest('[data-mp-location-tab]');if(tab&&['ArrowLeft','ArrowRight','Home','End'].indexOf(e.key)>=0){e.preventDefault();var tabs=Array.prototype.slice.call($('mpFilterTabs').querySelectorAll('button')),i=tabs.indexOf(tab);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click();}});
   app.addEventListener('focusin',function(e){if(activeGroup&&!$('mpFilterPanel').contains(e.target)&&!e.target.closest('[data-mp-group]'))closeFilter(false);});
   var oldMap=NN.hooks.map||{};
-  NN.hooks.map=Object.assign({},oldMap,{show:function(){if(oldMap.show)oldMap.show.apply(this,arguments);renderMap();if(pendingFilter){var group=pendingFilter;pendingFilter=null;openFilter(group);}},leave:function(){if(oldMap.leave)oldMap.leave.apply(this,arguments);closeFilter(false);stopVoice();}});
+  NN.hooks.map=Object.assign({},oldMap,{show:function(){if(oldMap.show)oldMap.show.apply(this,arguments);renderMap();if(pendingFilter){var group=pendingFilter;pendingFilter=null;openFilter(group);}},leave:function(){if(oldMap.leave)oldMap.leave.apply(this,arguments);closeFilter(false);finishClose();stopVoice();}});
   NN.hooks.mapempty={enter:renderEmpty,resume:renderEmpty};NN.hooks.maplocation={enter:renderLocation,resume:renderLocation};
   window.addEventListener('resize',function(){if(NN.current()==='map')renderMarkers();});
   window.addEventListener('hashchange',function(){if(NN.current()!=='map'){closeFilter(false);stopVoice();}});

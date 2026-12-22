@@ -14,7 +14,7 @@
 #page-map .filter-pill p { max-width:66px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #page-map .filter-pill::after { content:''; position:absolute; inset:-6px 0; border-radius:999px; }
 #page-map .filter-pill.is-on { border-radius:999px; background:var(--brand); box-shadow:0 4px 15px #2020201f; }
-#page-map .filter-pill.is-on .pbg { visibility:hidden; }
+#page-map .filter-pill.is-on .pbg { opacity:0; }
 #page-map .filter-pill.is-on p { color:var(--text-primary); }
 #page-map .filter-pill.is-open .arr { transform:rotate(180deg); }
 #page-map .sport-chip::after { content:''; position:absolute; inset:-8px 0; border-radius:999px; }
@@ -58,10 +58,8 @@
 .mp-inline-empty button { padding:12px 16px; border-radius:999px; background:var(--brand); font-size:14px; font-weight:500; }
 /* 面板打开时只压暗地图和场馆卡片：白色顶部（搜索、运动分类，高 154px）不压，两个筛选按钮层级更高也不受影响。
    整块仍铺满页面，点哪里都能关；关闭后是 hidden（display:none），不会停在屏幕底边（iPhone Safari 底部白条的原因） */
-.mp-filter-dismiss { position:absolute; inset:0; z-index:10; background:linear-gradient(transparent 154px,rgba(0,0,0,.32) 154px); animation:mp-dim 200ms var(--ease-out); }
-.mp-filter-dismiss.is-still { animation:none; }   /* 两个筛选之间切换：保持暗着，不闪 */
-@keyframes mp-dim { from { opacity:0; } }
-.mp-filter-panel { position:absolute; left:18.657px; top:209.135px; width:340.343px; height:min(369.115px,calc(var(--H) - 240px)); display:flex; flex-direction:column; overflow:hidden; border-radius:20px; background:#fff; box-shadow:0 10px 20px #0003; z-index:15; font-size:12px; line-height:18px;
+.mp-filter-dismiss { position:absolute; inset:0; z-index:10; background:linear-gradient(transparent 154px,rgba(0,0,0,.32) 154px); }
+.mp-filter-panel { position:absolute; left:18.657px; top:209.135px; width:340.343px; height:min(369.115px,calc(var(--H) - 240px)); display:flex; flex-direction:column; border-radius:20px; z-index:15; font-size:12px; line-height:18px;
   --mp-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath stroke='%23111' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' d='M2.917 7 5.25 9.333 11.083 3.5'/%3E%3C/svg%3E"); }
 /* 筛选面板的轻重：没选中 = 灰字；选中 = 浅绿底 + 黑色粗体 + 打勾（列表、品质、优惠同一套）；主按钮 = 品牌绿实心 */
 .mp-filter-tabs { height:57.73px; flex:none; position:relative; }
@@ -71,7 +69,7 @@
 .mp-filter-tabs button:nth-of-type(1) { left:14.87px; width:48px; }
 .mp-filter-tabs button:nth-of-type(2) { left:69.22px; width:60px; }
 .mp-filter-tabs button:nth-of-type(3) { left:139.72px; width:48px; }
-.mp-filter-options { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+.mp-filter-options { position:relative; flex:1; min-height:0; overflow:hidden auto; overscroll-behavior:contain; scrollbar-width:none; }
 .mp-filter-options::-webkit-scrollbar { display:none; }
 .mp-radio-list { padding:10px 12px; margin:0; border:0; }   /* 每行 42 高（手机上约 44pt）：第 6 行露一半，看得出还能往下滑 */
 .mp-radio-list legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -79,10 +77,12 @@
 .mp-radio input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
 .mp-radio>span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; }
 .mp-radio input:checked+span { color:var(--text-primary); font-weight:700; }
-.mp-radio input:checked+span::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:12px; background:var(--brand-soft); }
-.mp-radio input:checked+span::after { content:''; position:absolute; right:12px; top:50%; width:16px; height:16px; margin-top:-8px; background:var(--mp-tick) center/contain no-repeat; }
+.mp-radio>span::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:12px; background:var(--brand-soft); opacity:0; }
+.mp-radio>span::after { content:''; position:absolute; right:12px; top:50%; width:16px; height:16px; margin-top:-8px; background:var(--mp-tick) center/contain no-repeat; opacity:0; transform:scale(.5); }
+.mp-radio input:checked+span::before { opacity:1; }
+.mp-radio input:checked+span::after { opacity:1; transform:none; }
 .mp-radio:has(input:focus-visible) { outline:2px solid var(--brand-emphasis); outline-offset:-2px; border-radius:12px; }
-.mp-filter-footer { display:flex; align-items:center; gap:12px; flex:none; height:70px; padding:0 16px; position:relative; background:#fff; }
+.mp-filter-footer { display:flex; align-items:center; gap:12px; flex:none; height:70px; padding:0 16px; position:relative; }
 .mp-filter-footer>i { position:absolute; top:0; left:0; right:0; height:1px; background:#e5e7eb; }
 .mp-filter-footer button { position:relative; height:40px; font-size:14px; line-height:20px; font-weight:700; }
 .mp-filter-footer button::after { content:''; position:absolute; inset:-5px 0; }
@@ -96,20 +96,62 @@
 .mp-quality-options { display:flex; gap:12px; }
 .mp-quality { position:relative; width:64px; height:64px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:6px 8px; border:.871px solid #e3e3e3; border-radius:12px; box-shadow:4px 4px 4px #0004; color:var(--text-secondary); white-space:nowrap; }
 .mp-quality.is-on { border-color:var(--brand-emphasis); background:var(--brand-soft); color:var(--text-primary); font-weight:700; }
-.mp-quality.is-on::before { content:''; position:absolute; right:4px; top:4px; width:12px; height:12px; background:var(--mp-tick) center/contain no-repeat; }
+.mp-quality::before { content:''; position:absolute; right:4px; top:4px; width:12px; height:12px; background:var(--mp-tick) center/contain no-repeat; opacity:0; transform:scale(.5); }
+.mp-quality.is-on::before { opacity:1; transform:none; }
 .mp-quality-icon { width:29px; height:29px; display:grid; place-items:center; flex:none; }
 .mp-diamond { position:relative; width:28px; height:27px; mask-image:url('../assets/map/diamondMask.svg'); mask-repeat:no-repeat; }
 .mp-diamond>img { position:absolute; left:1.7468px; top:4.5522px; }
 .mp-more-content>.mp-rule { display:block; height:1px; margin-bottom:16px; background:#e5e7eb; }
 .mp-offers { display:flex; gap:12px; }
-.mp-offer { min-height:25px; padding:2px 8px; border:.871px solid #e3e3e3; border-radius:999px; position:relative; color:var(--text-secondary); }
+.mp-offer { min-height:25px; padding:2px 8px; border:.871px solid #e3e3e3; border-radius:999px; position:relative; background:#fff; color:var(--text-secondary); }
 .mp-offer::after { content:''; position:absolute; inset:-10px 0; border-radius:999px; }
-.mp-offer.is-on { color:var(--text-primary); background:var(--brand-soft); border-color:var(--brand-emphasis); font-weight:700; }
-.mp-offer.is-on::before { content:''; float:right; width:12px; height:12px; margin:3px 0 0 4px; background:var(--mp-tick) center/contain no-repeat; }
+.mp-offer.is-on { color:var(--text-primary); background:var(--brand-soft); border-color:var(--brand-emphasis); font-weight:700; padding-right:24px; }
+.mp-offer::before { content:''; position:absolute; right:8px; top:50%; width:12px; height:12px; margin-top:-6px; background:var(--mp-tick) center/contain no-repeat; opacity:0; transform:scale(.5); }
+.mp-offer.is-on::before { opacity:1; transform:none; }
 .mp-price-inputs { display:flex; align-items:center; gap:12px; }
 .mp-price-inputs input { min-width:0; width:78px; height:25px; padding:2px 8px; border:.871px solid #e3e3e3; border-radius:999px; font-size:12px; text-align:center; background:#fff; }
 .mp-price-inputs input::placeholder { color:var(--text-secondary); }
 .mp-filter-error { margin-top:12px; color:#d23e46; font-size:12px; line-height:18px; white-space:normal; }
+/* ---------- 筛选面板的动效（配合 js/map.js 里的 openFilter / closeFilter / swapOptions） ----------
+   打开：白底从按钮下方展开，标签、选项、底部按钮从上到下依次浮现（和「全部」下拉菜单同一种手感）；
+   收起：内容先淡掉，白底往按钮方向收回去，比打开短。只动 transform 和 opacity。
+   白底单独放在 ::before 上，展开时文字不会跟着被压扁 */
+.mp-filter-panel::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:#fff; box-shadow:0 10px 20px #0003; transform-origin:var(--mp-from,50px) 0; opacity:0; transform:translateY(-6px) scale(.9,.55); transition:transform 200ms var(--ease-in-out), opacity 200ms cubic-bezier(0.3, 0, 0.8, 0.15); }
+.mp-filter-panel.is-open::before { opacity:1; transform:none; transition:transform 260ms var(--ease-standard), opacity 100ms var(--ease-out); }
+.mp-filter-panel>:where(.mp-filter-tabs,.mp-filter-options,.mp-filter-footer) { opacity:0; transform:translateY(-10px); transition:opacity 120ms var(--ease-out), transform 160ms var(--ease-out); }
+.mp-filter-panel.is-open>:where(.mp-filter-tabs,.mp-filter-options,.mp-filter-footer) { opacity:1; transform:none; transition:opacity 180ms var(--ease-out) var(--mp-wait), transform 200ms var(--ease-out) var(--mp-wait); }
+.mp-filter-tabs { --mp-wait:40ms; }
+.mp-filter-options { --mp-wait:80ms; }
+.mp-filter-footer { --mp-wait:120ms; }
+.mp-filter-panel:not(.is-open) { pointer-events:none; }   /* 正在收起：不再接收点击；背景仍挡着，手快多点一下不会点进后面的场馆 */
+.mp-filter-dismiss { opacity:0; transition:opacity 180ms var(--ease-out); }
+.mp-filter-dismiss.is-open { opacity:1; transition-duration:240ms; }
+/* 筛选按钮：箭头转 180°；白底淡掉露出绿底，收起时反过来 */
+#page-map .filter-pill .arr { transition:transform 240ms var(--ease-out); }
+#page-map .filter-pill .pbg { transition:opacity var(--dur-tab) var(--ease-out); }
+#page-map .filter-pill p { transition:color var(--dur-press) var(--ease-out); }
+#page-map .filter-pill { border-radius:999px; transition:background-color 0s linear var(--dur-tab), box-shadow 0s linear var(--dur-tab); }
+#page-map .filter-pill.is-on { transition-delay:0s; }
+/* 选中：浅绿底淡入，对勾轻轻弹出来；取消时只是快快淡掉 */
+.mp-filter-tabs button,.mp-radio>span { transition:color var(--dur-press) var(--ease-out); }
+.mp-quality,.mp-offer { transition:background-color var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease-out), color var(--dur-press) var(--ease-out); }
+.mp-radio>span::before { transition:opacity var(--dur-press) var(--ease-out); }
+.mp-radio>span::after,.mp-quality::before,.mp-offer::before { transition:opacity 80ms var(--ease-out), transform 0s linear 80ms; }
+.mp-radio input:checked+span::after,.mp-quality.is-on::before,.mp-offer.is-on::before { transition:opacity 80ms var(--ease-out) 40ms, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms; }
+/* 换内容时，旧内容暂时放在这一层里淡出，换完就删掉 */
+.mp-filter-ghost { position:absolute; left:0; right:0; overflow:hidden; pointer-events:none; }
+.mp-filter-ghost-clip { overflow:hidden; }
+/* 系统开了「减弱动态效果」：不移动、不缩放，只有很短的淡入淡出 */
+@media (prefers-reduced-motion: reduce) {
+  .mp-filter-panel { opacity:0; transition:opacity 160ms var(--ease-out); }
+  .mp-filter-panel.is-open { opacity:1; }
+  .mp-filter-panel::before,.mp-filter-panel.is-open::before,
+  .mp-filter-panel>:where(.mp-filter-tabs,.mp-filter-options,.mp-filter-footer),
+  .mp-filter-panel.is-open>:where(.mp-filter-tabs,.mp-filter-options,.mp-filter-footer) { opacity:1; transform:none; transition:none; }
+  .mp-filter-dismiss,.mp-filter-dismiss.is-open { transition-duration:160ms; }
+  #page-map .filter-pill .arr { transition:none; }
+  .mp-radio>span::after,.mp-quality::before,.mp-offer::before { transform:none!important; transition:opacity 80ms var(--ease-out)!important; }
+}
 .mp-page { font-size:14px; line-height:20px; overflow:hidden; }
 .mp-page :where(h1,h2,h3) { margin:0; }
 .mp-page p { white-space:normal; overflow-wrap:anywhere; }
