@@ -25,7 +25,7 @@
     jie: { name: '羽球少年阿杰', av: 'ny-akai-av', desc: '双打找搭子，周末常在线', iFollow: true, fan: true },
     yu: { name: '网球小雨', av: 'ny-xiaoyu-av', desc: '认真练球，也认真享受好天气', iFollow: false, fan: true },
     fly: { name: '周末飞盘社', av: 'av-people', desc: '每周六世纪公园飞盘局', iFollow: true, fan: false },
-    club: { name: '牛牛羽毛球馆', av: 'av-court', desc: '浦东 · 羽毛球馆官方号', iFollow: true, fan: false }
+    club: { name: '妞妞羽毛球馆', av: 'av-court', desc: '浦东 · 羽毛球馆官方号', iFollow: true, fan: false }
   };
   var FOLLOW_ORDER = ['lin', 'jie', 'fly', 'club'];
   var FANS_ORDER = ['zhou', 'akai', 'qiao', 'lin', 'jie', 'yu'];
@@ -33,35 +33,37 @@
   // 群里的人：名字 → 头像 / 对应的用户
   var MEMBERS = { '阿凯': ['av-boy', 'akai'], '小周': ['av-girl', 'zhou'], '阿杰': ['ny-akai-av', 'jie'], '小乔': ['ny-anan-av', 'qiao'], '小林': ['av-man', 'lin'] };
 
+  /* 群里的活动日期：都落在接下来的周末；消息时间如果今天还没到，就算昨天的 */
+  var C = NN.clock, SAT = C.next(6, 1), SUN = C.next(0, 1), SAT2 = C.add(SAT, 7), D3 = C.at(-3), D9 = C.at(-9);
   var CHATS = [
-    { id: 'kefu', name: '牛牛客服 · 官方', logo: true, kind: 'kefu', time: '09:42', badge: 2, pin: true, last: '您的退款申请已有处理结果' },
+    { id: 'kefu', name: '牛牛客服 · 官方', logo: true, kind: 'kefu', time: C.list('09:42'), badge: 2, pin: true, last: '您的退款申请已有处理结果' },
     {
       id: 'act', name: '周末羽毛球 · 活动群', av: 'av-court', kind: 'group', time: '刚刚', badge: 2, title: '周末羽毛球 · 活动群 (12)',
-      notice: '11.07 周六 19:45 入口集合，迟到请在群里说',
-      card: ['av-court', '周末羽毛球活动', '11.07 周六 20:00–22:00 · 唐镇体育公园', '已报名', '已报名 12/16 人'],
-      msgs: [{ t: '刚刚' }, { s: '你已报名「周末羽毛球活动」，已自动加入本群' }, { who: '阿凯', role: '群主', text: '欢迎新朋友！11.07 周六 19:45 在唐镇体育公园入口集合，球拍自带～' }]
+      notice: C.day(SAT) + ' 09:45 入口集合，迟到请在群里说',
+      key: 'badminton', card: ['av-court', '周末羽毛球 · 快乐挥拍', C.day(SAT) + ' 10:00–12:00 · 唐镇体育公园', '已报名', '已报名 12/16 人'],
+      msgs: [{ t: '刚刚' }, { s: '你已报名「周末羽毛球 · 快乐挥拍」，已自动加入本群' }, { who: '阿凯', role: '群主', text: '欢迎新朋友！' + C.day(SAT) + ' 09:45 在唐镇体育公园入口集合，球拍自带～' }]
     },
     {
-      id: 'zuju', name: '轻松局找搭子 · 组局群', av: 'av-people', kind: 'group', time: '10:35', badge: 2, title: '轻松局找搭子 · 组局群 (8)',
-      notice: '11.07 周六 20:00 牛牛羽毛球馆，场地费发起人请',
-      card: ['av-court', '轻松局 全场免费 找搭子', '11.07 周六 20:00–22:00 · 牛牛羽毛球馆', '已加入', '已加入 7/8 人'],
-      msgs: [{ t: '10:35' }, { s: '你已加入组局「轻松局 全场免费 找搭子」，已自动进群' }, { who: '阿凯', role: '发起人', text: '欢迎！周六 20:00 开打，场地费我请，大家准时到哈' }]
+      id: 'zuju', name: '轻松局找搭子 · 组局群', av: 'av-people', kind: 'group', time: C.list('10:35'), badge: 2, title: '轻松局找搭子 · 组局群 (8)',
+      notice: C.day(SUN) + ' 10:00 妞妞羽毛球馆，场地费发起人请',
+      key: 'easy', card: ['av-court', '轻松局 全场免费 找搭子', C.day(SUN) + ' 10:00–12:00 · 妞妞羽毛球馆', '已加入', '已加入 7/8 人'],
+      msgs: [{ t: C.ago('10:35') }, { s: '你已加入组局「轻松局 全场免费 找搭子」，已自动进群' }, { who: '阿凯', role: '发起人', text: '欢迎！周日 10:00 开打，场地费我请，大家准时到哈' }]
     },
     {
-      id: 'match', name: '羽毛球多人转 · 赛事群', av: 'av-court', kind: 'group', time: '10:31', badge: 2, title: '羽毛球多人转 · 赛事群 (16)',
-      notice: '11.07 周六 13:30 签到，14:00 开赛',
-      card: ['av-court', '周末羽毛球多人转', '11.07 周六 14:00–17:00 · 同金体育中心', '已报名', '已报名 16/16 人'],
-      msgs: [{ t: '10:31' }, { s: '你已报名「周末羽毛球多人转」，已自动加入赛事群' }, { who: '阿凯', role: '主办方', text: '欢迎参赛！请 13:30 前到场签到，分组和赛程开赛前一天在群里公布' }]
+      id: 'match', name: '羽毛球多人转 · 赛事群', av: 'av-court', kind: 'group', time: C.list('10:31'), badge: 2, title: '羽毛球多人转 · 赛事群 (16)',
+      notice: C.day(SAT2) + ' 09:00 签到，09:30 开赛',
+      key: 'relay', card: ['av-court', '周末羽毛球多人转', C.day(SAT2) + ' 09:30–12:30 · 同金体育中心', '已报名', '已报名 16/16 人'],
+      msgs: [{ t: C.ago('10:31') }, { s: '你已报名「周末羽毛球多人转」，已自动加入赛事群' }, { who: '阿凯', role: '主办方', text: '欢迎参赛！请 09:00 前到场签到，分组和赛程开赛前一天在群里公布' }]
     },
     {
-      id: 'club', name: '周末羽毛球俱乐部群', av: 'av-mascot', kind: 'group', time: '10:28', badge: 2, title: '周末羽毛球群 (28)',
-      notice: '周六 18:45 集合，先热身再上场',
-      card: ['av-court', '周末羽毛球友谊局', '周六 19:00–21:00 · 唐镇体育公园', '报名中', '已报名 7/8 人'],
+      id: 'club', name: '周末羽毛球俱乐部群', av: 'av-mascot', kind: 'group', time: C.list('10:28'), badge: 2, title: '周末羽毛球群 (28)',
+      notice: C.day(SAT2) + ' 18:45 集合，先热身再上场',
+      card: ['av-court', '周末羽毛球友谊局', C.day(SAT2) + ' 19:00–21:00 · 唐镇体育公园', '报名中', '已报名 7/8 人'],
       msgs: [
-        { t: '今天 09:42' }, { who: '阿凯', role: '群主', text: '周六19点开打，18:45在场馆门口集合，记得带好球拍～' },
-        { me: 1, text: '收到，我和朋友都报名了！' }, { s: '阿凯邀请了小周加入群聊' },
+        { t: C.ago('09:42') }, { who: '阿凯', role: '群主', text: C.day(SAT2) + ' 19 点开打，18:45 在场馆门口集合，记得带好球拍～' },
+        { me: 1, text: '收到，我和朋友都想去！' }, { s: '阿凯邀请了小周加入群聊' },
         { who: '小周', text: '我第一次打，可以一起热身吗？' }, { who: '阿凯', role: '群主', text: '当然可以！新手友好，我来带大家热身。' },
-        { t: '10:28' }, { who: '阿杰', text: '周六下午有人一起订场吗？' }
+        { t: C.ago('10:28') }, { who: '阿杰', text: '周六下午有人一起订场吗？' }
       ]
     },
     {
@@ -74,26 +76,26 @@
       msgs: [{ t: '昨天 18:20' }, { who: '小周', role: '群主', text: '这周六下午的飞盘局，有人一起吗？' }, { who: '小乔', text: '我可以！新手也能参加吗？' }, { who: '小周', role: '群主', text: '当然可以～集合地点已更新到世纪公园 7 号门' }]
     },
     {
-      id: 'akai', name: '爱打羽毛球的阿凯同学', av: 'av-boy', kind: 'pm', user: 'akai', time: '周一',
-      msgs: [{ t: '周一 20:16' }, { who: '阿凯', text: '给你推荐一个球馆' }, { who: '阿凯', pic: 'venue-niuniu' }, { who: '阿凯', text: '这是我平时最常去的场馆，环境很不错' }]
+      id: 'akai', name: '爱打羽毛球的阿凯同学', av: 'av-boy', kind: 'pm', user: 'akai', time: C.week(D3),
+      msgs: [{ t: C.week(D3) + ' 20:16' }, { who: '阿凯', text: '给你推荐一个球馆' }, { who: '阿凯', pic: 'venue-niuniu' }, { who: '阿凯', text: '这是我平时最常去的场馆，环境很不错' }]
     },
     {
-      id: 'zhou', name: '运动搭子小周', av: 'av-girl', kind: 'pm', user: 'zhou', time: '10/24',
-      msgs: [{ t: '10月24日 19:30' }, { me: 1, text: '今天打得太开心了！' }, { who: '小周', text: '收到，下次约球记得叫我～' }]
+      id: 'zhou', name: '运动搭子小周', av: 'av-girl', kind: 'pm', user: 'zhou', time: +D9.slice(5, 7) + '/' + +D9.slice(8),
+      msgs: [{ t: C.cn(D9) + ' 19:30' }, { me: 1, text: '今天打得太开心了！' }, { who: '小周', text: '收到，下次约球记得叫我～' }]
     }
   ];
   function byId(id) { for (var i = 0; i < CHATS.length; i++) if (CHATS[i].id === id) return CHATS[i]; return null; }
   function lastMsg(c) {
     if (!c.msgs) return null;
-    for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].text || c.msgs[i].pic || c.msgs[i].share) return c.msgs[i];
+    for (var i = c.msgs.length - 1; i >= 0; i--) if (c.msgs[i].text || c.msgs[i].pic || c.msgs[i].share || c.msgs[i].invite) return c.msgs[i];
     return null;
   }
   // 消息的文字形式（预览、复制、引用共用）
-  function msgText(m) { return m.pic ? '[图片]' : m.share ? (m.share.kind === 'note' ? '[笔记] ' : '[主页] ') + m.share.title : m.text; }
+  function msgText(m) { return m.invite ? '[运动邀请] ' + m.invite[0] : m.pic ? '[图片]' : m.share ? ({ note: '[笔记] ', order: '[行程] ', event: '[活动] ' }[m.share.kind] || '[主页] ') + m.share.title : m.text; }
   function preview(c) {
     if (c.kind === 'kefu') return c.last;
     var m = lastMsg(c);
-    if (!m) return '';
+    if (!m) return c.kind === 'friend' ? '你们已互相匹配，打个招呼吧' : '';
     var body = msgText(m);
     return (c.kind === 'group' && !m.me ? m.who + '：' : '') + body;
   }
@@ -134,7 +136,13 @@
     if (n) b.textContent = n;
     b.classList.toggle('is-read', !n);
     catBadge('hd').classList.toggle('is-read', catRead.hd);
-    catBadge('fw').classList.toggle('is-read', catRead.fw);
+    var fw = NOTES.filter(function (x) { return x.fresh; }).length;
+    if (fw) catBadge('fw').textContent = fw;
+    catRead.fw = !fw;
+    catBadge('fw').classList.toggle('is-read', !fw);
+    // 首页 / 社牛 / 聚牛右上角的消息图标：还有没读的就亮红点
+    var dot = n > 0 || !catRead.hd || !catRead.fw;
+    each(document.querySelectorAll('.icon-btn[data-go="msg"]'), function (b) { b.classList.toggle('has-dot', dot); b.setAttribute('aria-label', dot ? '消息，有未读' : '消息'); });
     var off = msgCat === 'pm' ? !CHATS.some(function (c) { return !c.deleted && c.badge > 0; }) : catRead[msgCat];
     $('msgRead').classList.toggle('is-off', !!off);
   }
@@ -216,17 +224,65 @@
     openFollow(fb ? 'follow' : 'fans');
   });
 
-  // 服务：全部 / 订场 / 赛事 / 候补
-  NN.initTabs($('msgFwTabs'), function (key) {
-    var n = 0;
-    each($('msgFwList').querySelectorAll('.svc'), function (s) {
-      var show = key === 'all' || s.getAttribute('data-kind') === key;
-      s.classList.toggle('is-hidden', !show);
-      if (show) n++;
+  /* 服务通知：跟着「我的订单」走。订场、报名、付款、退款、取消以后，这里自动多一条 */
+  //      图标      标题            标签       标签底色   字色    按钮        待办
+  var SVC = {
+    hold: ['clock', '候补名额已释放', '待确认', '#cce95b', '#000', '去支付', true],
+    fail: ['wallet', '订单支付失败', '支付失败', '#cc3340', '#fff', '重新支付', true],
+    pay: ['wallet', '订单还没付款', '待付款', '#cce95b', '#000', '去支付', true],
+    ok: ['cal', '订场成功', '已确认', '#5ef6af', '#000', '查看预约'],
+    join: ['cal', '报名成功', '已确认', '#5ef6af', '#000', '查看报名'],
+    queue: ['clock', '已加入候补', '候补中', '#eef0f3', '#323233', '查看候补'],
+    buy: ['wallet', '购买成功', '待使用', '#5ef6af', '#000', '查看券码'],
+    refund: ['wallet', '退款申请已提交', '退款中', '#111', '#fff', '查看进度'],
+    cancel: ['wallet', '订单已取消', '已取消', '#eef0f3', '#323233', '查看订单']
+  };
+  var firstOrder = NN.store.byKey('first');
+  var NOTES = [
+    { k: 'hold', id: NN.store.byKey('hold').id, tm: '刚刚', fresh: true },
+    { k: 'fail', id: NN.store.byKey('unpaid').id, tm: '刚刚', fresh: true },
+    { k: 'ok', id: firstOrder.id, tm: (C.rel(firstOrder.made.slice(0, 10)) || C.cn(firstOrder.made.slice(0, 10))) + ' ' + firstOrder.made.slice(11) }
+  ];
+  var orderSt = {}, fwTab = 'all';
+  function svcKind(n, o) { return n.k === 'hold' || n.k === 'queue' ? 'wait' : o.kind === 'join' || o.kind === 'tour' ? 'join' : 'book'; }
+  function svcHTML(n) {
+    var o = NN.store.get(n.id), d = SVC[n.k], over = d[6] && o.st !== 'pay';          // 待办已经处理过：标签变灰，按钮改成查看订单
+    var what = o.kind === 'book' ? o.sport + ' ' + o.court : o.kind === 'join' || o.kind === 'tour' ? o.group || o.pack : o.pack;
+    var when = o.date ? C.long(o.date) + ' ' + o.s + '–' + o.e : '有效期至 ' + C.full(o.until);
+    var l2 = over ? when : { hold: '请在 15 分钟内确认并支付，超时会让给下一位', fail: '订单金额 ¥' + o.pay.toFixed(2) + ' · 预约尚未生效', pay: '订单金额 ¥' + o.pay.toFixed(2) + ' · 超时会自动取消',
+      refund: '¥' + (o.back || o.pay).toFixed(2) + ' · 预计 1–3 个工作日原路退回', cancel: o.why || when }[n.k] || when;
+    return '<div class="svc tap" data-kind="' + svcKind(n, o) + '" data-order="' + o.id + '" data-note="' + NOTES.indexOf(n) + '" role="button" tabindex="0">' +
+      '<img class="ic" src="assets/icons/svc-' + d[0] + '.svg" alt=""><p class="t">' + d[1] + '</p>' +
+      '<span class="st" style="background:' + (over ? '#eef0f3' : d[3]) + ';color:' + (over ? '#323233' : d[4]) + '">' + (over ? '已处理' : d[2]) + '</span>' +
+      '<p class="l1">' + esc(n.k === 'hold' && !over ? o.name + ' · 已为你保留 1 个名额' : o.name + ' · ' + what) + '</p><p class="l2' + (n.k === 'hold' && !over ? ' is-warn' : '') + '">' + esc(l2) + '</p>' +
+      '<p class="tm">' + n.tm + '</p><span class="b' + (d[6] && !over && n.k !== 'fail' ? ' dark' : '') + '">' + (over ? '查看订单' : d[5]) + '</span></div>';
+  }
+  function renderSvc() {
+    var rows = NOTES.filter(function (n) { var o = NN.store.get(n.id); return o && (fwTab === 'all' || svcKind(n, o) === fwTab); });
+    $('msgFwList').innerHTML = rows.map(svcHTML).join('');
+    $('msgFwNone').classList.toggle('is-on', !rows.length);
+  }
+  function watchOrders() {                       // 订单的状态和上次不一样 → 加一条通知
+    var hit = false;
+    NN.store.all().forEach(function (o) {
+      if (orderSt[o.id] === o.st) return;
+      var isNew = !orderSt[o.id] || orderSt[o.id] === 'pay', k = o.st === 'pay' ? 'pay' : o.st === 'refund' ? 'refund' : o.st === 'cancel' ? 'cancel'
+        : o.st === 'use' && isNew ? (o.kind === 'book' ? 'ok' : o.wait ? 'queue' : o.kind === 'deal' || o.kind === 'course' ? 'buy' : 'join') : '';
+      orderSt[o.id] = o.st;
+      if (k) { NOTES.unshift({ k: k, id: o.id, tm: '刚刚', fresh: true }); catRead.fw = false; hit = true; }
     });
-    $('msgFwNone').classList.toggle('is-on', !n);
-    fitHeight();
+    renderSvc();
+    if (hit) { syncBadges(); if (msgCat === 'fw') fitHeight(); }
+  }
+  NN.store.all().forEach(function (o) { orderSt[o.id] = o.st; });
+  NN.store.on(watchOrders);
+  renderSvc();
+  $('msgFwList').addEventListener('click', function (e) {          // 点开看过的不再算未读（打开订单由 orders.js 处理）
+    var s = e.target.closest('[data-note]'), n = s && NOTES[+s.getAttribute('data-note')];
+    if (n) { n.fresh = false; syncBadges(); }
   });
+  // 服务：全部 / 订场 / 报名 / 候补
+  NN.initTabs($('msgFwTabs'), function (key) { fwTab = key; renderSvc(); fitHeight(); });
 
   function paneH() {
     if (msgCat === 'pm') return Math.max(pm.children.length * 76, $('msgPmNone').classList.contains('is-on') ? 380 : 0, query.trim() ? 120 : 0);
@@ -263,7 +319,10 @@
       CHATS.forEach(function (c) { c.badge = 0; });
       each(pm.querySelectorAll('.badge'), function (b) { b.classList.add('is-read'); });
       each(pm.querySelectorAll('.chat.is-mute .pv'), function (p) { p.textContent = p.textContent.replace(/^\[\d+条\] /, ''); });
-    } else catRead[msgCat] = true;
+    } else {
+      catRead[msgCat] = true;
+      if (msgCat === 'fw') NOTES.forEach(function (x) { x.fresh = false; });
+    }
     syncBadges();
     msgToast(READ_TEXT[msgCat]);
   });
@@ -411,6 +470,7 @@
     closeDialog($('msgDel'));
     if (!c) return;
     c.deleted = true;
+    if (c.kind === 'friend') { c.person.msgs.length = 0; c.person.used = {}; c.person.pendingReply = null; }
     c.badge = 0;
     var row = pm.querySelector('.chat[data-id="' + c.id + '"]');
     if (row) row.classList.add('is-gone');
@@ -463,6 +523,7 @@
       fitHeight();
     }
   };
+  syncBadges();                                      // 打开时就算好红点
 
   /* ---------- 5. 会话页（群聊 / 私信） ---------- */
   var chPage = $('page-chat'), chMsgs = $('chMsgs'), chScroll = $('chScroll'), chInput = $('chInput');
@@ -687,8 +748,18 @@
     if (av) openShare(NM.cur.kind === 'pm' && NM.cur.user ? uname(NM.cur.user) : av.getAttribute('data-who'));
   });
 
+  /* New友 里聊过的人也出现在这里：聊天记录和 New友 会话页是同一份，点进去就是那一页 */
+  NM.friend = function (p) {
+    p.msgs = p.msgs || [];
+    var id = 'ny-' + p.img, c = byId(id), i;
+    if (!c) c = { id: id, name: p.name, av: p.img + '-av', kind: 'friend', person: p, badge: 0 };
+    else { i = CHATS.indexOf(c); if (c.pin) i = -1; if (i >= 0) CHATS.splice(i, 1); }
+    c.msgs = p.msgs; c.time = '刚刚'; c.hidden = c.deleted = false;
+    if (CHATS.indexOf(c) < 0) { var at = 0; while (at < CHATS.length && CHATS[at].pin) at++; CHATS.splice(at, 0, c); }
+  };
   function openChat(c) {
     if (c.badge) c.badge = 0;
+    if (c.kind === 'friend') { NN.ny.chat = c.person; NN.go('nychat'); return; }
     NM.cur = c;
     NN.go(c.kind === 'kefu' ? 'kefu' : 'chat');
   }
@@ -702,30 +773,44 @@
     NN.go('chat');
   }
   NM.chatWith = chatWith;
-  NM.openSupport = function () { openChat(byId('kefu')); };
+  NM.openSupport = function (orderId) { if (orderId) kf.order = orderId; openChat(byId('kefu')); };
 
   /* ---------- 6. 牛牛客服 ---------- */
-  var ORDERS = [
-    { id: 'A', kind: 'book', t: '妞妞羽毛球馆 · 订场', s: '10月24日 21:00–22:00 · 15号场', no: 'NN202610240128', p: '¥50.00', st: '已退款', ok: true },
-    { id: 'B', kind: 'book', t: '妞妞羽毛球馆 · 订场', s: '10月30日 20:00–21:00 · 03号场', no: 'NN202610270056', p: '¥80.00', st: '待开始', ok: false }
-  ];
-  function order(id) { return ORDERS[0].id === id ? ORDERS[0] : ORDERS[1]; }
-  var kf = {
-    order: 'A',
-    msgs: { A: [{ t: '今天 09:42' }, { agent: '您好，您的退款已处理完成，款项已原路退回，请留意到账通知。' }, { refund: true }, { me: 1, text: '退款收到了，谢谢！', read: true }] }
-  };
-  var KF_CHIPS = { A: [['关联订单', 'link'], ['退款进度', 'progress'], ['常见问题', 'faq']], B: [['关联订单', 'link'], ['退改规则', 'rule'], ['常见问题', 'faq']] };
-  var KF_QA = {
-    progress: ['退款进度怎么样了？', '这笔退款已于今天 09:40 原路退回，一般 1–3 个工作日到账，请留意银行通知。'],
-    rule: ['想了解这笔订单的退改规则。', '开场前 24 小时可以免费退改；24 小时内退改收取 20% 手续费。券过期未使用会自动退回原支付账户。'],
-    faq: ['常见问题', '你可以直接问我：怎么修改订场时间、发票怎么开、会员有哪些权益。']
-  };
+  /* 客服能关联的订单：直接取「我的订单」里最近 30 天下的单；默认关联刚退完款的那一张 */
+  var KF_KIND = { book: 'book', deal: 'book', course: 'book', join: 'act', tour: 'act' };
+  var KF_NAME = { book: '订场', deal: '团购券', course: '课包', join: '活动报名', tour: '体旅' };
+  function kfOrders() {
+    return NN.store.all().filter(function (o) { return C.diff(o.made.slice(0, 10)) >= -30; }).sort(function (a, b) { return a.made < b.made ? 1 : -1; }).map(function (o) {
+      return { id: o.id, kind: /赛|多人转/.test(o.name) && o.kind === 'join' ? 'match' : KF_KIND[o.kind], raw: o, t: o.name + ' · ' + KF_NAME[o.kind],
+        s: o.date ? C.cn(o.date) + ' ' + o.s + '–' + o.e + (o.court ? ' · ' + o.court : '') : '有效期至 ' + C.full(o.until), no: o.id, p: '¥' + o.pay.toFixed(2),
+        st: NN.orders ? NN.orders.tagText(o) : '', ok: o.st === 'refunded' || o.st === 'done' };
+    });
+  }
+  function order(id) { var l = kfOrders(); return l.filter(function (o) { return o.id === id; })[0] || l[0]; }
+  var FIRST = NN.store.byKey('refunded').id;
+  var kf = { order: FIRST, msgs: {} };
+  kf.msgs[FIRST] = [{ t: C.ago('09:42') }, { agent: '您好，您的退款已处理完成，款项已原路退回，请留意到账通知。' }, { refund: true }, { me: 1, text: '退款收到了，谢谢！', read: true }];
+  function kfHello(o) {
+    var t = { pay: '这笔订单还没付款，超时会自动取消。需要帮你看看吗？', use: '您好，已为您关联这笔订单。您想咨询场地信息，还是订单退改？', refund: '您好，这笔退款正在处理，预计 1–3 个工作日原路退回。',
+      refundfail: '您好，这笔退款因为原账户异常没有退成功，可以告诉我一个新的收款方式，我帮您重新退。' }[o.raw.st] || '您好，已为您关联这笔订单，有什么可以帮您？';
+    return [{ t: '刚刚' }, { agent: t }];
+  }
+  function kfChips(o) {
+    var st = o.raw.st, mid = st === 'refund' || st === 'refunded' || st === 'refundfail' ? ['退款进度', 'progress'] : ['退改规则', 'rule'];
+    return [['关联订单', 'link'], mid, ['常见问题', 'faq']];
+  }
+  function kfAnswer(q) {
+    var o = order(kf.order).raw;
+    if (q === 'progress') return ['退款进度怎么样了？', o.st === 'refunded' ? '这笔退款已于 ' + o.refundAt + ' 原路退回，一般 1–3 个工作日到账，请留意银行通知。' : o.st === 'refundfail' ? '原支付账户异常，没有退成功。已帮您登记，1 个工作日内会有同事联系您换收款方式。' : '退款申请已收到，场馆已同意，预计 1–3 个工作日原路退回。'];
+    if (q === 'rule') return ['想了解这笔订单的退改规则。', o.date ? '开始前 24 小时以上全额退款；不到 24 小时收取 20% 手续费；开始后不能退，也不支持改签。' : '没用过可以随时全额退；过期没使用会自动退回原支付账户。'];
+    return ['常见问题', '你可以直接问我：怎么修改订场时间、发票怎么开、会员有哪些权益。'];
+  }
   var kfMsgs = $('kfMsgs'), kfScroll = $('kfScroll'), kfInput = $('kfInput'), kfTimer = 0;
   function kfRow(m, fresh) {
     var f = fresh ? ' is-in' : '';
     if (m.t) return '<p class="ch-time">' + esc(m.t) + '</p>';
     if (m.refund) return '<div class="kf-refund' + f + '"><img class="ok" src="assets/icons/k-ok.svg" alt=""><p class="h">退款已完成</p><p class="amt">¥50.00</p><p class="way">按原支付方式退回</p>' +
-      '<button class="lk tap" data-toast="退款详情演示版暂未开放">查看退款详情<img src="assets/icons/k-arrow.svg" alt=""></button></div>';
+      '<button class="lk tap" data-order="' + FIRST + '">查看退款详情<img src="assets/icons/k-arrow.svg" alt=""></button></div>';
     if (m.typing) return '<div class="kf-row" data-typing><img class="av" src="assets/icons/k-av.svg" alt=""><div><p class="nm">牛牛客服</p><div class="kf-typing"><i></i><i></i><i></i></div></div></div>';
     if (m.me) return '<div class="kf-row me' + f + '"><div><p class="kf-bub">' + esc(m.text) + '</p>' + (m.read ? '<p class="kf-read">已读</p>' : '') + '</div><img class="av" src="assets/icons/k-me.svg" alt=""></div>';
     return '<div class="kf-row' + f + '"><img class="av" src="assets/icons/k-av.svg" alt=""><div><p class="nm">牛牛客服</p><p class="kf-bub">' + esc(m.agent) + '</p></div></div>';
@@ -744,7 +829,10 @@
     st.className = 'st ' + (o.ok ? 'st-ok' : 'st-wait');
     $('kfPay').textContent = '实付 ' + o.p;
     if (swap && !NN.reduced()) { var card = $('kfCard'); card.classList.remove('is-swap'); void card.offsetWidth; card.classList.add('is-swap'); }
-    $('kfChips').innerHTML = KF_CHIPS[kf.order].map(function (c) {
+    $('kfDet').setAttribute('data-order', o.id);
+    if (!kf.msgs[o.id]) kf.msgs[o.id] = kfHello(o);
+    kf.order = o.id;
+    $('kfChips').innerHTML = kfChips(o).map(function (c) {
       return '<button class="tap" data-q="' + c[1] + '">' + (c[1] === 'link' ? '<img src="assets/icons/k-chip.svg" alt="">' : '') + c[0] + '</button>';
     }).join('');
     kfMsgs.innerHTML = kf.msgs[kf.order].map(function (m) { return kfRow(m, false); }).join('');
@@ -752,7 +840,7 @@
     $('page-kefu').classList.remove('has-text');
     requestAnimationFrame(function () { kfBottom(false); });
   }
-  NN.hooks.kefu = { enter: function () { renderKefu(false); } };
+  NN.hooks.kefu = { enter: function () { renderKefu(false); }, resume: function () { renderKefu(false); } };
   function kfPush(m) {
     kf.msgs[kf.order].push(m);
     kfMsgs.insertAdjacentHTML('beforeend', kfRow(m, true));
@@ -787,7 +875,8 @@
     if (!b) return;
     var q = b.getAttribute('data-q');
     if (q === 'link') { NN.openSheet('kforder', b); return; }
-    kfAsk(KF_QA[q][0], KF_QA[q][1]);
+    var qa = kfAnswer(q);
+    kfAsk(qa[0], qa[1]);
   });
   function kfSend() {
     var v = kfInput.value.trim();
@@ -801,10 +890,10 @@
   $('kfSend').addEventListener('click', kfSend);
 
   // 选择要咨询的订单
-  var kfSel = 'A', kfTab = 'all';
+  var kfSel = FIRST, kfTab = 'all';
   function paintOrders() {
     each($('kfTabs').children, function (b) { b.classList.toggle('is-on', b.getAttribute('data-k') === kfTab); });
-    var list = ORDERS.filter(function (o) { return kfTab === 'all' || o.kind === kfTab; });
+    var list = kfOrders().filter(function (o) { return kfTab === 'all' || o.kind === kfTab; });
     $('kfOpts').innerHTML = list.map(function (o) {
       return '<button class="kf-opt' + (o.id === kfSel ? ' is-on' : '') + '" data-o="' + o.id + '"><span class="rd"><img src="assets/icons/k-radio-on.svg" alt=""></span>' +
         '<span class="t">' + o.t + '</span><span class="s">' + o.s + '</span><span class="no">订单号 ' + o.no + '</span><span class="p">' + o.p + '</span>' +
@@ -812,7 +901,7 @@
     }).join('');
     $('kfNone').classList.toggle('is-on', !list.length);
   }
-  NN.hooks['sheet-kforder'] = { enter: function () { kfSel = kf.order; kfTab = 'all'; paintOrders(); } };
+  NN.hooks['sheet-kforder'] = { enter: function () { kfSel = kf.order; kfTab = 'all'; paintOrders(); var on = $('kfOpts').querySelector('.is-on'); $('kfOpts').scrollTop = on ? on.offsetTop - 80 : 0; } };
   $('kfTabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-k]');
     if (!b) return;
@@ -829,7 +918,6 @@
     NN.closeSheet(true);
     if (kfSel === kf.order) return;
     kf.order = kfSel;
-    if (!kf.msgs[kfSel]) kf.msgs[kfSel] = [{ t: '刚刚' }, { agent: '您好，已为您关联这笔订场订单。您想咨询场地信息，还是订单退改？' }];
     renderKefu(true);
     NN.toast('已关联新订单');
   });
@@ -948,6 +1036,7 @@
   // 分享内容 → 私信里的卡片（笔记 / 社交主页）；其他场景（群里点头像）只提示，不发卡片
   function shareCard(ctx) {
     var N = NN.notes;
+    if (ctx && ctx.card) return ctx.card;                                  // 订单、活动：卡片内容由那一页自己给
     if (!ctx || !N) return null;
     if (ctx.kind === 'note') {
       var n = N.find(ctx.noteId);
@@ -968,6 +1057,8 @@
       '<span><strong>' + esc(card.title) + '</strong><small>' + esc(card.sub) + '</small></span></button></div>';
   }
   function openShared(kind, id) {
+    if (kind === 'order') { NN.orders.open(id); return; }
+    if (kind === 'event') { if (NN.event) NN.event.open(id); return; }
     var N = NN.notes;
     if (!N) return;
     if (kind === 'note') { if (N.find(id)) N.open(id); else NN.toast('这篇笔记已不可见'); return; }
@@ -991,6 +1082,7 @@
       return '<button class="tap" data-f="' + id + '"><img src="' + img(USERS[id].av) + '" alt=""><span>' + esc(uname(id)) + '</span></button>';
     }).join('');
     $('shFriends').scrollLeft = 0;
+    document.getElementById('sheet-share').classList.toggle('is-card', !!(context && context.card));   // 分享订单、活动时，不出现「加黑名单 / 举报」
     NN.openSheet('share');
   }
   NM.openShare = openShare;

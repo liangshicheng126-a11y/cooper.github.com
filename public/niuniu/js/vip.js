@@ -13,9 +13,10 @@
     { id: 'basketball', name: '篮球权益卡', img: 'assets/vip/benefit-basketball.jpg' },
     { id: 'badminton', name: '羽毛球权益卡', img: 'assets/vip/benefit-badminton.jpg' }
   ];
+  var C = NN.clock;
   var HISTORY = [
-    { value: 10, min: 100, title: '场馆预定10元券', expires: '2025.04.11至2026.01.01（仅剩1天）', state: '已使用' },
-    { value: 10, min: 100, title: '场馆预定10元券', expires: '2025.04.11至2026.01.01（仅剩1天）', state: '已失效' }
+    { value: 10, min: 100, title: '场馆预订10元券', expires: C.full(C.at(-35)) + '至' + C.full(C.at(-5)), state: '已使用' },
+    { value: 10, min: 100, title: '场馆预订10元券', expires: C.full(C.at(-62)) + '至' + C.full(C.at(-32)), state: '已失效' }
   ];
 
   function help() { return '<span class="vip-help" aria-hidden="true"><img src="assets/vip/help-circle.svg" alt=""><img class="mark" src="assets/vip/help-mark.svg" alt=""></span>'; }
@@ -25,7 +26,7 @@
         '<span class="vip-card-no">2105137896870776</span>' +
         '<span class="vip-card-tag"><img src="assets/vip/tag-default.svg" alt=""><span>默认卡片</span></span>' +
         '<img class="vip-card-mascot" src="assets/vip/card-mascot.webp" alt="">' +
-        '<span class="vip-card-exp">卡有效期：2026-11-10</span>' +
+        '<span class="vip-card-exp">卡有效期：' + (+C.today.slice(0, 4) + 1) + '-11-10</span>' +
         '<button class="vip-card-flow" data-vip-act="flow">明细/流水' + help() + '</button>' +
       '</div>' +
       '<div class="vip-balance">' +
@@ -68,6 +69,9 @@
     $('vipScroll').scrollTop = 0;
     render(true);
   }
+  // 进「我的」以后先悄悄把会员中心的卡面图取好，点进去不用等
+  var mh = NN.hooks.mine || (NN.hooks.mine = {}), mineShow = mh.show;
+  mh.show = function (mode) { if (mineShow) mineShow.call(mh, mode); setTimeout(function () { NN.fetchImages('vip'); }, 500); };
   NN.hooks.vip = {
     enter: function () {
       // 预览用：网址 #vip?tab=benefit 直接打开权益卡栏（平时从「我的」进来仍是会员卡栏）

@@ -149,7 +149,7 @@
     var rec = { name: p.name, from: '刚刚' + (ok ? '通过' : '拒绝') + ' · ' + p.from.split(/\s*·\s*/)[0], av: p.av };
     if (ok) {
       ap.approved.unshift(rec);
-      c.members.push({ id: 'n' + id, name: p.name, role: 'member', info: '成员 · 新加入', bio: p.reason, av: p.av, joined: '12.20', month: 0, total: 0, order: 99 });
+      c.members.push({ id: 'n' + id, name: p.name, role: 'member', info: '成员 · 新加入', bio: p.reason, av: p.av, joined: NN.clock.md(NN.clock.today), month: 0, total: 0, order: 99 });
     } else ap.rejected.unshift(rec);
     if (!silent) NN.toast(ok ? '已通过' + p.name + '的申请' : '已拒绝' + p.name + '的申请', ok ? 'ok' : '');
   }
@@ -314,7 +314,7 @@
     'mm-home': function () { NN.toast('成员主页' + '演示版暂未开放'); },
     'mm-record': function () {
       var m = K.member(K.C(), S.mm);
-      K.textSheet({ title: m.name + '的参与记录', readOnly: true, okText: '知道了', value: '本月参加 ' + m.month + ' 次 · 累计 ' + m.total + ' 次活动\n最近参加：追着晚风，跑过西岸（10.24）\n最近赛事：月度 5KM · 跑出新纪录（10.17）' });
+      K.textSheet({ title: m.name + '的参与记录', readOnly: true, okText: '知道了', value: '本月参加 ' + m.month + ' 次 · 累计 ' + m.total + ' 次活动\n最近参加：追着晚风，跑过西岸（' + D.pastDay.act + '）\n最近赛事：月度 5KM · 跑出新纪录（' + D.pastDay.ev + '）' });
     },
     'mm-msg': function () {
       var c = K.C(), m = K.member(c, S.mm), M = NN.msg;

@@ -7,12 +7,38 @@
   var $ = function (id) { return document.getElementById(id); };
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  /* ---------- 1. 搜索 ---------- */
+  /* ---------- 1. 搜索：按运动、地点、名称真的去匹配 ---------- */
   var srInput = $('srInput');
   var srTab = 'venue';
-  var srMatched = true;
-  var KEYWORDS = /浦东|足球|羽毛球|篮球|网球|乒乓|匹克|飞盘|排球|场|馆|牛|球|运动|体育|附近/;
   var SR_NAME = { venue: '场地', note: '笔记', act: '活动/赛事' };
+  var SPORTS = ['羽毛球', '乒乓球', '匹克球', '高尔夫', '篮球', '足球', '网球', '排球', '飞盘', '滑雪', '跑步', '骑行', '瑜伽', '徒步'];
+  var COMMON = /附近|场馆|球馆|球场|场地|体育场|体育馆|运动场|活动|赛事|比赛|组局|订场|预约|运动|周边|上海|[馆场的\s]/g;   // 说的是「类型」而不是「哪一家」的词
+
+  /* 「浦东足球场」拆成 运动=足球、地点或名称=浦东；两样都对得上才算 */
+  function parse(q) {
+    var sports = [], rest = q;
+    SPORTS.forEach(function (s) {
+      var short = s.replace(/球$/, '');
+      if (rest.indexOf(s) >= 0) { sports.push(s); rest = rest.split(s).join(''); }
+      else if (short.length > 1 && rest.indexOf(short) >= 0) { sports.push(s); rest = rest.split(short).join(''); }
+      else if (s === '跑步' && /夜跑|晨跑|慢跑|跑团/.test(rest)) { sports.push(s); rest = rest.replace(/夜跑|晨跑|慢跑|跑团/g, ''); }
+    });
+    return { sports: sports, words: rest.replace(COMMON, ' ').trim().split(/\s+/).filter(Boolean) };
+  }
+  function hit(q, sports, text) {
+    if (!q) return true;
+    if (text.indexOf(q) >= 0) return true;
+    var p = parse(q);
+    if (p.sports.length && !p.sports.some(function (s) { return sports.indexOf(s) >= 0; })) return false;
+    return p.words.every(function (w) { return text.indexOf(w) >= 0; });
+  }
+  function near(a, b) { return a.dist - b.dist; }
+  function findVenues(q) {
+    return NN.booking.VENUES.filter(function (v) { return hit(q, v.sports, v.name + v.addr + v.area + v.sports.join('')); }).sort(near);
+  }
+  function findActs(q) {
+    return NN.juniu.items.filter(function (it) { return NN.juniu.phase(it) !== 'over' && hit(q, [it.sport], it.title + it.place + it.org + it.sport); });
+  }
 
   function srShow(name) {
     each(document.querySelectorAll('#page-search .sr-pane'), function (p) {
@@ -22,32 +48,29 @@
     var h = name === 'empty' ? 740 : 214 + pane.offsetHeight + 24;
     $('srContent').style.height = Math.max(812, h) + 'px';
   }
-  function srRender() {
-    var B = NN.booking;
-    $('srVenues').innerHTML = B.VENUES.map(B.cardHTML).join('');
-    $('srReco').innerHTML = B.cardHTML(B.VENUES[0]);
-  }
   function srUpdate() {
-    if (srTab === 'note' && NN.notes) {
-      var count = NN.notes.search(srInput.value.trim());
-      if (count) srShow('note');
-      else { $('srEmptyText').textContent = '没有找到相关笔记'; srShow('empty'); }
-      $('srClear').classList.toggle('is-hidden', !srInput.value);
-      return;
-    }
-    if (srMatched) srShow(srTab);
-    else {
-      $('srEmptyText').textContent = '没有找到相关' + SR_NAME[srTab];
-      srShow('empty');
-    }
+    var q = srInput.value.trim(), B = NN.booking, n = 0;
     $('srClear').classList.toggle('is-hidden', !srInput.value);
+    if (srTab === 'note') n = NN.notes ? NN.notes.search(q) : 0;
+    else if (srTab === 'venue') {
+      var rows = findVenues(q), more = rows.length ? B.VENUES.filter(function (v) { return rows.indexOf(v) < 0; }).sort(near) : [];
+      n = rows.length;
+      $('srVenues').innerHTML = rows.map(B.cardHTML).join('') + (more.length ? '<p class="sr-more">附近其他场馆</p>' + more.map(B.cardHTML).join('') : '');
+    } else {
+      var acts = findActs(q);
+      n = acts.length;
+      $('srActs').innerHTML = acts.map(NN.juniu.card).join('');
+    }
+    if (n) { srShow(srTab); return; }
+    $('srEmptyText').textContent = '没有找到和「' + q + '」相关的' + SR_NAME[srTab];
+    $('srReco').innerHTML = B.cardHTML(B.VENUES.slice().sort(near)[0]);
+    srShow('empty');
   }
   var srTabs = NN.initTabs($('srTabs'), function (key) { srTab = key; srUpdate(); });
   function doSearch() {
     var q = srInput.value.trim();
     if (!q) { NN.toast('请输入要搜索的内容'); return; }
     srInput.blur();
-    srMatched = KEYWORDS.test(q);
     document.querySelector('#page-search .scroll').scrollTop = 0;
     srUpdate();
   }
@@ -64,14 +87,13 @@
   });
   $('srNear').addEventListener('click', function () {
     srInput.value = '附近场馆';
-    srMatched = true;
     srTab = 'venue';
     srTabs.select('venue');
     srUpdate();
   });
   NN.hooks.search = {
-    enter: function () { srRender(); srMatched = KEYWORDS.test(srInput.value.trim() || '浦东'); srUpdate(); },
-    resume: function () { srRender(); }
+    enter: srUpdate,
+    resume: srUpdate
   };
 
   /* ---------- 2. 消息：已移到 msg.js ---------- */
@@ -204,34 +226,56 @@
     if (r) pickCity(r.getAttribute('data-pick'));
   });
 
-  /* ---------- 4. 全部行程 ---------- */
-  var TRIPS = [
-    { name: '浦发银行东方体育中心', dist: '1.22km', date: '12.09 周三', time: '19:00-21:00', img: 'assets/img/trip-1.jpg' },
-    { name: '三林体育场', dist: '2.80km', date: '12.11 周五', time: '15:00-17:00', img: 'assets/img/trip-2.jpg' },
-    { name: '源深体育中心', dist: '4.50km', date: '12.13 周日', time: '20:00-22:00', img: 'assets/img/trip-3.jpg' },
-    { name: '世纪公园网球场', dist: '6.10km', date: '11.21 周六', time: '09:00-11:00', img: 'assets/img/trip-2.jpg', ended: true },
-    { name: '前滩体育公园', dist: '3.30km', date: '11.15 周日', time: '18:00-20:00', img: 'assets/img/trip-1.jpg', ended: true }
-  ];
-  // 订场成功后，新订单出现在「即将开始」最上面
-  NN.addTrip = function (t) { t.isNew = true; TRIPS.unshift(t); };
+  /* ---------- 4. 我的行程（首页卡片 + 全部行程）：都从「订单中心」取，按时间先后排 ---------- */
+  var C = NN.clock, ST = NN.store;
+  function km(o) { return o.km ? o.km + 'km' : ''; }
+  function leftText(o) {
+    var n = C.diff(o.date);
+    return n > 0 ? '距离活动还剩 ' + n + ' 天' : C.past(o.date, o.s) ? '正在进行' : '今天 ' + o.s + ' 开始';
+  }
+  // 进度条：离得越近，吉祥物越靠右（两端点之间满格 204，最多到 150，给右边的距离文字留位置）
+  function fill(o) { return Math.round(Math.max(24, Math.min(150, 188 - 13.4 * (o.km || 0)))); }
+  function homeCard(o) {
+    return '<div class="trip-card tap" data-trip="' + o.id + '" role="button" tabindex="0" aria-label="' + o.name + '，' + C.day(o.date) + ' ' + o.s + '" style="--fill:' + fill(o) + 'px">' +
+      '<div class="tc-bg"><img' + (o.card ? ' class="tc-crop"' : '') + ' src="' + (o.card || o.img) + '" alt="" decoding="async"></div>' +
+      '<img class="tc-deco" src="assets/icons/trip-x-deco.svg" alt="">' +
+      '<p class="tc-chip date">' + C.day(o.date) + '</p><p class="tc-chip time">' + o.s + '-' + o.e + '</p>' +
+      '<p class="tc-name">' + o.name + '</p>' +
+      '<span class="tc-qr tap" data-code="' + o.id + '" role="button" aria-label="入场码"><img class="ring" src="assets/icons/trip-qr-btn.svg" alt=""><img class="glyph" src="assets/icons/trip-qr-glyph.svg" alt=""></span>' +
+      '<img class="tc-track" src="assets/icons/trip-track.svg" alt=""><i class="tc-fill"></i><p class="tc-dist">' + km(o) + '</p>' +
+      '<span class="tc-pin"><img class="tip" src="assets/icons/trip-pin-tip.svg" alt=""><img class="head" src="assets/img/trip-mascot.png" alt=""></span>' +
+      '<p class="tc-count">' + leftText(o) + '</p></div>';
+  }
+  var homeCar = document.querySelector('.trip-carousel'), homeHTML = '';
+  function renderHomeTrips() {
+    var up = ST.trips().up.slice(0, 5);                          // 首页最多 5 张，其余点「全部」看
+    var h = up.map(homeCard).join('') || '<button class="trip-card is-none" data-go="book"><b>还没有行程</b><span>订一片场地，约上朋友一起动起来</span></button>';
+    if (h === homeHTML) return;
+    homeHTML = h;
+    homeCar.querySelector('.carousel-track').innerHTML = h;
+    $('trip-dots').innerHTML = up.length > 1 ? up.map(function () { return '<i class="dot"><b></b></i>'; }).join('') : '';
+    if (homeCar._carousel) homeCar._carousel.goTo(0);
+  }
+  renderHomeTrips();
+  ST.on(renderHomeTrips);
 
   var seg = 'all';
   var SEG_I = { all: 0, up: 1, end: 2 };
   var tpList = $('tpList');
-  function tripHTML(t) {
-    return '<div class="trip' + (t.ended ? ' is-ended' : '') + (t.isNew ? ' is-new' : '') + '" data-toast="行程详情演示版暂未开放">' +
-      '<div class="bg"><img src="' + t.img + '" alt=""></div><p class="name">' + t.name + '</p><p class="dist">' + t.dist + '</p>' +
-      '<p class="chip date">' + t.date + '</p><p class="chip time">' + t.time + '</p>' +
-      '<span class="qr tap" data-toast="入场码演示版暂未开放"><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span></div>';
+  function tripHTML(o) {
+    var ended = o.st !== 'use';
+    return '<div class="trip' + (ended ? ' is-ended' : '') + (o.fresh ? ' is-new' : '') + '" data-trip="' + o.id + '" role="button" tabindex="0">' +
+      '<div class="bg"><img loading="lazy" src="' + o.img + '" alt="" decoding="async"></div><p class="name">' + o.name + '</p><p class="dist">' + km(o) + '</p>' +
+      '<p class="chip date">' + C.day(o.date) + '</p><p class="chip time">' + o.s + '-' + o.e + '</p>' +
+      (ended ? '' : '<span class="qr tap" data-code="' + o.id + '" role="button" aria-label="入场码"><img class="qbg" src="assets/icons/qr-btn-bg.svg" alt=""><img class="qg" src="assets/icons/qr-glyph.svg" alt=""></span>') + '</div>';
   }
   function renderTrips() {
-    var up = TRIPS.filter(function (t) { return !t.ended; });
-    var end = TRIPS.filter(function (t) { return t.ended; });
+    var t = ST.trips(), up = t.up, end = t.end;
     var h = '';
     if (seg !== 'end' && up.length) h += '<p class="tp-h">即将开始</p>' + up.map(tripHTML).join('');
     if (seg !== 'up' && end.length) h += '<p class="tp-h' + (seg === 'all' ? ' end' : '') + '">已结束</p>' + end.map(tripHTML).join('');
-    tpList.innerHTML = h;
-    TRIPS.forEach(function (t) { t.isNew = false; });
+    tpList.innerHTML = h || '<p class="tp-none">这里还没有行程</p>';
+    up.forEach(function (o) { o.fresh = false; });
     $('tpContent').style.height = Math.max(812, 153 + tpList.offsetHeight + 24) + 'px';
   }
   function setSeg(key, animate) {
@@ -245,7 +289,7 @@
   each(document.querySelectorAll('#tpSeg button'), function (b) {
     b.addEventListener('click', function () { if (b.getAttribute('data-seg') !== seg) setSeg(b.getAttribute('data-seg'), true); });
   });
-  NN.hooks.trips = { enter: function () { setSeg('all', false); } };
+  NN.hooks.trips = { enter: function () { setSeg('all', false); }, resume: renderTrips };
   renderTrips();
 })();
 

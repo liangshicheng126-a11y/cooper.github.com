@@ -58,7 +58,7 @@
 .mp-filter-dismiss { position:absolute; inset:0; z-index:10; background:transparent; }
 .mp-filter-panel { position:absolute; left:18.657px; top:209.135px; width:340.343px; height:min(369.115px,calc(var(--H) - 240px)); display:flex; flex-direction:column; overflow:hidden; border-radius:20px; background:#fff; box-shadow:0 10px 20px #0003; z-index:15; font-size:12px; line-height:18px; }
 .mp-filter-tabs { height:57.73px; flex:none; position:relative; }
-.mp-filter-tabs>img { position:absolute; bottom:0; left:.143px; }
+.mp-filter-tabs>i { position:absolute; bottom:0; left:0; right:0; height:1px; background:#e5e7eb; }
 .mp-filter-tabs button { position:absolute; top:0; height:57.73px; padding-top:0; color:var(--text-secondary); display:flex; align-items:flex-start; justify-content:center; padding-top:19.58px; }
 .mp-filter-tabs button:nth-of-type(1) { left:14.87px; width:48px; }
 .mp-filter-tabs button:nth-of-type(2) { left:69.22px; width:60px; }
@@ -75,7 +75,7 @@
 .mp-radio input:checked+.mp-radio-symbol>img:last-child { visibility:visible; }
 .mp-radio:has(input:focus-visible) { outline:2px solid var(--brand-emphasis); outline-offset:2px; }
 .mp-filter-footer { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex:none; height:70px; padding:16px; position:relative; background:#fff; }
-.mp-filter-footer>img { position:absolute; top:0; left:.143px; }
+.mp-filter-footer>i { position:absolute; top:0; left:0; right:0; height:1px; background:#e5e7eb; }
 .mp-filter-footer button { position:relative; height:34.706px; text-align:center; }
 .mp-filter-footer button::after { content:''; position:absolute; inset:-5px 0; }
 .mp-filter-footer button:first-of-type { width:44px; }
@@ -91,7 +91,7 @@
 .mp-quality-icon { width:29px; height:29px; display:grid; place-items:center; flex:none; }
 .mp-diamond { position:relative; width:28px; height:27px; mask-image:url('../assets/map/diamondMask.svg'); mask-repeat:no-repeat; }
 .mp-diamond>img { position:absolute; left:1.7468px; top:4.5522px; }
-.mp-more-content>.mp-rule { display:block; margin-bottom:24px; }
+.mp-more-content>.mp-rule { display:block; height:1px; margin-bottom:24px; background:#e5e7eb; }
 .mp-offers { display:flex; gap:12px; }
 .mp-offer { min-height:25px; padding:2px 8px; border:.871px solid #e3e3e3; border-radius:999px; position:relative; color:var(--text-secondary); }
 .mp-offer::after { content:''; position:absolute; inset:-10px 0; border-radius:999px; }
@@ -121,14 +121,14 @@
 .mp-empty-footer button { height:48px; flex:none; border-radius:999px; text-align:center; font-size:16px; line-height:24px; font-weight:700; }
 .mp-empty-footer button:first-child { background:var(--brand); }
 .mp-empty-footer button:last-child { border:1px solid #dcdee0; background:#fff; }
-.mp-location-scroll { top:96px; bottom:30px; padding:9.6px 18.33px 30px; }
+.mp-location-scroll { top:96px; bottom:0; padding:9.6px 18.33px 60px; }
 .mp-location-map { display:block; position:relative; width:342.639px; height:234.068px; overflow:hidden; border-radius:20px; box-shadow:0 4px 4px #0004; }
 .mp-location-map>img { position:absolute; left:.37px; top:-25.3px; width:342.639px; height:467.702px; }
 .mp-location-marker { position:absolute; left:139.96px; top:93.78px; width:62.086px; height:62.086px; display:grid; place-items:center; border-radius:50%; background:var(--brand); box-shadow:0 12.009px 24.019px #3232334d; }
 .mp-location-name { margin-top:20px; font-size:18px; line-height:26px; font-weight:700; }
 .mp-location-sports { margin-top:2px; font-size:16px; line-height:24px; font-weight:700; }
 .mp-location-address { position:relative; margin-top:24px; padding-top:16px; }
-.mp-location-address>.mp-rule { position:absolute; left:0; top:0; }
+.mp-location-address>.mp-rule { position:absolute; left:0; right:0; top:0; height:1px; background:rgba(0,0,8,.06); }
 .mp-location-address p { padding-right:40px; font-size:14px; line-height:20px; color:var(--text-body); }
 .mp-location-address small { display:block; margin-top:8px; padding-right:40px; color:var(--text-tertiary); font-size:12px; line-height:18px; }
 .mp-external-map { position:absolute; right:0; top:18px; width:36px; min-height:44px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:14px; font-weight:500; text-align:center; }

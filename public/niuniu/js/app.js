@@ -562,6 +562,7 @@
   function transition(from, to, mode, animate_) {
     endTransition();
     leaveDocumentScroll();
+    fetchImages(to);
     if (NN.closeSheet) NN.closeSheet(true);
     if (NN.hideLoading) NN.hideLoading(true);
     current = to;
@@ -618,6 +619,20 @@
     if (navMode === 'push') location.hash = name;
     else location.replace('#' + name);
   };
+  /* 图片按需下载：不在首页的大图写了 loading="lazy"。手指按到入口的那一刻就先去取那一页的图，
+     首页显示稳定后，再悄悄取几个主页面的，切过去时图已经在了 */
+  function fetchImages(name) {
+    var p = pages[name];
+    if (p) Array.prototype.forEach.call(p.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = 'eager'; });
+  }
+  NN.fetchImages = fetchImages;
+  app.addEventListener('pointerdown', function (e) {
+    var g = e.target.closest('[data-go],.tab[data-tab]');
+    if (g) fetchImages(g.getAttribute('data-go') || g.getAttribute('data-tab'));
+  }, { capture: true, passive: true });
+  window.addEventListener('load', function () {
+    setTimeout(function () { ['shequ', 'juniu', 'map', 'mine', 'book'].forEach(fetchImages); }, 1500);
+  });
   // 返回上一页
   NN.back = function () {
     if (NN.isSheetOpen && NN.isSheetOpen()) { NN.closeSheet(); return; }
@@ -751,8 +766,8 @@
     var pid = null, down = false, decided = false, horizontal = false;
     var timer = 0;
 
-    function step() { return items[0].offsetWidth + GAP; }
-    function maxIndex() { return items.length - 1; }
+    function step() { return (items[0] ? items[0].offsetWidth : 0) + GAP; }        // 卡片可能由脚本稍后才放进来
+    function maxIndex() { return Math.max(0, items.length - 1); }
 
     /* 拉长指示点（.dots.is-stretch）：当前项是短条；拖动、吸附过程中按卡片的实际位置，
        在相邻两点之间连续过渡宽度和颜色。只写 transform / clip-path / opacity，不触发重排。 */

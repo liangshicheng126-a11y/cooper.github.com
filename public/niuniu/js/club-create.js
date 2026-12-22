@@ -142,8 +142,11 @@
     var cls = state === 'pend' ? ' class="is-pend"' : state === 'fail' ? ' class="is-bad"' : '';
     return '<div class="cl-step"><span class="nd"><img decoding="async" src="' + ic(iconName) + '" alt="">' + (last ? '' : '<s class="' + (state === 'done' ? 'is-on' : '') + '"></s>') + '</span><span class="tx"><b' + cls + '>' + title + '</b><span>' + sub + '</span></span></div>';
   }
+  function nowText() { var C = NN.clock, t = C.now(); return C.cn(C.today) + ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); }
   function renderProgress() {
     var st = R.state === 'none' ? 'review' : R.state;
+    if (!R.submittedAt) R.submittedAt = nowText();
+    if (st !== 'review' && !R.reviewedAt) R.reviewedAt = nowText();
     var big, steps, tag, dock;
     if (st === 'pass') {
       big = '<div class="cl-big"><i><img decoding="async" src="' + ic('check-36') + '" alt=""></i><h1>审核通过</h1><p>恭喜成为主理人，现在可以管理俱乐部、发布活动了</p></div>';
@@ -188,6 +191,8 @@
     E = {};
     R.skipped = !!skip;
     R.state = 'review';
+    R.submittedAt = nowText();
+    R.reviewedAt = '';
     NN.go('clsubmitted', 'replace');
   }
   var more = {

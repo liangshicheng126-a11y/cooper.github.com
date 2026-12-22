@@ -7,16 +7,20 @@
 .jn-content .feed { position: relative; left: 0; }
 .jn-content .feed-head .ops { display: flex; align-items: center; gap: 8px; }
 #jnList { display: flex; flex-direction: column; gap: 12px; }
+.jn-cards.is-on { display: flex; flex-direction: column; gap: 12px; }
 .date-chip.cal.is-on { border-color: transparent; }
 .jn-g4 { display: flex; flex-direction: column; gap: 4px; }
 .jn-g8 { display: flex; flex-direction: column; gap: 8px; }
 .act .cover { position: relative; }
 .jn-type { position: absolute; left: 7px; top: 7px; height: 20px; padding: 0 6px; border-radius: var(--r-8); background: var(--overlay-strong); font-size: 12px; line-height: 20px; font-weight: 500; color: #fff; }
-#jnList .t-row > p { min-width: 0; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#jnList .jn-place { flex: 1; min-width: 0; white-space: nowrap; }
-#jnList .jn-km { flex: none; }
+#jnList .t-row > p, .jn-cards .t-row > p { min-width: 0; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#jnList .jn-place, .jn-cards .jn-place { flex: 1; min-width: 0; white-space: nowrap; }
+#jnList .jn-km, .jn-cards .jn-km { flex: none; }
 .status-pill.is-full { background: #e8eaed; }
-.status-pill.is-full p { color: var(--text-secondary); }
+.status-pill.is-full p { color: #4b5563; }
+.status-pill.is-over { background: var(--bg-subtle); }
+.status-pill.is-over p { color: var(--text-secondary); }
+.act .btn-on.is-off { width: auto; min-width: 64px; padding: 0 12px; background: var(--bg-subtle); color: var(--text-secondary); font-weight: 500; }
 
 .jn-filter { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 60px; height: 28px; padding: 0 8px; border-radius: var(--r-full); font-size: 12px; line-height: 18px; font-weight: 500; transition: background-color var(--dur-press) var(--ease-out); }
 .jn-filter::before { content: ''; position: absolute; inset: -8px -4px; }           /* 点击范围扩到 44px 高 */

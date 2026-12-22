@@ -29,7 +29,7 @@
   // 捕获阶段接管菜单，避免旧的收藏/草稿监听重复跳转。
   app.addEventListener('click',function(e){var item=e.target.closest('[data-my-menu]');if(!item)return;e.preventDefault();e.stopImmediatePropagation();if(item.getAttribute('data-my-menu')==='mywallet')M.walletTab='wallet';M.openPage(item.getAttribute('data-my-menu'));},true);
   var mineName=document.querySelector('#page-mine .fs20.w7'),originalName=mineName.textContent;
-  function refresh(){mineName.textContent=M.state.signedIn?(M.state.profileName||originalName):'点击登录';if(M.state.signedIn){mineName.removeAttribute('role');mineName.removeAttribute('tabindex');}else{mineName.setAttribute('role','button');mineName.tabIndex=0;}$('myLogout').textContent=M.state.signedIn?'退出登陆':'使用演示账号登录';var name=NN.current();if(name==='mygeneral')return;if(M.renderers[name])M.renderers[name](false);}
+  function refresh(){mineName.textContent=M.state.signedIn?(M.state.profileName||originalName):'点击登录';if(M.state.signedIn){mineName.removeAttribute('role');mineName.removeAttribute('tabindex');}else{mineName.setAttribute('role','button');mineName.tabIndex=0;}$('myLogout').textContent=M.state.signedIn?'退出登录':'使用演示账号登录';var name=NN.current();if(name==='mygeneral')return;if(M.renderers[name])M.renderers[name](false);}
   M.subscribe(refresh);NN.notes.subscribe(M.notify);
   mineName.addEventListener('click',function(){if(!M.state.signedIn)signIn();});
   mineName.addEventListener('keydown',function(e){if(!M.state.signedIn&&(e.key==='Enter'||e.key===' ')){e.preventDefault();signIn();}});
@@ -42,10 +42,10 @@
   M.actions['privacy-guide']=function(){dialog({title:'隐私保护指引',text:'本演示没有真实登录、数据库或资料上传接口。浏览记录、常用信息和草稿仅在当前页面内保存，刷新后重置。'});};
   M.actions.privacy=function(){dialog({title:'隐私设置',html:'<p>浏览记录仅在本次页面打开期间保留。</p><p>笔记可见范围可在发布或编辑笔记时选择。</p>',confirm:'清空浏览记录',submit:function(){M.clearHistory();NN.toast('浏览记录已清空');return true;}});};
   M.actions.phone=function(){dialog({title:'手机号',text:'当前使用演示手机号 +86 138****9807，不发送短信，也不会更换真实账号的手机号。'});};
-  M.actions.password=function(){dialog({title:'登陆密码',text:'演示版本不收集密码。真实密码设置需要接入账号系统。'});};
+  M.actions.password=function(){dialog({title:'登录密码',text:'演示版本不收集密码。真实密码设置需要接入账号系统。'});};
   M.actions.wechat=function(){dialog({title:'微信账号',text:'当前显示演示账号“雯子”，不发起微信授权或扫码登录。'});};
   M.actions['contact-phone']=function(){dialog({title:'联系电话',text:'12345678 为设计稿中的演示号码。如需体验客服，请使用在线客服。',confirm:'在线客服',submit:function(){M.openSupport();return true;}});};
-  $('myLogout').addEventListener('click',function(){if(!M.state.signedIn){signIn();return;}dialog({title:'退出演示账号？',text:'退出后回到“我的”。本次演示数据会保留到刷新页面。',confirm:'退出登陆',submit:function(){M.signOut();NN.go('mine','tab');NN.toast('已退出演示账号');return true;}});});
+  $('myLogout').addEventListener('click',function(){if(!M.state.signedIn){signIn();return;}dialog({title:'退出演示账号？',text:'退出后回到“我的”。本次演示数据会保留到刷新页面。',confirm:'退出登录',submit:function(){M.signOut();NN.go('mine','tab');NN.toast('已退出演示账号');return true;}});});
   $('myOpenSupport').addEventListener('click',M.openSupport);
   hook('myservice',function(){});hook('mysettings',function(){});hook('myaccount',function(){});hook('myabout',function(){});
   function renderGeneral(){var prefs=M.state.prefs;function choices(key,title,items,inline){return'<fieldset><legend>'+title+'</legend><div'+(inline?' class="my-inline-options"':'')+'>'+items.map(function(item){return'<label><input type="radio" name="my-pref-'+key+'" data-my-pref="'+key+'" value="'+item[0]+'"'+(prefs[key]===item[0]?' checked':'')+'>'+item[1]+'</label>';}).join('')+'</div></fieldset>';}$('myGeneralOptions').innerHTML=choices('language','多语言',[['zh-CN','简体中文'],['zh-TW','繁体中文'],['en','English']])+choices('font','字体大小',[['large','大'],['medium','中'],['small','小']],true)+choices('theme','颜色模式',[['light','浅色'],['dark','深色']],true);}

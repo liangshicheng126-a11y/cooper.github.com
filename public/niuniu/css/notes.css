@@ -83,7 +83,7 @@
 .nt-media-remove .nt-remove-bg { position:absolute; left:0; top:0; }
 .nt-media-remove .nt-remove-x { position:absolute; left:8.4px; top:8.4px; }
 .nt-media-add { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding-top:16px; }
-.nt-media-add span { font-size:14px; line-height:20px; color:var(--text-disabled); }
+.nt-media-add span { font-size:14px; line-height:20px; color:#5f6672; }
 .nt-title-field { margin-top:24px; border-bottom:1px solid var(--divider); }
 .nt-title-field input { width:345px; height:38px; border:0; background:none; font:700 16px/24px var(--font); color:var(--text-primary); outline:none; }
 .nt-title-field input::placeholder { color:#c8c9cc; opacity:1; }
@@ -145,7 +145,7 @@
 .nt-report-reasons>button+button { border-top:1px solid #eeeff1; }
 .nt-report-reasons>button>span { flex:1; }
 .nt-report-reasons strong { display:block; font-size:16px; line-height:24px; font-weight:700; }
-.nt-report-reasons small { display:block; font-size:12px; line-height:18px; color:#8a8d93; margin-top:6px; }
+.nt-report-reasons small { display:block; font-size:12px; line-height:18px; color:var(--text-secondary); margin-top:6px; }
 .nt-report-reasons i { width:20px; height:20px; }
 .nt-report-reasons [aria-checked="true"] i { border-color:var(--brand); background:var(--brand); }
 .nt-report-footer { position:absolute; left:13px; bottom:48px; width:349px; }
@@ -189,10 +189,7 @@
 .nt-empty-art { position:relative; width:52px; height:81px; margin:0 auto 18px; }
 .nt-empty-art img { position:absolute; }
 .nt-empty-art .outline { left:0; top:0; }.nt-empty-art .fill { left:1px; top:2px; }.nt-empty-art .line1 { left:12px; top:22px; }.nt-empty-art .line2 { left:12px; top:34px; }.nt-empty-art .line3 { left:12px; top:46px; }
-.nt-draft-manage { position:absolute; right:16px; top:44px; height:44px; font-size:14px; }
-#app:has(#page-notedrafts.is-visible) .wx-capsule { display:none; }
-.nt-drafts-scroll { top:104px; bottom:30px; padding:0 16px 30px; }
-.nt-drafts-scroll>h2 { font-size:20px; line-height:28px; }
+.nt-drafts-scroll { top:104px; bottom:0; padding:0 16px 60px; }
 .nt-draft-intro { font-size:12px; color:var(--text-secondary); margin-top:4px; }
 .nt-draft-tabs { display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:8px; }
 .nt-draft-tabs button { height:36px; padding:0 16px; font-size:12px; color:var(--text-secondary); border-radius:999px; }

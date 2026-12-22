@@ -12,7 +12,7 @@
   var places = [
     { id: 'school', name: '上海民办起能东方外国语学校', address: '上海市浦东新区2000号', distance: '300m', city: '上海' },
     { id: 'school-court', name: '上海民办起能东方外国语学校运动场', address: '上海市浦东新区2000号', distance: '300m', city: '上海' },
-    { id: 'niuniu', name: '牛牛羽毛球馆', address: '上海市浦东新区唐兴路288号', distance: '4.3km', city: '上海' },
+    { id: 'niuniu', name: '妞妞羽毛球馆', address: '上海市浦东新区王桥路299号', distance: '4.3km', city: '上海' },
     { id: 'sanlin', name: '三林体育场', address: '上海市浦东新区三林路1500号', distance: '2.8km', city: '上海' },
     { id: 'riverside', name: '黄浦滨江运动场', address: '上海市黄浦区滨江步道', distance: '1.5km', city: '上海' }
   ];

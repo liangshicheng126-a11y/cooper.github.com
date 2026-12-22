@@ -8,7 +8,7 @@
 .my-page button:focus-visible,.my-page input:focus-visible,.my-dialog button:focus-visible,.my-dialog input:focus-visible,.my-dialog textarea:focus-visible { outline:2px solid var(--brand-emphasis); outline-offset:3px; }
 .my-page [hidden],.my-dialog [hidden],.my-dialog[hidden] { display:none!important; }
 .my-nav { background:var(--bg-page); }
-.my-scroll { top:104px; bottom:30px; padding:0 15px 30px; }
+.my-scroll { top:104px; bottom:0; padding:0 15px 60px; }   /* 内容一直滚到屏幕最底下，不留一条空白 */
 .my-muted { color:#6b7280; font-size:12px; line-height:18px; }
 .my-card { background:#fff; border-radius:20px; box-shadow:0 4px 4px rgba(0,0,0,.25); }
 .my-search { display:flex; align-items:center; gap:10px; width:345px; height:44px; padding:0 14px; background:#fff; border-radius:999px; box-shadow:0 2px 4px #00000014; }
@@ -48,8 +48,9 @@
 .my-empty p { margin-bottom:18px; }
 .my-empty .my-outline { min-width:130px; padding:0 18px; }
 .my-outline { min-height:44px; border:1px solid #d6dee0; background:#fff; border-radius:999px; font-weight:500; }
-.my-draft-scroll { padding:0 16px 30px; }
-.my-draft-scroll>h2 { font-size:20px; line-height:28px; }
+.my-draft-scroll { padding:0 16px 60px; }
+.draft-top { display:flex; align-items:center; justify-content:space-between; }
+.draft-top>h2 { margin:0; font-size:20px; line-height:28px; font-weight:700; }
 .my-draft-intro { margin-top:4px; }
 .my-draft-scroll .my-pills { margin-top:18px; }
 .my-draft-scroll .my-pills button { background:transparent; }
@@ -63,8 +64,9 @@
 .my-draft-card h3 { font-size:16px; line-height:24px; margin:8px 0; }
 .my-draft-card footer { margin-top:12px; }
 .my-draft-card footer button { background:var(--brand-soft); padding:6px 20px; border-radius:999px; font-size:12px; font-weight:700; min-height:32px; }
-.my-draft-manage { position:absolute; right:16px; top:44px; height:44px; font-weight:700; }
-#app:has(#page-mydrafts.is-visible) .wx-capsule { display:none; }
+.my-draft-manage,.nt-draft-manage { position:relative; flex:none; height:28px; padding:0 14px; border-radius:999px; background:#fff; box-shadow:0 2px 4px #00000014; font-size:12px; line-height:18px; font-weight:700; color:var(--text-primary); }
+.my-draft-manage::after,.nt-draft-manage::after { content:''; position:absolute; inset:-8px -6px; }
+.my-draft-manage:active,.nt-draft-manage:active { background:var(--bg-subtle); }
 .my-draft-select { position:absolute; right:12px; top:10px; width:44px; height:44px; display:grid; place-items:center; }
 .my-draft-select input { width:20px; height:20px; accent-color:#b4d71f; }
 .my-draft-card.is-managing header { padding-right:30px; }
@@ -99,7 +101,7 @@
 .my-wallet-rules button { font-size:inherit; }
 .my-payee { position:absolute; left:26.13px; top:184px; font-size:12px; line-height:18px; }
 .my-payee p { margin-bottom:8px; }
-.my-payee span { color:#0005; margin-right:12px; }
+.my-payee span { color:rgba(0,0,0,.66); margin-right:12px; }
 .my-payee-edit { position:absolute; right:25px; top:228px; border:.5px solid #111; border-radius:999px; padding:4px 12px; font-size:12px; min-height:27px; }
 .my-wallet-summary { position:relative; height:337px; width:342px; margin-top:16px; padding:24px 20px; background:#fff; border-radius:20px; box-shadow:0 3px 12px #0000000d; }
 .my-wallet-totals { display:flex; gap:68px; font-size:14px; line-height:20px; }
@@ -223,7 +225,7 @@
 .my-account-card button,.my-about-card button { width:100%; display:flex; align-items:center; gap:14px; justify-content:space-between; min-height:69px; padding:0 7px; text-align:left; border-bottom:1px solid #f3f3f3; }
 .my-account-card button:last-child,.my-about-card button:last-child { border:0; }
 .my-account-card strong,.my-about-card strong { font-size:16px; }
-.my-account-card span,.my-about-card span { color:#c8c9cc; font-size:16px; font-weight:700; }
+.my-account-card span,.my-about-card span { color:var(--text-secondary); font-size:14px; line-height:20px; font-weight:500; }
 .my-setting-hint { margin:16px 8px 0; }
 .my-general-card { padding:26px 14px 0; }
 .my-general-card fieldset { margin:0; padding:0 6px 18px; border:0; border-bottom:1px solid #f1f3f3; }

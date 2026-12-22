@@ -8,22 +8,20 @@
 (function () {
   'use strict';
   var NN = window.NN;
-  var D = NN.clubData;
+  var CLUB = NN.clubData;
   function $(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var app = $('app');
   var page = NN.pages.juniu;
 
-  /* ---------- 0. 日期：演示里的「今天」和订场页一致，都是设计稿的 12 月 8 日 ---------- */
-  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  var TODAY = '2026-12-08', LAST = '2027-01-06';
+  /* ---------- 0. 日期：「今天」是手机上的真实日期（见 clock.js），能看今天起 30 天 ---------- */
+  var CK = NN.clock;
+  var TODAY = CK.today, LAST = CK.at(29);
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function iso(y, m, d) { return y + '-' + p2(m) + '-' + p2(d); }
   function parts(s) { var a = s.split('-'); return { y: +a[0], m: +a[1], d: +a[2] }; }
-  function week(s) { var a = parts(s); return WEEK[new Date(a.y, a.m - 1, a.d).getDay()]; }
-  function addDay(s, n) { var a = parts(s), t = new Date(a.y, a.m - 1, a.d + n); return iso(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
-  function md(s) { return s.slice(5).replace('-', '.'); }                       // 12.10
+  var week = CK.week, addDay = CK.add, md = CK.md;                              // 周二 / 加几天 / 12.10
   function longDay(s) { var a = parts(s); return a.m + '月' + a.d + '日 ' + week(s); }
   function relDay(s) { return s === TODAY ? '今天' : s === addDay(TODAY, 1) ? '明天' : ''; }
 
@@ -31,47 +29,64 @@
   var TYPES = [{ key: 'all', label: '全部' }, { key: 'game', label: '组局' }, { key: 'act', label: '活动' }, { key: 'match', label: '赛事' }];
   function typeLabel(k) { return TYPES.filter(function (t) { return t.key === k; })[0].label; }
   var I = 'assets/img/', C = 'assets/club/';
+  /* 日期写法：D(2) = 今天起第 2 天；周末的场次一定落在周六、周日。前三天每天都有组局、活动、赛事 */
+  var D = CK.at, SAT = CK.next(6, 1), SUN = CK.next(0, 1), E3 = CLUB.dates.e3, NEWYEAR = (+TODAY.slice(0, 4) + 1) + '-01-01';
   // 类型, 标题, 运动, 日期, 开始, 结束, 地点, 距离 km, 发起人, 已报, 名额, 价格, 水平, 玩过人数, 封面, 封面取景
-  var ITEMS = [
-    ['match', '3V3 篮球街头赛', '篮球', '2026-12-08', '18:30', '21:30', '星跃篮球馆', 4.6, '牛牛运动', 36, 48, 60, '高手', '2100+', I + 'venue-xingyue.jpg', '30% 50%'],
-    ['game', '羽毛球双打差一人', '羽毛球', '2026-12-08', '19:30', '21:30', '妞妞羽毛球馆', 1.2, '阿凯', 3, 4, 35, '进阶', '9999+', I + 'vd-hero.jpg'],
-    ['act', '周二羽毛球畅打', '羽毛球', '2026-12-08', '20:00', '22:00', '国展体育公园', 2.6, '国展羽毛球俱乐部', 18, 24, 45, '新手', '9999+', I + 'act-badminton-cover.jpg'],
+  var ROWS = [
+    ['match', '3V3 篮球街头赛', '篮球', D(0), '18:30', '21:30', '星跃篮球馆', 2.1, '牛牛运动', 36, 48, 60, '高手', '2100+', I + 'venue-xingyue.jpg', '30% 50%'],
+    ['game', '羽毛球双打差一人', '羽毛球', D(0), '19:30', '21:30', '妞妞羽毛球馆', 4.3, '阿凯', 3, 4, 35, '进阶', '9999+', I + 'vd-hero.jpg'],
+    ['act', week(D(0)) + '羽毛球畅打', '羽毛球', D(0), '20:00', '22:00', '国展体育公园', 2.6, '阿伟', 18, 24, 45, '新手', '9999+', I + 'act-badminton-cover.jpg'],
 
-    ['match', '羽毛球新秀单打赛', '羽毛球', '2026-12-09', '18:30', '21:30', '妞妞羽毛球馆', 1.2, '妞妞羽毛球馆', 14, 32, 50, '新手', '9999+', I + 'banner-badminton.jpg', '66% 50%'],
-    ['game', '下班篮球 3V3', '篮球', '2026-12-09', '19:00', '21:00', '星跃篮球馆', 4.6, '大伟', 5, 6, 0, '新手', '2100+', I + 'note-hoop.jpg'],
-    ['act', '周三滨江慢跑', '跑步', '2026-12-09', '19:30', '20:30', '西岸滨江 · 龙腾大道', 3.4, '夜行跑步俱乐部', 22, 30, 0, '新手', '1200+', C + 'photo-nightrun.jpg', '72% 50%'],
+    ['match', '羽毛球新秀单打赛', '羽毛球', D(1), '18:30', '21:30', '妞妞羽毛球馆', 4.3, '妞妞羽毛球馆', 14, 32, 50, '新手', '9999+', I + 'banner-badminton.jpg', '66% 50%'],
+    ['game', (CK.wd(D(1)) % 6 ? '下班' : '周末') + '篮球 3V3', '篮球', D(1), '19:00', '21:00', '星跃篮球馆', 2.1, '大伟', 5, 6, 0, '新手', '2100+', I + 'note-hoop.jpg'],
+    ['act', week(D(1)) + '滨江慢跑', '跑步', D(1), '19:30', '20:30', '西岸滨江 · 龙腾大道', 3.4, '小乔', 22, 30, 0, '新手', '1200+', C + 'photo-nightrun.jpg', '72% 50%'],
 
-    ['act', '国展周四 · 羽毛球', '羽毛球', '2026-12-10', '20:00', '22:00', '国展体育公园', 2.6, 'MoFish', 24, 30, 0, '新手', '9999+', I + 'act-badminton-cover.jpg'],
-    ['act', '追着晚风，跑过西岸', '跑步', '2026-12-10', '19:30', '21:00', '西岸滨江 · 龙腾大道集合', 3.4, '夜行跑步俱乐部', 18, 20, 0, '新手', '1200+', I + 'act-run-cover.jpg'],
-    ['game', '网球对拉找搭子', '网球', '2026-12-10', '18:00', '20:00', '徐汇网球中心 · 1 号场', 4.2, '小鹿', 1, 2, 60, '进阶', '860+', I + 'note-tennis.jpg'],
-    ['game', '匹克球四人局', '匹克球', '2026-12-10', '19:00', '20:30', '闵行体育公园', 9.6, '豆豆', 4, 4, 40, '新手', '640+', C + 'cover-pickle.jpg'],
-    ['match', '羽毛球双打争霸赛', '羽毛球', '2026-12-10', '18:30', '22:00', '妞妞羽毛球馆', 1.2, '妞妞羽毛球馆', 28, 32, 80, '高手', '9999+', I + 'vd-hero.jpg'],
+    ref('act', 'badminton', 'b1', '羽毛球', 'MoFish', '新手', '9999+', I + 'act-badminton-cover.jpg'),
+    ref('act', 'night', 'a1', '跑步', '', '新手', '1200+', I + 'act-run-cover.jpg'),
+    ['game', '网球对拉找搭子', '网球', D(2), '18:00', '20:00', '徐汇网球中心 · 1 号场', 4.2, '小鹿', 1, 2, 60, '进阶', '860+', I + 'note-tennis.jpg'],
+    ['game', '匹克球四人局', '匹克球', D(2), '19:00', '20:30', '闵行体育公园', 9.6, '豆豆', 4, 4, 40, '新手', '640+', C + 'cover-pickle.jpg'],
+    ['match', '羽毛球双打争霸赛', '羽毛球', D(2), '18:30', '22:00', '妞妞羽毛球馆', 4.3, '妞妞羽毛球馆', 28, 32, 80, '高手', '9999+', I + 'vd-hero.jpg'],
 
-    ['act', '日出 5KM 晨跑', '跑步', '2026-12-11', '06:30', '07:30', '徐汇滨江 · 龙美术馆', 3.8, '滨江晨跑团', 15, 30, 0, '新手', '1200+', C + 'photo-sunrise.jpg', '60% 50%'],
-    ['act', '400 米间歇训练', '跑步', '2026-12-11', '19:00', '20:30', '静安体育中心 · 田径场', 5.8, '田径进阶训练营', 12, 20, 0, '进阶', '1200+', C + 'photo-track.jpg', '42% 50%'],
-    ['game', '周五羽毛球双打局', '羽毛球', '2026-12-11', '20:00', '22:00', '国展体育公园', 2.6, 'Luna', 2, 4, 30, '新手', '9999+', I + 'act-badminton-cover.jpg'],
+    ref('act', 'morning', 'r1', '跑步', '', '新手', '1200+', C + 'photo-sunrise.jpg', '60% 50%'),
+    ref('act', 'track', 'k2', '跑步', '', '进阶', '1200+', C + 'photo-track.jpg', '42% 50%'),
+    ['game', week(D(3)) + '羽毛球双打局', '羽毛球', D(3), '20:00', '22:00', '国展体育公园', 2.6, 'Luna', 2, 4, 30, '新手', '9999+', I + 'act-badminton-cover.jpg'],
 
-    ['act', '周末网球双打局', '网球', '2026-12-12', '09:00', '11:00', '徐汇网球中心 · 3 号场', 4.2, '周末网球俱乐部', 6, 8, 0, '新手', '860+', I + 'act-tennis.jpg'],
-    ['game', '周六篮球半场局', '篮球', '2026-12-12', '14:00', '16:00', '星跃篮球馆', 4.6, '老周', 8, 10, 20, '进阶', '2100+', I + 'vd-photo-3.jpg'],
-    ['match', '滨江 10KM 夜跑赛', '跑步', '2026-12-12', '19:00', '21:00', '西岸滨江 · 龙腾大道', 3.4, '夜行跑步俱乐部', 126, 200, 68, '进阶', '1200+', C + 'photo-shoe.jpg'],
+    ref('act', 'tennis', 't1', '网球', '', '新手', '860+', I + 'act-tennis.jpg'),
+    ref('game', 'hoop', 'h1', '篮球', '老周', '进阶', '2100+', I + 'vd-photo-3.jpg'),
+    ref('game', 'soccer', 's1', '足球', '小满', '新手', '1800+', I + 'banner-football.jpg', '72% 50%'),
+    ['match', '业余足球五人赛', '足球', SUN, '13:00', '17:00', '源深体育中心', 4.5, '牛牛运动', 40, 40, 100, '进阶', '1800+', I + 'note-stadium.jpg'],
+    ref('act', 'pickle', 'k1', '匹克球', '', '新手', '640+', C + 'cover-pickle.jpg'),
 
-    ['game', '周日足球凑一队', '足球', '2026-12-13', '09:30', '11:30', '源深体育中心', 7.4, '小满', 7, 10, 30, '新手', '1800+', I + 'banner-football.jpg', '72% 50%'],
-    ['match', '业余足球五人赛', '足球', '2026-12-13', '13:00', '17:00', '源深体育中心', 7.4, '牛牛运动', 40, 40, 100, '进阶', '1800+', I + 'note-stadium.jpg'],
-    ['act', '匹克球新手体验局', '匹克球', '2026-12-13', '14:00', '16:00', '闵行体育公园', 9.6, '超级匹克球俱乐部', 10, 16, 0, '新手', '640+', C + 'cover-pickle.jpg'],
-
-    ['match', '匹克球混双公开赛', '匹克球', '2026-12-19', '10:00', '17:00', '闵行体育公园', 9.6, '超级匹克球俱乐部', 22, 32, 88, '进阶', '640+', C + 'cover-pickle.jpg'],
-
-    ['match', '新秀网球挑战赛', '网球', '2026-12-20', '09:00', '17:00', '徐汇网球中心', 4.2, '周末网球俱乐部', 11, 16, 120, '新手', '860+', I + 'act-tennis.jpg'],
-
-    ['act', '元旦日出晨跑', '跑步', '2027-01-01', '06:30', '08:00', '徐汇滨江 · 龙美术馆', 3.8, '滨江晨跑团', 41, 100, 0, '新手', '1200+', C + 'photo-sunrise.jpg', '60% 50%']
-  ].map(function (a) {
-    return { type: a[0], title: a[1], sport: a[2], date: a[3], s: a[4], e: a[5], place: a[6], km: a[7], org: a[8], n: a[9], cap: a[10], price: a[11], level: a[12], played: a[13], cover: a[14], pos: a[15] || '' };
-  }).sort(function (a, b) { return a.date === b.date ? 0 : a.date < b.date ? -1 : 1; });   // 同一天按上面的先后（12.10 保持设计稿的卡片顺序，其余按开始时间）
+    ref('match', 'night', 'e3', '跑步', '', '进阶', '1200+', C + 'photo-shoe.jpg'),
+    ['match', '匹克球混双公开赛', '匹克球', addDay(SAT, 7), '10:00', '17:00', '闵行体育公园', 9.6, '牛牛运动', 22, 32, 88, '进阶', '640+', C + 'cover-pickle.jpg'],
+    ['match', '新秀网球挑战赛', '网球', addDay(SUN, 7), '09:00', '17:00', '徐汇网球中心', 4.2, '徐汇网球中心', 11, 16, 120, '新手', '860+', I + 'act-tennis.jpg'],
+    ['act', '元旦日出晨跑', '跑步', NEWYEAR, '06:30', '08:00', '徐汇滨江 · 龙美术馆', 3.8, '晨晨', 41, 100, 0, '新手', '1200+', C + 'photo-sunrise.jpg', '60% 50%']
+  ];
+  /* 俱乐部里已经有的活动、赛事：时间、地点、价格、人数直接读俱乐部那一份，两边报名后人数一起变 */
+  function ref(type, club, id, sport, org, level, played, cover, pos) {
+    var c = CLUB.byId[club], src = (id.charAt(0) === 'e' ? c.events : c.acts).filter(function (x) { return x.id === id; })[0], t = src.time.split('–');
+    var row = [type, src.title, sport, src.iso, t[0], t[1], src.place, src.km || c.km, org || c.name, 0, 0, src.price, level, played, cover, pos];
+    row.src = src; row.club = club; row.act = id;
+    return row;
+  }
+  function sum(list, k) { return list.reduce(function (s, g) { return s + g[k]; }, 0); }
+  var ITEMS = ROWS.map(function (a, i) {
+    var it = { id: 'j' + i, type: a[0], title: a[1], sport: a[2], date: a[3], s: a[4], e: a[5], place: a[6], km: a[7], org: a[8], price: a[11], level: a[12], played: a[13], cover: a[14], pos: a[15] || '' };
+    if (a.src) {
+      it.src = a.src; it.club = a.club; it.act = a.act;
+      Object.defineProperty(it, 'n', { enumerable: true, get: function () { return a.src.groups ? sum(a.src.groups, 'signed') : a.src.signed; } });
+      Object.defineProperty(it, 'cap', { enumerable: true, get: function () { return a.src.groups ? sum(a.src.groups, 'cap') : a.src.cap; } });
+    } else { it.n = a[9]; it.cap = a[10]; }
+    return it;
+  }).filter(function (it) { return it.date <= LAST; })
+    .sort(function (a, b) { return a.date === b.date ? 0 : a.date < b.date ? -1 : 1; });   // 同一天按上面的先后（第三天保持设计稿的卡片顺序）
+  /* 今天的场次可能已经开始或结束：before 还没开始 / live 进行中 / over 已结束 */
+  function phase(it) { return CK.past(it.date, it.e) ? 'over' : CK.past(it.date, it.s) ? 'live' : 'before'; }
 
   /* ---------- 2. 条件 ---------- */
   function emptyF() { return { sport: [], time: [], dist: 0, fee: '', level: '', open: false }; }
   function cloneF(f) { return { sport: f.sport.slice(), time: f.time.slice(), dist: f.dist, fee: f.fee, level: f.level, open: f.open }; }
-  var S = { type: 'all', date: '2026-12-10', F: emptyF() };      // 默认停在 12.10，和设计稿一致
+  var S = { type: 'all', date: D(2), F: emptyF() };              // 默认停在后天，和设计稿一样是第三个日期
   var FEE = { free: '免费', 50: '50 元内', 100: '100 元内' };
   var LEVEL = { '新手': '新手友好', '进阶': '进阶', '高手': '高手' };
 
@@ -84,10 +99,13 @@
     if (F.dist && it.km > F.dist) return false;
     if (F.fee && it.price > (F.fee === 'free' ? 0 : +F.fee)) return false;
     if (F.level && it.level !== F.level) return false;
-    if (F.open && it.n >= it.cap) return false;
+    if (F.open && (it.n >= it.cap || phase(it) !== 'before')) return false;
     return true;
   }
-  function find(type, date, F) { return ITEMS.filter(function (it) { return match(it, type, date, F); }); }
+  function find(type, date, F) {
+    var rows = ITEMS.filter(function (it) { return match(it, type, date, F); });
+    return rows.filter(function (it) { return phase(it) !== 'over'; }).concat(rows.filter(function (it) { return phase(it) === 'over'; }));   // 已结束的排最后
+  }
   function chipsOf(F) {
     var r = [];
     F.sport.forEach(function (v) { r.push({ k: 'sport', v: v, t: v }); });
@@ -108,16 +126,22 @@
   var scroller = page.querySelector('.scroll'), feedEl = $('jnFeed');
   var X_SVG = '<svg viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 
+  /* 右下角按钮：组局满员就是满员，没有候补；活动、赛事满员后可以候补 */
+  function joinBtn(it, full, ph) {
+    if (ph !== 'before') return '<span class="btn btn-on is-off">' + (ph === 'over' ? '已结束' : '进行中') + '</span>';
+    if (full && it.type === 'game') return '<span class="btn btn-on is-off">已满员</span>';
+    return '<a class="btn btn-on tap ' + (full ? 'btn-outline' : 'btn-primary') + '" data-toast>' + (full ? '候补' : it.type === 'match' ? '报名' : '上车') + '</a>';
+  }
   function card(it, i) {
-    var full = it.n >= it.cap, isMatch = it.type === 'match';
-    var club = D.clubs.filter(function (c) { return c.name === it.org; })[0];
+    var full = it.n >= it.cap, isMatch = it.type === 'match', ph = phase(it);
+    var club = CLUB.clubs.filter(function (c) { return c.name === it.org; })[0];
     var lazy = i > 1 ? ' loading="lazy"' : '';
     return '<article class="act tap" data-toast>' +
       '<div class="cover"><img decoding="async"' + lazy + ' src="' + it.cover + '"' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + ' alt=""><p class="jn-type">' + typeLabel(it.type) + '</p></div>' +
       '<div class="info">' +
         '<div class="jn-g4">' +
           '<div class="t-row"><p class="fs16 w7">' + esc(it.title) + '</p>' +
-            (full ? '<span class="status-pill is-full"><p>已满员</p></span>'
+            (ph !== 'before' ? '<span class="status-pill is-over"><p>' + (ph === 'over' ? '已结束' : '进行中') + '</p></span>' : full ? '<span class="status-pill is-full"><p>已满员</p></span>'
               : '<span class="status-pill"><img src="assets/icons/status-dot.svg" style="width:3px;height:3px" alt=""><p>报名中</p></span>') + '</div>' +
           '<div class="line" style="gap:6px"><p class="w5 c-sec">#' + it.sport + '</p><p class="c-sec">' + it.played + ' 人玩过</p></div>' +
         '</div>' +
@@ -129,7 +153,7 @@
           '<div class="org' + (club ? ' tap cl-org-link" data-cl="open-club" data-id="' + club.id + '" role="button" aria-label="查看' + esc(it.org) + '"' : '"') + '><span class="logo"><img src="assets/img/org-logo.png" alt=""></span><p class="who w5">' + esc(it.org) + '</p><p class="fs12 c-sec">发起</p></div>' +
           '<div class="act-row"><div><p><span class="fs14 w7">' + it.n + '/' + it.cap + '</span><span class="fs12 c-sec"> 人已' + (isMatch ? '报名' : '上车') + '</span></p>' +
             '<p class="fs12 c-sec">' + (it.price ? '¥' + it.price : '免费') + ' · ' + LEVEL[it.level] + '</p></div>' +
-            '<a class="btn btn-on tap ' + (full ? 'btn-outline' : 'btn-primary') + '" data-toast>' + (full ? '候补' : isMatch ? '报名' : '上车') + '</a></div>' +
+            joinBtn(it, full, ph) + '</div>' +
         '</div>' +
       '</div></article>';
   }
@@ -571,10 +595,10 @@
     render(true);
   });
 
-  var cal = { y: 2026, m: 12, pick: '' };
+  var cal = { y: parts(TODAY).y, m: parts(TODAY).m, pick: '' };
   function countOn(d) { return find(S.type, d, S.F).length; }
   function shiftM(y, m, d) { m += d; if (m < 1) { y--; m = 12; } else if (m > 12) { y++; m = 1; } return { y: y, m: m }; }
-  function canGo(d) {                              // 只能看 12月8日–1月6日 所在的月份
+  function canGo(d) {                              // 只能看今天起 30 天所在的月份
     var a = parts(TODAY), z = parts(LAST), t = shiftM(cal.y, cal.m, d), k = t.y * 12 + t.m;
     return k >= a.y * 12 + a.m && k <= z.y * 12 + z.m;
   }
@@ -685,7 +709,7 @@
       var a = parts(S.date || TODAY);
       cal.y = a.y; cal.m = a.m; cal.pick = S.date;
       drag = null; view.classList.remove('is-dragging'); setOff(0, false);
-      $('jcSub').textContent = '12月8日 – 1月6日，' + (S.type !== 'all' || chipsOf(S.F).length ? '场次按当前条件计算' : '点有场次的日期查看');
+      $('jcSub').textContent = CK.cn(TODAY) + ' – ' + CK.cn(LAST) + '，' + (S.type !== 'all' || chipsOf(S.F).length ? '场次按当前条件计算' : '点有场次的日期查看');
       renderCal();
     }
   };
@@ -696,5 +720,7 @@
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; closeNow(); } });
 
+  NN.juniu = { items: ITEMS, card: card, phase: phase, render: function () { render(false); }, state: S };
   render(false);
+  NN.store.on(function () { render(false); });                 // 报名、取消后人数跟着变
 })();

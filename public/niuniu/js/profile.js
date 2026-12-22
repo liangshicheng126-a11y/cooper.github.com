@@ -154,15 +154,18 @@
     private: ['仅自己可见', 'assets/notes/lock.svg'],
     friends: ['仅好友可见', 'assets/notes/mutual-person.svg']
   };
-  var FRISBEE = { id: 'frisbee', title: '12.5 东体飞盘皮卡局', time: '2026.12.05 周六  16:00-18:00', place: '牛牛运动场，浦东新区', privacy: 'public', people: 17, cover: 'assets/profile/played-frisbee.jpg' };
+  /* 玩过的活动都在过去的周末；「追着晚风」和我的报名、俱乐部相册是同一次 */
+  var CK = NN.clock, P1 = CK.prev(6, -3), P2 = CK.prev(6, -17), P3 = CK.at(-5), P4 = CK.prev(6, -10);
+  function full(d) { return CK.full(d) + ' ' + CK.week(d); }
+  var FRISBEE = { id: 'frisbee', title: +P1.slice(5, 7) + '.' + +P1.slice(8) + ' 东体飞盘皮卡局', time: full(P1) + '  16:00-18:00', place: '东方体育中心，浦东新区', privacy: 'public', people: 17, cover: 'assets/profile/played-frisbee.jpg' };
   var PLAYED = {
     me: [
       FRISBEE,
-      { id: 'badminton', title: '周末羽毛球 · 快乐挥拍', time: '2026.11.14 周六  20:00-22:00', place: '唐镇体育公园，浦东新区', privacy: 'private', people: 7, cover: 'assets/img/act-badminton.jpg' },
-      { id: 'nightrun', title: '追着晚风，跑过西岸', time: '2026.11.06 周五  19:00-21:00', place: '西岸滨江，徐汇区', privacy: 'friends', people: 11, cover: 'assets/img/act-run.jpg' }
+      { id: 'badminton', title: '周末羽毛球 · 快乐挥拍', time: full(P2) + '  20:00-22:00', place: '唐镇体育公园，浦东新区', privacy: 'private', people: 7, cover: 'assets/img/act-badminton.jpg' },
+      { id: 'nightrun', title: '追着晚风，跑过西岸', time: full(P3) + '  19:00-20:30', place: '西岸滨江，徐汇区', privacy: 'friends', people: 11, cover: 'assets/img/act-run.jpg' }
     ],
     akai: [FRISBEE],
-    lin: [{ id: 'lin-badminton', title: '周末羽毛球友谊局', time: '2026.11.28 周六  19:00-21:00', place: '唐镇体育公园，浦东新区', privacy: 'public', people: 7, cover: 'assets/img/act-badminton.jpg' }]
+    lin: [{ id: 'lin-badminton', title: '周末羽毛球友谊局', time: full(P4) + '  19:00-21:00', place: '唐镇体育公园，浦东新区', privacy: 'public', people: 7, cover: 'assets/img/act-badminton.jpg' }]
   };
   function playedList(q) {
     var me = S.profileId === 'me';
@@ -173,7 +176,7 @@
   function playedHTML(a) {
     var pv = PRIVACY[a.privacy];
     return '<button class="pf-played-card" data-pf-played="' + esc(a.id) + '" aria-label="' + esc(a.title) + '">' +
-      '<span class="pf-played-photo"><img src="' + esc(a.cover) + '" alt=""></span>' +
+      '<span class="pf-played-photo"><img loading="lazy" src="' + esc(a.cover) + '" alt=""></span>' +
       '<h3>' + esc(a.title) + '</h3><p class="pf-played-time">' + esc(a.time) + '</p><p class="pf-played-place">' + esc(a.place) + '</p>' +
       '<span class="pf-privacy"><img src="' + pv[1] + '" alt="">' + pv[0] + '</span>' +
       '<span class="pf-together"><span class="pf-avatars" aria-hidden="true"><img src="assets/profile/played-avatar.png" alt=""><img src="assets/profile/played-avatar.png" alt=""><img src="assets/profile/played-avatar.png" alt=""></span><span>和' + a.people + '个人一起玩</span></span></button>';

@@ -8,7 +8,9 @@
   function action(name,id){return' data-mp-action="'+name+'"'+(id?' data-mp-id="'+esc(id)+'"':'');}
   function currentVenue(){return M.current();}
   function showResults(){if(!M.rows().length&&NN.current()==='map')NN.go('mapempty');}
-  function location(v){if(!v)return;closeFilter(false);locationId=v.id;NN.go('maplocation');}
+  /* 订单、活动里的地点不一定是入驻场馆：临时放一份，位置页照样能看 */
+  var other=null;
+  function location(v){if(!v)return;closeFilter(false);other=v.id?null:v;locationId=v.id||null;NN.go('maplocation');}
   function renderMarkers(){
     var venues=M.rows(),selected=M.state.selectedId,H=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--H'))||812;
     var card=document.querySelector('#mpVenueCard .mp-venue-card'),cardTop=H-38-(card?card.offsetHeight:244),showLabel=cardTop>=400,maxY=cardTop-(showLabel?108:39),delta=Math.min(0,H-812);
@@ -41,9 +43,10 @@
     var expanded=M.expansion();$('mpEmptyExpand').hidden=!expanded.count;$('mpExpandTitle').textContent=(expanded.radius==='2'?'扩大到2公里':'放宽距离后')+'有'+expanded.count+'家场馆';
   }
   function renderLocation(){
-    var v=M.find(locationId)||currentVenue()||M.all()[0];locationId=v.id;
-    $('mpLocationName').textContent=v.name;$('mpLocationSports').textContent=v.sports.join(' · ')+(v.hours?'（'+v.hours+'）':'');$('mpLocationAddress').textContent=v.addr;$('mpLocationMeta').textContent='示例距离'+v.dist+'km'+(v.walk?' · '+v.walk:'');
-    $('mpExternalMap').href=M.externalMap(v.id);$('mpLocationImage').href=M.externalMap(v.id);
+    var v=other||M.find(locationId)||currentVenue()||M.all()[0];if(!other)locationId=v.id;
+    $('mpLocationName').textContent=v.name;$('mpLocationSports').textContent=v.sports.join(' · ')+(v.hours?'（'+v.hours+'）':'');$('mpLocationAddress').textContent=v.addr;$('mpLocationMeta').textContent=(v.dist?'距离'+v.dist+'km':'')+(v.dist&&v.walk?' · ':'')+(v.walk||'');
+    var url='https://uri.amap.com/search?keyword='+encodeURIComponent(v.name+' '+v.addr)+'&city='+encodeURIComponent('上海')+'&view=map&src=niuniu&callnative=0';
+    $('mpExternalMap').href=url;$('mpLocationImage').href=url;
   }
   function radio(name,value,label,on){return'<label class="mp-radio"><input type="radio" name="'+name+'" value="'+esc(value)+'"'+(on?' checked':'')+'><span class="mp-radio-symbol">'+img('assets/map/radio.svg')+img('assets/map/dot.svg')+'</span><span>'+esc(label)+'</span></label>';}
   function locationOptions(){
@@ -53,10 +56,10 @@
   }
   function moreOptions(){
     var qualities=[['4','4分以上',img('assets/map/quality4.svg')],['5','5分场地',img('assets/map/quality5.svg')],['strict','牛牛严选',img('assets/map/qualityStrict.svg')],['chain','连锁品牌','<span class="mp-diamond">'+img('assets/map/diamond.svg')+'</span>']];
-    return'<div class="mp-more-content"><fieldset class="mp-more-group mp-quality-group"><legend>品质</legend><div class="mp-quality-options">'+qualities.map(function(q){var on=draft.quality===q[0];return'<button type="button" class="mp-quality'+(on?' is-on':'')+'" data-mp-quality="'+q[0]+'" aria-pressed="'+on+'"><span class="mp-quality-icon">'+q[2]+'</span><span>'+q[1]+'</span></button>';}).join('')+'</div></fieldset>'+img('assets/map/shortDivider.svg','mp-rule')+'<fieldset class="mp-more-group"><legend>优惠</legend><div class="mp-offers">'+[['voucher','可用代金券'],['limited','限时场地']].map(function(o){return'<button type="button" class="mp-offer'+(draft[o[0]]?' is-on':'')+'" data-mp-offer="'+o[0]+'" aria-pressed="'+!!draft[o[0]]+'">'+o[1]+'</button>';}).join('')+'</div></fieldset>'+img('assets/map/shortDivider.svg','mp-rule')+'<fieldset class="mp-more-group"><legend>价格</legend><div class="mp-price-inputs"><input type="text" inputmode="decimal" maxlength="10" name="mp-min-price" aria-label="最低价格" placeholder="0" value="'+esc(draft.minPrice)+'"><span>－</span><input type="text" inputmode="decimal" maxlength="10" name="mp-max-price" aria-label="最高价格" placeholder="不限" value="'+esc(draft.maxPrice)+'"></div><p class="mp-filter-error" id="mpFilterError" role="alert" hidden></p></fieldset>'+img('assets/map/shortDivider.svg','mp-rule')+'</div>';
+    return'<div class="mp-more-content"><fieldset class="mp-more-group mp-quality-group"><legend>品质</legend><div class="mp-quality-options">'+qualities.map(function(q){var on=draft.quality===q[0];return'<button type="button" class="mp-quality'+(on?' is-on':'')+'" data-mp-quality="'+q[0]+'" aria-pressed="'+on+'"><span class="mp-quality-icon">'+q[2]+'</span><span>'+q[1]+'</span></button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>优惠</legend><div class="mp-offers">'+[['voucher','可用代金券'],['limited','限时场地']].map(function(o){return'<button type="button" class="mp-offer'+(draft[o[0]]?' is-on':'')+'" data-mp-offer="'+o[0]+'" aria-pressed="'+!!draft[o[0]]+'">'+o[1]+'</button>';}).join('')+'</div></fieldset>'+'<i class="mp-rule"></i>'+'<fieldset class="mp-more-group"><legend>价格</legend><div class="mp-price-inputs"><input type="text" inputmode="decimal" maxlength="10" name="mp-min-price" aria-label="最低价格" placeholder="0" value="'+esc(draft.minPrice)+'"><span>－</span><input type="text" inputmode="decimal" maxlength="10" name="mp-max-price" aria-label="最高价格" placeholder="不限" value="'+esc(draft.maxPrice)+'"></div><p class="mp-filter-error" id="mpFilterError" role="alert" hidden></p></fieldset>'+'<i class="mp-rule"></i>'+'</div>';
   }
   function renderFilter(){
-    var tabs=$('mpFilterTabs');tabs.hidden=activeGroup!=='location';tabs.innerHTML=activeGroup==='location'?[['radius','距离'],['area','行政区'],['metro','地铁']].map(function(t){var on=locationTab===t[0];return'<button type="button" role="tab" data-mp-location-tab="'+t[0]+'" class="'+(on?'is-on':'')+'" aria-selected="'+on+'">'+t[1]+'</button>';}).join('')+img('assets/map/divider.svg'):'';
+    var tabs=$('mpFilterTabs');tabs.hidden=activeGroup!=='location';tabs.innerHTML=activeGroup==='location'?[['radius','距离'],['area','行政区'],['metro','地铁']].map(function(t){var on=locationTab===t[0];return'<button type="button" role="tab" data-mp-location-tab="'+t[0]+'" class="'+(on?'is-on':'')+'" aria-selected="'+on+'">'+t[1]+'</button>';}).join('')+'<i></i>':'';
     $('mpFilterOptions').innerHTML=activeGroup==='location'?locationOptions():moreOptions();
   }
   function closeFilter(restore){
@@ -71,7 +74,7 @@
   }
   function phone(v){
     if(!v)return;closeFilter(false);
-    if(v.phone&&/^[+\d -]{7,20}$/.test(v.phone)){U.dialog({title:'联系场馆',html:'<p>'+esc(v.name)+'</p><p>'+esc(v.phone)+'</p><a class="mp-map-link" href="tel:'+esc(v.phone.replace(/[ -]/g,''))+'">拨打场馆电话</a>'});return;}
+    if(v.phone){U.dialog({title:'联系场馆',html:'<p>'+esc(v.name)+'</p><p><strong>'+esc(v.phone)+'</strong></p><p class="my-muted">演示号码，不会真的拨出。有问题可以找在线客服。</p>',confirm:'联系在线客服',submit:function(){NN.mine.openSupport();return true;}});return;}
     U.dialog({title:'联系场馆',text:v.name+'暂未提供联系电话，可以向在线客服咨询。',confirm:'联系在线客服',submit:function(){NN.mine.openSupport();return true;}});
   }
   function stopVoice(){if(recognition){recognition.abort();recognition=null;}$('mpVoice').classList.remove('is-listening');$('mpVoice').setAttribute('aria-pressed','false');}
@@ -90,6 +93,7 @@
   }
   function refresh(){if(NN.current()==='map')renderMap();else if(NN.current()==='mapempty')renderEmpty();else if(NN.current()==='maplocation')renderLocation();}
   M.subscribe(refresh);
+  M.showPlace=location;M.callPlace=phone;                      // 订场列表、场馆详情、订单里的「导航 / 地图 / 电话」都用这两个
   $('mpSearchForm').addEventListener('submit',function(e){e.preventDefault();closeFilter(false);M.search($('mpSearchInput').value);$('mpSearchInput').blur();showResults();});
   $('mpSearchInput').addEventListener('input',function(){if(!this.value&&M.state.query)M.search('');});
   var app=$('app');

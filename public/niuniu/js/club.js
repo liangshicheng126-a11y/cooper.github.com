@@ -635,6 +635,7 @@
       onOk: function (v) {
         if (!c.settings.needReview) {
           D.role[c.id] = 'member';
+          c.joinedAt = NN.clock.full(NN.clock.today);
           c.extraMembers += 1;
           NN.toast('已加入俱乐部', 'ok');
           rerender();
@@ -674,7 +675,13 @@
       }
       if (i < files.length) idle(next);
     }
-    window.addEventListener('load', function () { setTimeout(function () { idle(next); }, 1200); });
+    var started = false, jh = NN.hooks.juniu, oldShow = jh.show;
+    jh.show = function (mode) {
+      if (oldShow) oldShow.call(jh, mode);
+      if (started) return;
+      started = true;
+      setTimeout(function () { idle(next); }, 300);
+    };
   })();
 
   /* 取消关注前先确认（俱乐部、消息、笔记、社交主页的关注按钮共用）。who：{ name, av } */

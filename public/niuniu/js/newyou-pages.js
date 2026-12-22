@@ -161,6 +161,7 @@
     var a = acts(p)[actSel];
     p.msgs = p.msgs || [];
     p.msgs.push({ me: true, invite: a, text: niMsg.value.trim() || words(p)[0], fresh: true });
+    if (NN.msg) NN.msg.friend(p);
     NN.go('nysent', 'replace');
   });
 
@@ -192,13 +193,14 @@
     if (smooth && !NN.reduced() && ncList.scrollTo) ncList.scrollTo({ top: top, behavior: 'smooth' });
     else ncList.scrollTop = top;
   }
-  function renderChat() {
+  function renderChat(mode) {
     var p = ny.chat;
     if (!p) return;
     clearTimeout(replyTimer);
     $('ncDesc').textContent = '你们已互相匹配，' + p.commons[0] + '。';
     p.msgs = p.msgs || [];
     p.used = p.used || {};
+    if (mode === 'enter' && NN.msg) NN.msg.friend(p);          // 开始聊了，就出现在「消息」列表里
     ncMsgs.innerHTML = p.msgs.map(function (m) { var h = msgHTML(p, m); m.fresh = false; return h; }).join('');
     var ops = p.openers || [];
     ncChips.innerHTML = ops.map(function (o, k) { return p.used[k] ? '' : '<button class="tap" data-i="' + k + '">' + o[0] + '</button>'; }).join('');
@@ -209,6 +211,7 @@
   }
   function append(p, m) {
     p.msgs.push(m);
+    if (NN.msg) NN.msg.friend(p);
     ncMsgs.insertAdjacentHTML('beforeend', msgHTML(p, m));
     m.fresh = false;
     toBottom(true);
@@ -243,5 +246,5 @@
     setTimeout(function () { if (NN.current() === 'nychat' && ny.chat === p) reply(p); }, 500);
   });
   $('ncInvite').addEventListener('click', function () { ny.inviteFrom = 'chat'; NN.go('nyinvite'); });
-  NN.hooks.nychat = { enter: renderChat, resume: renderChat };
+  NN.hooks.nychat = { enter: function () { renderChat('enter'); }, resume: function () { renderChat('back'); } };
 })();

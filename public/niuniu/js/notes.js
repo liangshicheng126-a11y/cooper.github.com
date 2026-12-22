@@ -20,7 +20,7 @@
     if (m.type === 'video') return '<video ' + (detail ? 'controls ' : 'muted ') + 'playsinline preload="metadata" src="' + esc(m.src) + '" aria-label="笔记视频"' + (detail ? '' : ' class="nt-thumbnail"') + '></video>';
     if (!detail) return '<img class="nt-thumbnail" src="' + esc(m.src) + '" alt="笔记图片" draggable="false">';
     // 高清图没到之前，先用卡片上的小图垫着，打开时不会白一下
-    return '<img src="' + esc(m.full || m.src) + '" alt="笔记图片" draggable="false" style="' + (m.full ? 'background-image:url(' + esc(m.src) + ');' : '') + (m.pos ? 'object-position:' + esc(m.pos) + ';' : '') + '">';
+    return '<img loading="lazy" src="' + esc(m.full || m.src) + '" alt="笔记图片" draggable="false" style="' + (m.full ? 'background-image:url(' + esc(m.src) + ');' : '') + (m.pos ? 'object-position:' + esc(m.pos) + ';' : '') + '">';
   }
   function cardHTML(n, label) {
     var person = N.person(n.authorId), cover = n.media[0];
@@ -208,7 +208,7 @@
     each(document.querySelectorAll('[data-nt-draft-tab]'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-nt-draft-tab') === draftTab); });
     $('ntDraftList').innerHTML = list.map(function (d) { var data = d.data; return '<article class="nt-draft-card"><header><strong>笔记</strong><time>' + new Date(d.updated).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</time></header><h3>' + esc(data.title || '未命名笔记') + '</h3><p>已添加' + (data.media.length ? ' ' + data.media.length + ' 项媒体' : '正文') + ' · ' + (data.placeId ? '地点已选择' : '地点待确认') + '</p><footer><span>未发布 · 已自动保存</span><button class="nt-draft-open" data-nt-draft-open="' + d.id + '">继续编辑</button></footer>' + (draftManaging ? '<label class="nt-draft-select"><span>选择此草稿</span><input type="checkbox" data-nt-draft-select="' + d.id + '"' + (selected.indexOf(d.id) >= 0 ? ' checked' : '') + '></label>' : '') + '</article>'; }).join('');
     $('ntDraftEmpty').hidden = !!list.length; $('ntDraftFooter').hidden = !draftManaging; $('ntDraftDelete').textContent = '删除 (' + selected.length + ')'; $('ntDraftDelete').disabled = !selected.length;
-    document.querySelector('#page-notedrafts .nt-drafts-scroll').style.bottom = draftManaging ? '96px' : '30px';
+    document.querySelector('#page-notedrafts .nt-drafts-scroll').style.bottom = draftManaging ? '96px' : '0px';
   }
   NN.hooks.notedrafts = { enter: renderDrafts, resume: renderDrafts };
   $('ntDraftManage').addEventListener('click', function () { draftManaging = !draftManaging; if (!draftManaging) draftSelection = []; renderDrafts(); });

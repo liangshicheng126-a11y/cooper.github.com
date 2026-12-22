@@ -169,7 +169,7 @@
   }
   K.reg('clact', function () { renderAct(); }, { enter: function () { resetActHead(); } });
 
-  /* 报名弹层：选分组 → 确认（演示不付款） */
+  /* 报名弹层：选分组 → 确认 → 微信支付（免费的直接成功） */
   var signCfg = null;
   function openSign(kind, gi) {
     var c = K.C();
@@ -187,7 +187,7 @@
         return '<button class="cl-opt' + (o.key === pick ? ' is-on' : '') + '" data-cl="sign-group" data-id="' + o.key + '" role="radio" aria-checked="' + (o.key === pick) + '"><span class="tx"><b>' + esc(o.label) + '</b><span>' + esc(o.desc) + '</span></span><i class="ck"></i></button>';
       }).join('') : '');
       setHTML('clSignSum', '<span>费用</span><b>' + (a.price ? '¥' + a.price + ' / 人' : '免费') + '</b>');
-      el('clSignNote').textContent = a.price ? '演示版不会真的扣款，确认后直接报名成功' : '报名后可在活动群联系领跑员';
+      el('clSignNote').textContent = a.price ? '付款后才算报名成功；候补没排到会全额退回' : '报名后可在活动群联系领跑员';
     } else {
       var e = K.ev();
       var full = e.signed >= e.cap;
@@ -196,9 +196,10 @@
       setHTML('clSignAct', '<img decoding="async" src="' + e.cover + '" alt=""><div><b>' + esc(e.title) + '</b><span>' + esc(e.date) + ' ' + esc(e.time) + '</span><span>' + esc(e.place) + '</span></div>');
       setHTML('clSignGroups', '');
       setHTML('clSignSum', '<span>' + (e.team ? '报名费（按队）' : '报名费') + '</span><b>' + (e.price ? '¥' + e.price + ' / ' + e.unit : '免费') + '</b>');
-      el('clSignNote').textContent = full ? '名额已满，确认后进入候补，有人取消时按顺序递补' : (e.price ? '演示版不会真的扣款，确认后直接报名成功' : '报名后请准时到场检录');
+      el('clSignNote').textContent = full ? '名额已满，付款后进入候补，有人取消时按顺序递补；没排到全额退回' : (e.price ? '付款后才算报名成功' : '报名后请准时到场检录');
     }
-    el('clSignOk').textContent = (kind === 'ev' && signCfg.wait) ? '确认候补' : '确认报名';
+    var cost = (kind === 'act' ? K.act() : K.ev()).price;
+    el('clSignOk').textContent = cost ? '去支付 ¥' + cost : (kind === 'ev' && signCfg.wait) ? '确认候补' : '确认报名';
     NN.openSheet('clsign');
   }
   function confirmSign() {
@@ -206,17 +207,47 @@
     if (!cfg) return;
     NN.closeSheet(true);
     signCfg = null;
+    var item = cfg.kind === 'act' ? K.act() : K.ev();
+    if (item.price && !cfg.paid) {                            // 要付钱的先付款，付好才占名额（候补也是先付，没排到全额退）
+      NN.pay({ amount: item.price, title: K.C().name, onOk: function () { signCfg = cfg; cfg.paid = true; confirmSign(); }, onCancel: function () { NN.toast('还没付款，名额没有占用'); } });
+      return;
+    }
     if (cfg.kind === 'act') {
       var a = K.act(), gi = +cfg.group, g = a.groups[gi];
-      if (g.signed >= g.cap) { a.waitlist = gi; NN.toast('已加入候补', 'ok'); }
+      var full = g.signed >= g.cap;
+      if (full) { a.waitlist = gi; NN.toast('已加入候补', 'ok'); }
       else { g.signed += 1; a.joined = gi; NN.toast('报名成功', 'ok'); }
+      addOrder(a, 'act', g.name, full);
     } else {
       var e = K.ev();
       if (cfg.wait) { e.waitlist = (e.waitlist || []).concat([['我', '刚刚 加入', D.MASCOT, true]]); e.myWait = true; NN.toast('已加入候补', 'ok'); }
       else { e.signed += 1; e.joined = true; NN.toast('报名成功', 'ok'); }
+      addOrder(e, 'ev', e.team ? '团队报名' : '个人报名', cfg.wait);
     }
     K.rerender();
   }
+  /* 报名成功：记一张「报名」订单，「我的报名」「我的行程」「我的订单」里都能看到；取消时名额还回来 */
+  function addOrder(x, type, group, wait) {
+    var c = K.C(), t = x.time.split('–');
+    x.order = NN.store.add({
+      kind: 'join', st: 'use', wait: !!wait, name: x.title, sport: c.sportName, group: group, org: c.name,
+      n: type === 'act' ? K.actSigned(x) : x.signed, cap: type === 'act' ? K.actCap(x) : x.cap, place: x.place, date: x.iso, s: t[0], e: t[1],
+      km: x.km || c.km, total: x.price || 0, img: x.cover, ref: { club: c.id, type: type, id: x.id }
+    }).id;
+  }
+  NN.store.onCancel(function (o) {
+    var r = o.ref, c = r && r.club && D.byId[r.club];
+    if (!c) return;
+    var x = (r.type === 'ev' ? c.events : c.acts).filter(function (i) { return i.id === r.id; })[0];
+    if (!x) return;
+    if (r.type === 'ev') {
+      if (x.myWait) { x.waitlist = x.waitlist.filter(function (w) { return !w[3]; }); x.myWait = false; }
+      else if (x.joined) { x.signed -= 1; x.joined = false; }
+    } else if (x.waitlist != null) x.waitlist = null;
+    else if (x.joined != null) { x.groups[x.joined].signed -= 1; x.joined = null; }
+    x.order = null;
+    K.bump();
+  });
   function cancelSign(kind) {
     if (kind === 'act') {
       var a = K.act(), waiting = a.waitlist != null;
@@ -224,8 +255,7 @@
         title: waiting ? '退出候补？' : '取消报名？', text: waiting ? '退出后会把位置让给后面的' + K.C().unit + '。' : '名额会释放给其他' + K.C().unit + '，活动开始前可以重新报名。',
         okText: waiting ? '退出候补' : '取消报名', cancelText: '再想想', danger: true,
         onOk: function () {
-          if (waiting) a.waitlist = null;
-          else { a.groups[a.joined].signed -= 1; a.joined = null; }
+          NN.store.cancel(a.order, waiting ? '你已退出候补' : '你已取消报名');
           NN.toast(waiting ? '已退出候补' : '已取消报名');
           K.rerender();
         }
@@ -237,8 +267,7 @@
       title: w ? '退出候补？' : '取消报名？', text: w ? '退出后会把位置让给后面的' + K.C().unit + '。' : '名额会释放给其他' + K.C().unit + '，报名截止前可以重新报名。',
       okText: w ? '退出候补' : '取消报名', cancelText: '再想想', danger: true,
       onOk: function () {
-        if (w) { e.waitlist = e.waitlist.filter(function (x) { return !x[3]; }); e.myWait = false; }
-        else { e.signed -= 1; e.joined = false; }
+        NN.store.cancel(e.order, w ? '你已退出候补' : '你已取消报名');
         NN.toast(w ? '已退出候补' : '已取消报名');
         K.rerender();
       }
@@ -505,14 +534,14 @@
   K.reg('clmine', function () {
     var c = K.C();
     setHTML('clMineBody', '<div class="cl-col g12"><div class="cl-state"><i><img decoding="async" src="' + ic('success-26') + '" alt=""></i><h1>已加入 · 成员</h1><p>' + esc(c.joinedTip || c.desc) + '</p></div>' + sumCard(c) +
-      '<div class="cl-card cl-kv"><h3>我的俱乐部</h3>' + kv([['身份', '成员'], ['加入时间', '2026.09.12'], ['已参加活动', '8 次']]) + '</div>' +
+      '<div class="cl-card cl-kv"><h3>我的俱乐部</h3>' + kv([['身份', '成员'], ['加入时间', c.joinedAt || NN.clock.full(NN.clock.at(-101))], ['已参加活动', c.joinedAt ? '0 次' : '8 次']]) + '</div>' +
       '<button class="cl-quit" data-cl="quit">退出俱乐部</button></div>');
     setHTML('clMineDock', btn('进入俱乐部群聊', 'is-l is-pri is-full', 'chat') + btn('查看公开活动', 'is-l is-out is-full', 'acts'));
   });
   K.reg('clapplied', function () {
     var c = K.C(), ap = c.myApply || { reason: '想和大家一起运动', at: '刚刚' };
     setHTML('clAppliedBody', '<div class="cl-col g12"><div class="cl-state"><i><img decoding="async" src="' + ic('waiting-26') + '" alt=""></i><h1>申请已提交</h1><p>主理人审核通过后会通知你，通常 1 天内完成</p></div>' + sumCard(c) +
-      '<div class="cl-card cl-kv"><h3>申请信息</h3>' + kv([['当前状态', '待主理人审核'], ['申请时间', '2026.12.20'], ['申请理由', ap.reason]]) + '</div></div>');
+      '<div class="cl-card cl-kv"><h3>申请信息</h3>' + kv([['当前状态', '待主理人审核'], ['申请时间', NN.clock.full(NN.clock.today)], ['申请理由', ap.reason]]) + '</div></div>');
     setHTML('clAppliedDock', btn('返回首页', 'is-l is-pri is-full', 'square') + btn('撤回申请', 'is-l is-out is-full', 'withdraw'));
   });
 
