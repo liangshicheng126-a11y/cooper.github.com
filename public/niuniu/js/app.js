@@ -244,7 +244,7 @@
   /* 选中块滑动：参考 Claude Duet 的导航栏，用弹簧算出每一帧，
      跑得快时块会被「拉长」一点，到站时轻轻回弹；中途再点别的标签，会从当前位置接着滑。 */
   var capsule = tabbar.querySelector('.tab-capsule');
-  var CAP_X = { home: 0, shequ: 52, juniu: 198, mine: 250 }; // 按横向胶囊的左边位置计算
+  var CAP_X = { home: 0, shequ: 44, juniu: 186, mine: 230 }; // 按横向胶囊的左边位置计算
   var CAP_MAX = CAP_X.mine;
   var CAP_WIDTH = 74;
   var SPRING_K = 420, SPRING_ZETA = 0.72;     // 弹簧硬度、阻尼（0.72：到站轻轻回弹一下）
