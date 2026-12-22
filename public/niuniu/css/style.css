@@ -283,8 +283,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 
 /* ---------- 底部胶囊导航 ---------- */
 .tabbar {
-  position: absolute; left: 19.5px; bottom: 34px;
-  width: 336px; height: 56px;
+  position: absolute; left: 29.5px; bottom: 34px;
+  width: 316px; height: 56px; /* 原 336，收窄 20px，左右各让出 10px */
   z-index: 40;
   border-radius: var(--r-full);
   /* 原来是 filter: drop-shadow(0 4px 2px …)，滤镜每次里面的选中块动一下都要整块重算；
@@ -308,22 +308,22 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 }
 .tabbar[data-active="map"] .tab-capsule { opacity: 0; scale: 0.92; }
 .tab {
-  position: absolute; top: 0; width: 60px; height: 56px; border-radius: var(--r-full);
+  position: absolute; top: 0; width: 56px; height: 56px; border-radius: var(--r-full);
   transition: left var(--dur-capsule) var(--ease-out), width var(--dur-capsule) var(--ease-out);
 }
 .tab[data-tab="home"] { left: 6px; }
-.tab[data-tab="shequ"] { left: 72px; }
-.tab[data-tab="map"] { left: 138px; }
-.tab[data-tab="juniu"] { left: 204px; }
-.tab[data-tab="mine"] { left: 270px; }
-/* 选中项加宽 14px，和同侧的相邻项共享空间；中间地图/发布入口始终居中。 */
+.tab[data-tab="shequ"] { left: 68px; }
+.tab[data-tab="map"] { left: 130px; }
+.tab[data-tab="juniu"] { left: 192px; }
+.tab[data-tab="mine"] { left: 254px; }
+/* 选中项加宽到 74px（黑色胶囊），和同侧的相邻项共享空间，相邻项点击区仍有 44px；中间地图入口始终居中。 */
 .tab.is-active { width: 74px; }
-.tabbar[data-active="home"] .tab[data-tab="shequ"] { left: 80px; width: 52px; }
-.tabbar[data-active="shequ"] .tab[data-tab="home"] { width: 52px; }
-.tabbar[data-active="shequ"] .tab[data-tab="shequ"] { left: 58px; }
-.tabbar[data-active="juniu"] .tab[data-tab="mine"] { left: 278px; width: 52px; }
-.tabbar[data-active="mine"] .tab[data-tab="juniu"] { width: 52px; }
-.tabbar[data-active="mine"] .tab[data-tab="mine"] { left: 256px; }
+.tabbar[data-active="home"] .tab[data-tab="shequ"] { left: 80px; width: 44px; }
+.tabbar[data-active="shequ"] .tab[data-tab="home"] { width: 44px; }
+.tabbar[data-active="shequ"] .tab[data-tab="shequ"] { left: 50px; }
+.tabbar[data-active="juniu"] .tab[data-tab="mine"] { left: 266px; width: 44px; }
+.tabbar[data-active="mine"] .tab[data-tab="juniu"] { width: 44px; }
+.tabbar[data-active="mine"] .tab[data-tab="mine"] { left: 236px; }
 .tab-icon {
   position: absolute; left: calc(50% - 12px); top: 16px; width: 24px; height: 24px;
   pointer-events: none;
@@ -348,7 +348,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tab.is-active .tab-icon .i,
 .tab.is-active .tab-label { transition-delay: var(--arrive-delay, 0ms); }
 /* 中间：绿色地图 ↔ 发布按钮 */
-.center-icon { position: absolute; left: 6px; top: 8px; width: 48px; height: 40px; }
+.center-icon { position: absolute; left: 4px; top: 8px; width: 48px; height: 40px; }
 .center-icon .map-glyph {
   position: absolute; left: 1px; top: 1.96px; width: 46px; height: 36.07px;
   filter: drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.25));
