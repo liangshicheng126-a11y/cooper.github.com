@@ -617,7 +617,13 @@
       }, 1200);
     }
   }
-  function syncSend() { chPage.classList.toggle('has-text', !chPage.classList.contains('is-voice') && !!chInput.value.trim()); }
+  // 打字时加号换成「发送」，输入框变窄：一次贴进很长的字时，把末尾和光标滚回看得见的地方
+  function setTyping(page, input, on) {
+    if (page.classList.contains('has-text') === on) return;
+    page.classList.toggle('has-text', on);
+    if (on && input.selectionEnd === input.value.length) input.scrollLeft = input.scrollWidth;
+  }
+  function syncSend() { setTyping(chPage, chInput, !chPage.classList.contains('is-voice') && !!chInput.value.trim()); }
   chInput.addEventListener('input', syncSend);
   chInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
   $('chSend').addEventListener('click', send);
@@ -932,7 +938,7 @@
     $('page-kefu').classList.remove('has-text');
     kfAsk(v, '收到～客服正在为你查询，请稍候。');
   }
-  kfInput.addEventListener('input', function () { $('page-kefu').classList.toggle('has-text', !!kfInput.value.trim()); });
+  kfInput.addEventListener('input', function () { setTyping($('page-kefu'), kfInput, !!kfInput.value.trim()); });
   kfInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); kfSend(); } });
   $('kfSend').addEventListener('click', kfSend);
 

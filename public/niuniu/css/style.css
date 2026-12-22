@@ -1279,7 +1279,7 @@ html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-a
 .ch-bar { position: absolute; left: 0; bottom: 0; width: 375px; height: 84px; background: #fff; }
 .ch-mode { position: absolute; left: 16px; top: 16px; width: 32px; height: 44px; }
 .ch-mode img { width: 32px; height: 44px; display: block; }
-.ch-input { position: absolute; left: 56px; top: 16px; width: 239px; height: 44px; border-radius: 20px; background: #f0f1f2; }
+.ch-input { position: absolute; left: 56px; top: 16px; width: 239px; height: 44px; border-radius: 20px; background: #f0f1f2; transition: width var(--dur-tab) var(--ease-out); }
 .ch-input input { position: absolute; left: 12px; top: 13px; width: 215px; height: 18px; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 12px; line-height: 18px; color: var(--text-primary); -webkit-user-select: text; user-select: text; }
 .ch-input input::placeholder { color: var(--text-tertiary); }
 .ch-hold { position: absolute; left: 56px; top: 16px; width: 239px; height: 44px; border-radius: 20px; background: #f0f1f2; display: none; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--text-body); transition: background-color var(--dur-press) var(--ease-out); -webkit-user-select: none; user-select: none; touch-action: none; }
@@ -1289,10 +1289,22 @@ html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-a
 .ch-ic { position: absolute; top: 26px; width: 24px; height: 24px; }
 .ch-ic img { width: 24px; height: 24px; display: block; }
 .ch-ic::before { content: ""; position: absolute; inset: -10px -4px; }
-.ch-send { position: absolute; left: 311px; top: 24px; width: 52px; height: 28px; border-radius: var(--r-full); background: var(--brand); font-size: 12px; line-height: 18px; font-weight: 700; color: var(--text-primary); display: none; transition: background-color var(--dur-press) var(--ease-out); }
+/* 打字时（页面加 has-text）：加号换成「发送」，表情左移 28px，输入框跟着收窄 28px。
+   三样东西之间始终隔 8px，「发送」右边和页面右边距 16px 对齐。群聊、私信、牛牛客服共用 */
+.ch-emoji { transition: transform var(--dur-tab) var(--ease-out); }
+.has-text .ch-emoji { transform: translateX(-28px); }
+.has-text .ch-input { width: 211px; }
+.has-text .ch-input input { width: 187px; }
+.has-text .kf-input { width: 251px; }
+.has-text .kf-input input { width: 227px; }
+#chPlus, #kfPlus { transition: opacity var(--dur-tab) var(--ease-out), visibility 0s; }
+.has-text #chPlus, .has-text #kfPlus { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-tab) var(--ease-out), visibility 0s linear var(--dur-tab); }
+.ch-send { position: absolute; left: 307px; top: 24px; width: 52px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-full); background: var(--brand); font-size: 12px; line-height: 18px; font-weight: 700; color: var(--text-primary); opacity: 0; visibility: hidden; pointer-events: none; transform: scale(0.6); transform-origin: 100% 50%; transition: background-color var(--dur-press) var(--ease-out), opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out), visibility 0s linear var(--dur-tab); }
+.ch-send::before { content: ""; position: absolute; inset: -8px -4px; }
 .ch-send:active { background: var(--brand-pressed); }
-.has-text .ch-send { display: block; }
-.has-text #chPlus, .has-text #kfPlus { display: none; }
+.has-text .ch-send { opacity: 1; visibility: inherit; pointer-events: inherit; transform: none; transition: background-color var(--dur-press) var(--ease-out), opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out), visibility 0s; }
+/* 切到「按住说话」时直接换，不和语音按钮叠着动 */
+#page-chat.is-voice .ch-emoji, #page-chat.is-voice .ch-send, #page-chat.is-voice #chPlus { transition: none; }
 .ch-quote { position: absolute; left: 56px; bottom: 88px; max-width: 303px; height: 30px; padding: 0 4px 0 12px; border-radius: var(--r-full); background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); display: none; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
 .ch-quote.is-on { display: flex; }
 .ch-quote span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1353,7 +1365,7 @@ html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-a
 .kf-chips button { height: 28px; padding: 0 13px; display: flex; align-items: center; gap: 4px; border-radius: var(--r-full); background: #fff; box-shadow: inset 0 0 0 1px #e8eaed; font-size: 12px; line-height: 18px; color: var(--text-secondary); transition: background-color var(--dur-press) var(--ease-out); }
 .kf-chips button:active { background: var(--bg-subtle); }
 .kf-chips img { width: 14px; height: 14px; }
-.kf-input { position: absolute; left: 16px; top: 53px; width: 279px; height: 44px; border-radius: 20px; background: #f0f1f2; }
+.kf-input { position: absolute; left: 16px; top: 53px; width: 279px; height: 44px; border-radius: 20px; background: #f0f1f2; transition: width var(--dur-tab) var(--ease-out); }
 .kf-input input { position: absolute; left: 12px; top: 13px; width: 255px; height: 18px; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 12px; line-height: 18px; color: var(--text-primary); -webkit-user-select: text; user-select: text; }
 .kf-input input::placeholder { color: var(--text-tertiary); }
 .kf-typing { display: inline-flex; gap: 4px; padding: 19px 14px; border-radius: 12px; background: #fff; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); }
@@ -1474,6 +1486,8 @@ html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-a
 @media (prefers-reduced-motion: reduce) {
   .ch-row.is-in, .mh-ok { animation: ncFade 160ms var(--ease-out); }
   .chat-in, .chat-act { transition-duration: 0ms; }
+  .ch-input, .kf-input, .ch-emoji { transition: none; }
+  .ch-send { transform: none; }
 }
 
 
