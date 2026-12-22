@@ -540,7 +540,7 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
 .notes.is-flow { position: relative; }
 
 /* ---------- 统一页脚：首页 / 社牛 / 聚牛（全部、俱乐部）/ 我的 共用 ----------
-   牛头 40 宽 + 一行 12px 小字，图和字间距 8。
+   牛头 48 宽 + 一行 12px 小字，图和字间距 8。
    最后一张卡片到牛头 24，文字到底部导航上沿 24，四页一样；只改这里就四页一起变。
    --tab-clear = 导航上沿到页面底边的距离（导航高 56 + 导航离底边的距离）。 */
 .tab-foot {
@@ -549,7 +549,7 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
   font-size: 12px; line-height: 18px; text-align: center;
   color: var(--text-tertiary);
 }
-.tab-foot::before { content: ""; display: block; width: 40px; height: 38.75px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
+.tab-foot::before { content: ""; display: block; width: 48px; height: 46.5px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
 html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
 
 /* =========================================================
