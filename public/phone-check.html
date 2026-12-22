@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>phone check</title>
+<body style="margin:0;background:#333;display:flex;gap:12px;align-items:flex-start">
+<script>
+const q=new URLSearchParams(location.search);const path=q.get("p")||"/";const lang=q.get("lang");
+if(lang)localStorage.setItem("language",lang);sessionStorage.setItem("cooper-opening-sequence-v3","1");
+(q.get("w")||"320,360,390").split(",").forEach(w=>{const f=document.createElement("iframe");f.src=path+(q.get("h")?"#"+q.get("h"):"");f.style=`width:${w}px;height:844px;border:0;flex:none`;document.body.append(f)});
+</script>
