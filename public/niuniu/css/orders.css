@@ -215,7 +215,7 @@
 .rv-say { margin-top: 10px; font-size: 14px; line-height: 22px; white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- 「我的」订单入口：数字 ---------- */
-.order .or-badge { position: absolute; left: 32px; top: -8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #ffe250; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; font-style: normal; color: var(--text-body); }
+.order .or-badge { position: absolute; left: 32px; top: -8px; min-width: 16px; height: 16px; padding: 0 4px 0.14em; border-radius: 8px; background: #ffe250; text-align: center; font-size: 12px; line-height: calc(16px - 0.14em); font-weight: 500; font-style: normal; color: var(--text-body); }
 .order .or-badge[hidden] { display: none; }
 
 @media (max-height: 620px) { .oc-sheet { height: 420px; } }

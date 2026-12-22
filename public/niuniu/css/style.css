@@ -1067,7 +1067,8 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .msg-cat .tile { position: absolute; left: 6px; top: 8px; width: 48px; height: 46px; border-radius: var(--r-12); display: flex; align-items: center; justify-content: center; transition: transform var(--dur-press) var(--ease-out); }
 .msg-cat:active .tile { transform: scale(0.94); }
 .msg-cat .tile img { width: 24px; height: 24px; }
-.msg-cat .badge { position: absolute; left: 47px; top: 5px; min-width: 16.5px; height: 18px; padding: 0 4px; border-radius: 9px; background: #cc3340; color: #fff; font-size: 11px; line-height: 18px; text-align: center; transition: opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out); }
+/* 数字红点：思源黑体的数字天然偏下约 0.07em，底部垫 0.14em、行高减同样多，数字就上下正中；单个数字 18×18 正圆 */
+.msg-cat .badge { position: absolute; left: 47px; top: 5px; min-width: 18px; height: 18px; padding: 0 4px 0.14em; border-radius: 9px; background: #cc3340; color: #fff; font-size: 11px; line-height: calc(18px - 0.14em); text-align: center; transition: opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out); }
 .msg-cat .lb { position: absolute; left: 0; top: 59px; width: 60px; text-align: center; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-body); }
 .badge.is-read, .chat-in .badge.is-read { opacity: 0; transform: scale(0.6); }
 .msg-ind { position: absolute; left: 0; top: 174px; width: 28px; height: 3px; border-radius: 1.5px; background: var(--text-body); transform: translate3d(75px, 0, 0); transition: transform var(--dur-tab) var(--ease-out); }
@@ -1120,7 +1121,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .chat-in .flags img { width: 12px; height: 12px; display: block; }
 .chat-in .pv { position: absolute; left: 84px; top: 42px; width: 209px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; }
 .chat-in .tm { position: absolute; right: 22px; top: 14px; font-size: 12px; line-height: 18px; color: var(--text-tertiary); }
-.chat-in .badge { position: absolute; left: 336.5px; top: 40px; min-width: 16.5px; height: 18px; padding: 0 4px; border-radius: 9px; background: #cc3340; color: #fff; font-size: 11px; line-height: 18px; text-align: center; transition: opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out); }
+.chat-in .badge { position: absolute; right: 22px; top: 40px; min-width: 18px; height: 18px; padding: 0 4px 0.14em; border-radius: 9px; background: #cc3340; color: #fff; font-size: 11px; line-height: calc(18px - 0.14em); text-align: center; transition: opacity var(--dur-tab) var(--ease-out), transform var(--dur-tab) var(--ease-out), background-color var(--dur-tab) var(--ease-out); }
 .chat.is-mute .badge { background: #c8c9cc; }
 .chat-in .tag-hid { margin-left: 6px; padding: 0 4px; border-radius: 4px; background: var(--bg-subtle); font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-tertiary); vertical-align: 1px; }
 .chat.is-open .nm, .chat.is-open .pv { max-width: 107px; width: 107px; }

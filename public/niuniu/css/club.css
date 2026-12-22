@@ -573,7 +573,7 @@
 .cl-tool i { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; transition: transform var(--dur-press) var(--ease-out); }
 .cl-tool:active i { transform: scale(0.94); }
 .cl-tool i img { width: 22px; height: 22px; }
-.cl-badge { position: absolute; right: -10px; top: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #cc3340; box-shadow: 0 0 0 1.5px #fff; color: #fff; font-style: normal; font-size: 12px; line-height: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.cl-badge { position: absolute; right: -10px; top: -4px; min-width: 18px; height: 18px; padding: 0 5px 0.14em; border-radius: 999px; background: #cc3340; box-shadow: 0 0 0 1.5px #fff; color: #fff; font-style: normal; font-size: 12px; line-height: calc(18px - 0.14em); font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .cl-sets { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .cl-set { display: flex; align-items: center; gap: 12px; min-height: 48px; text-align: left; width: 100%; }
 .cl-set > i { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); flex: none; display: flex; align-items: center; justify-content: center; }
