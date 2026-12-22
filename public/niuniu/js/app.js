@@ -39,6 +39,8 @@
     !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches;
   var documentPage = null;
   if (iphoneBrowser && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // 标记 iPhone 浏览器（会用整页滚动的那种），样式里用来让主页面在切换动画期间也画到 Safari 工具栏后面
+  if (iphoneBrowser && window.CSS && CSS.supports('zoom', '1')) html.classList.add('nn-iphone');
 
   function documentScrollAllowed() {
     return iphoneBrowser && html.getAttribute('data-mode') === 'full' &&
@@ -561,6 +563,9 @@
 
   function transition(from, to, mode, animate_) {
     endTransition();
+    // 切到底部导航的主页面时：转场期间（暂时不是整页滚动）页面也往下多画一截，铺到 Safari 工具栏后面，
+    // 不然要等转场结束切回整页滚动，工具栏后面那一块才「跳」出来。要先设好再离开整页滚动，第一帧就是对的
+    if (KIND[to] === 'tab') html.setAttribute('data-tab-ext', ''); else html.removeAttribute('data-tab-ext');
     leaveDocumentScroll();
     fetchImages(to);
     if (NN.closeSheet) NN.closeSheet(true);

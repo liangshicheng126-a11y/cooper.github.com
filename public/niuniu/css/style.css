@@ -181,6 +181,15 @@ html[data-document-scroll] .wx-capsule { top: 6px; }
 html[data-document-scroll] .jn-menu { top: -44px; }
 html[data-document-scroll] .sheet-mask { touch-action: none; }
 
+/* iPhone 浏览器：切换到底部导航的主页面时，转场动画期间还不是整页滚动，页面原本只画到 Safari 工具栏上沿，
+   动画结束切回整页滚动后工具栏后面那一块才出现（晚一步）。这里让主页面在转场期间往下多画 140px，铺到工具栏后面，
+   和页面其余部分一起出现；滚动区末尾补同样高的空白，能滚到的位置不变。只在 iPhone 浏览器、主页面转场时生效。 */
+html.nn-iphone[data-mode="full"][data-tab-ext]:not([data-document-scroll]) { --tab-ext: 140px; }
+html.nn-iphone[data-mode="full"][data-tab-ext]:not([data-document-scroll]) body { overflow: visible; }
+html.nn-iphone[data-mode="full"][data-tab-ext]:not([data-document-scroll]) #app { overflow: visible; overflow-x: clip; contain: layout; }
+html.nn-iphone[data-mode="full"][data-tab-ext]:not([data-document-scroll]) .page:is([data-page="home"], [data-page="shequ"], [data-page="juniu"], [data-page="mine"]) { bottom: calc(-1 * var(--tab-ext)); }
+html.nn-iphone[data-mode="full"][data-tab-ext]:not([data-document-scroll]) .page:is([data-page="home"], [data-page="shequ"], [data-page="juniu"], [data-page="mine"]) > .scroll::after { content: ""; display: block; height: var(--tab-ext); }
+
 /* 顶部取色层：Safari 26 需要足够高的固定元素才能把背景色延伸至状态栏。 */
 .sb-tint { display: none; }
 html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 100; pointer-events: none; background-color: var(--bg-page); }
