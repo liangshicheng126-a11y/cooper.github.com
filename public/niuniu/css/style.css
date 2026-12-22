@@ -618,8 +618,9 @@ html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-a
 .sport-chip img { flex: none; }
 .filter-pill { position: absolute; top: 170px; width: 100px; height: 32px; }
 .filter-pill .pbg { position: absolute; left: -15px; top: -11px; width: 130px; height: 62px; }
-.filter-pill p { position: absolute; left: 12.25px; top: 4px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
-.filter-pill .arr { position: absolute; left: 81px; top: 14.6px; width: 7.7px; height: 4.56px; }
+/* 文字和箭头同在按钮中线上：字体本身往下坐约 0.8px，所以是 6.2 而不是 7（按 iPhone 截图量的） */
+.filter-pill p { position: absolute; left: 12.25px; top: 6.2px; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.filter-pill .arr { position: absolute; left: 81px; top: 13.72px; width: 7.7px; height: 4.56px; }
 .venue-card {
   position: absolute; left: 16px; bottom: 38px; width: 343px;
   display: flex; flex-direction: column; gap: 12px; padding: 16px;
