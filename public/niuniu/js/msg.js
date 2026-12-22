@@ -447,7 +447,7 @@
   });
   function doAct(act, c, row) {
     if (act === 'del') { delTarget = c; openDialog($('msgDel')); return; }
-    if (act === 'hide') { NM.op = c; NN.go('msgop'); return; }
+    if (act === 'hide') { hideChat(c, row); return; }
     setOpen(row, false);
     if (act === 'pin') {
       c.pin = !c.pin;
@@ -457,6 +457,15 @@
       setTimeout(function () { renderPm(false); }, 200);
       NN.toast(c.mute ? '已开启消息免打扰' : '已关闭消息免打扰');
     }
+  }
+
+  // 左滑「不显示」：不跳页面，这一行原地收起（和删除同一套动画），只弹一个灰色小提示
+  function hideChat(c, row) {
+    c.hidden = true;
+    if (query.trim()) setOpen(row, false);   // 正在搜索时，隐藏的会话仍留在结果里，标「已隐藏」
+    else row.classList.add('is-gone');
+    setTimeout(function () { renderPm(false); }, 230);
+    NN.toast('会话已隐藏', 'ok');
   }
 
   // 居中弹窗（删除会话、添加备注共用）
