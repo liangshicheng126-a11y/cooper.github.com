@@ -1,22 +1,23 @@
 /* =========================================================
    首页顶部海报：弯曲流动带
    - 一条横贯屏幕的海报带，匀速从右往左流动，首尾相接；中间平整，左右两边朝人弯过来，像一条弧形丝带
+   - 海报保持原来的 284×144：屏幕中间一段完全不变形，只在靠近左右边缘时弯起来
    - 手指按住就停，松开继续；可以左右拖，松手后带一点惯性再回到匀速；上下滑动页面不受影响
-   - 海报保持原来的 284×144：屏幕中间一段平整不变形，只在靠近左右边缘时弯起来
-   - 每帧只写 transform 和 opacity，不触发重新排版
-   坐标都是 375 宽的设计稿单位（整页另外按屏幕宽度缩放），所以旋转屏幕、换机型时不用重新量尺寸
+   - 弯曲由显卡在一张画布上逐像素算出来（WebGL），边缘圆滑、没有接缝；手机不支持时自动退回不弯的普通海报，照样流动
+   - 每帧不触发重新排版
+   坐标都是 375 宽的设计稿单位（整页另外按屏幕宽度缩放）
    ========================================================= */
 (function () {
   'use strict';
 
   /* ---------- 可以调的数值 ---------- */
   var SECONDS_PER_POSTER = 7;   // 几秒推进一张：越大越慢
-  var CARD_W = 284;             // 海报宽、高：和原来的轮播一样，不改（同 style.css 里 .banner）
+  var CARD_W = 284;             // 海报宽、高、圆角：和原来的轮播一样，不改（同 style.css 里 .banner）
   var CARD_H = 144;
+  var RADIUS = 16;
   var GAP = 12;                 // 海报间距
   var FLAT = 0.67;              // 屏幕中间这一段完全不变形（0 是正中，1 是屏幕边缘）：居中的海报和标题保持横平竖直
   var BEND = 0.11;              // 屏幕边缘处高出多少：过了 FLAT 才平滑地弯起来，到边缘时高 11%
-  var SLICES = 16;              // 每张海报竖着分成几片来弯：越多越圆滑，16 片时和真弧线差不到 0.2px
   var FADE_FROM = -1.6;         // 海报中心越过这里开始整张变淡
   var FADE_TO = -1.78;          // 到这里完全看不见（此时整张刚好滑出左边）
   var RELEASE_TAU = 0.4;        // 松手后，从手速回到匀速用的时间（秒）
@@ -31,14 +32,9 @@
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
   var N = items.length, PITCH = CARD_W + GAP, LOOP = N * PITCH;
-  var MID = 375 / 2, HALF = CARD_W / 2, PAD = 3;            // PAD：海报外多留的一圈透明边，让斜边平滑没有锯齿
+  var BOX_W = 375, BOX_H = 180, TOP = 18;                   // 海报区的宽、高，海报离它上边多远（同 style.css 里 .poster-ribbon / .ribbon-item）
+  var MID = BOX_W / 2, HALF = CARD_W / 2;
   var AUTO = PITCH / SECONDS_PER_POSTER;                    // 匀速：每秒走的距离
-  // 横坐标 x 处放大多少：中间一段是 1（原尺寸），越过 FLAT 后按二次曲线抬高，接头处没有折角
-  function arc(x) {
-    var e = Math.min(1.3, (Math.abs(x - MID) / MID - FLAT) / (1 - FLAT));   // 1.3：出了屏幕就不再继续变高
-    return e > 0 ? 1 + BEND * e * e : 1;
-  }
-
   function scale() { return NN && NN.scale ? NN.scale() : 1; }   // 整页按屏幕宽度放大了多少
 
   var pos = 0;                  // 已经流过的距离，对一整圈取余
@@ -46,70 +42,148 @@
   var raf = 0, last = 0;
   var onScreen = true;
 
-  /* ---------- 把每张海报分成几片 ----------
-     整张海报只能变成直边的梯形，弯不出弧；分成几片，每片各自变形，连起来就是一条真正的弧，图片也不用裁。
-     每片里是同一张完整海报的复制，只露出自己那一段，右边多露一点垫在下一片底下 */
-  var slices = items.map(function (item) {
-    var card = item.querySelector('.banner'), list = [];
-    var words = Array.prototype.map.call(card.querySelectorAll('p'), function (p) { return p.textContent.replace(/\s+/g, ' '); });
-    item.setAttribute('role', 'img');
-    item.setAttribute('aria-label', words.join('，'));       // 读屏只读一遍，不会把每一片都念出来
-    for (var j = 0; j < SLICES; j++) {
-      var el = document.createElement('div');
-      el.className = 'ribbon-slice';
-      el.setAttribute('aria-hidden', 'true');
-      el.appendChild(card.cloneNode(true));
-      list.push({ el: el, at: 0, half: 0 });
-    }
-    item.removeChild(card);
-    list.forEach(function (s) { item.appendChild(s.el); });
-    return list;
-  });
+  /* ---------- 弯曲的画布 ----------
+     先把每张海报（图片 + 文字，样式都从页面上读）按屏幕精度画成一张图，再交给显卡：
+     屏幕上每个点按自己的横坐标算出「这里该放大多少」，去图上取对应的颜色。中间一段放大倍数是 1，和原来的海报一模一样 */
+  var PAD = 2;                                              // 图四周留 2 个像素的透明边，让弯起来的边缘平滑
+  var canvas = document.createElement('canvas');
+  canvas.className = 'ribbon-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  root.insertBefore(canvas, root.querySelector('.ribbon-fade'));
+  var gl = null, loc = null, tex = [], K = 0, topPx = 0, ready = false;
 
-  /* 每一片的左右边都落在屏幕的整数像素上：落在半个像素上时，相邻两片里的图和字会错开一丝，看起来像一条很细的竖线。
-     屏幕宽度变了（旋转、换窗口大小）就重新对一次 */
-  var grid = 0;
-  function cut() {
-    var g = scale() * (window.devicePixelRatio || 1);       // 1 个设计稿单位是多少个屏幕像素
-    if (Math.abs(g - grid) < 0.0001) return;
-    grid = g;
-    function snap(v) { return Math.round(v * g) / g; }
-    var pad = Math.ceil(PAD * g) / g;
-    slices.forEach(function (list) {
-      list.forEach(function (s, j) {
-        var u0 = j ? snap(j * CARD_W / SLICES) : 0, u1 = j < SLICES - 1 ? snap((j + 1) * CARD_W / SLICES) : CARD_W;
-        var from = j ? u0 : -pad, to = u1 + pad, st = s.el.style;
-        s.half = (u1 - u0) / 2;
-        s.at = u0 + s.half - HALF;
-        st.left = (from - u0 - s.half) + 'px';
-        st.width = (to - from) + 'px';
-        st.transformOrigin = (u0 + s.half - from) + 'px 50%';
-        s.el.firstChild.style.left = -from + 'px';
+  var VERT = 'attribute vec2 p;uniform vec2 span;uniform vec2 box;varying vec2 at;' +
+    'void main(){at=vec2(mix(span.x,span.y,p.x),p.y*box.y);gl_Position=vec4(at.x/box.x*2.-1.,1.-p.y*2.,0.,1.);}';
+  var FRAG = 'precision highp float;varying vec2 at;uniform sampler2D img;uniform vec2 box;uniform vec4 card;uniform vec2 bend;uniform float alpha;' +
+    'void main(){float e=min(1.3,(abs(at.x/box.x*2.-1.)-bend.x)/(1.-bend.x));float f=e>0.?1.+bend.y*e*e:1.;' +
+    'float mid=card.y+card.w*.5;vec2 q=vec2(at.x-card.x,(at.y-mid)/f+card.w*.5);' +
+    'vec2 pad=vec2(' + PAD + '.);vec2 uv=(q+pad)/(ceil(card.zw)+2.*pad);' +
+    'gl_FragColor=(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)?vec4(0.):texture2D(img,uv)*alpha;}';
+
+  function startGL() {
+    gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (d) {
+      var sh = gl.createShader(d[0]); gl.shaderSource(sh, d[1]); gl.compileShader(sh); gl.attachShader(prog, sh);
+    });
+    gl.bindAttribLocation(prog, 0, 'p');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    loc = {};
+    ['span', 'box', 'card', 'bend', 'alpha'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    tex = items.map(function () { return gl.createTexture(); });
+    K = 0;
+    return true;
+  }
+
+  // 把一张海报画成图：底色、图片、文字的位置和字体都从页面上那张海报读，改文案或换图不用改这里
+  function paintCard(card) {
+    var c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = Math.ceil(CARD_W * K) + PAD * 2; c.height = Math.ceil(CARD_H * K) + PAD * 2;
+    g.translate(PAD, PAD); g.scale(K, K);
+    g.beginPath();
+    g.moveTo(RADIUS, 0);
+    g.arcTo(CARD_W, 0, CARD_W, CARD_H, RADIUS); g.arcTo(CARD_W, CARD_H, 0, CARD_H, RADIUS);
+    g.arcTo(0, CARD_H, 0, 0, RADIUS); g.arcTo(0, 0, CARD_W, 0, RADIUS);
+    g.closePath();
+    g.fillStyle = getComputedStyle(card).backgroundColor;
+    g.fill();
+    g.clip();
+    var im = card.querySelector('img');
+    if (im && im.naturalWidth) {                            // 和 object-fit: cover 一样铺满
+      var r = Math.max(CARD_W / im.naturalWidth, CARD_H / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(im, (CARD_W - w) / 2, (CARD_H - h) / 2, w, h);
+    }
+    Array.prototype.forEach.call(card.querySelectorAll('p'), function (p) {
+      var st = getComputedStyle(p), lh = parseFloat(st.lineHeight);
+      g.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+      g.fillStyle = st.color;
+      g.textBaseline = 'alphabetic';
+      var m = g.measureText('字'), up = m.fontBoundingBoxAscent, dn = m.fontBoundingBoxDescent;
+      if (!(up > 0)) { up = parseFloat(st.fontSize) * 0.88; dn = parseFloat(st.fontSize) * 0.12; }
+      p.textContent.split('\n').forEach(function (line, i) {
+        g.fillText(line, parseFloat(st.left), parseFloat(st.top) + i * lh + (lh - Math.round(up) - Math.round(dn)) / 2 + Math.round(up));
       });
     });
+    return c;
   }
-  root.classList.add('is-ready');
 
-  /* ---------- 画一帧 ----------
-     每片左右两条边各自取弧线在那里的高度，用 matrix3d 变成一小块梯形，相邻两片、相邻两张的上下边都接得上 */
+  // 画布和屏幕像素一一对应；屏幕宽度变了（旋转、换窗口大小）就重画
+  function fit() {
+    if (!gl || gl.isContextLost()) return;
+    var dpr = Math.min(3, window.devicePixelRatio || 1), k = scale() * dpr;
+    if (Math.abs(k - K) < 0.0001) return;
+    K = k;
+    var y = root.getBoundingClientRect().top * dpr, off = Math.ceil(y) - y;   // 让画布的第一行落在整数像素上，文字才不发虚
+    canvas.width = Math.round(BOX_W * K); canvas.height = Math.round(BOX_H * K);
+    canvas.style.top = off / K + 'px';
+    canvas.style.width = canvas.width / K + 'px'; canvas.style.height = canvas.height / K + 'px';
+    topPx = Math.round(TOP * K - off);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(loc.box, canvas.width, canvas.height);
+    gl.uniform2f(loc.bend, FLAT, BEND);
+    items.forEach(function (item, i) {
+      gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paintCard(item.querySelector('.banner')));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    });
+  }
+
+  // 图片和字体都到齐了才换成画布；在那之前显示的是页面上的普通海报，位置一样，看不出切换
+  function prepare() {
+    if (!startGL()) return;
+    var waits = items.map(function (item) {
+      var im = item.querySelector('img');
+      return !im || im.complete ? null : new Promise(function (ok) { im.addEventListener('load', ok); im.addEventListener('error', ok); });
+    });
+    if (document.fonts && document.fonts.load) items.forEach(function (item) {
+      Array.prototype.forEach.call(item.querySelectorAll('p'), function (p) {
+        var st = getComputedStyle(p);
+        waits.push(document.fonts.load(st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily, p.textContent).catch(function () {}));
+      });
+    });
+    Promise.all(waits).then(function () {
+      if (!gl || gl.isContextLost()) return;
+      ready = true;
+      fit(); render();
+      root.classList.add('is-gl');
+    });
+  }
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; root.classList.remove('is-gl'); });
+  canvas.addEventListener('webglcontextrestored', prepare);
+
+  /* ---------- 画一帧 ---------- */
   function render() {
+    if (ready) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
     for (var i = 0; i < N; i++) {
       var d = (i * PITCH - pos) % LOOP;                     // 离屏幕中心多远；绕圈，首尾无缝
       if (d < -LOOP / 2) d += LOOP; else if (d >= LOOP / 2) d -= LOOP;
-      var item = items[i], show = Math.abs(d) < MID + HALF + PAD;
+      var item = items[i], show = Math.abs(d) < MID + HALF + 2;
       if (item._show !== show) { item._show = show; item.style.visibility = show ? 'visible' : 'hidden'; }
       if (!show) continue;
-      for (var j = 0; j < SLICES; j++) {
-        var s = slices[i][j], h = s.half, xl = MID + d + s.at - h, xr = xl + 2 * h;
-        var hl = arc(xl), hr = arc(xr);
-        var k = (hr - hl) / (hr + hl);                      // 左右两边高度差得越多越斜
-        var a = (xr * (1 - k) - xl * (1 + k)) / 2 / h;
-        var b = (xr * (1 - k) + xl * (1 + k)) / 2;
-        s.el.style.transform = 'matrix3d(' + a.toFixed(5) + ',0,0,' + (-k / h).toFixed(8) + ',0,' + (2 * hl * hr / (hl + hr)).toFixed(5) + ',0,0,0,0,1,0,' + b.toFixed(3) + ',0,0,1)';
-      }
-      var t = d / MID;
+      var x = MID + d - HALF, t = d / MID;
       var o = t > FADE_FROM ? 1 : Math.max(0, (t - FADE_TO) / (FADE_FROM - FADE_TO));
-      if (item._o !== o) { item._o = o; item.style.opacity = o === 1 ? '' : o.toFixed(3); }
+      item.style.transform = 'translate3d(' + x.toFixed(3) + 'px,0,0)';   // 页面上的那张跟着走：负责点击和读屏，画布不能用时直接显示它
+      if (item._o !== o) { item._o = o; item.style.setProperty('--fade', o.toFixed(3)); }
+      if (!ready) continue;
+      gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+      gl.uniform2f(loc.span, x * K - PAD, (x + CARD_W) * K + PAD);
+      gl.uniform4f(loc.card, x * K, topPx, CARD_W * K, CARD_H * K);
+      gl.uniform1f(loc.alpha, o);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
   }
 
@@ -130,7 +204,7 @@
     raf = requestAnimationFrame(frame);
   }
   function rest() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  function sync() { if (canRun()) wake(); else rest(); }
+  function sync() { if (canRun()) wake(); else rest(); if (!raf && onScreen && !document.hidden) render(); }
 
   /* ---------- 手指 ---------- */
   var down = false, decided = false, pid = null;
@@ -191,10 +265,10 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; sync(); }).observe(root);
   function onReduce() { if (reduceMQ.matches) { rest(); vel = 0; settle(); } sync(); }
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
-  window.addEventListener('resize', function () { cut(); render(); });
+  window.addEventListener('resize', function () { fit(); render(); });
 
-  cut();
   render();
+  prepare();
   sync();
 
   if (NN) NN.posterRibbon = {
