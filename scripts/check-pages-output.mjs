@@ -14,9 +14,17 @@ async function scan(directory) {
   }
 }
 
-for (const name of ["index.html", "niuniu/index.html"]) {
+for (const name of ["index.html"]) {
   const file = await stat(path.join(root, name));
   if (!file.isFile() || file.size === 0) throw new Error(`Missing or empty required Pages file: ${name}`);
+}
+for (const name of ["niuniu", "xinggui"]) {
+  try {
+    await stat(path.join(root, name));
+    throw new Error(`Root-domain output must not contain ${name}/`);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
 }
 await scan(root);
 const total = files.reduce((sum, file) => sum + file.bytes, 0);
