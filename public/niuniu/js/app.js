@@ -20,7 +20,6 @@
   var DUR_PAGE = 240;       // 二级页面推入 / 退出
   var PARALLAX = -112.5;    // 被盖住的页面同时左移 30%
   var TAB_SHIFT = 28;      // 底部导航切换时页面横移的距离
-  var TAB_STEP = 66;        // 胶囊每一格的距离（60 宽 + 6 间距）
   var TAB_INDEX = { home: 0, shequ: 1, map: 2, juniu: 3, mine: 4 };
   var DEFAULT_TOAST = '演示版暂未开放';
 
@@ -189,16 +188,22 @@
   /* 选中块滑动：参考 Claude Duet 的导航栏，用弹簧算出每一帧，
      跑得快时块会被「拉长」一点，到站时轻轻回弹；中途再点别的标签，会从当前位置接着滑。 */
   var capsule = tabbar.querySelector('.tab-capsule');
-  var CAP_MAX = 4 * TAB_STEP;                 // 最右（我的）的位置
+  var CAP_X = { home: 0, shequ: 52, juniu: 198, mine: 250 }; // 按横向胶囊的左边位置计算
+  var CAP_MAX = CAP_X.mine;
+  var CAP_WIDTH = 74;
   var SPRING_K = 420, SPRING_ZETA = 0.72;     // 弹簧硬度、阻尼（0.72：到站轻轻回弹一下）
   var cap = { x: 0, anim: null, frames: null, dur: 0 };
   function capPose(x, v) {
     var sx = 1 + Math.min(0.28, Math.abs(v) * 0.00013);   // 越快越长
-    var sy = 1 - (sx - 1) * 0.35;                          // 同时略微变扁
+    var sy;
     if (x < 0 || x > CAP_MAX) {                            // 撞到两头：不出界，改成轻轻压扁
       var over = x < 0 ? -x : x - CAP_MAX;
       x = x < 0 ? 0 : CAP_MAX;
-      sx = Math.max(0.9, 1 - over / 60); sy = 1 + over / 120;
+      sx = Math.max(0.9, 1 - over / CAP_WIDTH); sy = 1 + over / 120;
+    } else {
+      // 加宽的胶囊拉长时也保持在白色导航内部。
+      sx = Math.min(sx, 1 + 2 * Math.min(x, CAP_MAX - x) / CAP_WIDTH);
+      sy = 1 - (sx - 1) * 0.35;
     }
     return { transform: 'translate3d(' + x.toFixed(2) + 'px,0,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' };
   }
@@ -240,7 +245,7 @@
       v += a * dt; x += v * dt;
     }
     frames.push({ x: toX, v: 0 });
-    // 图标、文字跟着块「到站」再变白、上移，节奏和滑动对齐
+    // 图标、文字跟着块「到站」再变白、左移，节奏和滑动对齐
     tabbar.style.setProperty('--arrive-delay', Math.max(0, Math.round(arrive * 1000) - 60) + 'ms');
     cap.frames = frames;
     var dur = (frames.length - 1) * 1000 / 60;
@@ -252,7 +257,7 @@
     tabbar.setAttribute('data-active', name);
     tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
     tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'shequ' ? '发布笔记' : name === 'juniu' ? '发布' : '地图');
-    if (name !== 'map') moveCapsule(TAB_INDEX[name] * TAB_STEP, !mapMove);
+    if (name !== 'map') moveCapsule(CAP_X[name], !mapMove);
     Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
       t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
     });

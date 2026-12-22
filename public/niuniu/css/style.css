@@ -243,7 +243,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* ---------- 底部胶囊导航 ---------- */
 .tabbar {
   position: absolute; left: 19.5px; bottom: 34px;
-  width: 336px; height: 64px;
+  width: 336px; height: 56px;
   z-index: 40;
   border-radius: var(--r-full);
   /* 原来是 filter: drop-shadow(0 4px 2px …)，滤镜每次里面的选中块动一下都要整块重算；
@@ -255,7 +255,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tabbar-inset { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25); pointer-events: none; }
 .tab-capsule {
-  position: absolute; left: 6px; top: 6px; width: 60px; height: 52px;
+  position: absolute; left: 6px; top: 5px; width: 74px; height: 46px;
   border-radius: var(--r-full);
   background: var(--ink-900);
   transform: translateX(var(--cx, 0px));
@@ -267,30 +267,48 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
     scale var(--dur-capsule) var(--ease-out);
 }
 .tabbar[data-active="map"] .tab-capsule { opacity: 0; scale: 0.92; }
-.tab { position: absolute; top: 6px; width: 60px; height: 52px; border-radius: var(--r-full); }
+.tab {
+  position: absolute; top: 0; width: 60px; height: 56px; border-radius: var(--r-full);
+  transition: left var(--dur-capsule) var(--ease-out), width var(--dur-capsule) var(--ease-out);
+}
+.tab[data-tab="home"] { left: 6px; }
+.tab[data-tab="shequ"] { left: 72px; }
+.tab[data-tab="map"] { left: 138px; }
+.tab[data-tab="juniu"] { left: 204px; }
+.tab[data-tab="mine"] { left: 270px; }
+/* 选中项加宽 14px，和同侧的相邻项共享空间；中间地图/发布入口始终居中。 */
+.tab.is-active { width: 74px; }
+.tabbar[data-active="home"] .tab[data-tab="shequ"] { left: 80px; width: 52px; }
+.tabbar[data-active="shequ"] .tab[data-tab="home"] { width: 52px; }
+.tabbar[data-active="shequ"] .tab[data-tab="shequ"] { left: 58px; }
+.tabbar[data-active="juniu"] .tab[data-tab="mine"] { left: 278px; width: 52px; }
+.tabbar[data-active="mine"] .tab[data-tab="juniu"] { width: 52px; }
+.tabbar[data-active="mine"] .tab[data-tab="mine"] { left: 256px; }
 .tab-icon {
-  position: absolute; left: 18px; top: 14px; width: 24px; height: 24px;
+  position: absolute; left: calc(50% - 12px); top: 16px; width: 24px; height: 24px;
+  pointer-events: none;
   transition: transform var(--dur-capsule) var(--ease-out), scale var(--dur-press) var(--ease-out);
 }
 .tab:active .tab-icon { scale: 0.9; } /* 按下时图标轻轻缩一下 */
 .tab-icon .i { position: absolute; transition: opacity var(--dur-capsule) var(--ease-out); }
 .tab-icon .i-white { opacity: 0; }
 .tab-label {
-  position: absolute; left: 0; top: 31px; width: 60px;
-  text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: #fff;
-  opacity: 0; transform: translateY(3px);
+  position: absolute; left: calc(50% + 1px); top: 18px; width: 28px;
+  text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #fff;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateX(3px);
   transition: opacity var(--dur-capsule) var(--ease-out), transform var(--dur-capsule) var(--ease-out);
 }
-.tab.is-active .tab-icon { transform: translateY(-10px); }
+.tab.is-active .tab-icon { transform: translateX(-17px); }
 .tab.is-active .i-white { opacity: 1; }
 .tab.is-active .i-gray { opacity: 0; }
 .tab.is-active .tab-label { opacity: 1; transform: none; }
-/* 选中块滑到这一格时，图标再变白上移、文字再出现（延迟由 app.js 按滑动距离算出） */
+/* 选中块滑到这一格时，图标再变白左移、文字再出现（延迟由 app.js 按滑动距离算出） */
 .tab.is-active .tab-icon { transition-delay: var(--arrive-delay, 0ms), 0ms; } /* 第二项是按下缩放，不延迟 */
 .tab.is-active .tab-icon .i,
 .tab.is-active .tab-label { transition-delay: var(--arrive-delay, 0ms); }
 /* 中间：绿色地图 ↔ 发布按钮 */
-.center-icon { position: absolute; left: 6px; top: 6px; width: 48px; height: 40px; }
+.center-icon { position: absolute; left: 6px; top: 8px; width: 48px; height: 40px; }
 .center-icon .map-glyph {
   position: absolute; left: 1px; top: 1.96px; width: 46px; height: 36.07px;
   filter: drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.25));
@@ -313,6 +331,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 .tabbar[data-center="publish"] .publish { opacity: 1; transform: none; }
 /* 进入 / 离开地图：单段 420ms Ease In And Out */
 .tabbar.is-map-move .tab-capsule,
+.tabbar.is-map-move .tab,
 .tabbar.is-map-move .tab-icon,
 .tabbar.is-map-move .tab-icon .i,
 .tabbar.is-map-move .tab-label,
@@ -599,6 +618,7 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* ---------- 减少动态效果：保留淡入淡出，去掉位移和缩放 ---------- */
 @media (prefers-reduced-motion: reduce) {
   .tab-capsule { transition: opacity var(--dur-tab) var(--ease-out); }
+  .tabbar .tab { transition: none; }
   .tab-icon, .tab-label, .center-icon .map-glyph, .center-icon .publish { transition-property: opacity; }
   .tab-label { transform: none; }
   .carousel-track.is-snapping { transition-duration: 0ms; }
