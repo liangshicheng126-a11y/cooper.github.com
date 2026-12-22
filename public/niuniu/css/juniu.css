@@ -53,6 +53,8 @@
 
 .jn-menu { position: absolute; inset: 0; z-index: 45; visibility: hidden; pointer-events: none; }
 .jn-menu.is-shown { visibility: visible; }
+/* 收起时把高度收成 0，不再贴着屏幕底边（否则 iPhone Safari 会把底部工具栏那块涂成实色，见 style.css .sheet-mask 的说明） */
+.jn-menu:not(.is-shown) { bottom: auto; height: 0; }
 .jn-menu-back { position: absolute; inset: 0; touch-action: none; }
 .jn-menu.is-open .jn-menu-back, .jn-menu.is-open .jn-menu-panel { pointer-events: auto; }
 /* 宽高、位移、透明度由 js 里的弹簧逐帧写入；里面的选项位置固定，不会跟着重新排版 */

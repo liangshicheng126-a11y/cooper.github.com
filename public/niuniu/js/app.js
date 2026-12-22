@@ -666,11 +666,22 @@
   /* ---------- 7. 底部弹层 ---------- */
   var mask = document.getElementById('sheetMask');
   var openSheetEl = null;
+  // 关着的弹层不占位置（display:none）：它们原本只是滑到屏幕下面再隐藏，iPhone Safari 26 仍会把它们算作
+  // 「贴着底边的底栏」，把浏览器底部工具栏那一块涂成实色，页面就到不了屏幕底部。打开前先恢复，滑入动画照常。
+  var GONE_DELAY = 320;   // 比收起动画（260ms）稍长
+  Array.prototype.forEach.call(document.querySelectorAll('.sheet'), function (s) {
+    if (!s.classList.contains('is-open')) s.classList.add('is-gone');
+  });
   NN.isSheetOpen = function () { return !!openSheetEl; };
   NN.openSheet = function (id, arg) {
     var el = document.getElementById('sheet-' + id);
     if (!el || openSheetEl === el) return;
     if (openSheetEl) NN.closeSheet(true);
+    clearTimeout(el._goneTimer);
+    if (el.classList.contains('is-gone')) {
+      el.classList.remove('is-gone');
+      void el.offsetHeight;   // 先按「收起」状态排一次版，下面加 is-open 时才会从屏幕下方滑上来
+    }
     hook('sheet-' + id, 'enter', arg);
     openSheetEl = el;
     mask.classList.add('is-on');
@@ -684,6 +695,10 @@
     mask.classList.remove('is-on');
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
+    clearTimeout(el._goneTimer);
+    el._goneTimer = setTimeout(function () {
+      if (openSheetEl !== el) el.classList.add('is-gone');
+    }, GONE_DELAY);
     if (!silent) hook('sheet-' + el.id.replace(/^sheet-/, ''), 'leave');
   };
   mask.addEventListener('click', function () { NN.closeSheet(); });

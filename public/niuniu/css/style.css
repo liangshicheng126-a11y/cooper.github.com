@@ -700,6 +700,13 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
   transition: opacity 260ms var(--ease-standard), visibility 0s linear 260ms;
 }
 .sheet-mask.is-on { opacity: 1; visibility: visible; transition: opacity 260ms var(--ease-standard), visibility 0s; }
+/* iPhone Safari 26 会把「贴着屏幕底边、横跨整屏」的固定元素当成底栏，用它（或页面底色）把浏览器工具栏那一块整条涂实，
+   页面内容就到不了屏幕底部（底部白边）。关着的弹层、遮罩、加载层虽然看不见，但仍贴着底边，所以：
+   遮罩 / 加载层关闭后把高度收成 0（等淡出结束再收）；底部弹层关闭后直接 display:none（见 js/app.js 第 7 节） */
+.sheet-mask { bottom: auto; height: 100%; transition: opacity 260ms var(--ease-standard), visibility 0s linear 260ms, height 0s linear 260ms; }
+.sheet-mask:not(.is-on) { height: 0; }
+.sheet-mask.is-on { transition: opacity 260ms var(--ease-standard), visibility 0s, height 0s; }
+.sheet.is-gone { display: none; }
 .sheet {
   position: absolute; left: 0; bottom: 0; width: 375px; z-index: 53;
   background: #fff; border-radius: 20px 20px 0 0;
@@ -1009,6 +1016,9 @@ html[data-mode="full"] .sb-tint { display: block; position: fixed; left: 0; righ
 /* 支付中（规范：弹窗 220ms 淡入 + 0.95→1 放大） */
 .wxload { position: absolute; inset: 0; z-index: 54; visibility: hidden; transition: visibility 0s linear 220ms; }
 .wxload.is-on { visibility: visible; transition: visibility 0s; }
+.wxload { bottom: auto; height: 100%; transition: visibility 0s linear 220ms, height 0s linear 220ms; }
+.wxload:not(.is-on) { height: 0; }
+.wxload.is-on { transition: visibility 0s, height 0s; }
 .wxload-card { position: absolute; left: 116px; top: calc(50% - 83px); width: 143px; height: 143px; border-radius: 20px; background: #4c4c4c; opacity: 0; transform: scale(0.95); transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
 .wxload.is-on .wxload-card { opacity: 1; transform: none; }
 .wxload-card img { position: absolute; left: 50px; top: 22px; width: 42px; height: 38px; }
