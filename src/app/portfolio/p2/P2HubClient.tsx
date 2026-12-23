@@ -48,8 +48,8 @@ export default function P2HubClient() {
             kind="App"
             text={sub.smartGlasses.coverText}
             phones={`${COVERS}/smart-glasses-phones.webp`}
-            color="#54bbff"
-            glow="#7accff"
+            color="#dde2e7"
+            glow="#eef1f4"
           />
         ),
       },
