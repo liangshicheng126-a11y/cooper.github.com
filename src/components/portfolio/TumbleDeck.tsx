@@ -11,7 +11,8 @@
  *   on. A flip always ends on a whole cover.
  * - While it is pinned, one turn of the wheel (or one trackpad swipe) turns exactly one
  *   cover, at once. Past the first or the last stop the wheel scrolls the page again.
- *   Touch, scrollbar and keyboard keep scrolling freely through the covers.
+ *   One swipe up or down on a touch screen does the same. A fling from outside is caught
+ *   at the near end by native scroll snapping. Scrollbar and keyboard scroll freely.
  * - Arrow buttons, project names, left/right keys, a sideways swipe, the dots on
  *   the right and a click on any cover all move the same scroll position.
  * - No cover appears twice. A title card lies on the floor under the first cover,
@@ -78,6 +79,13 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const fall = (t: number) => (t < 0.3 ? 0.5 * (t / 0.3) ** 1.8 : 1 - 0.5 * ((1 - t) / 0.7) ** 4.2);
 /** The wheel brings the deck into place once an ordinary scroll would end this close to it (share of the screen). */
 const CATCH = 0.2;
+/** Finger travel in px that turns a cover; until then the cover leans along with the finger. */
+const SWIPE = 28;
+/** Closer than this to the deck, a swipe towards it is a turn too (share of the screen; wider than the browser's own snapping range). */
+const NEAR = 0.4;
+
+/** Phones and tablets: no smooth wheel scrolling (see SmoothScroll), so native snapping can be used. */
+const isTouchFirst = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckProps) {
   const count = works.length;
@@ -90,8 +98,8 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
   const dotRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const swipeRef = React.useRef<{ x: number; y: number } | null>(null);
   const swipedRef = React.useRef(false);
-  /** Set by the deck effect: turns the deck to a stop at once, while the page scrolls there. */
-  const turnRef = React.useRef<(index: number) => void>(() => {});
+  /** Set by the deck effect (see `moveTo`). */
+  const moveRef = React.useRef<(index: number) => void>(() => {});
   const [active, setActive] = React.useState(0);
 
   // Scroll-driven flips. Writes styles straight to the DOM, no React re-render per frame.
@@ -225,11 +233,22 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
       wake();
     };
 
-    turnRef.current = (index) => {
+    /** Turns the deck to a stop at once, while the page scrolls there. */
+    const moveTo = (index: number, quick = false) => {
       asked = index;
       askedGap = Infinity;
       read();
+      const { top, bottom, height } = track.getBoundingClientRect();
+      const distance = height - stage.offsetHeight;
+      // On touch screens the page moves in one go while the stage is pinned: nobody sees it,
+      // and the next swipe can't interrupt it halfway.
+      const pinned = top <= 2 && bottom >= stage.offsetHeight - 2;
+      scrollPageTo(window.scrollY + top + (distance * index) / count, {
+        quick,
+        instant: pinned && isTouchFirst(),
+      });
     };
+    moveRef.current = moveTo;
 
     const readWheel = createWheelSteps();
     // What the running wheel movement is for: turning the deck, or scrolling the page.
@@ -270,12 +289,88 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
       event.preventDefault();
       (event as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true;
       if (next === null) return;
-      turnRef.current(next);
-      scrollPageTo(start + ((end - start) * next) / count, { quick: true });
+      moveTo(next, true);
     };
 
+    // The finger on the screen: undecided, turning the deck, done with its one cover, or scrolling the page.
+    let touch: { x: number; y: number; use: "open" | "turn" | "done" | "page" } | null = null;
+
+    // Snapping stops a fling from outside at the near end. It is off while a swipe leaves the
+    // deck, or it would pull the page straight back.
+    const root = document.documentElement;
+    const touchFirst = isTouchFirst();
+    const snap = (on: boolean) => {
+      if (touchFirst) root.style.scrollSnapType = on ? "y proximity" : "";
+    };
+
+    /** The stop a finger moving this way asks for, or null when it leaves the deck. */
+    const stopFor = (direction: 1 | -1) => {
+      const { top, bottom } = track.getBoundingClientRect();
+      if (top > 2) return direction > 0 ? 0 : null;
+      if (bottom < stage.offsetHeight - 2) return direction < 0 ? count : null;
+      const wanted = target + direction;
+      return wanted >= 0 && wanted <= count ? wanted : null;
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      touch = null;
+      if (event.touches.length !== 1 || document.body.style.overflow === "hidden") return;
+      if ((event.target as Element | null)?.closest?.('[aria-modal="true"]')) return;
+      const { top, bottom } = track.getBoundingClientRect();
+      const reach = window.innerHeight * NEAR;
+      if (top > reach || bottom < stage.offsetHeight - reach) {
+        snap(true);
+        return;
+      }
+      touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, use: "open" };
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!touch || touch.use === "page") return;
+      if (event.touches.length !== 1) {
+        onTouchEnd();
+        return;
+      }
+      const dx = event.touches[0].clientX - touch.x;
+      const dy = event.touches[0].clientY - touch.y;
+      if (touch.use === "open") {
+        if (!dy || Math.abs(dx) > Math.abs(dy)) return;
+        // The first move decides: once the browser has started to scroll, it can't be stopped.
+        const inside = stopFor(dy < 0 ? 1 : -1) !== null;
+        touch.use = inside && event.cancelable ? "turn" : "page";
+        if (touch.use === "page") {
+          snap(inside);
+          return;
+        }
+      }
+      if (event.cancelable) event.preventDefault();
+      if (touch.use === "done") return;
+      const wanted = stopFor(dy < 0 ? 1 : -1);
+      if (wanted !== null && Math.abs(dy) >= SWIPE && Math.abs(dy) > Math.abs(dx)) {
+        touch.use = "done";
+        swipedRef.current = true;
+        moveTo(wanted);
+      } else if (!reduced && !flip && entered) {
+        leanTo = wanted !== null && wanted !== target ? clamp(-dy / SWIPE, -1, 1) * LEAN : 0;
+        wake();
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (touch?.use === "turn") {
+        leanTo = 0;
+        wake();
+      }
+      touch = null;
+    };
+
+    snap(true);
     draw(rest);
     read();
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("touchcancel", onTouchEnd);
     window.addEventListener("scroll", read, { passive: true });
     window.addEventListener("resize", read);
     // Capture: decide before the page's smooth scrolling sees the event.
@@ -286,22 +381,17 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
       window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      snap(false);
     };
   }, [count, reduced]);
 
-  /** Scroll to the point where the given cover stands in front. */
-  const goTo = React.useCallback(
-    (index: number) => {
-      const track = trackRef.current;
-      const stage = stageRef.current;
-      if (!track || !stage || index < 0 || index > count) return;
-      const rect = track.getBoundingClientRect();
-      const distance = rect.height - stage.offsetHeight;
-      turnRef.current(index);
-      scrollPageTo(window.scrollY + rect.top + (distance * index) / count);
-    },
-    [count],
-  );
+  const goTo = (index: number) => {
+    if (index >= 0 && index <= count) moveRef.current(index);
+  };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -333,6 +423,15 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
       style={{ "--flips": count, "--stops": count + 1 } as React.CSSProperties}
       data-tumble-deck
     >
+      {/* Where a fling on a touch screen comes to rest: one point per stop. */}
+      {Array.from({ length: count + 1 }, (_, stop) => (
+        <span
+          key={stop}
+          className={styles.snap}
+          style={{ "--stop": stop } as React.CSSProperties}
+          aria-hidden
+        />
+      ))}
       <div ref={stageRef} className={styles.stage} onKeyDown={handleKeyDown}>
         <div className={styles.head}>
           <h2 className={styles.heading}>{heading}</h2>

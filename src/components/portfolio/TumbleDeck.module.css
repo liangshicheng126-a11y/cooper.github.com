@@ -7,6 +7,19 @@
   height: calc(100svh + var(--flips) * 44svh);
 }
 
+/* Snapping is switched on for touch screens only (see the .tsx). */
+.snap {
+  position: absolute;
+  top: calc(var(--stop) * 44vh);
+  top: calc(var(--stop) * 44svh);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start none;
+  scroll-snap-stop: always;
+}
+
 /* --h is the height of a cover; everything in the scene is a share of it. */
 .stage {
   --ratio: 1.9048; /* 1440 / 756, the cover format */
