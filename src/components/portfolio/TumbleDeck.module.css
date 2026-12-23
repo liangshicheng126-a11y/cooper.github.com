@@ -488,6 +488,7 @@
   .names {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     gap: 0 1.375rem;
     max-width: 22rem;
     margin-top: clamp(1rem, 3svh, 1.75rem);
