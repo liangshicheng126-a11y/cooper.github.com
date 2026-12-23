@@ -33,7 +33,7 @@ export default function P2HubClient() {
         ...sub.daeguAquarium,
         href: "/portfolio/p2/daegu-aquarium/",
         linkLabel: sub.viewDetail,
-        cover: <ScreenCover src={`${COVERS}/daegu-aquarium.webp`} />,
+        cover: <ScreenCover src={`${COVERS}/daegu-aquarium${language === "zh" ? "-zh" : ""}.webp`} />,
       },
       {
         id: "smart-glasses",
