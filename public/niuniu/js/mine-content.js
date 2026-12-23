@@ -1,9 +1,9 @@
-/* 收藏、草稿、常用信息、报名与课包（浏览记录在 history.js）。 */
+/* 收藏、草稿、常用信息与课包（浏览记录在 history.js，报名在 mine-signups.js）。 */
 (function(){
   'use strict';
   var NN=window.NN,M=NN.mine,U=M.ui,$=U.$,esc=U.esc,img=U.image,each=U.each;
   var types={note:'笔记',venue:'场馆',activity:'活动',game:'组局',match:'赛事'};
-  var filters={favorites:'all',drafts:'all',signups:'all',courses:'available'},managing=false,selected=[],editingId=null,personEditing=false,cardFilter='reco';
+  var filters={favorites:'all',drafts:'all',courses:'available'},managing=false,selected=[],editingId=null,personEditing=false,cardFilter='reco';
   function rowHTML(row){var thumb=row.cover?img(row.cover,'cover'):img('assets/notes/draft.svg');return'<button class="my-content-row" data-my-action="entry" data-my-type="'+row.type+'" data-my-id="'+esc(row.target)+'"><span class="my-content-thumb">'+thumb+'</span><span class="my-content-text"><strong>'+esc(row.title)+'</strong><small>'+esc(row.sub)+'</small></span>'+img('assets/mine/chevron16.svg','my-content-arrow')+'</button>';}
   function renderFavorites(){var list=M.collections(filters.favorites,$('myFavoritesSearch').value);$('myFavoritesList').innerHTML=list.length?'<div class="my-card my-content-list">'+list.map(rowHTML).join('')+'</div>':U.empty('还没有相关收藏，去发现喜欢的内容吧','shequ','去发现');}
   M.filters.favorites=function(key){filters.favorites=key;renderFavorites();};
@@ -67,13 +67,7 @@
     NN.toast('常用信息已保存');
   });
   $('myDeletePerson').addEventListener('click',function(){U.dialog({title:'删除这条常用信息？',text:'删除后需要重新填写，已有的报名记录不受影响。',confirm:'删除',submit:function(){M.deletePerson(editingId);editingId=null;NN.back();NN.toast('常用信息已删除');return true;}});});
-  var statusNames={pay:'待付款',up:'待参加',ended:'已结束',cancelled:'已取消'};
-  function signupState(a){return a.wait&&a.status==='up'?'候补中':statusNames[a.status];}
-  /* 我发起的：聚牛里自己发布的组局、活动、赛事 */
-  function renderMade(){var q=$('mySignupSearch').value.trim(),rows=NN.juniu.items.filter(function(it){return it.mine&&(!q||(it.title+it.place).indexOf(q)>=0);});$('mySignupList').innerHTML=rows.map(function(it){var ph=NN.juniu.phase(it);return'<button class="my-signup-card" data-ev="'+it.id+'"><header><h2>'+esc(it.title)+'</h2><small>'+({over:'已结束',live:'进行中',closed:'报名截止'}[ph]||'报名中')+'</small></header><p>'+NN.event.when(it)+'</p><p class="my-signup-group">'+NN.juniu.typeLabel(it.type)+' · 已报名 '+it.n+'/'+it.cap+' 人</p><p>'+esc(it.place)+'</p><footer>'+NN.juniu.priceText(it)+' · 查看和管理 ›</footer></button>';}).join('')||U.empty('还没有发起过组局或活动','juniu','去聚牛发布');}
-  function renderSignups(){if(filters.signups==='made'){renderMade();return;}var rows=M.signupList(filters.signups,$('mySignupSearch').value);$('mySignupList').innerHTML=rows.map(function(a){return'<button class="my-signup-card" data-my-action="signup" data-my-id="'+a.id+'"><header><h2>'+esc(a.title)+'</h2><small>'+signupState(a)+'</small></header><p>'+esc(a.time)+'</p><p class="my-signup-group">'+esc(a.group)+' · '+a.people+'人</p><p>'+esc(a.place)+'</p><footer>'+(a.status==='pay'?'等待付款 · 查看报名详情 ›':a.status==='up'?(a.wait?'候补中 · 有名额会通知你':'已报名 · 查看报名详情 ›'):a.status==='ended'?'活动已结束 · 感谢一起运动的你':'报名已取消 · 查看活动信息')+'</footer></button>';}).join('')||U.empty('暂无相关报名记录','juniu','发现活动');}
-  U.hook('mysignups',renderSignups);M.filters.signups=function(key){filters.signups=key;renderSignups();};$('mySignupSearch').addEventListener('input',renderSignups);
-  M.actions.signup=M.actions.course=function(button){NN.orders.open(button.getAttribute('data-my-id'));};   // 报名、课包都是订单，点开看订单详情
+  M.actions.course=function(button){NN.orders.open(button.getAttribute('data-my-id'));};   // 课包也是订单，点开看订单详情
   function renderCourses(){var rows=M.state.courses.filter(function(c){return c.status===filters.courses&&(! $('myCourseSearch').value.trim()||(c.title+' '+c.place).indexOf($('myCourseSearch').value.trim())>=0);}),html='';if(filters.courses==='available'&&rows.length)html='<section class="my-course-summary"><h2>把热爱，练成日常</h2><p>'+rows.length+' 个可用课包 · 共剩余 '+rows.reduce(function(n,c){return n+c.remaining;},0)+' 课时</p></section>';$('myCourseList').innerHTML=html+rows.map(function(c){return'<button class="my-course-card" data-my-action="course" data-my-id="'+c.id+'"><header><h2>'+esc(c.title)+'</h2><small>'+(c.status==='available'?'可使用':'已用完')+'</small></header><p>'+esc(c.place)+'</p><p class="my-course-count">剩余 '+c.remaining+' / '+c.total+' 课时</p><p>有效期至 '+c.until+'</p><footer>'+esc(c.rule)+'</footer></button>';}).join('')||U.empty('暂无相关课包');}
   U.hook('mycourses',renderCourses);M.filters.courses=function(key){filters.courses=key;renderCourses();};$('myCourseSearch').addEventListener('input',renderCourses);
   function renderCards(){var rows=NN.booking.VENUES.slice();if(cardFilter==='near')rows.sort(function(a,b){return a.dist-b.dist;});if(cardFilter==='fav')rows=rows.filter(function(v){return v.fav;});$('myCardVenues').innerHTML=rows.map(NN.booking.cardHTML).join('')||U.empty('暂无收藏场馆，点击场馆星标即可收藏');}

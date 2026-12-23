@@ -200,13 +200,46 @@
 .my-delete-person { color:#d23f32; width:110px; flex:none; border:1px solid currentColor; border-radius:999px; background:#fff; transition:background var(--dur-press) var(--ease-standard); }
 .my-delete-person:hover,.my-delete-person:active { background:#fff3f1; }
 .my-error { color:#c43224; font-size:12px; line-height:18px; padding:10px 0; }
-.my-signup-card,.my-course-card { display:block; width:345px; padding:16px; margin-bottom:16px; background:#fff; border-radius:20px; text-align:left; box-shadow:0 4px 4px #0004; }
-.my-signup-card header,.my-course-card header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.my-signup-card h2,.my-course-card h2 { font-size:16px; line-height:24px; }
-.my-signup-card header small,.my-course-card header small { color:#6f756c; font-size:12px; white-space:nowrap; }
-.my-signup-card p,.my-course-card p { font-size:12px; color:#6f756c; line-height:18px; margin-top:12px; }
-.my-signup-card .my-signup-group,.my-course-card .my-course-count { font-size:24px; line-height:36px; font-weight:700; color:#171a16; margin-top:12px; }
-.my-signup-card footer,.my-course-card footer { border-top:1px solid #e1e4db; margin-top:12px; padding-top:12px; color:#6f756c; font-size:12px; line-height:18px; }
+/* 我的报名 · 日程式：左边 44 宽的日期，右边是当天的活动卡片（js/mine-signups.js） */
+.my-plan-group+.my-plan-group { margin-top:24px; }
+.my-plan-group h2 { display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
+.my-plan-group h2 small { font-size:12px; line-height:18px; font-weight:400; color:var(--text-secondary); }
+.my-plan-day { display:flex; gap:12px; }
+.my-plan-day+.my-plan-day { margin-top:12px; }
+.my-plan-date { flex:none; width:44px; height:80px; padding-top:8px; border-radius:var(--r-12); display:flex; flex-direction:column; align-items:center; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.my-plan-date b { font-family:var(--font-din); font-size:28px; line-height:30px; font-weight:700; color:var(--text-primary); }
+.my-plan-group:not(.is-past) .is-today .my-plan-date { background:var(--brand); color:var(--text-primary); }
+.my-plan-cards { flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.my-plan-card { position:relative; display:block; width:100%; padding:12px 16px 14px; background:#fff; border-radius:var(--r-card-lg); box-shadow:0 2px 4px #00000014; transition:background-color var(--dur-press) var(--ease-out); }
+.my-plan-card:active { background:#f2f3f5; }
+.my-plan-card strong { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; margin-top:4px; font-size:16px; line-height:24px; font-weight:700; }
+.my-plan-top { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:20px; }
+.my-plan-top time { font-size:14px; line-height:20px; font-weight:500; white-space:nowrap; }
+.my-plan-tags { display:flex; gap:4px; }
+.my-plan-tags .tag { font-style:normal; background:var(--divider); color:#5f6672; }
+.my-plan-tags .is-now { background:var(--brand); color:var(--text-primary); }
+.my-plan-tags .is-soon { background:var(--brand-soft); color:var(--brand-emphasis); }
+.my-plan-tags .is-open { background:#fff; color:var(--text-body); box-shadow:inset 0 0 0 1px #dcdee0; }
+.my-plan-tags .is-live { background:var(--bg-inverse); color:#fff; }
+.my-plan-tags .is-wait { background:#ffdc74; color:var(--text-primary); }
+.my-plan-tags .is-review { background:#e6eff0; color:#336870; }
+.my-plan-place { display:flex; align-items:flex-start; gap:4px; margin-top:6px; font-size:14px; line-height:20px; color:var(--text-body); }
+.my-plan-place img { flex:none; margin:2px 0 0 -2px; }
+.my-plan-place span { min-width:0; overflow-wrap:anywhere; }
+.my-plan-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; font-size:12px; line-height:18px; color:var(--text-secondary); }
+.my-plan-meta img { flex:none; margin-right:-4px; }
+.my-plan-note { display:block; margin-top:8px; padding-top:8px; border-top:1px solid var(--divider); font-size:12px; line-height:18px; color:var(--text-body); }
+.is-past .my-plan-date b,.is-past .my-plan-card strong,.is-past .my-plan-top time { color:#5f6672; }
+.is-past .my-plan-place { color:var(--text-secondary); }
+#page-mysignups .my-search:focus-within { box-shadow:inset 0 0 0 1.5px var(--brand-emphasis); }   /* 输入时整条搜索框描边，不再是里面一个方框 */
+#page-mysignups .my-search input:focus-visible { outline:none; }
+.my-course-card { display:block; width:345px; padding:16px; margin-bottom:16px; background:#fff; border-radius:20px; text-align:left; box-shadow:0 4px 4px #0004; }
+.my-course-card header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.my-course-card h2 { font-size:16px; line-height:24px; }
+.my-course-card header small { color:#6f756c; font-size:12px; white-space:nowrap; }
+.my-course-card p { font-size:12px; color:#6f756c; line-height:18px; margin-top:12px; }
+.my-course-card .my-course-count { font-size:24px; line-height:36px; font-weight:700; color:#171a16; margin-top:12px; }
+.my-course-card footer { border-top:1px solid #e1e4db; margin-top:12px; padding-top:12px; color:#6f756c; font-size:12px; line-height:18px; }
 .my-course-summary { margin-bottom:16px; border-radius:20px; background:var(--brand-soft); padding:16px; }
 .my-course-summary h2 { margin-bottom:12px; }
 .my-course-summary p { font-size:12px; color:#6b7280; }

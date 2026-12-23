@@ -9,7 +9,8 @@
   var savedActs = {};
   function toAct(o) {
     return { id:o.id, title:o.name, group:o.group||o.sport, people:o.people||1, time:C.day(o.date)+' '+o.s+'–'+o.e, place:o.place||o.name, cover:o.img,
-      status:o.st==='use'?'up':(o.st==='review'||o.st==='done')?'ended':o.st==='pay'?'pay':'cancelled', wait:!!o.wait, saved:!!savedActs[actKey(o.id)] };
+      status:o.st==='use'?'up':(o.st==='review'||o.st==='done')?'ended':o.st==='pay'?'pay':'cancelled', wait:!!o.wait,
+      date:o.date, s:o.s, e:o.e, sport:o.sport, pos:o.pos||0, st:o.st, reviewed:!!o.review, unpaid:o.st==='pay'||!!o.payEnd, saved:!!savedActs[actKey(o.id)] };
   }
   function actKey(id){var o=ST.get(id);return o&&o.ref&&o.ref.ev?o.ref.ev:id;}   // 收藏记在「这一场」上，报名前后是同一个
   function acts() {
@@ -127,7 +128,8 @@
     maskPhone:function(phone){return phone.slice(0,3)+' **** '+phone.slice(-4);},
     savePerson:function(id,values){var existing=id&&api.person(id),name=String(values.name||'').trim(),identity=String(values.identity||'').trim().toUpperCase(),phone=String(values.phone||'').trim();if(!name||name.length<2)return{error:'请填写至少两个字的真实姓名'};if(!identity&&existing)identity=existing.identity;if(!phone&&existing)phone=existing.phone;if(!existing||identity!==existing.identity){if(!/^\d{17}[\dX]$/.test(identity))return{error:'请输入18位证件号码'};}if(!existing||phone!==existing.phone){if(!/^1[3-9]\d{9}$/.test(phone))return{error:'请输入11位联系电话'};}var p=existing||{id:uid('person')};Object.assign(p,{name:name,identity:identity,phone:phone});if(!existing)state.people.push(p);notify();return{person:p};},
     deletePerson:function(id){state.people=state.people.filter(function(p){return p.id!==id;});notify();},
-    signupList:function(status,q){return acts().filter(function(a){return(!status||status==='all'||a.status===status||(status==='up'&&a.status==='pay'))&&match(a.title+' '+a.group+' '+a.place,q);});},
+    /* 我的报名只列报上名的；没付款、超时没付款的只在「全部订单」里 */
+    signupList:function(status,q){return acts().filter(function(a){return !a.unpaid&&(!status||status==='all'||a.status===status)&&match([a.title,a.sport,a.group,a.place].join(' '),q);});},
     cancelSignup:function(id){return !!ST.cancel(id,'你已取消报名');},
     /* 用余额付款 / 退回余额，钱包里记一笔（金额单位：分） */
     spend:function(way,v,cents,title){if(way==='card'){state.wallet.available-=cents;flow(title,'余额支付',-cents);}else state.shopCards[v]-=cents;notify();},
