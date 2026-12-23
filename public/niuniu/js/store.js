@@ -83,7 +83,9 @@
     { kind: 'book', st: 'refundfail', name: '源深体育中心', v: 3, sport: '足球', court: '2号场', date: C.at(-3), s: '19:00', e: '21:00', km: 4.5, total: 90, back: 90, img: I + 'banner-football.jpg',
       made: stamp(C.at(-12), '10:12'), askAt: stamp(C.at(-7), '09:30') },
     { kind: 'book', st: 'cancel', name: '星跃篮球馆', v: 1, sport: '篮球', court: '1号场', date: C.at(-4), s: '19:00', e: '20:00', km: 2.1, total: 80, img: I + 'venue-xingyue.jpg', made: stamp(C.at(-11), '22:18'), why: '你已取消订单，场地名额已释放' },
-    { kind: 'deal', st: 'expired', name: '妞妞羽毛球馆', v: 0, sport: '羽毛球', pack: '双人畅打 2 小时', count: 1, until: C.at(-14), total: 88, back: 88, img: I + 'venue-niuniu.jpg', made: stamp(C.at(-44), '12:55') }
+    { kind: 'deal', st: 'expired', name: '妞妞羽毛球馆', v: 0, sport: '羽毛球', pack: '双人畅打 2 小时', count: 1, until: C.at(-14), total: 88, back: 88, img: I + 'venue-niuniu.jpg', made: stamp(C.at(-44), '12:55') },
+    { kind: 'course', st: 'expired', name: '篮球基础小班课 4 节', pack: '4 节 4–6 人小班课', sport: '篮球', place: '星跃篮球馆', v: 1, deal: '1-base',
+      left: '1 节没上', lessons: [1, 4], rule: '每节 90 分钟 · 请提前联系教练预约', until: C.at(-12), total: 399, back: 99.75, img: I + 'banner-basketball.jpg', made: stamp(C.at(-72), '19:26') }
   ].map(make);
 
   /* ---------- 自动变化：过了结束时间 → 待评价；过了付款时间 → 自动取消 ---------- */

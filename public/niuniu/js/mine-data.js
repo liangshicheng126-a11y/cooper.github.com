@@ -79,8 +79,10 @@
     coupons:[{id:'coupon-a',value:10,min:100,title:'场馆预订10元券',expires:C.full(C.at(-29))+'至'+C.full(C.at(1))+'（仅剩1天）',expired:false},{id:'coupon-b',value:10,min:100,title:'场馆预订10元券',expires:C.full(C.at(-29))+'至'+C.full(C.at(1))+'（仅剩1天）',expired:false}],
     invoiceOrders:[{id:'234523245213',amount:5000,name:'妞妞羽毛球馆',date:C.at(-9),time:'09:00-10:00',court:'2号场'},{id:'234523245214',amount:5000,name:'妞妞羽毛球馆',date:C.at(-9),time:'10:00-11:00',court:'2号场'}],
     invoices:[], selectedCoupon:null,
-    get courses(){return ST.all().filter(function(o){return o.kind==='course'&&(o.st==='use'||o.st==='review'||o.st==='done');}).map(function(o){
-      return {id:o.id,title:o.name,place:o.place+' · '+o.pack,remaining:o.lessons[0],total:o.lessons[1],until:C.full(o.until),rule:o.rule||'使用规则以购课约定为准',status:o.st==='use'?'available':'completed'};});},
+    /* 我的课包：直接取订单里的「课包」。票面怎么画见 courses.js */
+    get courses(){return ST.all().filter(function(o){return o.kind==='course'&&(o.st==='use'||o.st==='review'||o.st==='done'||o.st==='expired');}).map(function(o){
+      return {id:o.id,title:o.name,venue:o.place,pack:o.pack,sport:o.sport,cover:o.img,remaining:o.lessons[0],total:o.lessons[1],end:o.until,until:C.full(o.until),minutes:(/(\d+) 分钟/.exec(o.rule)||[])[1]||'',back:o.back,rated:o.st==='done',
+        status:o.st==='use'?'available':o.st==='expired'?'expired':'completed'};});},
     prefs:{language:'zh-CN',font:'medium',theme:'light'}, signedIn:true
   };
   function flow(title,label,cents){var t=C.now();state.wallet.flow.unshift({id:uid('flow'),title:title,label:label,amount:cents,date:C.today,clock:('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)});}

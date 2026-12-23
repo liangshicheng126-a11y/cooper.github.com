@@ -1,9 +1,9 @@
-/* 收藏、草稿、常用信息与课包（浏览记录在 history.js，报名在 mine-signups.js）。 */
+/* 收藏、草稿、常用信息（浏览记录在 history.js，报名在 mine-signups.js，课包在 courses.js）。 */
 (function(){
   'use strict';
   var NN=window.NN,M=NN.mine,U=M.ui,$=U.$,esc=U.esc,img=U.image,each=U.each;
   var types={note:'笔记',venue:'场馆',activity:'活动',game:'组局',match:'赛事'};
-  var filters={favorites:'all',drafts:'all',courses:'available'},managing=false,selected=[],editingId=null,personEditing=false,cardFilter='reco';
+  var filters={favorites:'all',drafts:'all'},managing=false,selected=[],editingId=null,personEditing=false,cardFilter='reco';
   function rowHTML(row){var thumb=row.cover?img(row.cover,'cover'):img('assets/notes/draft.svg');return'<button class="my-content-row" data-my-action="entry" data-my-type="'+row.type+'" data-my-id="'+esc(row.target)+'"><span class="my-content-thumb">'+thumb+'</span><span class="my-content-text"><strong>'+esc(row.title)+'</strong><small>'+esc(row.sub)+'</small></span>'+img('assets/mine/chevron16.svg','my-content-arrow')+'</button>';}
   function renderFavorites(){var list=M.collections(filters.favorites,$('myFavoritesSearch').value);$('myFavoritesList').innerHTML=list.length?'<div class="my-card my-content-list">'+list.map(rowHTML).join('')+'</div>':U.empty('还没有相关收藏，去发现喜欢的内容吧','shequ','去发现');}
   M.filters.favorites=function(key){filters.favorites=key;renderFavorites();};
@@ -67,9 +67,6 @@
     NN.toast('常用信息已保存');
   });
   $('myDeletePerson').addEventListener('click',function(){U.dialog({title:'删除这条常用信息？',text:'删除后需要重新填写，已有的报名记录不受影响。',confirm:'删除',submit:function(){M.deletePerson(editingId);editingId=null;NN.back();NN.toast('常用信息已删除');return true;}});});
-  M.actions.course=function(button){NN.orders.open(button.getAttribute('data-my-id'));};   // 课包也是订单，点开看订单详情
-  function renderCourses(){var rows=M.state.courses.filter(function(c){return c.status===filters.courses&&(! $('myCourseSearch').value.trim()||(c.title+' '+c.place).indexOf($('myCourseSearch').value.trim())>=0);}),html='';if(filters.courses==='available'&&rows.length)html='<section class="my-course-summary"><h2>把热爱，练成日常</h2><p>'+rows.length+' 个可用课包 · 共剩余 '+rows.reduce(function(n,c){return n+c.remaining;},0)+' 课时</p></section>';$('myCourseList').innerHTML=html+rows.map(function(c){return'<button class="my-course-card" data-my-action="course" data-my-id="'+c.id+'"><header><h2>'+esc(c.title)+'</h2><small>'+(c.status==='available'?'可使用':'已用完')+'</small></header><p>'+esc(c.place)+'</p><p class="my-course-count">剩余 '+c.remaining+' / '+c.total+' 课时</p><p>有效期至 '+c.until+'</p><footer>'+esc(c.rule)+'</footer></button>';}).join('')||U.empty('暂无相关课包');}
-  U.hook('mycourses',renderCourses);M.filters.courses=function(key){filters.courses=key;renderCourses();};$('myCourseSearch').addEventListener('input',renderCourses);
   function renderCards(){var rows=NN.booking.VENUES.slice();if(cardFilter==='near')rows.sort(function(a,b){return a.dist-b.dist;});if(cardFilter==='fav')rows=rows.filter(function(v){return v.fav;});$('myCardVenues').innerHTML=rows.map(NN.booking.cardHTML).join('')||U.empty('暂无收藏场馆，点击场馆星标即可收藏');}
   U.hook('mycards',renderCards);
   document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('[data-my-card-filter]');if(!b)return;cardFilter=b.getAttribute('data-my-card-filter');each(document.querySelectorAll('[data-my-card-filter]'),function(tab){tab.classList.toggle('is-on',tab===b);});renderCards();});

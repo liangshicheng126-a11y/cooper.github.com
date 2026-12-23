@@ -233,16 +233,47 @@
 .is-past .my-plan-place { color:var(--text-secondary); }
 #page-mysignups .my-search:focus-within { box-shadow:inset 0 0 0 1.5px var(--brand-emphasis); }   /* 输入时整条搜索框描边，不再是里面一个方框 */
 #page-mysignups .my-search input:focus-visible { outline:none; }
-.my-course-card { display:block; width:345px; padding:16px; margin-bottom:16px; background:#fff; border-radius:20px; text-align:left; box-shadow:0 4px 4px #0004; }
-.my-course-card header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.my-course-card h2 { font-size:16px; line-height:24px; }
-.my-course-card header small { color:#6f756c; font-size:12px; white-space:nowrap; }
-.my-course-card p { font-size:12px; color:#6f756c; line-height:18px; margin-top:12px; }
-.my-course-card .my-course-count { font-size:24px; line-height:36px; font-weight:700; color:#171a16; margin-top:12px; }
-.my-course-card footer { border-top:1px solid #e1e4db; margin-top:12px; padding-top:12px; color:#6f756c; font-size:12px; line-height:18px; }
-.my-course-summary { margin-bottom:16px; border-radius:20px; background:var(--brand-soft); padding:16px; }
-.my-course-summary h2 { margin-bottom:12px; }
-.my-course-summary p { font-size:12px; color:#6b7280; }
+/* 我的课包：票卡。左边运动图片 84 / 中间内容 / 票根 88，两块之间上下各咬一个半圆缺口（js/courses.js） */
+.my-tk-list { display:flow-root; overflow-anchor:none; }
+.my-tk-sum { margin-top:16px; color:var(--text-secondary); font-size:14px; line-height:20px; }
+.my-tk-sum b { color:var(--text-primary); font-weight:700; }
+.my-tk-tip { margin-top:20px; color:var(--text-tertiary); font-size:12px; line-height:18px; text-align:center; }
+.my-ticket { position:relative; display:flex; width:345px; min-height:140px; margin-top:16px; border-radius:var(--r-card-lg); text-align:left; transition:scale var(--dur-press) var(--ease-out); --stub:var(--brand-soft); --cut:#c3cf92; --fill:var(--brand-emphasis); --track:#dfe9b8; }
+.my-tk-sum+.my-ticket { margin-top:12px; }
+.my-ticket:active { scale:.98; }
+.my-ticket.is-completed,.my-ticket.is-expired { --stub:var(--bg-subtle); --cut:#c8ccd2; --fill:#8b9098; --track:#e1e4e8; }
+.my-ticket.is-completed { --fill:#1b7a50; }
+/* 票的形状单独一层：缺口用遮罩挖，影子加在外层跟着缺口走；文字和图片不经过滤镜，手机上不发虚 */
+.my-ticket .paper { position:absolute; inset:0; filter:drop-shadow(0 2px 5px rgba(0,0,0,.11)); pointer-events:none; }
+.my-ticket .paper i { position:absolute; inset:0; border-radius:var(--r-card-lg); background:linear-gradient(90deg,#fff 257px,var(--stub) 257px);
+  -webkit-mask:radial-gradient(circle at 257px 0,transparent 7.5px,#000 8px) 0 0/100% 51% no-repeat,radial-gradient(circle at 257px 100%,transparent 7.5px,#000 8px) 0 100%/100% 51% no-repeat;
+  mask:radial-gradient(circle at 257px 0,transparent 7.5px,#000 8px) 0 0/100% 51% no-repeat,radial-gradient(circle at 257px 100%,transparent 7.5px,#000 8px) 0 100%/100% 51% no-repeat; }
+.my-ticket .pic { position:absolute; left:0; top:0; width:84px; height:100%; object-fit:cover; border-radius:var(--r-card-lg) 0 0 var(--r-card-lg); background:var(--bg-subtle); }
+.my-ticket.is-expired .pic { filter:grayscale(1); opacity:.6; }
+.my-ticket .info { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; width:173px; margin-left:84px; padding:14px 10px 14px 12px; }
+.my-ticket strong { margin:8px 0 6px; font-size:16px; line-height:22px; font-weight:700; overflow-wrap:anywhere; text-wrap:balance; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.my-ticket small { max-width:100%; color:var(--text-secondary); font-size:12px; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.my-ticket .stub { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:88px; padding:14px 0; }
+.my-ticket .stub::before { content:''; position:absolute; left:-1px; top:14px; bottom:14px; width:2px; background:repeating-linear-gradient(var(--cut) 0 4px,transparent 4px 8px); }
+.my-ticket .left { display:flex; align-items:baseline; font-size:12px; line-height:40px; }
+.my-ticket .left b { margin:0 3px; font-size:32px; font-weight:700; font-variant-numeric:tabular-nums; }
+.my-ticket .left b.is-long { margin:0 2px; font-size:24px; }          /* 上百节时缩一档，不顶到虚线 */
+.my-ticket .ok { width:32px; height:40px; color:#1b7a50; }
+.my-ticket .bar { width:60px; height:6px; margin:6px 0; border-radius:3px; background:var(--track); overflow:hidden; }
+.my-ticket .bar i { display:block; height:100%; border-radius:3px; background:var(--fill); }
+.my-ticket .till { color:var(--text-body); }
+.my-ticket .stub small { color:#5f6672; }
+.my-ticket.is-expired :is(strong,.left,.till) { color:#5f6672; }
+/* 点进搜索框时，整个胶囊描一圈；原来的方框会被滚动区切掉一截 */
+#page-mycourses .my-search:focus-within { box-shadow:inset 0 0 0 1.5px var(--brand-emphasis),0 2px 4px #00000014; }
+#page-mycourses .my-search input:focus-visible { outline:none; }
+/* 分类栏的动效和浏览记录、底部导航一样：选中块由 js 的弹簧逐帧驱动，按下时文字缩一下 */
+.my-tk-bar .my-pill-thumb { transition:none; will-change:transform; }
+.my-tk-bar button>span { display:block; transition:scale var(--dur-press) var(--ease-out); }
+.my-tk-bar button:active>span { scale:.9; }
+.my-tk-ghost { position:absolute; left:0; right:0; overflow:hidden; pointer-events:none; }
+.my-tk-ghost .my-tk-list { position:absolute; left:15px; right:15px; }
+.my-tk-none b { display:block; margin-bottom:6px; color:var(--text-primary); font-size:16px; line-height:24px; font-weight:700; }
 .my-service-scroll { top:104px; }
 .my-service-intro { margin-top:4px; }
 .my-service-online { width:345px; min-height:100px; padding:12px; margin-top:16px; background:#fff; border:1px solid #e9ede2; border-radius:12px; box-shadow:0 4px 4px #0004; text-align:left; }
