@@ -1,4 +1,4 @@
-/* “我的”模块演示数据。与笔记、场馆共享状态；刷新恢复。 */
+/* “我的”模块演示数据。与笔记、场馆共享状态；刷新恢复（浏览记录除外，它存在手机浏览器本地）。 */
 (function () {
   'use strict';
   var NN = window.NN, C = NN.clock, ST = NN.store, listeners = [], serial = 0, now = Date.now();
@@ -20,9 +20,42 @@
       return (a.date+a.s<b.date+b.s?-1:1)*(x>1?-1:1);
     }).map(toAct);
   }
-  function actId(key){var o=ST.byKey(key);return o?o.id:'';}
+  /* ---------- 浏览记录 ----------
+     存在手机浏览器本地（localStorage），关掉再打开还在；不上传。每条只记：哪一类（笔记 / 场馆 / 活动）、哪一个、什么时候看的，
+     标题和封面打开时现取。俱乐部办的活动、赛事写成 club:俱乐部:act 或 ev:编号，点开回到俱乐部那一页 */
+  var HISTORY_KEY='niuniu.history.v1',HISTORY_MAX=100,saveOff=false;
+  function historyRow(type,target,at){return{id:type+':'+target,type:type,target:String(target),at:at};}
+  /* 第一次打开时的示例：五类都有，时间按现在往前推 */
+  function sampleHistory(){
+    function past(days,h,m){var d=new Date(now);d.setDate(d.getDate()-days);d.setHours(h,m,0,0);return d.getTime();}
+    return[
+      historyRow('note','my-first',now-3600000),historyRow('venue','0',now-7200000),historyRow('activity','j1',now-10800000),
+      historyRow('activity','club:night:act:a1',past(1,19,46)),historyRow('activity','j0',past(1,19,32)),historyRow('note','run',past(1,18,5)),historyRow('venue','1',past(1,12,20)),
+      historyRow('activity','j9',past(2,21,10)),historyRow('activity','j21',past(2,20,48)),historyRow('activity','club:badminton:act:b1',past(2,20,25))
+    ].sort(function(a,b){return b.at-a.at;});
+  }
+  function loadHistory(){
+    try{
+      var raw=localStorage.getItem(HISTORY_KEY),list=raw&&JSON.parse(raw);
+      if(Array.isArray(list))return list.filter(function(h){return h&&h.type&&h.target&&h.at>0;}).map(function(h){return historyRow(String(h.type),String(h.target),+h.at);}).sort(function(a,b){return b.at-a.at;}).slice(0,HISTORY_MAX);
+    }catch(e){/* 无痕模式等读不到本地存储：用示例 */}
+    return sampleHistory();
+  }
+  function saveHistory(){
+    if(saveOff)return;
+    try{localStorage.setItem(HISTORY_KEY,JSON.stringify(state.history.map(function(h){return{type:h.type,target:h.target,at:h.at};})));}catch(e){saveOff=true;}
+  }
+  var KIND={act:'activity',game:'game',match:'match'};          // 聚牛里的三种类型 → 浏览记录的分类
+  /* 俱乐部的活动 / 赛事。聚牛里也有这一场的，分类跟聚牛一致（俱乐部的球局在聚牛里算「组局」） */
+  function clubItem(target){
+    var a=target.split(':'),c=NN.clubData&&NN.clubData.byId[a[1]],list=c&&!c.dissolved&&(a[2]==='ev'?c.events:c.acts);
+    var it=list&&list.filter(function(x){return x.id===a[3];})[0];
+    if(!it||it.status==='draft')return null;
+    var same=NN.juniu&&NN.juniu.items.filter(function(x){return x.src&&x.club===a[1]&&x.act===a[3];})[0],kind=same?KIND[same.type]:a[2]==='ev'?'match':'activity';
+    return{title:it.title,sub:c.name+' · '+it.date,cover:it.cover||(it.photos&&it.photos[0])||'',kind:kind};
+  }
   var state = {
-    history:[{id:'note:my-first',type:'note',target:'my-first',at:now-3600000,clock:hm(3600000)}, {id:'venue:0',type:'venue',target:'0',at:now-7200000,clock:hm(7200000)}, {id:'activity:'+actId('nightrun'),type:'activity',target:actId('nightrun'),at:now-86400000,clock:'19:46'}],
+    history:loadHistory(),                                    // 浏览记录：存在手机浏览器本地，见下面「浏览记录」一段
     drafts:[
       {id:'game-draft',type:'game',title:'周六羽毛球 · 一起打双打',body:'已订场 · 8 人局 · 收费方式待填写',cover:'assets/mine/draft-cover.webp',updated:now-600000,clock:dayHm(600000)},
       {id:'match-draft',type:'match',title:'滨江 10KM 夜跑挑战赛',body:'跑步 · 已填赛事介绍，报名设置待完善',cover:'',updated:now-3600000,clock:dayHm(3600000)},
@@ -53,23 +86,38 @@
   function notify() { listeners.forEach(function (fn) { fn(); }); }
   ST.on(notify);                                             // 订单变了，「我的」相关页面跟着刷新
   function match(text, query) { return !query || text.toLowerCase().indexOf(query.trim().toLowerCase()) >= 0; }
+  function loadedFromPhone(){try{return localStorage.getItem(HISTORY_KEY)!==null;}catch(e){return false;}}
   function dayKey(time) { var d=new Date(time); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
   function resolve(type,id) {
     var item;
-    if (type==='note') { item=NN.notes.find(id); if(!item)return null; return {id:type+':'+id,type:type,target:id,title:item.title,sub:'笔记 · '+(item.topics[0]||'运动日常'),cover:item.media[0]&&item.media[0].type!=='video'?item.media[0].src:'',saved:item.saved}; }
-    if (type==='venue') { item=NN.booking.VENUES[+id]; if(!item)return null; return {id:type+':'+id,type:type,target:String(id),title:item.name,sub:'场馆 · '+item.area,cover:item.photo,saved:!!item.fav}; }
+    if (type==='note') { item=NN.notes.find(id); if(!item)return null; return {id:type+':'+id,type:type,kind:type,target:id,title:item.title,sub:'笔记 · '+(item.topics[0]||'运动日常'),cover:item.media[0]&&item.media[0].type!=='video'?item.media[0].src:'',saved:item.saved}; }
+    if (type==='venue') { item=NN.booking.VENUES[+id]; if(!item)return null; return {id:type+':'+id,type:type,kind:type,target:String(id),title:item.name,sub:'场馆 · '+item.area,cover:item.photo,saved:!!item.fav}; }
+    if (/^club:/.test(id)) { item=clubItem(id); return item&&{id:type+':'+id,type:type,kind:item.kind,target:id,title:item.title,sub:item.sub,cover:item.cover,saved:false}; }
     item=acts().find(function(a){return a.id===id;});
-    if (!item&&NN.juniu&&(item=NN.juniu.get(id))) return {id:type+':'+id,type:type,target:id,title:item.title,sub:NN.juniu.typeLabel(item.type)+' · '+C.day(item.date)+' '+item.s,cover:item.cover,saved:!!savedActs[id]};
-    return item?{id:type+':'+id,type:type,target:id,title:item.title,sub:'活动 · '+item.group,cover:item.cover,saved:item.saved}:null;
+    if (!item&&NN.juniu&&(item=NN.juniu.get(id))) return {id:type+':'+id,type:type,kind:KIND[item.type],pos:item.pos,target:id,title:item.title,sub:NN.juniu.typeLabel(item.type)+' · '+C.day(item.date)+' '+item.s,cover:item.cover,saved:!!savedActs[id]};
+    return item?{id:type+':'+id,type:type,kind:'activity',target:id,title:item.title,sub:'活动 · '+item.group,cover:item.cover,saved:item.saved}:null;
   }
   var api=NN.mine={
     state:state, subscribe:function(fn){listeners.push(fn);}, notify:notify, resolve:resolve,
     money:function(cents){return(cents/100).toFixed(2);},
     collections:function(type,q){var rows=[];NN.notes.state.notes.forEach(function(n){if(n.saved)rows.push(resolve('note',n.id));});NN.booking.VENUES.forEach(function(v,i){if(v.fav)rows.push(resolve('venue',String(i)));});acts().forEach(function(a){if(a.saved)rows.push(resolve('activity',a.id));});Object.keys(savedActs).forEach(function(k){if(savedActs[k]&&NN.juniu.get(k)&&!ST.all().some(function(o){return actKey(o.id)===k;}))rows.push(resolve('activity',k));});return rows.filter(function(r){return(!type||type==='all'||r.type===type)&&match(r.title+' '+r.sub,q);});},
     toggleActivity:function(id){id=actKey(id);if(!ST.get(id)&&!NN.juniu.get(id))return;savedActs[id]=!savedActs[id];notify();return savedActs[id];},isActSaved:function(id){return!!savedActs[actKey(id)];},
-    record:function(type,id){var item=resolve(type,String(id));if(!item)return;state.history=state.history.filter(function(h){return h.id!==item.id;});state.history.unshift({id:item.id,type:type,target:String(id),at:Date.now(),clock:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});if(state.history.length>100)state.history.length=100;notify();},
-    history:function(type,q){return state.history.map(function(h){var row=resolve(h.type,h.target);if(!row)return null;row.at=h.at;row.clock=h.clock;row.day=dayKey(h.at)===dayKey(Date.now())?'今天':dayKey(h.at)===dayKey(Date.now()-86400000)?'昨天':new Date(h.at).toLocaleDateString('zh-CN');return row;}).filter(function(r){return r&&(!type||type==='all'||r.type===type)&&match(r.title+' '+r.sub,q);});},
-    clearHistory:function(){state.history=[];notify();},
+    record:function(type,id){var item=resolve(type,String(id));if(!item)return;state.history=state.history.filter(function(h){return h.id!==item.id;});state.history.unshift(historyRow(type,String(id),Date.now()));if(state.history.length>HISTORY_MAX)state.history.length=HISTORY_MAX;saveHistory();notify();},
+    /* kind：all / note / venue / game / activity / match */
+    history:function(kind,q){
+      var today=dayKey(Date.now()),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);yesterday=dayKey(yesterday);
+      return state.history.map(function(h){
+        var row=resolve(h.type,h.target);if(!row)return null;
+        var d=new Date(h.at),key=dayKey(h.at);
+        row.at=h.at;row.clock=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+        row.day=key===today?'今天':key===yesterday?'昨天':(d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'年')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+C.WEEK[d.getDay()];
+        return row;
+      }).filter(function(r){return r&&(!kind||kind==='all'||r.kind===kind)&&match(r.title+' '+api.kindLabel[r.kind]+' '+r.sub,q);});
+    },
+    kindLabel:{note:'笔记',venue:'场馆',game:'组局',activity:'活动',match:'赛事'},
+    /* 上次存下来、这次已经不在的内容（自己发的笔记、发布的场次刷新后会没有）清掉 */
+    pruneHistory:function(){var n=state.history.length;state.history=state.history.filter(function(h){return!!resolve(h.type,h.target);});if(state.history.length!==n&&loadedFromPhone())saveHistory();},
+    clearHistory:function(){state.history=[];saveHistory();notify();},
     drafts:function(type){var list=state.drafts.slice();NN.notes.state.drafts.forEach(function(d){list.push({id:d.id,type:'note',title:d.data.title||'未命名笔记',body:'已添加 '+d.data.media.length+' 项媒体 · '+(d.data.placeId?'地点已选择':'地点待确认'),cover:d.data.media[0]&&d.data.media[0].type==='image'?d.data.media[0].src:'',updated:d.updated,clock:new Date(d.updated).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});});return list.filter(function(d){return!type||type==='all'||d.type===type;}).sort(function(a,b){return b.updated-a.updated;});},
     updateDraft:function(id,patch){var d=state.drafts.find(function(x){return x.id===id;});if(!d)return false;if(!String(patch.title||'').trim())return false;d.title=patch.title.trim();d.body=String(patch.body||'').trim();d.updated=Date.now();d.clock='刚刚';notify();return true;},
     deleteDrafts:function(ids){state.drafts=state.drafts.filter(function(d){return ids.indexOf(d.id)<0;});NN.notes.deleteDrafts(ids);notify();},

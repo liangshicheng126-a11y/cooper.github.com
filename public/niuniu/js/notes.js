@@ -246,7 +246,7 @@
     if ((b = event.target.closest('[data-nt-draft-open]'))) { N.compose(null, b.getAttribute('data-nt-draft-open')); return; }
     if ((b = event.target.closest('[data-nt-draft-tab]'))) { draftTab = b.getAttribute('data-nt-draft-tab'); renderDrafts(); return; }
     if ((b = event.target.closest('[data-nt-follow-list]'))) { NN.msg.flTab = b.getAttribute('data-nt-follow-list'); NN.go('follow'); return; }
-    if ((b = event.target.closest('[data-nt-footprint]'))) { NN.toast('足迹演示版暂未开放'); return; }
+    if ((b = event.target.closest('[data-nt-footprint]'))) { if (S.profileId === 'me') NN.mine.openPage('myhistory'); else NN.toast('TA 没有公开足迹'); return; }   // 足迹 = 浏览记录
     if ((b = event.target.closest('[data-nt-search-topic]'))) { $('srInput').value = b.getAttribute('data-nt-search-topic'); NN.go('search'); setTimeout(function () { document.querySelector('#srTabs [data-tab-key="note"]').click(); $('srGo').click(); }, 280); return; }
     if ((b = event.target.closest('[data-reason]'))) { reportReason = b.getAttribute('data-reason'); $('ntReportSubmit').disabled = false; each($('ntReportReasons').querySelectorAll('[data-reason]'), function (item) { var on = item === b; item.setAttribute('aria-checked', String(on)); item.querySelector('i').textContent = on ? '✓' : ''; }); }
   });

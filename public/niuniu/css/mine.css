@@ -43,6 +43,22 @@
 .my-clear-btn svg { flex:none; color:var(--text-secondary); }
 .my-clear-btn::after { content:''; position:absolute; inset:-8px -4px; }
 .my-clear-btn:active { background:#f2f3f5; }
+/* 浏览记录：分类栏往下滑时停在顶部，随时能换分类。选中块由 js 的弹簧逐帧驱动（和底部导航同一套），这里不过渡 */
+.my-pills.my-hist-bar { position:sticky; top:4px; z-index:3; background:var(--bg-page); }
+/* 滚动区往上让 4px，让出来的地方由标题栏下面这一条盖住：滚动区的上沿落在半个像素上，不盖的话会漏出一条细线 */
+#page-myhistory .my-scroll { top:100px; }
+#page-myhistory .my-search { margin-top:4px; }
+#page-myhistory .my-nav::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; background:var(--bg-page); }
+.my-hist-bar::before { content:''; position:absolute; inset:-4px -15px -2px; z-index:-2; background:var(--bg-page); }     /* 盖住两侧的卡片阴影；上下各多几像素，不露缝 */
+.my-hist-bar::after { content:''; position:absolute; left:-15px; right:-15px; top:calc(100% - 1px); height:15px; background:linear-gradient(var(--bg-page) 30%,rgba(250,250,250,0)); pointer-events:none; }
+.my-hist-bar .my-pill-thumb { transition:none; will-change:transform; }
+.my-hist-bar button>span { display:block; transition:scale var(--dur-press) var(--ease-out); }
+.my-hist-bar button:active>span { scale:.9; }                                                                      /* 按下时缩一下，同底部导航的图标 */
+.my-history-list { display:flow-root; overflow-anchor:none; }
+.my-history-list .my-content-row:active { background:var(--bg-subtle); }
+.my-hist-ghost { position:absolute; left:0; right:0; overflow:hidden; pointer-events:none; }                       /* 切换时旧列表的影子，120ms 淡掉 */
+.my-hist-ghost .my-history-list { position:absolute; left:15px; right:15px; }
+.my-hist-none b { display:block; margin-bottom:6px; color:var(--text-primary); font-size:16px; line-height:24px; font-weight:700; }
 .my-empty { padding:62px 15px; text-align:center; color:var(--text-tertiary); font-size:12px; }
 .my-empty>img { display:block; margin:0 auto 18px; }
 .my-empty p { margin-bottom:18px; }

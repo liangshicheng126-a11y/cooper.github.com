@@ -50,7 +50,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
 <link rel="stylesheet" href="css/style.css?v=4e8c1b70sendgap1">
 <link rel="stylesheet" href="css/notes.css?v=62eae56f3b6f">
-<link rel="stylesheet" href="css/mine.css?v=77a6717b8a3f">
+<link rel="stylesheet" href="css/mine.css?v=9c4e27f1hist1">
 <link rel="stylesheet" href="css/map.css?v=7d41a9c6motion1">
 <link rel="stylesheet" href="css/profile.css?v=513ad59ea714">
 <link rel="stylesheet" href="css/vip.css?v=9444f9195046">
@@ -1455,7 +1455,7 @@ Running Crew.</p>
 
   <!-- 我的：菜单二级页面 -->
 <section class="page sub my-page " id="page-myfavorites" data-page="myfavorites" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的收藏</h1></header><div class="scroll my-scroll"><label class="my-search"><img src="assets/mine/search.svg" alt=""><input type="search" id="myFavoritesSearch" aria-label="搜索收藏内容" placeholder="搜索收藏内容" autocomplete="off"></label><div class="my-pills" role="tablist" aria-label="favorites" data-my-filters="favorites"><button role="tab" aria-selected="true" class="is-on" data-my-filter="all">全部</button><button role="tab" aria-selected="false" class="" data-my-filter="note">笔记</button><button role="tab" aria-selected="false" class="" data-my-filter="venue">场馆</button><button role="tab" aria-selected="false" class="" data-my-filter="activity">活动</button></div><div id="myFavoritesList" class="my-list-space"></div></div></section>
-<section class="page sub my-page " id="page-myhistory" data-page="myhistory" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">浏览记录</h1></header><div class="scroll my-scroll"><label class="my-search"><img src="assets/mine/search.svg" alt=""><input type="search" id="myHistorySearch" aria-label="搜索浏览记录" placeholder="搜索浏览记录" autocomplete="off"></label><div class="my-pills" role="tablist" aria-label="history" data-my-filters="history"><button role="tab" aria-selected="true" class="is-on" data-my-filter="all">全部</button><button role="tab" aria-selected="false" class="" data-my-filter="note">笔记</button><button role="tab" aria-selected="false" class="" data-my-filter="venue">场馆</button><button role="tab" aria-selected="false" class="" data-my-filter="activity">活动</button></div><div id="myHistoryList" class="my-history-list"></div></div></section>
+<section class="page sub my-page " id="page-myhistory" data-page="myhistory" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">浏览记录</h1></header><div class="scroll my-scroll"><label class="my-search"><img src="assets/mine/search.svg" alt=""><input type="search" id="myHistorySearch" aria-label="搜索浏览记录" placeholder="搜索浏览记录" autocomplete="off"></label><div class="my-pills my-hist-bar" role="tablist" aria-label="按类型筛选" data-my-filters="history"><button role="tab" aria-selected="true" class="is-on" data-my-filter="all"><span>全部</span></button><button role="tab" aria-selected="false" class="" data-my-filter="note"><span>笔记</span></button><button role="tab" aria-selected="false" class="" data-my-filter="venue"><span>场馆</span></button><button role="tab" aria-selected="false" class="" data-my-filter="game"><span>组局</span></button><button role="tab" aria-selected="false" class="" data-my-filter="activity"><span>活动</span></button><button role="tab" aria-selected="false" class="" data-my-filter="match"><span>赛事</span></button></div><div id="myHistoryList" class="my-history-list"></div></div></section>
 <section class="page sub my-page " id="page-mydrafts" data-page="mydrafts" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">草稿箱</h1></header><div class="scroll my-scroll my-draft-scroll"><div class="draft-top"><h2>接着上次，继续创作</h2><button class="my-draft-manage" id="myDraftManage">管理</button></div><p class="my-muted my-draft-intro">填写内容自动保存，可随时继续编辑。</p><div class="my-pills" role="tablist" aria-label="drafts" data-my-filters="drafts"><button role="tab" aria-selected="true" class="is-on" data-my-filter="all">全部</button><button role="tab" aria-selected="false" class="" data-my-filter="game">组局</button><button role="tab" aria-selected="false" class="" data-my-filter="match">赛事</button><button role="tab" aria-selected="false" class="" data-my-filter="activity">活动</button><button role="tab" aria-selected="false" class="" data-my-filter="note">笔记</button></div><div class="my-draft-meta"><span id="myDraftSelectionText">未发布的内容，仅自己可见</span><span>最近保存 ↓</span></div><div id="myDraftList"></div></div><footer class="my-action-footer" id="myDraftFooter" hidden><button id="myDraftSelectAll">全选</button><button class="btn btn-primary" id="myDraftDelete" disabled>删除 (0)</button></footer></section>
 <section class="page sub my-page " id="page-mywallet" data-page="mywallet" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的钱包</h1></header><div class="my-wallet-tabs" role="tablist" aria-label="钱包分类"><button data-my-wallet-tab="coupons" role="tab">优惠券</button><button data-my-wallet-tab="wallet" class="is-on" role="tab" aria-selected="true">钱包</button><button data-my-wallet-tab="invoice" role="tab">发票中心</button></div><div class="scroll my-scroll my-wallet-scroll"><div id="myWalletBody"></div></div><footer class="my-invoice-footer" id="myInvoiceFooter" hidden><p><strong id="myInvoiceCount">0</strong> 个订单　共 ¥ <strong id="myInvoiceTotal">0</strong></p><button id="myInvoiceNext" disabled>下一步</button></footer></section>
 <section class="page sub my-page " id="page-myinfo" data-page="myinfo" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">常用信息</h1></header><div class="scroll my-scroll my-info-scroll"><p class="my-muted my-info-intro">保存后，报名、购买保障时可以直接选用</p><div id="myInfoList"></div><button class="my-outline my-add-person" id="myAddPerson">＋ 新增常用信息</button></div></section>
@@ -2218,10 +2218,10 @@ Running Crew.</p>
 <script src="js/newyou.js?v=8805c93646d1"></script>
 <script src="js/newyou-pages.js?v=1d7a682d8e6e"></script>
 <script src="js/notes-data.js?v=a193a6ee4bc8"></script>
-<script src="js/notes.js?v=070c46af812bft3"></script>
-<script src="js/mine-data.js?v=aedca357aa8d"></script>
-<script src="js/mine.js?v=7b8c46312d6e"></script>
-<script src="js/mine-content.js?v=b66af472e158"></script>
+<script src="js/notes.js?v=9c4e27f1hist1"></script>
+<script src="js/mine-data.js?v=9c4e27f1hist1"></script>
+<script src="js/mine.js?v=9c4e27f1hist1"></script>
+<script src="js/mine-content.js?v=9c4e27f1hist1"></script>
 <script src="js/mine-wallet.js?v=2a8748a41dae"></script>
 <script src="js/map-data.js?v=8c94ed4376ad"></script>
 <script src="js/map.js?v=7d41a9c6motion1"></script>
@@ -2244,6 +2244,7 @@ Running Crew.</p>
 <script src="js/venue.js?v=3a32530e2e7f"></script>
 <script src="js/deals.js?v=0b80c02dfd16"></script>
 <script src="js/orders.js?v=da8508bc7dcc"></script>
+<script src="js/history.js?v=9c4e27f1hist1"></script>
 <script>NN.start();</script>
 </body>
 </html>
