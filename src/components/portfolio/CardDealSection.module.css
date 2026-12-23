@@ -271,11 +271,12 @@
   transform: scale(1.05);
 }
 
+/* Darkest behind the centred text, so it stays readable on bright photos. */
 .shade {
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(3, 3, 5, 0) 28%, rgba(3, 3, 5, 0.55) 60%, rgba(3, 3, 5, 0.92) 100%),
-    radial-gradient(circle at 82% 14%, rgba(129, 140, 248, 0.16), transparent 38%);
+    radial-gradient(58% 72% at 50% 50%, rgba(3, 3, 5, 0.72) 0%, rgba(3, 3, 5, 0.56) 45%, rgba(3, 3, 5, 0) 100%),
+    rgba(3, 3, 5, 0.24);
 }
 
 /* A bright band across the card while it is still bent in flight. */
@@ -295,11 +296,13 @@
 .content {
   position: absolute;
   z-index: 3;
-  right: clamp(1rem, 2.2vw, 1.75rem);
-  bottom: clamp(1rem, 2.2vw, 1.75rem);
-  left: clamp(1rem, 2.2vw, 1.75rem);
-  display: grid;
-  justify-items: start;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  text-align: center;
 }
 
 .icon {
