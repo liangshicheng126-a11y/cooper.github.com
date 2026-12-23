@@ -1,0 +1,514 @@
+/* TumbleDeck — standing covers that tip over as the page scrolls (see the .tsx). */
+
+/* One screen for the stage plus a short scroll for every flip. */
+.track {
+  position: relative;
+  height: calc(100vh + var(--flips) * 44vh);
+  height: calc(100svh + var(--flips) * 44svh);
+}
+
+/* --h is the height of a cover; everything in the scene is a share of it. */
+.stage {
+  --ratio: 1.9048; /* 1440 / 756, the cover format */
+  --h: min((100svh - 25rem) / 1.8, (100vw - 4.5rem) / 2.3);
+  --gap-top: 0.22;
+  --widest: calc((100vw - 4.5rem) / 2.3);
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding: 6.25rem 0 1.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  color: #fff;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Deck ---------- */
+
+/*
+ * Reaches the screen edges: a fallen cover is wider than a standing one. As tall as the
+ * width allows, and the only part that shrinks when the text below needs the room.
+ */
+.deck {
+  position: relative;
+  flex: 0 1 calc((100vw - 4.5rem) / 2.3 * (1.54 + var(--gap-top)));
+  min-height: 0;
+  margin-inline: calc(50% - 50vw);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The eye sits 1.66 cover heights above the standing cover, 6 heights away. */
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--h) * 6);
+  perspective-origin: 50% calc(var(--h) * (var(--gap-top) - 1.658));
+  transform-style: preserve-3d;
+  /* The scene's own plane lies in front of the waiting covers; let clicks reach them. */
+  pointer-events: none;
+}
+
+/* Covers follow the room the deck really gets, whatever the language or screen height. */
+@supports (height: 1cqh) {
+  .deck {
+    container-type: size;
+  }
+
+  .scene {
+    --h: min(100cqh / (1.54 + var(--gap-top)), var(--widest));
+  }
+}
+
+.card {
+  position: absolute;
+  top: calc(var(--h) * var(--gap-top));
+  left: 50%;
+  width: calc(var(--h) * var(--ratio));
+  height: var(--h);
+  margin-left: calc(var(--h) * var(--ratio) / -2);
+  overflow: hidden;
+  border-radius: 10px 10px 2px 2px;
+  background: #101014;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.17);
+  transform-origin: 50% 100%;
+  visibility: hidden;
+  pointer-events: auto;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050506;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* ---------- Covers ---------- */
+
+.screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.phoneCover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #0b0b0d;
+  background: var(--cover);
+}
+
+.disc {
+  position: absolute;
+  top: 4.2cqw;
+  left: 45.8cqw;
+  width: 62.5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cover-glow);
+}
+
+.strip {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: max(18px, 4.4cqw);
+  padding-inline: 3.9cqw;
+  font-size: max(10px, 1.74cqw);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The large logo already names the front cover; the strip names it while it waits behind. */
+.strip img {
+  display: block;
+  width: auto;
+  height: max(11px, 2.1cqw);
+  opacity: var(--waiting, 1);
+}
+
+.copy {
+  position: absolute;
+  top: 50%;
+  left: 7.8cqw;
+  display: grid;
+  gap: max(10px, 3cqw);
+  width: 41cqw;
+  transform: translateY(-50%);
+}
+
+.copy img {
+  display: block;
+  width: calc(var(--logo) * 1cqw);
+  height: auto;
+  max-width: none;
+}
+
+.copy span {
+  font-size: max(11px, 2.3cqw);
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.phones {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: 760 / 756;
+}
+
+/* ---------- Text beside / under the deck ---------- */
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+/* All captions share one cell, so the height never jumps between projects. */
+.captions {
+  display: grid;
+  grid-area: 1 / 1;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease-in,
+    visibility 0s linear 120ms;
+}
+
+.caption[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms ease-out 120ms;
+}
+
+.category {
+  color: var(--night-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0.25rem 0 0;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.desc {
+  max-width: 38rem;
+  margin: 0.5rem 0 0;
+  color: var(--night-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  color: var(--night-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 180ms ease;
+}
+
+.link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Narrow screens: the arrows sit on either side of the link, in the same row. */
+.controls {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  align-self: end;
+  justify-content: space-between;
+  width: min(100%, 34rem);
+  pointer-events: none;
+}
+
+.controls .count {
+  display: none;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--night-line);
+  border-radius: 12px;
+  color: var(--foreground);
+  background: rgba(8, 8, 12, 0.5);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 100ms ease;
+}
+
+.controls button:hover:not(:disabled) {
+  border-color: var(--night-line-strong);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.controls button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.controls button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.controls svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.count {
+  min-width: 3rem;
+  color: var(--night-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.names {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names button {
+  position: relative;
+  min-height: 2.25rem;
+  padding: 0;
+  color: var(--night-muted);
+  font-size: 0.875rem;
+  text-align: left;
+  transition: color 180ms ease;
+}
+
+.names button:hover,
+.names button[aria-current="true"] {
+  color: #fff;
+}
+
+.names button[aria-current="true"] {
+  font-weight: 700;
+}
+
+.names button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.3rem;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--night-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.names button[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Break Japanese titles between words where the browser can. */
+.title:lang(ja) {
+  word-break: auto-phrase;
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 640px) {
+  .stage {
+    --h: min((100svh - 24rem) / 1.81, (100vw - 1.7rem) / var(--ratio));
+    --gap-top: 0.27;
+    --widest: calc((100vw - 1.7rem) / var(--ratio));
+    padding: 5.25rem 0 0.75rem;
+  }
+
+  .head {
+    margin-bottom: 0.5rem;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+  }
+
+  .deck {
+    flex-basis: calc((100vw - 1.7rem) / var(--ratio) * (1.54 + var(--gap-top)));
+  }
+}
+
+/* ---------- Wide screens: text on the left, a larger deck on the right ---------- */
+
+@media (min-width: 960px) {
+  .stage {
+    --h: min((100svh - 9.5rem) / 1.8, (min(100vw, 88rem) - 3rem) * 0.655 / 2.3, 27rem);
+    --widest: 27rem;
+    display: grid;
+    grid-template-columns: minmax(18rem, 4fr) minmax(0, 9fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    column-gap: 1.5rem;
+  }
+
+  .head {
+    margin: 0;
+  }
+
+  .head .count {
+    display: none;
+  }
+
+  .deck {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: center;
+    height: calc(var(--h) * (1.54 + var(--gap-top)));
+    margin: 0;
+  }
+
+  .info {
+    justify-items: start;
+    margin-top: clamp(1.25rem, 4svh, 2.75rem);
+    text-align: left;
+  }
+
+  .captions,
+  .controls {
+    grid-area: auto;
+  }
+
+  .captions {
+    margin-top: 0;
+  }
+
+  .caption {
+    align-items: flex-start;
+  }
+
+  .title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .desc {
+    max-width: 26rem;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .link {
+    margin-top: 0.5rem;
+  }
+
+  .controls {
+    align-self: auto;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: auto;
+    margin-top: 0.75rem;
+  }
+
+  .controls .count {
+    display: block;
+    text-align: center;
+  }
+
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.375rem;
+    max-width: 22rem;
+    margin-top: clamp(1rem, 3svh, 1.75rem);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--night-line);
+  }
+}
+
+@media (min-width: 960px) and (min-height: 860px) {
+  .names {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .caption[data-active="true"],
+  .names button::after,
+  .link svg,
+  .controls button {
+    transition: none;
+  }
+}

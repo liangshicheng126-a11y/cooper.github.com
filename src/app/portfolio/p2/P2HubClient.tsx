@@ -1,16 +1,19 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Layout, User } from "lucide-react";
 import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
-import P2SubProjectPicker from "@/components/portfolio/P2SubProjectPicker";
 import ProjectMetaCards from "@/components/portfolio/ProjectMetaCards";
+import TumbleDeck, { PhoneCover, ScreenCover, type DeckWork } from "@/components/portfolio/TumbleDeck";
+
+const COVERS = "/photos/portfolio/p2/covers/deck";
 
 export default function P2HubClient() {
-  const { t, mounted } = useTranslation();
+  const { t, language, mounted } = useTranslation();
   const tier = useMotionTier();
   const project = t.portfolio.projects.p2;
   const sub = t.portfolio.projectDetail.p2Subprojects;
@@ -21,36 +24,71 @@ export default function P2HubClient() {
   };
   const heroMask = heroMaskVariants(tier);
 
-  const subProjects = [
-    {
-      slug: "daegu-aquarium",
-      title: sub.daeguAquarium.title,
-      desc: sub.daeguAquarium.desc,
-      category: sub.daeguAquarium.category,
-      image: "/photos/portfolio/p2/covers/daegu-aquarium.webp",
-      accent: "#38bdf8",
-      viewLabel: sub.viewDetail,
-    },
-    {
-      slug: "personal-website",
-      title: sub.personalWebsite.title,
-      desc: sub.personalWebsite.desc,
-      category: sub.personalWebsite.category,
-      image: "/photos/portfolio/p2/covers/personal-website-studio.webp",
-      accent: "#a5b4fc",
-      coverClassName: "website-design-cover",
-      viewLabel: sub.viewDetail,
-    },
-    {
-      slug: "smart-glasses",
-      title: sub.smartGlasses.title,
-      desc: sub.smartGlasses.desc,
-      category: sub.smartGlasses.category,
-      image: "/photos/portfolio/p2/covers/smart-glasses.png",
-      accent: "#a855f7",
-      viewLabel: sub.viewDetail,
-    },
-];
+  // Website covers are the real home page in the visitor's language where the site has it.
+  const works = useMemo<DeckWork[]>(
+    () => [
+      {
+        id: "daegu-aquarium",
+        ...sub.daeguAquarium,
+        href: "/portfolio/p2/daegu-aquarium/",
+        linkLabel: sub.viewDetail,
+        cover: <ScreenCover src={`${COVERS}/daegu-aquarium.webp`} />,
+      },
+      {
+        id: "smart-glasses",
+        ...sub.smartGlasses,
+        href: "/portfolio/p2/smart-glasses/",
+        linkLabel: sub.viewDetail,
+        cover: (
+          <PhoneCover
+            logo={`${COVERS}/cj-smart-glass-logo.svg`}
+            logoWidth={34}
+            stripLogo={`${COVERS}/cj-smart-glass-logo-line.svg`}
+            kind="App"
+            text={sub.smartGlasses.coverText}
+            phones={`${COVERS}/smart-glasses-phones.webp`}
+            color="#54bbff"
+            glow="#7accff"
+          />
+        ),
+      },
+      {
+        id: "seoul-dolsot",
+        ...sub.seoulDolsot,
+        href: "https://seoul-dolsot.pages.dev/",
+        external: true,
+        linkLabel: sub.visitSite,
+        cover: <ScreenCover src={`${COVERS}/seoul-dolsot-${language === "ja" ? "en" : language}.webp`} />,
+      },
+      {
+        id: "niuniu",
+        ...sub.niuniu,
+        href: "https://cooper1122.ccwu.cc/niuniu/",
+        external: true,
+        linkLabel: sub.openDemo,
+        cover: (
+          <PhoneCover
+            logo={`${COVERS}/niugo-logo.svg`}
+            logoWidth={35}
+            stripLogo={`${COVERS}/niugo-logo.svg`}
+            kind="Mini Program"
+            text={sub.niuniu.coverText}
+            phones={`${COVERS}/niuniu-phones.webp`}
+            color="#cef333"
+            glow="#dcf968"
+          />
+        ),
+      },
+      {
+        id: "personal-website",
+        ...sub.personalWebsite,
+        href: "/portfolio/p2/personal-website/",
+        linkLabel: sub.viewDetail,
+        cover: <ScreenCover src={`${COVERS}/personal-website-${language}.webp`} />,
+      },
+    ],
+    [sub, language],
+  );
 
   if (!mounted) {
     return (
@@ -96,7 +134,11 @@ export default function P2HubClient() {
         ]}
       />
 
-      <P2SubProjectPicker sectionTitle={sub.sectionTitle} projects={subProjects} />
+      <TumbleDeck
+        heading={sub.sectionTitle}
+        works={works}
+        labels={{ previous: sub.previousWork, next: sub.nextWork, list: sub.allWorks }}
+      />
     </div>
   );
 }

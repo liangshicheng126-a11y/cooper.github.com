@@ -141,18 +141,40 @@ export const ko: TranslationType = {
       p2Subprojects: {
         sectionTitle: "프로젝트 선택",
         viewDetail: "자세히 보기",
+        visitSite: "웹사이트 열기",
+        openDemo: "데모 열기",
+        previousWork: "이전 작품",
+        nextWork: "다음 작품",
+        allWorks: "전체 작품",
         backToP2: "다이내믹 인터랙션 시스템으로 돌아가기",
         personalWebsite: {
+          name: "개인 웹사이트",
           title: "개인 웹사이트 디자인",
           desc: "cooperliang.top은 야간 상영관을 모티브로 한 개인 웹사이트입니다. 일관된 다크 비주얼, 중국어·영어·일본어·한국어 콘텐츠, 접근성을 고려한 모션으로 작업과 경험, 협업의 접점을 연결합니다.",
           category: "웹 디자인"
         },
         smartGlasses: {
+          name: "스마트 안경",
           title: "스마트 안경 앱 디자인",
           desc: "실시간 정보와 간결한 인터랙션에 초점을 맞춘 AR 안경용 모바일 연동 경험입니다.",
-          category: "앱 디자인"
+          category: "앱 디자인",
+          coverText: "스마트 안경과 함께 쓰는 휴대폰 앱.\n항공편, 할 일, 지도, 날씨를 한 화면에",
+        },
+        seoulDolsot: {
+          name: "서울돌솥",
+          title: "서울돌솥 레스토랑 웹사이트",
+          desc: "대구의 돌솥비빔밥 식당을 주제로 한 브랜드 웹사이트입니다. 메뉴 소개, 자리 예약, 테이블 QR 주문을 한국어·중국어·영어로 제공합니다.",
+          category: "웹사이트 디자인",
+        },
+        niuniu: {
+          name: "NiuGo",
+          title: "NiuGo 스포츠 미니 프로그램",
+          desc: "코트 예약, 모임, 클럽, 멤버십을 하나로 모은 미니 프로그램입니다. 모든 화면이 하나의 디자인 규칙을 따르며, 휴대폰에서 눌러 볼 수 있는 데모도 만들었습니다.",
+          category: "미니 프로그램 디자인",
+          coverText: "코트 예약부터 운동 친구 찾기까지,\n미니 프로그램 하나로",
         },
         daeguAquarium: {
+          name: "대구아쿠아리움",
           title: "대구아쿠아리움 웹사이트 리디자인",
           desc: "대구아쿠아리움 웹사이트를 단독으로 리디자인했습니다. 예매 버튼을 홈 4번째 화면에서 첫 화면으로 올리고, 운영시간·요금·오시는 길을 한 번에 볼 수 있게 했으며, 3개 언어로 넓혔습니다.",
           category: "웹사이트 리디자인 · 전환 경험",

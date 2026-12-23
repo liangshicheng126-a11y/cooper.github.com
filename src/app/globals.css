@@ -976,6 +976,11 @@ body.lightbox-open {
   overflow: clip;
 }
 
+/* The fallen cover in TumbleDeck reaches past the content edge; .site-shell still clips at the screen edge. */
+.gsap-page-transition:has([data-tumble-deck]) {
+  overflow: visible;
+}
+
 .gsap-page-transition.is-page-transitioning {
   overflow: hidden;
 }
@@ -1665,14 +1670,6 @@ select option {
   width: 100%;
   /* Balance the title's top inset so the entire visible hero group is centered. */
   padding-block: clamp(0.5rem, 2svh, 1.25rem) 1.25rem;
-}
-
-.website-design-cover [data-gsh-image] {
-  background-position: 62% center;
-}
-
-.website-design-cover [data-gsh-overlay] {
-  background: linear-gradient(180deg, rgba(5, 5, 6, 0.03) 15%, rgba(5, 5, 6, 0.28) 45%, rgba(5, 5, 6, 0.93) 100%);
 }
 
 .hero-section-responsive h1 {

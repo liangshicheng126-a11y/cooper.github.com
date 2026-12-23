@@ -141,18 +141,40 @@ export const ja: TranslationType = {
       p2Subprojects: {
         sectionTitle: "ケーススタディを選ぶ",
         viewDetail: "詳細を見る",
+        visitSite: "サイトを開く",
+        openDemo: "デモを開く",
+        previousWork: "前の作品",
+        nextWork: "次の作品",
+        allWorks: "すべての作品",
         backToP2: "動的インタラクションシステムに戻る",
         personalWebsite: {
+          name: "個人サイト",
           title: "個人Webサイトのデザイン",
           desc: "夜の上映室をイメージしたcooperliang.topの個人サイト。統一されたダークなビジュアル、中国語・英語・日本語・韓国語のコンテンツ、アクセシブルなモーションで、作品、経験、協働への入り口をつなぎます。",
           category: "Webデザイン"
         },
         smartGlasses: {
+          name: "スマートグラス",
           title: "スマートグラス用アプリのデザイン",
           desc: "ARグラスと連携するモバイル体験。リアルタイムの情報と軽快なインタラクションを中心に設計しています。",
-          category: "アプリデザイン"
+          category: "アプリデザイン",
+          coverText: "スマートグラスの相棒アプリ。\nフライト・予定・天気をひと目で",
+        },
+        seoulDolsot: {
+          name: "SEOUL DOLSOT",
+          title: "SEOUL DOLSOT レストランサイト",
+          desc: "大邱の石焼ビビンバ店をテーマにしたブランドサイト。料理の紹介、席の予約、テーブルでのQR注文を、中国語・英語・韓国語で利用できます。",
+          category: "ウェブサイトデザイン",
+        },
+        niuniu: {
+          name: "NiuGo",
+          title: "NiuGo スポーツ ミニプログラム",
+          desc: "コート予約、仲間募集、クラブ、会員センターをひとつにまとめたミニプログラム。全ページで同じデザインルールを使い、スマートフォンで操作できるデモも制作しました。",
+          category: "ミニプログラムデザイン",
+          coverText: "コート予約も仲間探しも、\nミニプログラムひとつで",
         },
         daeguAquarium: {
+          name: "大邱アクアリウム",
           title: "大邱アクアリウム ウェブサイトリデザイン",
           desc: "大邱アクアリウムのウェブサイトを一人でリデザイン。チケット購入ボタンを4画面目から最初の画面へ移し、営業時間・料金・アクセスを1クリックで確認できるようにして、3言語に対応しました。",
           category: "ウェブリデザイン・コンバージョン体験",
