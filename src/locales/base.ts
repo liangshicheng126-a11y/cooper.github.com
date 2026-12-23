@@ -96,15 +96,15 @@ export const baseTranslations = {
       ctaButton: "关于我",
       categories: {
         graphic: "平面设计",
-        uiux: "网页UI设计",
-        photography: "摄影",
-        video: "视频剪辑"
+        uiux: "UI/UX设计",
+        photography: "生活摄影",
+        video: "视频创作"
       },
       projects: {
-        p1: { title: "品牌视觉重构", desc: "通过深度调研与创意表达，为品牌打造全新的视觉识别系统。", date: "3年+", role: "首席设计师" },
-        p2: { title: "动态交互系统", desc: "探索未来主义的数字界面交互体验，融合流动感与高可用性的交互美学。", date: "2026", role: "UI/UX 设计师" },
-        p3: { title: "光影叙事集", desc: "捕捉光影瞬间，讲述关于时间与空间的故事。", date: "2年+", role: "摄影师" },
-        p4: { title: "情绪重启", desc: "用色调打破视觉惯性，用节奏操控情绪起伏，在色彩与时间中寻找叙事的可能性。", date: "1年+", role: "视频剪辑师" }
+        p1: { title: "平面设计", desc: "通过深度调研与创意表达，为品牌打造全新的视觉识别系统。", date: "3年+", role: "首席设计师" },
+        p2: { title: "UI/UX设计", desc: "探索未来主义的数字界面交互体验，融合流动感与高可用性的交互美学。", date: "2026", role: "UI/UX 设计师" },
+        p3: { title: "生活摄影", desc: "捕捉光影瞬间，讲述关于时间与空间的故事。", date: "2年+", role: "摄影师" },
+        p4: { title: "视频创作", desc: "用色调打破视觉惯性，用节奏操控情绪起伏，在色彩与时间中寻找叙事的可能性。", date: "1年+", role: "视频剪辑师" }
       },
       projectDetail: {
         back: "返回作品集",
@@ -145,7 +145,7 @@ export const baseTranslations = {
           previousWork: "上一个作品",
           nextWork: "下一个作品",
           allWorks: "全部作品",
-          backToP2: "返回动态交互系统",
+          backToP2: "返回UI/UX设计",
           personalWebsite: {
             name: "个人网站",
             title: "个人网站设计",
@@ -798,15 +798,15 @@ export const baseTranslations = {
       ctaButton: "About Me",
       categories: {
         graphic: "Graphic Design",
-        uiux: "Web UI Design",
-        photography: "Photography",
-        video: "Video Editing"
+        uiux: "UI/UX Design",
+        photography: "Lifestyle Photography",
+        video: "Video Creation"
       },
       projects: {
-        p1: { title: "Brand Visual Refactor", desc: "Crafting a new visual identity system through deep research and creative expression.", date: "3+ Years", role: "Lead Designer" },
-        p2: { title: "Dynamic Interaction System", desc: "Exploring futuristic digital interfaces with a dynamic interaction aesthetic and strong usability.", date: "2026", role: "UI/UX Designer" },
-        p3: { title: "Light & Shadow", desc: "Capturing fleeting moments of light and shadow, telling stories of time and space.", date: "2+ Years", role: "Photographer" },
-        p4: { title: "Emotion Reboot", desc: "Breaking visual inertia with color tones, controlling emotional ups and downs with rhythm, finding narrative possibilities in color and time.", date: "1+ Years", role: "Video Editor" }
+        p1: { title: "Graphic Design", desc: "Crafting a new visual identity system through deep research and creative expression.", date: "3+ Years", role: "Lead Designer" },
+        p2: { title: "UI/UX Design", desc: "Exploring futuristic digital interfaces with a dynamic interaction aesthetic and strong usability.", date: "2026", role: "UI/UX Designer" },
+        p3: { title: "Lifestyle Photography", desc: "Capturing fleeting moments of light and shadow, telling stories of time and space.", date: "2+ Years", role: "Photographer" },
+        p4: { title: "Video Creation", desc: "Breaking visual inertia with color tones, controlling emotional ups and downs with rhythm, finding narrative possibilities in color and time.", date: "1+ Years", role: "Video Editor" }
       },
       projectDetail: {
         back: "Back to Portfolio",
@@ -847,7 +847,7 @@ export const baseTranslations = {
           previousWork: "Previous project",
           nextWork: "Next project",
           allWorks: "All projects",
-          backToP2: "Back to Dynamic Interaction System",
+          backToP2: "Back to UI/UX Design",
           personalWebsite: {
             name: "Personal Website",
             title: "Personal Website Design",

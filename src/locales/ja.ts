@@ -97,15 +97,15 @@ export const ja: TranslationType = {
     ctaButton: "私について",
     categories: {
       graphic: "グラフィックデザイン",
-      uiux: "Web UI デザイン",
-      photography: "写真",
-      video: "動画編集"
+      uiux: "UI/UX デザイン",
+      photography: "日常の写真",
+      video: "動画制作"
     },
     projects: {
-      p1: { title: "ブランドビジュアルの再構築", desc: "綿密なリサーチと創造的な表現で、ブランドに新たなビジュアルアイデンティティをもたらします。", date: "3年以上", role: "リードデザイナー" },
-      p2: { title: "動的インタラクションシステム", desc: "未来を感じさせるデジタルインターフェースを探求し、流動的な美しさと優れた使いやすさを融合します。", date: "2026", role: "UI/UX デザイナー" },
-      p3: { title: "光と影の物語", desc: "光と影の一瞬を捉え、時間と空間の物語を伝えます。", date: "2年以上", role: "フォトグラファー" },
-      p4: { title: "感情のリブート", desc: "色調で見慣れた感覚を揺さぶり、リズムで感情の起伏を生み出す。色彩と時間の中に、新たな物語の可能性を探ります。", date: "1年以上", role: "動画編集者" }
+      p1: { title: "グラフィックデザイン", desc: "綿密なリサーチと創造的な表現で、ブランドに新たなビジュアルアイデンティティをもたらします。", date: "3年以上", role: "リードデザイナー" },
+      p2: { title: "UI/UX デザイン", desc: "未来を感じさせるデジタルインターフェースを探求し、流動的な美しさと優れた使いやすさを融合します。", date: "2026", role: "UI/UX デザイナー" },
+      p3: { title: "日常の写真", desc: "光と影の一瞬を捉え、時間と空間の物語を伝えます。", date: "2年以上", role: "フォトグラファー" },
+      p4: { title: "動画制作", desc: "色調で見慣れた感覚を揺さぶり、リズムで感情の起伏を生み出す。色彩と時間の中に、新たな物語の可能性を探ります。", date: "1年以上", role: "動画編集者" }
     },
     projectDetail: {
       back: "ポートフォリオに戻る",
@@ -146,7 +146,7 @@ export const ja: TranslationType = {
         previousWork: "前の作品",
         nextWork: "次の作品",
         allWorks: "すべての作品",
-        backToP2: "動的インタラクションシステムに戻る",
+        backToP2: "UI/UX デザインに戻る",
         personalWebsite: {
           name: "個人サイト",
           title: "個人Webサイトのデザイン",

@@ -97,15 +97,15 @@ export const ko: TranslationType = {
     ctaButton: "소개 보기",
     categories: {
       graphic: "그래픽 디자인",
-      uiux: "웹 UI 디자인",
-      photography: "사진",
-      video: "영상 편집"
+      uiux: "UI/UX 디자인",
+      photography: "일상 사진",
+      video: "영상 제작"
     },
     projects: {
-      p1: { title: "브랜드 비주얼 재구성", desc: "깊이 있는 리서치와 창의적인 표현으로 브랜드의 새로운 비주얼 아이덴티티 시스템을 만듭니다.", date: "3년+", role: "리드 디자이너" },
-      p2: { title: "다이내믹 인터랙션 시스템", desc: "유려한 움직임과 높은 사용성을 결합한 인터랙션 미학으로 미래지향적인 디지털 인터페이스를 탐색합니다.", date: "2026", role: "UI/UX 디자이너" },
-      p3: { title: "빛과 그림자의 이야기", desc: "빛과 그림자가 만나는 찰나를 포착해 시간과 공간에 관한 이야기를 전합니다.", date: "2년+", role: "포토그래퍼" },
-      p4: { title: "감정 리부트", desc: "색조로 익숙한 시각적 흐름을 깨고 리듬으로 감정의 기복을 조율하며, 색과 시간 속에서 이야기의 가능성을 찾습니다.", date: "1년+", role: "영상 편집자" }
+      p1: { title: "그래픽 디자인", desc: "깊이 있는 리서치와 창의적인 표현으로 브랜드의 새로운 비주얼 아이덴티티 시스템을 만듭니다.", date: "3년+", role: "리드 디자이너" },
+      p2: { title: "UI/UX 디자인", desc: "유려한 움직임과 높은 사용성을 결합한 인터랙션 미학으로 미래지향적인 디지털 인터페이스를 탐색합니다.", date: "2026", role: "UI/UX 디자이너" },
+      p3: { title: "일상 사진", desc: "빛과 그림자가 만나는 찰나를 포착해 시간과 공간에 관한 이야기를 전합니다.", date: "2년+", role: "포토그래퍼" },
+      p4: { title: "영상 제작", desc: "색조로 익숙한 시각적 흐름을 깨고 리듬으로 감정의 기복을 조율하며, 색과 시간 속에서 이야기의 가능성을 찾습니다.", date: "1년+", role: "영상 편집자" }
     },
     projectDetail: {
       back: "포트폴리오로 돌아가기",
@@ -146,7 +146,7 @@ export const ko: TranslationType = {
         previousWork: "이전 작품",
         nextWork: "다음 작품",
         allWorks: "전체 작품",
-        backToP2: "다이내믹 인터랙션 시스템으로 돌아가기",
+        backToP2: "UI/UX 디자인으로 돌아가기",
         personalWebsite: {
           name: "개인 웹사이트",
           title: "개인 웹사이트 디자인",

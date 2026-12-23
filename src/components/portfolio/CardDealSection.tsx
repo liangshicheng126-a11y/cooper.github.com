@@ -27,7 +27,6 @@ import styles from "./CardDealSection.module.css";
 export interface DealWork {
   id: string;
   title: string;
-  category: string;
   imgSrc: string;
   icon: React.ReactNode;
   href: string;
@@ -292,7 +291,7 @@ export default function CardDealSection({
             className={styles.card}
             data-landed={mode === "static" ? "true" : "false"}
             data-side={index % 2 === 0 ? "left" : "right"}
-            aria-label={`${work.category} ${work.title} ${work.linkLabel}`}
+            aria-label={`${work.title} ${work.linkLabel}`}
             onFocus={() => {
               if (mode === "pinned" && progressRef.current < LANDED_PROGRESS) {
                 revealWork(index, "auto");
@@ -313,7 +312,6 @@ export default function CardDealSection({
                 <span className={styles.icon} aria-hidden>
                   {work.icon}
                 </span>
-                <span className={styles.category}>{work.category}</span>
                 <span className={styles.title}>{work.title}</span>
                 <span className={styles.link} aria-hidden>
                   <span>{work.linkLabel}</span>
