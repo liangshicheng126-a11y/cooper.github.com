@@ -43,6 +43,9 @@ function stableShufflePosters(items: string[]) {
  */
 const PLUSH_RE = /玩偶|\/exec-/;
 
+/** Full product pages are far too long to fly past; they only appear in the unfolded list. */
+const LIST_ONLY_RE = /详情长页/;
+
 function mixPosters(items: string[]) {
   const shuffled = stableShufflePosters(items);
   const isPlush = (src: string) => PLUSH_RE.test(decodeURIComponent(src));
@@ -77,10 +80,14 @@ export default function ProjectDetailClient({
   const shuffledPosters = useMemo(() => mixPosters(posters), [posters]);
   const shuffledPosterDisplay = useMemo(() => mapDisplaySources(shuffledPosters), [shuffledPosters]);
   const shuffledPosterLarge = useMemo(() => mapLargeSources(shuffledPosters), [shuffledPosters]);
-  const flightPosters = useMemo(
-    () => shuffledPosters.map((poster) => ({ src: thumbSrc(poster), fallbackSrc: displaySrc(poster) })),
-    [shuffledPosters],
-  );
+  const flight = useMemo(() => {
+    const flying = shuffledPosters.filter((poster) => !LIST_ONLY_RE.test(decodeURIComponent(poster)));
+    return {
+      images: flying.map((poster) => ({ src: thumbSrc(poster), fallbackSrc: displaySrc(poster) })),
+      display: mapDisplaySources(flying),
+      large: mapLargeSources(flying),
+    };
+  }, [shuffledPosters]);
 
   const projectKey = id as keyof typeof t.portfolio.projects;
   const project = t.portfolio.projects[projectKey];
@@ -338,9 +345,10 @@ export default function ProjectDetailClient({
             </span>
           </div>
           <PosterFlight
-            images={flightPosters}
+            images={flight.images}
+            total={shuffledPosters.length}
             suspended={lightboxPhotos !== null}
-            onSelect={(index) => openLightbox(shuffledPosterDisplay, index, shuffledPosterLarge)}
+            onSelect={(index) => openLightbox(flight.display, index, flight.large)}
           >
           <PosterReveal>
           <MasonryGallery

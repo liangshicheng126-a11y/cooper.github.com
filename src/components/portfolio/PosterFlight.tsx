@@ -15,6 +15,8 @@ const InfiniteGallery = dynamic(() => import("@/components/ui/3d-gallery-photogr
 
 type PosterFlightProps = {
   images: GalleryImage[];
+  /** Posters in the complete list, which may hold more than the flight. */
+  total: number;
   /** True while the enlarged poster covers the page. */
   suspended: boolean;
   onSelect: (index: number) => void;
@@ -23,7 +25,7 @@ type PosterFlightProps = {
 };
 
 /** The poster chapter of the graphic design page: a flight through the posters, and all of them below. */
-export default function PosterFlight({ images, suspended, onSelect, children }: PosterFlightProps) {
+export default function PosterFlight({ images, total, suspended, onSelect, children }: PosterFlightProps) {
   const { t } = useTranslation();
   const text = t.portfolio.projectDetail;
   const reduced = usePrefersReducedMotion();
@@ -94,7 +96,7 @@ export default function PosterFlight({ images, suspended, onSelect, children }: 
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? text.posterHideAll : text.posterShowAll.replace("{count}", String(images.length))}
+          {open ? text.posterHideAll : text.posterShowAll.replace("{count}", String(total))}
           <ChevronDown aria-hidden data-open={open} />
         </button>
       </div>

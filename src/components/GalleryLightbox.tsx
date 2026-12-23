@@ -29,15 +29,29 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
+/** From this height/width on, a picture is a long page: shown at reading width and scrolled. */
+const LONG_PAGE_RATIO = 4;
+const longPages = new Set<string>();
+
+function noteLongPage(src: string, img: HTMLImageElement) {
+  if (img.naturalHeight >= img.naturalWidth * LONG_PAGE_RATIO) longPages.add(src);
+}
+
 function preloadImage(src: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new window.Image();
     img.decoding = "async";
-    img.onload = () => resolve(src);
+    img.onload = () => {
+      noteLongPage(src, img);
+      resolve(src);
+    };
     img.onerror = () => reject(new Error(`Failed to load ${src}`));
     img.src = src;
   });
 }
+
+/** So the up and down keys scroll a long page right away. */
+const focusOnMount = (node: HTMLElement | null) => node?.focus({ preventScroll: true });
 
 export default function GalleryLightbox({
   photos,
@@ -53,7 +67,7 @@ export default function GalleryLightbox({
   const { t } = useTranslation();
   const tier = useMotionTier();
   const softMotion = tier !== "minimal";
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -185,6 +199,7 @@ export default function GalleryLightbox({
     const probe = new window.Image();
     probe.src = paintSrc;
     if (probe.complete && probe.naturalWidth > 0) {
+      noteLongPage(paintSrc, probe);
       loadedCache.current.add(paintSrc);
       setImageReady(true);
     }
@@ -223,6 +238,8 @@ export default function GalleryLightbox({
     if (!stage) return;
 
     const onWheel = (event: WheelEvent) => {
+      // A long page scrolls instead of zooming.
+      if (event.target instanceof Element && event.target.closest("[data-long-page]")) return;
       event.preventDefault();
       const rect = stage.getBoundingClientRect();
       const cursorX = event.clientX - rect.left - rect.width / 2;
@@ -257,6 +274,47 @@ export default function GalleryLightbox({
   const fallbackSrc = fallbackPhotos?.[index];
   const zoomed = scale > 1.01;
   const fadeMs = softMotion ? 220 : 0;
+  const longPage = longPages.has(paintSrc);
+
+  const picture = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={paintSrc}
+      alt={`${altPrefix} ${index + 1}`}
+      className={
+        longPage
+          ? "mx-auto block h-auto w-full max-w-[696px] select-none"
+          : "max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-[min(100%,calc(100vw-4.5rem))] h-auto w-auto select-none object-contain sm:max-w-[min(92vw,1200px)] sm:max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]"
+      }
+      style={{
+        transform: longPage ? undefined : `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+        transformOrigin: "center center",
+        opacity: imageReady ? 1 : 0,
+        transition: dragging
+          ? "none"
+          : softMotion
+            ? `transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${fadeMs}ms ease-out`
+            : "none",
+        willChange: "transform, opacity",
+      }}
+      draggable={false}
+      decoding="async"
+      fetchPriority="high"
+      onLoad={(event) => {
+        if (paintSrc) {
+          noteLongPage(paintSrc, event.currentTarget);
+          loadedCache.current.add(paintSrc);
+        }
+        setImageReady(true);
+      }}
+      onError={() => {
+        if (fallbackSrc && paintSrc !== fallbackSrc) {
+          setPaintSrc(fallbackSrc);
+          setImageReady(loadedCache.current.has(fallbackSrc));
+        }
+      }}
+    />
+  );
 
   return createPortal(
     <div
@@ -305,14 +363,18 @@ export default function GalleryLightbox({
         className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 ${zoomed ? "cursor-grab active:cursor-grabbing" : ""}`}
         onTouchStart={(event) => {
           if (zoomed) return;
-          touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+          const touch = event.changedTouches[0];
+          touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
         }}
         onTouchEnd={(event) => {
-          if (zoomed || photos.length <= 1 || touchStartX.current === null) return;
-          const endX = event.changedTouches[0]?.clientX;
-          if (endX === undefined) return;
-          const delta = endX - touchStartX.current;
-          touchStartX.current = null;
+          if (zoomed || photos.length <= 1 || !touchStart.current) return;
+          const touch = event.changedTouches[0];
+          if (!touch) return;
+          const delta = touch.clientX - touchStart.current.x;
+          const drift = Math.abs(touch.clientY - touchStart.current.y);
+          touchStart.current = null;
+          // Scrolling a long page is not a swipe to the next picture.
+          if (longPage && drift > Math.abs(delta)) return;
           if (Math.abs(delta) < SWIPE_THRESHOLD_PX) return;
           if (delta > 0) goPrev();
           else goNext();
@@ -355,6 +417,7 @@ export default function GalleryLightbox({
         }}
         onDoubleClick={(event) => {
           event.preventDefault();
+          if (longPage) return;
           if (zoomed) {
             setScale(1);
             setOffset({ x: 0, y: 0 });
@@ -396,36 +459,21 @@ export default function GalleryLightbox({
             </button>
           </>
         )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={paintSrc}
-          alt={`${altPrefix} ${index + 1}`}
-          className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-[min(100%,calc(100vw-4.5rem))] h-auto w-auto select-none object-contain sm:max-w-[min(92vw,1200px)] sm:max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]"
-          style={{
-            transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
-            transformOrigin: "center center",
-            opacity: imageReady ? 1 : 0,
-            transition: dragging
-              ? "none"
-              : softMotion
-                ? `transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${fadeMs}ms ease-out`
-                : "none",
-            willChange: "transform, opacity",
-          }}
-          draggable={false}
-          decoding="async"
-          fetchPriority="high"
-          onLoad={() => {
-            if (paintSrc) loadedCache.current.add(paintSrc);
-            setImageReady(true);
-          }}
-          onError={() => {
-            if (fallbackSrc && paintSrc !== fallbackSrc) {
-              setPaintSrc(fallbackSrc);
-              setImageReady(loadedCache.current.has(fallbackSrc));
-            }
-          }}
-        />
+        {longPage ? (
+          <div
+            key={paintSrc}
+            data-long-page
+            ref={focusOnMount}
+            tabIndex={0}
+            role="region"
+            aria-label={`${altPrefix} ${index + 1}`}
+            className="absolute inset-0 overflow-y-auto overscroll-contain px-2 pb-6 pt-2 outline-none"
+          >
+            {picture}
+          </div>
+        ) : (
+          picture
+        )}
       </div>
     </div>,
     document.body,

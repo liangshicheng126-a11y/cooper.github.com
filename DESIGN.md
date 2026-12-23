@@ -416,7 +416,8 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **All posters:** a button under the stage unfolds the full masonry list. Without WebGL, or with reduced motion, the list shows right away and the stage is left out.
 - **Loading:** only the posters around the current position are in memory, from the `_thumb` files. The stage stops while out of view or behind the lightbox.
 - **Statement:** "I create; therefore I am" stays English in every language and keeps the serif italic of the original effect, inverted against the posters. It is the only serif on the site.
-- **Plush toy page:** the long product page is cut into its 16 sections (`KAI字母毛绒玩偶_详情页_01…16`), each complete. They are mixed with the other posters, and `mixPosters` spreads all plush artwork evenly.
+- **Plush toy page:** the long product page stays one picture. It is left out of the flight and only appears in the unfolded list; its thumbnail shows the top of the page. `mixPosters` spreads the other plush artwork evenly.
+- **Long pages in the lightbox:** a picture at least four times as tall as wide opens at up to `696px` width and scrolls up and down instead of being shrunk to one screen.
 
 ## Do's and Don'ts
 
