@@ -172,6 +172,12 @@ export const baseTranslations = {
             desc: "以大邱的韩式石锅拌饭餐厅为主题的品牌网站：菜品展示、在线订座和桌边扫码点餐，支持中、英、韩三语。",
             category: "网站设计",
           },
+          seoulSmashDiner: {
+            name: "首尔汉堡",
+            title: "首尔碎压汉堡店网站",
+            desc: "以大邱东城路的韩国美式餐厅为主题的品牌网站：奶油底色、粗黑边框和荧光色块做出复古新粗野主义风格，包含分类菜单、餐厅动态和订座表单，支持中、英、韩三语。",
+            category: "网站设计",
+          },
           niuniu: {
             name: "牛牛运动",
             title: "牛牛运动小程序",
@@ -884,6 +890,12 @@ export const baseTranslations = {
             name: "Seoul Dolsot",
             title: "Seoul Dolsot Restaurant Website",
             desc: "A brand website for a Korean stone-bowl restaurant set in Daegu, with a visual menu, table reservations and scan-to-order in Chinese, English and Korean.",
+            category: "Website Design",
+          },
+          seoulSmashDiner: {
+            name: "Seoul Smash",
+            title: "Seoul Smash Diner Website",
+            desc: "A retro neo-brutalist brand website for a Korean-American diner set in Daegu, with a menu, news and a booking form in Chinese, English and Korean.",
             category: "Website Design",
           },
           niuniu: {

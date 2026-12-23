@@ -326,7 +326,7 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **Logos:** NiuGo uses its own logo. CJ Smart Glass uses the glasses mark whose left lens is a C and right lens is a J, stacked above the name on the cover and in one line in the strip. Its cover ground is the app's own ice silver (`#dde2e7`, disc `#eef1f4`).
 - **Layout:** text left, deck right from `960px`; stacked below that, with the arrows on either side of the link. Cover height follows the room the deck really gets, so longer languages shrink the deck instead of covering text.
 - **Motion:** one flip runs `480ms`, gathering speed like a falling card and landing softly. Reduced motion swaps covers at once.
-- **Destinations:** cases with their own page open it; Seoul Dolsot and NiuGo open their live site or demo in a new tab.
+- **Destinations:** cases with their own page open it; Seoul Dolsot, Seoul Smash Diner and NiuGo open their live site or demo in a new tab.
 
 ### Personal website case study
 

@@ -173,6 +173,12 @@ export const ko: TranslationType = {
           desc: "대구의 돌솥비빔밥 식당을 주제로 한 브랜드 웹사이트입니다. 메뉴 소개, 자리 예약, 테이블 QR 주문을 한국어·중국어·영어로 제공합니다.",
           category: "웹사이트 디자인",
         },
+        seoulSmashDiner: {
+          name: "서울스매시",
+          title: "서울 스매시 다이너 웹사이트",
+          desc: "대구 동성로의 한국식 아메리칸 다이너를 레트로 네오브루탈리즘 스타일로 담은 브랜드 웹사이트입니다. 메뉴, 소식, 예약 양식을 한국어·중국어·영어로 제공합니다.",
+          category: "웹사이트 디자인",
+        },
         niuniu: {
           name: "NiuGo",
           title: "NiuGo 스포츠 미니 프로그램",

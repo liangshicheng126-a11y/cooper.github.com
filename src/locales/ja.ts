@@ -173,6 +173,12 @@ export const ja: TranslationType = {
           desc: "大邱の石焼ビビンバ店をテーマにしたブランドサイト。料理の紹介、席の予約、テーブルでのQR注文を、中国語・英語・韓国語で利用できます。",
           category: "ウェブサイトデザイン",
         },
+        seoulSmashDiner: {
+          name: "SEOUL SMASH",
+          title: "SEOUL SMASH DINER サイト",
+          desc: "大邱・東城路の韓国風アメリカンダイナーをテーマにしたブランドサイト。太い黒枠とネオンカラーのレトロなネオブルータリズムで、メニュー、お知らせ、予約フォームを中国語・英語・韓国語で用意しました。",
+          category: "ウェブサイトデザイン",
+        },
         niuniu: {
           name: "NiuGo",
           title: "NiuGo スポーツ ミニプログラム",

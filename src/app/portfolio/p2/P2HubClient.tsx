@@ -62,6 +62,14 @@ export default function P2HubClient() {
         cover: <ScreenCover src={`${COVERS}/seoul-dolsot-${language === "ja" ? "en" : language}.webp`} />,
       },
       {
+        id: "seoul-smash-diner",
+        ...sub.seoulSmashDiner,
+        href: "https://burger-azure-rho.vercel.app/",
+        external: true,
+        linkLabel: sub.visitSite,
+        cover: <ScreenCover src={`${COVERS}/seoul-smash-diner-${language === "ja" ? "en" : language}.webp`} />,
+      },
+      {
         id: "niuniu",
         ...sub.niuniu,
         href: "https://cooper1122.ccwu.cc/niuniu/",
