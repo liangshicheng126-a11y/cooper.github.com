@@ -23,6 +23,7 @@ const LINKS = [
   [/^(daegu-aquarium|daeguaqua-site)\.pages\.dev/, "大邱水族馆"],
   [/^cj-smart-glass\.pages\.dev/, "CJ Smart Glass 智能眼镜"],
   [/^seoul-dolsot\.pages\.dev/, "首尔石锅"],
+  [/^hz-box\.pages\.dev/, "盒子里的杭州"],
   [/^burger-azure-rho\.vercel\.app/, "首尔碎压汉堡店"],
   [/douyin\.com/, "抖音视频"],
   [/xiaohongshu\.com/, "小红书视频"],

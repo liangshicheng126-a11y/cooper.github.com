@@ -62,6 +62,25 @@ export default function P2HubClient() {
         cover: <ScreenCover src={`${COVERS}/seoul-dolsot-${language === "ja" ? "en" : language}.webp`} />,
       },
       {
+        id: "hangzhou-box",
+        ...sub.hangzhouBox,
+        href: "https://hz-box.pages.dev/",
+        external: true,
+        linkLabel: sub.visitSite,
+        cover: (
+          <PhoneCover
+            logo={`${COVERS}/hangzhou-box-logo.svg`}
+            logoWidth={29}
+            stripLogo={`${COVERS}/hangzhou-box-logo-line.svg`}
+            kind="3D Web"
+            text={sub.hangzhouBox.coverText}
+            phones={`${COVERS}/hangzhou-box-phones.webp`}
+            color="#8fd0cb"
+            glow="#aee0db"
+          />
+        ),
+      },
+      {
         id: "seoul-smash-diner",
         ...sub.seoulSmashDiner,
         href: "https://burger-azure-rho.vercel.app/",

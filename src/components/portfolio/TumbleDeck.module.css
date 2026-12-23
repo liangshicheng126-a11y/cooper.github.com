@@ -702,10 +702,13 @@
     text-align: center;
   }
 
+  /* Three to a row, so six names never leave one alone on the last line. */
   .names {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    align-content: start;
+    justify-content: start;
+    justify-items: start;
     gap: 0 1.375rem;
     max-width: 26rem;
     margin-top: clamp(1rem, 3svh, 1.75rem);
@@ -716,8 +719,7 @@
 
 @media (min-width: 960px) and (min-height: 860px) {
   .names {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: auto;
   }
 }
 

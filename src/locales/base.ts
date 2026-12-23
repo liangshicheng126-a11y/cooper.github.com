@@ -181,6 +181,13 @@ export const baseTranslations = {
             desc: "以大邱的韩式石锅拌饭餐厅为主题的品牌网站：菜品展示、在线订座和桌边扫码点餐，支持中、英、韩三语。",
             category: "网站设计",
           },
+          hangzhouBox: {
+            name: "盒子里的杭州",
+            title: "盒子里的杭州 3D 沙盘",
+            desc: "把断桥、雷峰塔、灵隐寺等 15 个地标做成一座 3D 微缩沙盘，可以转动、放大，还能切换晴、黄昏、夜、雨、雪。手机上单指移动、双指缩放，点开地标就能看介绍。",
+            category: "3D 互动网页",
+            coverText: "15 个地标，\n装进一只能转动的盒子",
+          },
           seoulSmashDiner: {
             name: "首尔汉堡",
             title: "首尔碎压汉堡店网站",
@@ -909,6 +916,13 @@ export const baseTranslations = {
             title: "Seoul Dolsot Restaurant Website",
             desc: "A brand website for a Korean stone-bowl restaurant set in Daegu, with a visual menu, table reservations and scan-to-order in Chinese, English and Korean.",
             category: "Website Design",
+          },
+          hangzhouBox: {
+            name: "Hangzhou Box",
+            title: "Hangzhou in a Box",
+            desc: "A 3D miniature of Hangzhou with 15 landmarks. Turn it, zoom in, switch between sun, dusk, night, rain and snow, and tap a landmark to read about it.",
+            category: "Interactive 3D Web",
+            coverText: "15 landmarks in one box\nyou can turn around.",
           },
           seoulSmashDiner: {
             name: "Seoul Smash",

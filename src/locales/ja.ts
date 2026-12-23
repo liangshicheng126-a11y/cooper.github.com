@@ -182,6 +182,13 @@ export const ja: TranslationType = {
           desc: "大邱の石焼ビビンバ店をテーマにしたブランドサイト。料理の紹介、席の予約、テーブルでのQR注文を、中国語・英語・韓国語で利用できます。",
           category: "ウェブサイトデザイン",
         },
+        hangzhouBox: {
+          name: "箱の中の杭州",
+          title: "箱の中の杭州 3D ジオラマ",
+          desc: "断橋や雷峰塔など杭州の名所 15 か所を収めた 3D ミニチュア。回転や拡大のほか、晴れ・夕暮れ・夜・雨・雪も切り替えられ、名所をタップすると紹介が開きます。",
+          category: "3D インタラクティブサイト",
+          coverText: "15 の名所を、\n回して眺める箱の中に",
+        },
         seoulSmashDiner: {
           name: "SEOUL SMASH",
           title: "SEOUL SMASH DINER サイト",
