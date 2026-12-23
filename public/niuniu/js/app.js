@@ -83,12 +83,35 @@
     }
   };
 
+  /* iPhone Safari：往下滑时底部工具栏收起、往上滑又展开，可视高度跟着变。底部导航要停在「工具栏展开时」的位置不动，
+     所以把展开时的可视高度记下来写进 --nav-h，样式里从屏幕顶端往下量（css/style.css 的 html.nav-steady）。
+     - 页面刚打开时工具栏一定是展开的：手指第一次碰屏幕之前，以最新量到的为准；
+     - 之后只会改小、不会改大：变高是工具栏收起了，不理它；比记下的还矮，说明记下的不是展开时的高度，改成更矮的那个；
+     - 键盘弹出、横竖屏切换到一半时量到的高度太矮，双指放大时量到的不准，都不算。
+     只给 Safari 用；微信没有这条工具栏，别的浏览器工具栏在上面，都保持原来的定位。 */
+  var steadySafari = iphoneBrowser && /Version\/[\d.]+ Mobile\/\w+ Safari\//.test(navigator.userAgent);
+  var pinch0 = visual ? visual.scale : 1;
+  var navH = 0, navW = 0, lastVh = 0, touched = false;
+  if (steadySafari) window.addEventListener('touchstart', function () { touched = true; }, { capture: true, passive: true });
+  function holdTabbar(vw, vh) {
+    if (!steadySafari || (visual && Math.abs(visual.scale - pinch0) > 0.01)) return;
+    if (vw !== navW) { navW = vw; navH = 0; touched = false; }   // 横竖屏切换：重新量
+    var h = touched && navH ? Math.min(navH, Math.max(vh, window.innerHeight)) : vh;
+    if (vw <= 500 && (h / vw) / (screen.height / screen.width) > 0.7) navH = h;
+    if (navH) html.style.setProperty('--nav-h', navH + 'px');
+    html.classList.toggle('nav-steady', !!navH);
+  }
+
   function layout() {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
     var H;
     if (vw <= 500 && visual && visual.height > 0) vh = visual.height;
     if (vw > 500) leaveDocumentScroll();
+    // 停在页面最底时工具栏收起：页脚留白会跟着加高（见 .tab-foot），加高后要继续停在最底，页脚才不会被导航压住
+    var keepEnd = navH && documentPage && vh > lastVh && window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= html.scrollHeight - 2;
+    lastVh = vh;
     if (vw <= 500) {
       html.setAttribute('data-mode', 'full');
       scale = vw / 375;
@@ -101,6 +124,8 @@
     html.style.setProperty('--visible-height', vh + 'px');
     html.style.setProperty('--s', String(scale));
     html.style.setProperty('--H', H + 'px');
+    holdTabbar(vw, vh);
+    if (keepEnd) window.scrollTo(0, html.scrollHeight);
   }
   layout();
   window.addEventListener('resize', function () {

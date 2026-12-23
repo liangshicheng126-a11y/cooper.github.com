@@ -329,6 +329,13 @@ html[data-mode="full"] .tabbar { bottom: 10px; }
    安卓、没有横条的 iPhone 安全区是 0，就是 16px，不会飘高。env() 是屏幕上的尺寸，页面整体放大了 --s 倍，要除回来。
    html.in-wechat 由 index.html 开头的脚本加上；下面 .tab-foot 的留白用同一个数。 */
 html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-inset-bottom, 0px) / var(--s)); }
+/* iPhone Safari：往下滑时底部工具栏会收起，可视区域的底边跟着下移约 40pt。导航要是按底边定位，就会跟着往下掉。
+   这里改成从屏幕顶端往下量：--nav-h 是「工具栏展开时」的可视高度（js/app.js 的 holdTabbar 记下来，工具栏收放时不变），
+   导航下沿始终在这条线上方 10px，和工具栏展开时的位置完全一样，收起时一动不动。
+   66px = 导航高 56 + 离那条线 10。整页滚动时坐标从屏幕顶端算起；其他时候整个画面上移了 --sb-hide，要补回来。
+   没有 html.nav-steady（微信、别的浏览器、安卓、电脑）时仍是上面的 bottom。 */
+html.nav-steady[data-mode="full"] .tabbar { top: calc(var(--nav-h) / var(--s) + var(--sb-hide) - 66px); bottom: auto; }
+html.nav-steady[data-document-scroll] .tabbar { top: calc(var(--nav-h) / var(--s) - 66px); }
 .tabbar.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-map) var(--ease-out), visibility 0s linear var(--dur-map); }
 .tabbar-bg { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
 .tab-capsule {
@@ -565,6 +572,8 @@ html.in-wechat[data-mode="full"] .tabbar { bottom: calc(16px + env(safe-area-ins
 }
 .tab-foot::before { content: ""; display: block; width: 48px; height: 46.5px; margin: 0 auto 8px; background: url(../assets/icons/tab-foot-bull.svg) center / 100% 100% no-repeat; }
 html[data-mode="full"] .tab-foot { --tab-clear: 66px; }   /* 手机上导航离底边 10px（见 .tabbar） */
+/* iPhone Safari 工具栏收起时导航停在原处，离页面底边更远，多出来的那段补进留白，文字到导航仍是 24 */
+html.nav-steady[data-mode="full"] .tab-foot { --tab-clear: calc(66px + max(0px, var(--visible-height) - var(--nav-h)) / var(--s)); }
 html.in-wechat[data-mode="full"] .tab-foot { --tab-clear: calc(72px + env(safe-area-inset-bottom, 0px) / var(--s)); }   /* 微信里导航更高，留白跟着走 */
 
 /* =========================================================
