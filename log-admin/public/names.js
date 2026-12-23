@@ -20,7 +20,7 @@ export const pageName = (key) => PAGES[key] ?? `/${key}/`;
 const LINKS = [
   [/^cooper1122\.ccwu\.cc\/niuniu/, "牛牛运动演示"],
   [/^cooper1122\.ccwu\.cc\/xinggui/, "星轨演示"],
-  [/^daeguaqua-site\.pages\.dev/, "大邱水族馆"],
+  [/^(daegu-aquarium|daeguaqua-site)\.pages\.dev/, "大邱水族馆"],
   [/^cj-smart-glass\.pages\.dev/, "CJ Smart Glass 智能眼镜"],
   [/^seoul-dolsot\.pages\.dev/, "首尔石锅"],
   [/^burger-azure-rho\.vercel\.app/, "首尔碎压汉堡店"],
@@ -56,7 +56,7 @@ const REFERRERS = [
   [/(^|\.)xiaohongshu\.com$/, "小红书"], [/(^|\.)douyin\.com$/, "抖音"], [/(^|\.)bilibili\.com$/, "哔哩哔哩"],
   [/(^|\.)weibo\.(com|cn)$/, "微博"], [/(^|\.)zhihu\.com$/, "知乎"], [/(^|\.)mail\.|^mail\.|com\.google\.android\.gm/, "邮件"],
   [/(^|\.)chatgpt\.com$|(^|\.)openai\.com$/, "ChatGPT"], [/(^|\.)claude\.ai$/, "Claude"], [/(^|\.)perplexity\.ai$/, "Perplexity"],
-  [/ccwu\.cc$/, "你的演示页"], [/^daeguaqua-site\.pages\.dev$/, "大邱水族馆"],
+  [/ccwu\.cc$/, "你的演示页"], [/^(daegu-aquarium|daeguaqua-site)\.pages\.dev$/, "大邱水族馆"],
 ];
 export function sourceName(source) {
   if (source === "direct") return "直接打开";
