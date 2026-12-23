@@ -55,6 +55,13 @@ export default function P2SubClient({
         ? sub.smartGlasses
         : sub.daeguAquarium;
 
+  const live =
+    subId === "daegu-aquarium"
+      ? { href: "https://daeguaqua-site.pages.dev/", label: sub.daeguAquarium.liveDemo }
+      : subId === "smart-glasses"
+        ? { href: "https://cj-smart-glass.pages.dev/", label: sub.smartGlasses.liveDemo }
+        : null;
+
   const galleryLabels = {
     title: t.portfolio.projectDetail.designGallery,
     countLabel: t.portfolio.projectDetail.designCount,
@@ -177,15 +184,15 @@ export default function P2SubClient({
         >
           {detail.desc}
         </motion.p>
-        {subId === "daegu-aquarium" && (
+        {live && (
           <motion.a
             variants={item}
-            href="https://daeguaqua-site.pages.dev/"
+            href={live.href}
             target="_blank"
             rel="noopener"
             className="group mt-9 inline-flex min-h-[4.5rem] min-w-[13.5rem] items-center justify-between gap-6 rounded-2xl border border-sky-300/35 bg-gradient-to-br from-sky-400/20 to-cyan-300/10 px-6 py-4 text-lg font-bold text-sky-100 shadow-[0_18px_50px_rgba(14,165,233,0.16)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-sky-200/60 hover:from-sky-400/30 hover:to-cyan-300/15 hover:shadow-[0_22px_60px_rgba(14,165,233,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/80"
           >
-            <span>{sub.daeguAquarium.liveDemo}</span>
+            <span>{live.label}</span>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200/30 bg-sky-100/10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               <ExternalLink className="h-5 w-5" aria-hidden />
             </span>

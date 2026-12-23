@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-export type SmartGlassesGroupId = "core" | "calendar" | "files" | "data";
+export type SmartGlassesGroupId = "core" | "lens" | "calendar" | "files" | "data";
 
 export type SmartGlassesScreenshotGroup = {
   groupId: SmartGlassesGroupId;
@@ -17,28 +17,44 @@ const SCREENSHOTS_DIR = path.join(
   "smart-glasses",
 );
 
+/** Refreshed from the live app with `npm run capture-smart-glasses-p2`. */
 const GROUP_FILES: Array<{ groupId: SmartGlassesGroupId; files: readonly string[] }> = [
   {
     groupId: "core",
-    files: ["home-dashboard.png", "glasses-detail.png", "profile.png", "personal-info.png"],
+    files: ["home.webp", "glasses-detail.webp", "profile.webp", "personal-info.webp"],
+  },
+  {
+    groupId: "lens",
+    files: [
+      "lens-boarding.webp",
+      "lens-navigation.webp",
+      "lens-translate.webp",
+      "lens-teleprompter.webp",
+      "lens-recording.webp",
+    ],
   },
   {
     groupId: "calendar",
-    files: ["calendar-day.png", "calendar-week.png", "calendar-year.png"],
+    files: [
+      "calendar-month.webp",
+      "calendar-week.webp",
+      "calendar-year.webp",
+      "calendar-event.webp",
+    ],
   },
   {
     groupId: "files",
     files: [
-      "files-teleprompter.png",
-      "files-detail.png",
-      "files-map.png",
-      "files-translate.png",
-      "files-video.png",
+      "files-list.webp",
+      "files-translate.webp",
+      "files-map.webp",
+      "files-teleprompter.webp",
+      "files-video.webp",
     ],
   },
   {
     groupId: "data",
-    files: ["data-month.png", "data-year.png", "data-detail.png"],
+    files: ["data-month.webp", "data-year.webp", "data-exercise.webp", "data-assistant.webp"],
   },
 ];
 

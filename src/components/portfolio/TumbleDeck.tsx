@@ -370,7 +370,7 @@ type PhoneCoverProps = {
   stripLogo: string;
   kind: string;
   text: string;
-  /** Two phones on a transparent ground (right 760 px of the 1440 × 756 cover). */
+  /** Two phones on a transparent ground (right 860 px of the 1440 × 756 cover). */
   phones: string;
   color: string;
   glow: string;
@@ -401,7 +401,11 @@ export function PhoneCover({
       </span>
       <span className={styles.copy}>
         <img src={logo} alt="" draggable={false} />
-        <span>{text}</span>
+        <span>
+          {text.split("\n").map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
       </span>
       <img className={styles.phones} src={phones} alt="" decoding="async" draggable={false} />
     </span>

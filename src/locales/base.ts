@@ -147,7 +147,6 @@ export const baseTranslations = {
           allWorks: "全部作品",
           backToP2: "返回UI/UX设计",
           personalWebsite: {
-            name: "个人网站",
             title: "个人网站设计",
             desc: "cooperliang.top 的夜间放映室式个人网站，以统一的深色视觉、中英日韩四语内容和可访问动效串联作品、经历与合作入口。",
             category: "Web 设计",
@@ -158,6 +157,7 @@ export const baseTranslations = {
             desc: "面向 AR 眼镜的移动端配套体验，聚焦实时信息与轻量交互场景。",
             category: "App 设计",
             coverText: "智能眼镜的手机搭档：\n航班、待办、天气一屏看完",
+            liveDemo: "在线体验",
           },
           seoulDolsot: {
             name: "首尔石锅",
@@ -198,10 +198,15 @@ export const baseTranslations = {
             caption:
               "信息聚合首页整合航班、待办、股市、导航与天气 Widget；眼镜详情页管理设备连接与电量；个人中心与资料编辑构成眼镜配套 App 的一站式总控入口。",
           },
+          lens: {
+            title: "眼镜里看到的画面",
+            caption:
+              "登机提醒、导航、翻译、提词器和拍摄在镜片里的样子。每个画面只留当下要用的几条信息，周围的真实环境照样看得见。",
+          },
           calendar: {
             title: "日历",
             caption:
-              "日、周、年三种视图与多日活动条并列呈现，飞行与运动卡片以色彩编码区分类型，让行程规划与身体负荷在同一屏内可读。",
+              "周、月、年三种视图与多日活动条并列呈现，飞行与运动卡片以色彩编码区分类型，让行程规划与身体负荷在同一屏内可读。",
           },
           files: {
             title: "文件与工具",
@@ -255,7 +260,7 @@ export const baseTranslations = {
             body: "以卡片化 Dashboard 聚合 Widget 信息，底部四 Tab 固定主导航降低切换成本；日历模块将行程与身体负荷色彩编码同屏呈现；文件页按类型管理眼镜本地存储；数据量化结合 AI 助理形成可穿戴闭环，并预留手表/手环/车辆生态接口。",
             points: [
               "一站式总控：首页 Widget 网格 + 四 Tab 固定导航",
-              "行程与负荷同屏：日历日/周/年视图 + 活动色彩编码",
+              "行程与负荷同屏：日历周/月/年视图 + 活动色彩编码",
               "离线 AR 工具链：翻译/地图/提词器/视频分类存储",
               "数据闭环：疲劳曲线 + AI 建议 + 多设备扩展预留"
             ]
@@ -266,12 +271,12 @@ export const baseTranslations = {
           layout: {
             title: "排版",
             body: "整体采用卡片化 Dashboard 结构：首页以 Widget 网格聚合多源信息，底部四 Tab 固定主导航，数据与文件页顶部分段筛选（周/月/年、文件类型 Tab）降低层级切换成本。",
-            body2: "色彩编码贯穿全局——绿色标识运动、红色标识飞行、蓝色标识会议；大圆角容器配合浅灰底层次，在移动端长屏阅读中保持信息块边界清晰而不显拥挤。",
+            body2: "色彩编码贯穿全局——绿色标识运动、红色标识飞行、蓝色标识会议；银灰绸面背景上叠液态玻璃卡片，大圆角和边缘高光让长屏里的信息块边界清晰，也不显拥挤。",
             points: [
               "卡片化 Dashboard：Widget 网格 + 底部四 Tab 主导航",
               "顶部分段筛选：时间维度与文件类型 Tab 快速切换",
               "色彩编码：运动/飞行/会议等活动类型一眼可辨",
-              "大圆角 + 浅灰层次：移动端长屏阅读的清晰区块划分"
+              "液态玻璃 + 大圆角：移动端长屏阅读的清晰区块划分"
             ]
           },
           motion: {
@@ -279,7 +284,7 @@ export const baseTranslations = {
             body: "界面内动效聚焦状态反馈：时间维度切换伴随内容滑动过渡，存储进度条以填充动画呈现容量变化，图表折线在数据页入场时逐段绘制，Tab 高亮以柔和过渡引导当前上下文。",
             body2: "展示页沿用站点 GSAP stagger 图库入场与 scroll-stack 分析区滚动结构，在 full 档位呈现与个人网站一致的浏览节奏，reduced/minimal 档自动降级为静态展示。",
             points: [
-              "时间维度切换：日/周/年视图滑动过渡",
+              "时间维度切换：周/月/年视图滑动过渡",
               "存储进度条：容量变化的填充反馈",
               "图表折线入场：数据页曲线逐段绘制",
               "站点一致：stagger 图库 + scroll-stack 分析区入场"
@@ -849,7 +854,6 @@ export const baseTranslations = {
           allWorks: "All projects",
           backToP2: "Back to UI/UX Design",
           personalWebsite: {
-            name: "Personal Website",
             title: "Personal Website Design",
             desc: "The cooperliang.top portfolio staged as a nocturnal screening room, connecting work, story, and collaboration through Chinese, English, Japanese, and Korean content with accessible motion.",
             category: "Web Design",
@@ -860,6 +864,7 @@ export const baseTranslations = {
             desc: "A companion mobile experience for AR glasses—real-time info and lightweight interactions.",
             category: "App Design",
             coverText: "The phone app for smart glasses:\nflights, to-dos, maps and weather",
+            liveDemo: "View Live Experience",
           },
           seoulDolsot: {
             name: "Seoul Dolsot",
@@ -900,10 +905,15 @@ export const baseTranslations = {
             caption:
               "The home dashboard aggregates flight, todo, market, navigation, and weather widgets; the glasses detail page handles device pairing and battery; profile and personal-info screens form a one-stop control hub for the AR companion app.",
           },
+          lens: {
+            title: "Seen Through the Lens",
+            caption:
+              "How boarding reminders, navigation, translation, the teleprompter, and recording look through the lens. Each view keeps only the few facts needed at that moment and leaves the real surroundings visible.",
+          },
           calendar: {
             title: "Calendar",
             caption:
-              "Day, week, and year views with multi-day event bars; flight and workout cards use color coding so schedule planning and physical load stay readable on one screen.",
+              "Week, month, and year views with multi-day event bars; flight and workout cards use color coding so schedule planning and physical load stay readable on one screen.",
           },
           files: {
             title: "Files & Tools",
@@ -957,7 +967,7 @@ export const baseTranslations = {
             body: "A card dashboard aggregates widgets; a fixed four-tab bar cuts navigation depth. Calendar color-codes schedule and physical load on one screen. Files are categorized on-glasses storage. Activity metrics plus an AI assistant close the wearable loop, with hooks for watch, band, and vehicle integrations.",
             points: [
               "One-stop hub: widget grid + four-tab bottom navigation",
-              "Schedule + load together: day/week/year calendar with color coding",
+              "Schedule + load together: week/month/year calendar with color coding",
               "Offline AR toolchain: translate / map / teleprompter / video storage",
               "Data loop: fatigue curves + AI tips + multi-device expansion"
             ]
@@ -968,12 +978,12 @@ export const baseTranslations = {
           layout: {
             title: "Layout",
             body: "A card-based dashboard structure: the home screen uses a widget grid for multi-source info, a fixed four-tab bottom bar for primary navigation, and top segmented filters (week/month/year, file-type tabs) on data and files screens to reduce context-switching cost.",
-            body2: "Color coding runs throughout—green for workouts, red for flights, blue for meetings; large-radius containers on a light gray hierarchy keep blocks distinct on tall mobile screens without feeling cramped.",
+            body2: "Color coding runs throughout—green for workouts, red for flights, blue for meetings; liquid-glass cards float over a silver satin background, and their large radius and lit edges keep blocks distinct on tall mobile screens without feeling cramped.",
             points: [
               "Card dashboard: widget grid + four-tab bottom navigation",
               "Top segmented filters: time range and file-type tabs",
               "Color coding: workout / flight / meeting at a glance",
-              "Large radius + gray layers: clear blocks for mobile scrolling"
+              "Liquid glass + large radius: clear blocks for mobile scrolling"
             ]
           },
           motion: {
@@ -981,7 +991,7 @@ export const baseTranslations = {
             body: "In-app motion focuses on state feedback: time-range switches slide content, storage bars fill to show capacity changes, chart lines draw in on the data screens, and tab highlights transition softly to anchor context.",
             body2: "This showcase page reuses the site’s GSAP gallery stagger and scroll-stack analysis reveals—full tier matches the personal-website browsing rhythm; reduced/minimal tiers fall back to static presentation.",
             points: [
-              "Time-range transitions: day/week/year view slides",
+              "Time-range transitions: week/month/year view slides",
               "Storage bars: fill animation for capacity feedback",
               "Chart line entrance: progressive draw on data screens",
               "Site-consistent: stagger gallery + scroll-stack analysis"

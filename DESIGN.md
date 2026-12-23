@@ -320,7 +320,7 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **Role:** the P2 hub's case chooser (`src/components/portfolio/TumbleDeck.tsx`), after @kedhareswer's "Flipping Website Screenshot Deck" (21st.dev, MIT). Covers stand in a deck; the front one tips forward over its bottom edge, lands on the floor, and the next steps up.
 - **Scrolling:** the section pins for `44svh` per flip and then releases the page. It never captures the wheel. A flip always ends on a whole cover; between flips the front cover may lean up to `7deg`. Arrows, project names, left/right keys, a sideways swipe, and clicking any cover all move the same scroll position.
 - **Cover format:** every cover is `1440 × 756`. Websites use a capture of their real home page at that window size, per language where the site has one (files in `public/photos/portfolio/p2/covers/deck/`).
-- **Phone-only projects:** keep the same landscape format (`PhoneCover`): flat brand color, brand logo on the left with one or two short lines below it, two real screens on the right cut by the bottom edge. A portrait card would break the shared hinge. The top strip repeats the logo only while the cover waits behind others, because that strip is all that stays in view.
+- **Phone-only projects:** keep the same landscape format (`PhoneCover`): flat brand color, brand logo on the left with one or two short lines below it, two real screens on the right cut by the bottom edge. The CJ Smart Glass screens come from the live app; `npm run capture-smart-glasses-p2` refreshes its case gallery and cover together. A portrait card would break the shared hinge. The top strip repeats the logo only while the cover waits behind others, because that strip is all that stays in view.
 - **Logos:** NiuGo uses its own logo. CJ Smart Glass uses the glasses mark whose left lens is a C and right lens is a J, stacked above the name on the cover and in one line in the strip.
 - **Layout:** text left, deck right from `960px`; stacked below that, with the arrows on either side of the link. Cover height follows the room the deck really gets, so longer languages shrink the deck instead of covering text.
 - **Motion:** one flip runs `480ms`, gathering speed like a falling card and landing softly. Reduced motion swaps covers at once.
@@ -330,7 +330,7 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 
 **The Localized Case Evidence Rule.** The personal-website case uses eight actual website screenshots per language under public/photos/portfolio/p2/localized/{zh,en,ja,ko}/, captured by scripts/capture-p2-design.mjs. The pages group contains home-hero, portfolio-grid, about-page, and contact-page; the components group contains home-services, p2-detail, language-menu, and xiaocoo-page, all WebP. The current language selects the full set; only a missing image may fall back to its Chinese counterpart. Changing language resets the gallery and closes the old lightbox so no previous-language image remains. The language-menu image replaces the removed Task Brief capture.
 
-**The Real-Cover Rule.** The personal-website cover in the case deck is the real home page in the visitor's language (`covers/deck/personal-website-{zh,en,ja,ko}.webp`), cropped from the same localized captures. Re-crop it whenever `home-hero.webp` is captured again.
+**Not in the case deck.** At the user's request the personal website is not one of the works in the P2 deck. The case page stays at its address without a link from the site.
 
 ### Daegu Aquarium resume case
 

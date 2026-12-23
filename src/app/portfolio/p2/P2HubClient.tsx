@@ -79,13 +79,6 @@ export default function P2HubClient() {
           />
         ),
       },
-      {
-        id: "personal-website",
-        ...sub.personalWebsite,
-        href: "/portfolio/p2/personal-website/",
-        linkLabel: sub.viewDetail,
-        cover: <ScreenCover src={`${COVERS}/personal-website-${language}.webp`} />,
-      },
     ],
     [sub, language],
   );

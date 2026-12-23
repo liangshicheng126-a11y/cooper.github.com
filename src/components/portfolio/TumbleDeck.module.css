@@ -179,7 +179,11 @@
   font-size: max(11px, 2.3cqw);
   font-weight: 500;
   line-height: 1.55;
-  white-space: pre-line;
+}
+
+/* One block per written line: balancing a text with a break in it only evens out the first line. */
+.copy span span {
+  display: block;
   text-wrap: balance;
 }
 
@@ -190,7 +194,7 @@
   width: auto;
   height: 100%;
   max-width: none;
-  aspect-ratio: 760 / 756;
+  aspect-ratio: 860 / 756;
 }
 
 /* ---------- Text beside / under the deck ---------- */

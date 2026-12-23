@@ -53,13 +53,6 @@ async function main() {
     position: "north",
   });
 
-  // Dashboard grid: todo + stock widgets (below flight card)
-  await makeCover(path.join("smart-glasses", "home-dashboard.png"), "smart-glasses.png", {
-    topRatio: 0.43,
-    heightRatio: 0.27,
-    trimThreshold: 12,
-  });
-
   console.log(`\nDone. Covers → ${COVERS_DIR}`);
 }
 
