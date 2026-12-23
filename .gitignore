@@ -51,3 +51,6 @@ logs/
 # Not part of the website: Blender auto-backups and installers
 *.blend1
 *.exe
+
+# Local test data of the visit log (log-admin/)
+.wrangler/

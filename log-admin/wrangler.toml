@@ -1,0 +1,9 @@
+# 网站日志后台（log.cooperliang.top）：Cloudflare Pages + D1 数据库
+name = "cooper-log"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cooper-log"
+database_id = "5b52f2a1-c259-4c22-945a-eff199ae6dba"
