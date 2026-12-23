@@ -6,6 +6,7 @@ import { DEFAULT_LANGUAGE, getLanguageOption } from "@/locales/config";
 import PageTransition from "@/components/PageTransition";
 import GsapProvider from "@/components/motion/GsapProvider";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import VisitLogger from "@/components/VisitLogger";
 import MotionTierProvider from "@/components/motion/MotionTierProvider";
 import NightBackdrop from "@/components/NightBackdrop";
 import PageSkeleton from "@/components/PageSkeleton";
@@ -114,6 +115,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <IntroPlaybackProvider>
               <GsapProvider>
                 <SmoothScroll />
+                <VisitLogger />
                 <OpeningSequence />
                 <PageSkeleton />
                 <div className="site-shell">
