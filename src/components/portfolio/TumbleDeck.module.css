@@ -197,6 +197,202 @@
   aspect-ratio: 860 / 756;
 }
 
+/* ---------- Title and end cards ---------- */
+
+/* The first and the last frame of the reel: the site's own dark surface, no artwork. */
+.titleCard,
+.endCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(110% 120% at 50% 0, #20202c, #0e0e13 68%);
+  container-type: inline-size;
+}
+
+.titleCard {
+  gap: 1.4cqw;
+  pointer-events: none;
+}
+
+.titleCard span:first-child {
+  font-size: 9cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.titleCard span:last-child {
+  color: var(--night-muted);
+  font-size: 2.3cqw;
+  font-weight: 500;
+}
+
+/* The strip names the card only while it waits behind the last cover. */
+.endCard .strip {
+  /* As tall as the edge that shows above the cover in front, so the name is never cut. */
+  height: max(12px, 3.2cqw);
+  justify-content: center;
+  opacity: var(--waiting, 1);
+}
+
+.endMessage {
+  padding-inline: 6cqw;
+  font-size: max(1.25rem, 5.2cqw);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: clamp(0.75rem, 3cqw, 1.5rem);
+  padding-inline: 1.125rem;
+  border: 1px solid var(--night-line-strong);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 180ms ease,
+    transform 100ms ease;
+}
+
+.restart svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.endCard:active .restart {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .endCard:hover .restart {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* A phone on its side leaves a thumbnail: keep the message; the whole card is still the button. */
+@container (max-width: 15rem) {
+  .endMessage {
+    padding: 0;
+    font-size: 8cqw;
+  }
+
+  .restart {
+    display: none;
+  }
+}
+
+/* ---------- Progress dots, right of the standing cover ---------- */
+
+.dots {
+  --slot: min(1.75rem, var(--h) * 0.16);
+  position: absolute;
+  z-index: 1;
+  /* Centered on the standing cover, clear of the fallen one, which is wider. */
+  top: calc(var(--h) * (var(--gap-top) + 0.5) - var(--slot) * var(--stops) / 2);
+  right: 1.25rem;
+  display: none;
+}
+
+@supports (height: 1cqh) {
+  .dots {
+    --h: min(100cqh / (1.54 + var(--gap-top)), var(--widest));
+  }
+}
+
+.dot,
+.endDot {
+  --tint: color-mix(
+    in srgb,
+    var(--night-accent) calc(var(--lit, 0) * 100%),
+    rgba(255, 255, 255, 0.42)
+  );
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: var(--slot);
+}
+
+/* A full-length pill, clipped down to a dot unless the scroll is near its stop. */
+.dot::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.42);
+  background: var(--tint);
+  clip-path: inset(calc((1 - var(--near, 0)) * 8px) 0 round 3px);
+}
+
+/* The end stop is a short bar: it is not another work. */
+.endDot::before {
+  content: "";
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.42);
+  background: var(--tint);
+  transform: scaleX(calc(0.625 + var(--near, 0) * 0.375));
+}
+
+.dotName {
+  position: absolute;
+  top: 50%;
+  right: calc(50% + 0.875rem);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--night-line);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: rgba(7, 7, 9, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dot:hover .dotName,
+  .endDot:hover .dotName {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .dot:hover::before,
+  .endDot:hover::before {
+    background: #fff;
+  }
+}
+
+/* Phones, upright or on their side, have no room for it; the count by the heading does this job there. */
+@media (min-width: 641px) and (min-height: 500px) {
+  .dots {
+    display: block;
+  }
+}
+
+/* Fingers need taller targets than a mouse does. */
+@media (pointer: coarse) {
+  .dots {
+    --slot: min(2.75rem, var(--h) * 0.19);
+  }
+}
+
 /* ---------- Text beside / under the deck ---------- */
 
 .info {
@@ -439,6 +635,10 @@
     margin: 0;
   }
 
+  .dots {
+    right: 0;
+  }
+
   .info {
     justify-items: start;
     margin-top: clamp(1.25rem, 4svh, 2.75rem);
@@ -513,7 +713,13 @@
   .caption[data-active="true"],
   .names button::after,
   .link svg,
+  .restart,
   .controls button {
     transition: none;
+  }
+
+  .dotName {
+    transform: translate(0, -50%);
+    transition-property: opacity;
   }
 }

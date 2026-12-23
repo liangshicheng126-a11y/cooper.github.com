@@ -9,8 +9,10 @@
  *
  * - The section pins for one short scroll per cover and then lets the page go
  *   on: scrolling is never trapped. A flip always ends on a whole cover.
- * - Arrow buttons, project names, left/right keys, a sideways swipe and a click
- *   on any cover all move the same scroll position.
+ * - Arrow buttons, project names, left/right keys, a sideways swipe, the dots on
+ *   the right and a click on any cover all move the same scroll position.
+ * - No cover appears twice. A title card lies on the floor under the first cover,
+ *   and an end card stands behind the last one: one more flip brings it to the front.
  * - Reduced motion: covers change at once, without the fall.
  *
  * Every size in the scene is a share of the cover height `--h` (see the CSS).
@@ -18,7 +20,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 import { scrollPageTo } from "@/lib/pageScroll";
@@ -38,9 +40,25 @@ export type DeckWork = {
   cover: React.ReactNode;
 };
 
+/** The last stop, after every work has tipped over. */
+export type DeckEnd = {
+  /** On the card's top edge while it waits behind the last cover, above the caption, and on its dot. */
+  name: string;
+  /** Large on the card. */
+  message: string;
+  /** Card button: back to the first cover. */
+  restart: string;
+  /** Caption beside the deck. */
+  title: string;
+  desc: string;
+  href: string;
+  linkLabel: string;
+};
+
 type TumbleDeckProps = {
   heading: string;
   works: DeckWork[];
+  end: DeckEnd;
   labels: { previous: string; next: string; list: string };
 };
 
@@ -52,16 +70,18 @@ const LEAN_IDLE_MS = 140;
 const GAP = 0.24;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const modulo = (value: number, size: number) => ((value % size) + size) % size;
 /** Tips like a real card: gathers speed, then a soft landing. */
 const fall = (t: number) => (t < 0.42 ? 0.5 * (t / 0.42) ** 2.6 : 1 - 0.5 * ((1 - t) / 0.58) ** 4);
 
-export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) {
+export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckProps) {
   const count = works.length;
+  // Stops: 0 … count - 1 are the works, `count` is the end card.
   const reduced = usePrefersReducedMotion();
   const trackRef = React.useRef<HTMLElement>(null);
   const stageRef = React.useRef<HTMLDivElement>(null);
-  const cardRefs = React.useRef<(HTMLAnchorElement | null)[]>([]);
+  // In deck order: the title card, every work, the end card. Stop n is card n + 1.
+  const cardRefs = React.useRef<(HTMLElement | null)[]>([]);
+  const dotRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const swipeRef = React.useRef<{ x: number; y: number } | null>(null);
   const swipedRef = React.useRef(false);
   const [active, setActive] = React.useState(0);
@@ -77,7 +97,7 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
     let frame = 0;
     let idleTimer = 0;
     let lastTime = 0;
-    // Starts one flip early: the deck turns once as it comes into view.
+    // Starts one flip early: the title card tips over as the deck comes into view.
     let entered = reduced;
     let target = 0;
     let rest = reduced ? 0 : -1;
@@ -87,12 +107,11 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
 
     const draw = (position: number) => {
       const first = Math.floor(position) - 1;
-      const slots = count * 2;
       const visible = new Set<number>();
       for (let k = first; k <= first + behind + 2; k += 1) {
         const offset = k - position;
         if (offset <= -2 || offset > behind + 1) continue;
-        const slot = modulo(k, slots);
+        const slot = k + 1;
         const card = cardRefs.current[slot];
         if (!card) continue;
         visible.add(slot);
@@ -164,7 +183,14 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
         flipTo(target);
       }
       const distance = Math.max(1, rect.height - stage.offsetHeight);
-      const progress = clamp(-rect.top / distance, 0, 1) * (count - 1);
+      const progress = clamp(-rect.top / distance, 0, 1) * count;
+      // The dots follow the scroll itself, so they already move while a flip is on its way.
+      dotRefs.current.forEach((dot, index) => {
+        const near = clamp(1 - Math.abs(index - progress), 0, 1);
+        const passed = clamp(progress - index, 0, 1);
+        dot?.style.setProperty("--near", near.toFixed(3));
+        dot?.style.setProperty("--lit", Math.max(near, passed * 0.55).toFixed(3));
+      });
       const nearest = Math.round(progress);
       if (nearest !== target) flipTo(nearest);
       if (!reduced) {
@@ -195,10 +221,10 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
     (index: number) => {
       const track = trackRef.current;
       const stage = stageRef.current;
-      if (!track || !stage || index < 0 || index >= count) return;
+      if (!track || !stage || index < 0 || index > count) return;
       const rect = track.getBoundingClientRect();
       const distance = rect.height - stage.offsetHeight;
-      scrollPageTo(window.scrollY + rect.top + (distance * index) / (count - 1));
+      scrollPageTo(window.scrollY + rect.top + (distance * index) / count);
     },
     [count],
   );
@@ -222,7 +248,7 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
   // Beside the heading on narrow screens, between the arrows on wide ones (see the CSS).
   const position = (
     <span className={styles.count} aria-hidden>
-      {active + 1} / {count}
+      {Math.min(active + 1, count)} / {count}
     </span>
   );
 
@@ -230,7 +256,7 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
     <section
       ref={trackRef}
       className={styles.track}
-      style={{ "--flips": count - 1 } as React.CSSProperties}
+      style={{ "--flips": count, "--stops": count + 1 } as React.CSSProperties}
       data-tumble-deck
     >
       <div ref={stageRef} className={styles.stage} onKeyDown={handleKeyDown}>
@@ -262,13 +288,19 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
           }}
         >
           <div className={styles.scene}>
-            {/* Two copies of each cover: one can lie on the floor while the other joins the back. */}
-            {Array.from({ length: count * 2 }, (_, slot) => {
-              const index = slot % count;
-              const work = works[index];
+            <div
+              ref={(node) => {
+                cardRefs.current[0] = node;
+              }}
+              className={`${styles.card} ${styles.titleCard}`}
+            >
+              <span>COOPER.</span>
+              <span>{heading}</span>
+            </div>
+            {works.map((work, index) => {
               const shared = {
                 ref: (node: HTMLAnchorElement | null) => {
-                  cardRefs.current[slot] = node;
+                  cardRefs.current[index + 1] = node;
                 },
                 className: styles.card,
                 href: work.href,
@@ -277,15 +309,54 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
                 onClick: (event: React.MouseEvent) => handleCoverClick(event, index),
               };
               return work.external ? (
-                <a key={slot} {...shared} target="_blank" rel="noopener noreferrer">
+                <a key={work.id} {...shared} target="_blank" rel="noopener noreferrer">
                   {work.cover}
                 </a>
               ) : (
-                <Link key={slot} {...shared}>
+                <Link key={work.id} {...shared}>
                   {work.cover}
                 </Link>
               );
             })}
+            {/* Waiting behind, it steps to the front like any cover; in front, it leads back to the first. */}
+            <button
+              ref={(node) => {
+                cardRefs.current[count + 1] = node;
+              }}
+              type="button"
+              tabIndex={-1}
+              className={`${styles.card} ${styles.endCard}`}
+              onClick={() => {
+                if (!swipedRef.current) goTo(active === count ? 0 : count);
+              }}
+            >
+              <span className={styles.strip}>
+                <span>{end.name}</span>
+              </span>
+              <span className={styles.endMessage}>{end.message}</span>
+              <span className={styles.restart}>
+                <ArrowUp />
+                {end.restart}
+              </span>
+            </button>
+          </div>
+
+          {/* How far the deck has turned. A pointer shortcut: the arrows and names below do the same job. */}
+          <div className={styles.dots}>
+            {[...works, end].map((stop, index) => (
+              <button
+                key={index}
+                ref={(node) => {
+                  dotRefs.current[index] = node;
+                }}
+                type="button"
+                tabIndex={-1}
+                className={index === count ? styles.endDot : styles.dot}
+                onClick={() => goTo(index)}
+              >
+                <span className={styles.dotName}>{stop.name}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -320,6 +391,19 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
                 </article>
               );
             })}
+            <article
+              className={styles.caption}
+              data-active={active === count}
+              inert={active !== count}
+            >
+              <span className={styles.category}>{end.name}</span>
+              <h3 className={styles.title}>{end.title}</h3>
+              <p className={styles.desc}>{end.desc}</p>
+              <Link className={styles.link} href={end.href}>
+                {end.linkLabel}
+                <ArrowRight aria-hidden />
+              </Link>
+            </article>
           </div>
 
           <div className={styles.controls}>
@@ -335,7 +419,7 @@ export default function TumbleDeck({ heading, works, labels }: TumbleDeckProps) 
             <button
               type="button"
               aria-label={labels.next}
-              disabled={active === count - 1}
+              disabled={active === count}
               onClick={() => goTo(active + 1)}
             >
               <ChevronRight aria-hidden />

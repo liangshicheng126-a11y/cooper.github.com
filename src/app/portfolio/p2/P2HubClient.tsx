@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar, Layout, User } from "lucide-react";
 import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
+import { sectionHref } from "@/lib/pageSections";
 import ProjectMetaCards from "@/components/portfolio/ProjectMetaCards";
 import TumbleDeck, { PhoneCover, ScreenCover, type DeckWork } from "@/components/portfolio/TumbleDeck";
 
@@ -130,6 +131,7 @@ export default function P2HubClient() {
       <TumbleDeck
         heading={sub.sectionTitle}
         works={works}
+        end={{ ...sub.deckEnd, href: sectionHref("contact"), linkLabel: t.nav.contactMe }}
         labels={{ previous: sub.previousWork, next: sub.nextWork, list: sub.allWorks }}
       />
     </div>

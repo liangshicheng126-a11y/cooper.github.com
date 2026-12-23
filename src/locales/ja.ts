@@ -146,6 +146,13 @@ export const ja: TranslationType = {
         previousWork: "前の作品",
         nextWork: "次の作品",
         allWorks: "すべての作品",
+        deckEnd: {
+          name: "最後のページ",
+          message: "最後のページです",
+          restart: "最初の作品に戻る",
+          title: "作品は以上です",
+          desc: "最後までご覧いただきありがとうございます。お仕事のご相談は、お気軽にご連絡ください。",
+        },
         backToP2: "UI/UX デザインに戻る",
         personalWebsite: {
           title: "個人Webサイトのデザイン",

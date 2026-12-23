@@ -145,6 +145,13 @@ export const baseTranslations = {
           previousWork: "上一个作品",
           nextWork: "下一个作品",
           allWorks: "全部作品",
+          deckEnd: {
+            name: "最后一页",
+            message: "已经到最后一页",
+            restart: "回到第一个作品",
+            title: "作品看完了",
+            desc: "感谢你看到这里。如果想聊聊合作，可以直接联系我。",
+          },
           backToP2: "返回UI/UX设计",
           personalWebsite: {
             title: "个人网站设计",
@@ -852,6 +859,13 @@ export const baseTranslations = {
           previousWork: "Previous project",
           nextWork: "Next project",
           allWorks: "All projects",
+          deckEnd: {
+            name: "The end",
+            message: "You’ve reached the end",
+            restart: "Back to the first project",
+            title: "That’s all the work here",
+            desc: "Thanks for looking through. If you have a project in mind, let’s talk.",
+          },
           backToP2: "Back to UI/UX Design",
           personalWebsite: {
             title: "Personal Website Design",

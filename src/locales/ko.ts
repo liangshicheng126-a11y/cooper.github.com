@@ -146,6 +146,13 @@ export const ko: TranslationType = {
         previousWork: "이전 작품",
         nextWork: "다음 작품",
         allWorks: "전체 작품",
+        deckEnd: {
+          name: "마지막 페이지",
+          message: "마지막 페이지입니다",
+          restart: "첫 번째 작품으로",
+          title: "작품을 모두 보셨습니다",
+          desc: "끝까지 봐 주셔서 감사합니다. 함께하고 싶은 프로젝트가 있다면 편하게 연락해 주세요.",
+        },
         backToP2: "UI/UX 디자인으로 돌아가기",
         personalWebsite: {
           title: "개인 웹사이트 디자인",
