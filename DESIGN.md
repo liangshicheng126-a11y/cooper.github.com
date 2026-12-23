@@ -233,7 +233,7 @@ The renderer caps device pixel ratio at `2` on wider screens and `1.25` at `640p
 - Entrances use opacity, a short `8–20px` translation, and optional blur with the `cubic-bezier(0.16, 1, 0.3, 1)` finish. They should feel like light resolving, not objects flying in.
 - The homepage opening is one authored `~3s` focal sequence with an explicit hierarchy: COOPER. resolves first; the real magenta/blue FloatingLines field and paired graphite shutters then wipe from left to right behind the unboxed white wordmark; the wordmark clears; only then may navigation, title, supporting copy, and actions enter. It plays once per browser session, accepts Esc as its unobtrusive emergency exit, never plays on non-home routes, and is bypassed entirely for `prefers-reduced-motion`. A seven-second CSS safety release prevents a failed client bundle from hiding either backdrop or detail. `NEXT_PUBLIC_INTRO_ENABLED=false` disables it without removing code; `?intro=1` forces a QA replay.
 - Hero actions may lift up to `4px`, scale only to `1.02`, and move the arrow `3px`. Active controls compress to `0.98`.
-- Continuous movement is limited to the approved FloatingLines field, the home title's slow pointer/orbit response, the footer wordmark's localized metallic flow, and the currently active home workflow marquee. Every continuous region pauses outside the viewport or while the page is hidden; none becomes another full-screen ambient layer.
+- Continuous movement is limited to the approved FloatingLines field, the home title's slow pointer/orbit response, the footer wordmark's localized metallic flow, the poster flight inside its own stage, and the currently active home workflow marquee. Every continuous region pauses outside the viewport or while the page is hidden; none becomes another full-screen ambient layer.
 - Full motion is the default on every viewport and input type. Do not downgrade motion merely because a device is narrow, touch-first, or reports reduced data. The explicit operating-system `prefers-reduced-motion` request remains authoritative: it freezes ambient loops and replaces nonessential spatial movement with immediate or gentle state feedback while leaving every word, route, control, and project visible.
 - The portfolio focus rail may transition its active track over `520ms` with the same resolve curve. It changes emphasis only: all four projects remain keyboard reachable, and reduced motion resolves the layout immediately.
 
@@ -407,6 +407,16 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **Locale readiness:** preserve the footer's layout space but keep it visually hidden, inert, and hidden from assistive technology until the initial language is resolved, so the note and contact feedback never flash in the wrong language.
 - **Feedback:** successful copy displays a small localized fixed toast for `1.8s`; failure states are honest, keyboard focus remains visible, and reduced motion removes the entrance animation.
 - **Tone:** quiet and factual. The localized MetallicPaint wordmark is the sole expressive close; hover may brighten actionable contact links while non-action contact facts remain visually stable.
+
+### Poster flight
+
+- **Role:** the poster chapter of the graphic design page (`src/components/portfolio/PosterFlight.tsx` around `src/components/ui/3d-gallery-photography.tsx`), after "3D Gallery Photography" (21st.dev). Posters fly out of the dark towards the visitor inside one bounded `16px` stage; blur and fade follow depth, fast travel bends the sheets, and the sheet under the pointer waves like a flag.
+- **Scrolling:** at the user's request the wheel drives the posters while the pointer is on the stage, and the hint below says how to leave. The stage only takes a new wheel gesture, and only once at least 92% of it is in view; a page scroll that is already under way passes over it. It flies on by itself and resumes 3 seconds after the last input. Arrow keys work while the stage is hovered or focused; previous, pause and next buttons sit in its corner.
+- **Touch:** a sideways swipe drives the flight, an up/down swipe always scrolls the page, a tap opens the poster.
+- **All posters:** a button under the stage unfolds the full masonry list. Without WebGL, or with reduced motion, the list shows right away and the stage is left out.
+- **Loading:** only the posters around the current position are in memory, from the `_thumb` files. The stage stops while out of view or behind the lightbox.
+- **Statement:** "I create; therefore I am" stays English in every language and keeps the serif italic of the original effect, inverted against the posters. It is the only serif on the site.
+- **Plush toy page:** the long product page is cut into its 16 sections (`KAI字母毛绒玩偶_详情页_01…16`), each complete. They are mixed with the other posters, and `mixPosters` spreads all plush artwork evenly.
 
 ## Do's and Don'ts
 

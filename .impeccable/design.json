@@ -467,6 +467,11 @@
         "section": "components"
       },
       {
+        "name": "The Poster Flight Rule",
+        "body": "The graphic design page shows its posters as a flight inside one bounded 16px stage. The wheel drives it while the pointer is on the stage, but never in the middle of a page scroll or before the stage is in view. Every poster also stays reachable in the list under it, which replaces the stage with reduced motion or without WebGL. The serif statement on the stage is the only serif on the site.",
+        "section": "components"
+      },
+      {
         "name": "The Radius-Hierarchy Rule",
         "body": "Controls stay tighter than panels; pills remain exceptional. Do not mix arbitrary 20–40px rounded containers into new screening-room surfaces.",
         "section": "shapes"

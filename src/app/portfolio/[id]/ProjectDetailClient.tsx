@@ -15,6 +15,7 @@ import MasonryGallery, { MasonryItem } from "@/components/MasonryGallery";
 import { displaySrc, mapDisplaySources, mapLargeSources, thumbSrc } from "@/lib/galleryImageUrl";
 import GsapGalleryStagger from "@/components/motion/GsapGalleryStagger";
 import PosterReveal from "@/components/motion/PosterReveal";
+import PosterFlight from "@/components/portfolio/PosterFlight";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
 
@@ -34,6 +35,22 @@ function stableShufflePosters(items: string[]) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/**
+ * The plush toy artwork makes up about a quarter of the posters. Shared out evenly,
+ * it never shows up several times in a row.
+ */
+const PLUSH_RE = /玩偶|\/exec-/;
+
+function mixPosters(items: string[]) {
+  const shuffled = stableShufflePosters(items);
+  const isPlush = (src: string) => PLUSH_RE.test(decodeURIComponent(src));
+  const plush = shuffled.filter(isPlush);
+  const mixed = shuffled.filter((src) => !isPlush(src));
+  const gap = items.length / Math.max(1, plush.length);
+  plush.forEach((src, order) => mixed.splice(Math.round((order + 0.5) * gap), 0, src));
+  return mixed;
 }
 
 type Props = {
@@ -57,9 +74,13 @@ export default function ProjectDetailClient({
   const [lightboxPhotos, setLightboxPhotos] = useState<string[] | null>(null);
   const [lightboxFallbacks, setLightboxFallbacks] = useState<string[] | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const shuffledPosters = useMemo(() => stableShufflePosters(posters), [posters]);
+  const shuffledPosters = useMemo(() => mixPosters(posters), [posters]);
   const shuffledPosterDisplay = useMemo(() => mapDisplaySources(shuffledPosters), [shuffledPosters]);
   const shuffledPosterLarge = useMemo(() => mapLargeSources(shuffledPosters), [shuffledPosters]);
+  const flightPosters = useMemo(
+    () => shuffledPosters.map((poster) => ({ src: thumbSrc(poster), fallbackSrc: displaySrc(poster) })),
+    [shuffledPosters],
+  );
 
   const projectKey = id as keyof typeof t.portfolio.projects;
   const project = t.portfolio.projects[projectKey];
@@ -316,6 +337,11 @@ export default function ProjectDetailClient({
               {t.portfolio.projectDetail.posterCount} {shuffledPosters.length}
             </span>
           </div>
+          <PosterFlight
+            images={flightPosters}
+            suspended={lightboxPhotos !== null}
+            onSelect={(index) => openLightbox(shuffledPosterDisplay, index, shuffledPosterLarge)}
+          >
           <PosterReveal>
           <MasonryGallery
             items={shuffledPosters}
@@ -338,6 +364,7 @@ export default function ProjectDetailClient({
             )}
           />
           </PosterReveal>
+          </PosterFlight>
         </section>
       )}
 
