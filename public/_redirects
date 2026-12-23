@@ -1,0 +1,7 @@
+# 只对 Cloudflare 上的网址生效（www.cooperliang.top、cooper1122.ccwu.cc）。
+# 那里只放牛牛和星轨；打开首页或个人网站的页面时，转到 cooperliang.top。
+/ https://cooperliang.top/ 302
+/about/ https://cooperliang.top/about/ 302
+/contact/ https://cooperliang.top/contact/ 302
+/xiaocoo/ https://cooperliang.top/xiaocoo/ 302
+/portfolio/* https://cooperliang.top/portfolio/:splat 302
