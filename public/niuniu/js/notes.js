@@ -262,7 +262,7 @@
   window.addEventListener('nn:followchange', function () { if (NN.current() === 'note') syncDetail(); if (NN.current() === 'noteprofile') renderProfile(); });
 
   // 复用原有「我的」菜单入口，不改变原有按钮位置（社牛、聚牛头像入口在 profile.js 的 #sqMe / #jnMe）。
-  each(document.querySelectorAll('#page-mine .menu-item'), function (item) { var label = item.querySelector('.label'); if (!label) return; if (label.textContent === '我的收藏' || label.textContent === '草稿箱') { item.removeAttribute('data-toast'); item.addEventListener('click', function () { if (label.textContent === '草稿箱') N.openDrafts(); else N.profile('me', 'saved'); }); } });
+  each(document.querySelectorAll('#page-mine .menu-item'), function (item) { var label = item.querySelector('.label'); if (!label) return; if (label.textContent === '收藏' || label.textContent === '草稿箱') { item.removeAttribute('data-toast'); item.addEventListener('click', function () { if (label.textContent === '草稿箱') N.openDrafts(); else N.profile('me', 'saved'); }); } });
   N.subscribe(function () { syncCards(); if (NN.current() === 'note') { syncDetail(); renderComments(); } if (NN.current() === 'noteprofile') renderProfile(); if (NN.current() === 'notedrafts') renderDrafts(); });
   var shequHooks = NN.hooks.shequ || {}, originalShequShow = shequHooks.show;
   shequHooks.show = function (mode) { syncFeeds(); if (originalShequShow) originalShequShow(mode); }; NN.hooks.shequ = shequHooks;
