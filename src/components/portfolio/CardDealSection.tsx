@@ -12,7 +12,9 @@
  * - "pinned"  (≥768px): the section pins for a few screens; the heading lifts
  *   away and each card rises from a lower corner, edge-on, then flattens into
  *   its cell. The light behind the grid grows with every card.
- * - "column"  (<768px): one column; each card is dealt as it scrolls into view.
+ * - "column"  (<768px): one column; each card deals itself once when it comes
+ *   into view. Phones scroll on their own thread, so a card tied to the scroll
+ *   position lags a frame behind the finger and shakes; a CSS transition doesn't.
  * - "static"  (reduced motion): plain grid, short fade only.
  */
 
@@ -86,18 +88,24 @@ function useDealMode(): DealMode {
   return mode;
 }
 
+/**
+ * A column card is dealt once its slot is this far above the bottom edge. The
+ * open top edge also catches cards a jump has already carried the visitor past.
+ */
+const COLUMN_DEAL_MARGIN = "100000px 0px -12% 0px";
+
 /** Where a card starts before it is dealt: low, off to one side, near edge-on. */
-function flightTransform(t: number, side: -1 | 1, mode: "pinned" | "column") {
+function flightTransform(t: number, side: -1 | 1) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const travel = 1 - easeOutCubic(t);
   const twist = 1 - easeOutQuart(t);
 
-  const dx = side * (mode === "pinned" ? vw * 0.3 : vw * 0.55) * travel;
-  const dy = (mode === "pinned" ? vh * 0.82 : vh * 0.32) * travel;
-  const rotZ = -side * (mode === "pinned" ? 30 : 20) * twist;
-  const rotY = side * (mode === "pinned" ? 72 : 58) * twist;
-  const rotX = (mode === "pinned" ? 38 : 26) * twist;
+  const dx = side * vw * 0.3 * travel;
+  const dy = vh * 0.82 * travel;
+  const rotZ = -side * 30 * twist;
+  const rotY = side * 72 * twist;
+  const rotX = 38 * twist;
   const skew = side * 7 * twist;
   const scale = 0.88 + 0.12 * (1 - travel);
 
@@ -123,7 +131,7 @@ export default function CardDealSection({
 
   const Heading = headingLevel;
 
-  // Scroll-linked deal. Writes styles straight to the DOM, no React re-render.
+  // Writes styles straight to the DOM, no React re-render.
   React.useLayoutEffect(() => {
     if (mode === "static") {
       cardRefs.current.forEach((card) => {
@@ -142,6 +150,24 @@ export default function CardDealSection({
       return;
     }
 
+    // Phone: CSS plays the flight (see .column .card); this only says when to start.
+    if (mode === "column") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            const card = cardRefs.current[slotRefs.current.indexOf(entry.target as HTMLLIElement)];
+            if (card) card.dataset.landed = "true";
+          });
+        },
+        { rootMargin: COLUMN_DEAL_MARGIN }
+      );
+      slotRefs.current.forEach((slot) => slot && observer.observe(slot));
+      return () => observer.disconnect();
+    }
+
+    // Desktop: scroll-linked deal across the pinned stretch.
     let frame = 0;
 
     const applyCard = (index: number, t: number) => {
@@ -149,7 +175,7 @@ export default function CardDealSection({
       if (!card) return;
       const side: -1 | 1 = index % 2 === 0 ? -1 : 1;
       const landed = t >= 0.999;
-      card.style.transform = landed ? "none" : flightTransform(t, side, mode);
+      card.style.transform = landed ? "none" : flightTransform(t, side);
       card.style.opacity = String(clamp01(t / 0.14));
       card.style.setProperty("--deal-sheen", (1 - easeOutCubic(t)).toFixed(3));
       card.dataset.landed = landed ? "true" : "false";
@@ -159,52 +185,35 @@ export default function CardDealSection({
       frame = 0;
       const vh = window.innerHeight;
 
-      if (mode === "pinned") {
-        const track = trackRef.current;
-        if (!track) return;
-        const rect = track.getBoundingClientRect();
-        const distance = Math.max(1, rect.height - vh);
-        const p = clamp01(-rect.top / distance);
-        progressRef.current = p;
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - vh);
+      const p = clamp01(-rect.top / distance);
+      progressRef.current = p;
 
-        let formed = 0;
-        works.forEach((_, index) => {
-          const t = clamp01((p - (DEAL_START + index * DEAL_STEP)) / DEAL_DURATION);
-          formed += t;
-          applyCard(index, t);
-        });
-        formed /= Math.max(1, works.length);
-
-        const h = clamp01(p / HEADING_END);
-        const head = headingRef.current;
-        if (head) {
-          head.style.opacity = String(1 - h);
-          head.style.transform = `translate3d(0, ${(-h * vh * 0.1).toFixed(1)}px, 0)`;
-          head.style.filter = h > 0 ? `blur(${(h * 10).toFixed(1)}px)` : "";
-          head.style.visibility = h >= 1 ? "hidden" : "";
-        }
-
-        const glow = glowRef.current;
-        if (glow) {
-          glow.style.opacity = String(0.14 + formed * 0.86);
-          glow.style.transform = `translate3d(0, ${((1 - formed) * vh * 0.16).toFixed(1)}px, 0)`;
-        }
-        return;
-      }
-
-      // column mode: each card follows its own slot into view
       let formed = 0;
       works.forEach((_, index) => {
-        const slot = slotRefs.current[index];
-        if (!slot) return;
-        const top = slot.getBoundingClientRect().top;
-        const t = clamp01((vh * 0.98 - top) / (vh * 0.5));
+        const t = clamp01((p - (DEAL_START + index * DEAL_STEP)) / DEAL_DURATION);
         formed += t;
         applyCard(index, t);
       });
       formed /= Math.max(1, works.length);
+
+      const h = clamp01(p / HEADING_END);
+      const head = headingRef.current;
+      if (head) {
+        head.style.opacity = String(1 - h);
+        head.style.transform = `translate3d(0, ${(-h * vh * 0.1).toFixed(1)}px, 0)`;
+        head.style.filter = h > 0 ? `blur(${(h * 10).toFixed(1)}px)` : "";
+        head.style.visibility = h >= 1 ? "hidden" : "";
+      }
+
       const glow = glowRef.current;
-      if (glow) glow.style.opacity = String(0.2 + formed * 0.8);
+      if (glow) {
+        glow.style.opacity = String(0.14 + formed * 0.86);
+        glow.style.transform = `translate3d(0, ${((1 - formed) * vh * 0.16).toFixed(1)}px, 0)`;
+      }
     };
 
     const schedule = () => {
@@ -348,6 +357,7 @@ export default function CardDealSection({
       id={id}
       className={cn(styles.root, mode === "column" ? styles.column : styles.static, className)}
       data-mode={mode}
+      data-card-deal={mode}
     >
       {headingBlock}
       <div className={styles.listWrap}>

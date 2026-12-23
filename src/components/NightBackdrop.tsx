@@ -21,6 +21,7 @@ export default function NightBackdrop() {
           mouseDamping={0.05}
           parallax
           parallaxStrength={0.2}
+          restWhileScrolling
         />
       </div>
       <div className="night-backdrop__vignette" />

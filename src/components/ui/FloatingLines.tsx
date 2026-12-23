@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import {
-  Clock,
   Mesh,
   OrthographicCamera,
   PlaneGeometry,
@@ -202,6 +201,13 @@ const DEFAULT_WAVES: WaveType[] = ["top", "middle", "bottom"];
 const DEFAULT_LINE_COUNT = [6];
 const DEFAULT_LINE_DISTANCE = [5];
 
+/** Without a scroll event for this long, the page has come to rest. */
+const SCROLL_REST_MS = 160;
+/** After a rest the lines pick up speed over this long instead of jerking back to life. */
+const SPEED_UP_SECONDS = 0.6;
+/** A longer gap means the page was hidden: carry on from there rather than jump ahead. */
+const MAX_FRAME_SECONDS = 0.1;
+
 type WaveType = "top" | "middle" | "bottom";
 
 type WavePosition = {
@@ -225,6 +231,8 @@ type FloatingLinesProps = {
   mouseDamping?: number;
   parallax?: boolean;
   parallaxStrength?: number;
+  /** On touch screens, hold the current picture while the page scrolls, so scrolling gets the GPU. */
+  restWhileScrolling?: boolean;
   mixBlendMode?: CSSProperties["mixBlendMode"];
 };
 
@@ -260,6 +268,7 @@ export default function FloatingLines({
   mouseDamping = 0.05,
   parallax = true,
   parallaxStrength = 0.2,
+  restWhileScrolling = false,
   mixBlendMode = "screen",
 }: FloatingLinesProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -371,18 +380,31 @@ export default function FloatingLines({
     const geometry = new PlaneGeometry(2, 2);
     scene.add(new Mesh(geometry, material));
 
+    let resting = false;
+    let width = 0;
+    let height = 0;
+
+    /** Returns whether the canvas changed; a changed canvas is blank until the next draw. */
     const setSize = () => {
-      if (!active) return;
-      renderer.setSize(container.clientWidth || 1, container.clientHeight || 1, false);
+      const nextWidth = container.clientWidth || 1;
+      const nextHeight = container.clientHeight || 1;
+      if (nextWidth === width && nextHeight === height) return false;
+      width = nextWidth;
+      height = nextHeight;
+      renderer.setSize(width, height, false);
       uniforms.iResolution.value.set(
         renderer.domElement.width,
         renderer.domElement.height,
         1,
       );
+      return true;
     };
 
     setSize();
-    const resizeObserver = new ResizeObserver(setSize);
+    const resizeObserver = new ResizeObserver(() => {
+      // While resting the last picture simply stretches; the size catches up afterwards.
+      if (active && !resting && setSize()) renderer.render(scene, camera);
+    });
     resizeObserver.observe(container);
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -414,12 +436,16 @@ export default function FloatingLines({
       window.addEventListener("blur", handlePointerLeave);
     }
 
-    const clock = new Clock();
     let animationFrame = 0;
-    const render = () => {
+    let previousTime = 0;
+    let speed = 1;
+    const render = (now = previousTime) => {
       if (!active) return;
 
-      uniforms.iTime.value = reducedMotion ? 0 : clock.getElapsedTime();
+      const delta = Math.min((now - previousTime) / 1000, MAX_FRAME_SECONDS);
+      previousTime = now;
+      speed = Math.min(1, speed + delta / SPEED_UP_SECONDS);
+      if (!reducedMotion) uniforms.iTime.value += delta * speed;
 
       if (interactive) {
         currentMouseRef.current.lerp(targetMouseRef.current, mouseDamping);
@@ -443,10 +469,35 @@ export default function FloatingLines({
       }
     };
 
+    previousTime = performance.now();
     render();
+
+    let restTimer: ReturnType<typeof setTimeout> | undefined;
+    const resume = () => {
+      resting = false;
+      speed = 0;
+      setSize();
+      previousTime = performance.now();
+      animationFrame = requestAnimationFrame(render);
+    };
+    const handleScroll = () => {
+      if (!resting) {
+        resting = true;
+        cancelAnimationFrame(animationFrame);
+      }
+      clearTimeout(restTimer);
+      restTimer = setTimeout(resume, SCROLL_REST_MS);
+    };
+    const restsWhileScrolling =
+      restWhileScrolling && !reducedMotion && window.matchMedia("(pointer: coarse)").matches;
+    if (restsWhileScrolling) {
+      window.addEventListener("scroll", handleScroll, { passive: true });
+    }
 
     return () => {
       active = false;
+      clearTimeout(restTimer);
+      window.removeEventListener("scroll", handleScroll);
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
@@ -472,6 +523,7 @@ export default function FloatingLines({
     parallax,
     parallaxStrength,
     reducedMotion,
+    restWhileScrolling,
     topWavePosition,
   ]);
 

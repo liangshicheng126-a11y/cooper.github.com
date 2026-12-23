@@ -377,7 +377,6 @@
 }
 
 /* The page clips this light at the content edge: fade it out before that. */
-.column .glow,
 .static .glow {
   -webkit-mask-image: linear-gradient(to right, transparent 19%, #000 26%, #000 74%, transparent 81%);
   mask-image: linear-gradient(to right, transparent 19%, #000 26%, #000 74%, transparent 81%);
@@ -385,6 +384,20 @@
 
 .static .glow {
   opacity: 1;
+}
+
+/* Phone: one steady soft light. Its ellipse ends before the content edge, so it needs no mask. */
+.column .glow {
+  opacity: 0.6;
+  background: radial-gradient(
+    37% 46% at 50% 55%,
+    rgba(129, 140, 248, 0.4) 0%,
+    rgba(99, 102, 241, 0.3) 26%,
+    rgba(124, 58, 237, 0.2) 50%,
+    rgba(76, 29, 149, 0.1) 66%,
+    transparent 84%
+  );
+  will-change: auto;
 }
 
 .column .grid,
@@ -402,6 +415,64 @@
 .column .slot {
   aspect-ratio: 16 / 11;
   perspective: 1100px;
+}
+
+/*
+ * The phone flight: each card starts low, off to one side and tilted, then flies
+ * flat into its slot once. Only transform and opacity move, so the browser can
+ * play it apart from the page's own work.
+ */
+.column .card {
+  transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg) rotateX(0deg) scale(1);
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease-out;
+}
+
+.column .card[data-landed="false"] {
+  opacity: 0;
+  transform: translate3d(-34%, 44%, 0) rotateZ(14deg) rotateY(-52deg) rotateX(22deg) scale(0.9);
+}
+
+.column .card[data-side="right"][data-landed="false"] {
+  transform: translate3d(34%, 44%, 0) rotateZ(-14deg) rotateY(52deg) rotateX(22deg) scale(0.9);
+}
+
+/*
+ * On phones a flying card must be one flat picture: a filter, a blurred backdrop
+ * or a blended layer inside it would be worked out again on every frame.
+ */
+.column .face {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.column .image,
+.column .card:hover .image,
+.column .card:focus-visible .image {
+  filter: none;
+}
+
+/*
+ * The black layer at the back stands in for the photo's brightness(0.72). It reaches past
+ * the edges like the photo does, or a sliver of undimmed photo shows there.
+ */
+.column .shade {
+  inset: -2%;
+  width: auto;
+  height: auto;
+  background:
+    radial-gradient(58% 72% at 50% 50%, rgba(3, 3, 5, 0.72) 0%, rgba(3, 3, 5, 0.56) 45%, rgba(3, 3, 5, 0) 100%),
+    linear-gradient(rgba(3, 3, 5, 0.24), rgba(3, 3, 5, 0.24)),
+    rgba(0, 0, 0, 0.28);
+}
+
+.column .sheen {
+  display: none;
+}
+
+.column .icon {
+  background: rgba(8, 8, 12, 0.72);
+  backdrop-filter: none;
 }
 
 .static .card {

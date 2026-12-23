@@ -993,6 +993,11 @@ body.lightbox-open {
   overflow: visible;
 }
 
+/* On phones the works fly in from the side (CardDealSection): same reason, up to the screen edge. */
+.gsap-page-transition:has([data-card-deal="column"]) {
+  overflow: visible;
+}
+
 .gsap-page-transition.is-page-transitioning {
   overflow: hidden;
 }
@@ -1133,6 +1138,19 @@ select option {
   inset: 0;
   opacity: var(--night-lines-opacity);
   filter: saturate(0.9) brightness(0.88);
+}
+
+/*
+ * A phone's toolbar changes the visible height while scrolling. Keep the lines at the
+ * tallest height, so their canvas isn't rebuilt mid-scroll; the backdrop clips the rest.
+ */
+@media (pointer: coarse) {
+  @supports (height: 100lvh) {
+    .night-backdrop__lines {
+      bottom: auto;
+      height: 100lvh;
+    }
+  }
 }
 
 .floating-lines-container,
