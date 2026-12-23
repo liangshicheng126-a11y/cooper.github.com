@@ -3,6 +3,7 @@ import type Lenis from "lenis";
 /** One place to scroll the page: through Lenis on desktop, natively on touch screens. */
 
 const NAV_SCROLL_SECONDS = 0.8;
+const QUICK_SCROLL_SECONDS = 0.45;
 
 let activeLenis: Lenis | null = null;
 
@@ -36,7 +37,18 @@ export function getScrollTargetForWork(slot: HTMLElement): number {
   return Math.max(0, getDocumentTop(slot) - (window.innerHeight - slot.offsetHeight) / 2);
 }
 
-export function scrollPageTo(top: number, { instant = false }: { instant?: boolean } = {}): void {
+/** Where the page is heading: ahead of `scrollY` while a wheel glide is still running. */
+export function getScrollGoal(): number {
+  return activeLenis ? activeLenis.targetScroll : window.scrollY;
+}
+
+type ScrollPageOptions = {
+  instant?: boolean;
+  /** Leaves at full speed and lands sooner: for a move that answers the wheel directly. */
+  quick?: boolean;
+};
+
+export function scrollPageTo(top: number, { instant = false, quick = false }: ScrollPageOptions = {}): void {
   if (activeLenis) {
     activeLenis.resize();
     activeLenis.scrollTo(
@@ -44,8 +56,10 @@ export function scrollPageTo(top: number, { instant = false }: { instant?: boole
       instant
         ? { immediate: true, force: true }
         : {
-            duration: NAV_SCROLL_SECONDS,
-            easing: (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
+            duration: quick ? QUICK_SCROLL_SECONDS : NAV_SCROLL_SECONDS,
+            easing: quick
+              ? (t: number) => 1 - (1 - t) ** 3
+              : (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
             force: true,
           },
     );

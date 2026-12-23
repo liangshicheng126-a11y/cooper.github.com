@@ -8,7 +8,10 @@
  * nocturnal site: real covers, captions in four languages, links.
  *
  * - The section pins for one short scroll per cover and then lets the page go
- *   on: scrolling is never trapped. A flip always ends on a whole cover.
+ *   on. A flip always ends on a whole cover.
+ * - While it is pinned, one turn of the wheel (or one trackpad swipe) turns exactly one
+ *   cover, at once. Past the first or the last stop the wheel scrolls the page again.
+ *   Touch, scrollbar and keyboard keep scrolling freely through the covers.
  * - Arrow buttons, project names, left/right keys, a sideways swipe, the dots on
  *   the right and a click on any cover all move the same scroll position.
  * - No cover appears twice. A title card lies on the floor under the first cover,
@@ -23,7 +26,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
-import { scrollPageTo } from "@/lib/pageScroll";
+import { getScrollGoal, scrollPageTo } from "@/lib/pageScroll";
+import { createWheelSteps } from "@/lib/wheelSteps";
 import styles from "./TumbleDeck.module.css";
 
 export type DeckWork = {
@@ -70,8 +74,10 @@ const LEAN_IDLE_MS = 140;
 const GAP = 0.24;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-/** Tips like a real card: gathers speed, then a soft landing. */
-const fall = (t: number) => (t < 0.42 ? 0.5 * (t / 0.42) ** 2.6 : 1 - 0.5 * ((1 - t) / 0.58) ** 4);
+/** Tips like a real card: moves at the first touch, gathers speed, then a soft landing. */
+const fall = (t: number) => (t < 0.3 ? 0.5 * (t / 0.3) ** 1.8 : 1 - 0.5 * ((1 - t) / 0.7) ** 4.2);
+/** The wheel brings the deck into place once an ordinary scroll would end this close to it (share of the screen). */
+const CATCH = 0.2;
 
 export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckProps) {
   const count = works.length;
@@ -84,6 +90,8 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
   const dotRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const swipeRef = React.useRef<{ x: number; y: number } | null>(null);
   const swipedRef = React.useRef(false);
+  /** Set by the deck effect: turns the deck to a stop at once, while the page scrolls there. */
+  const turnRef = React.useRef<(index: number) => void>(() => {});
   const [active, setActive] = React.useState(0);
 
   // Scroll-driven flips. Writes styles straight to the DOM, no React re-render per frame.
@@ -104,6 +112,9 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
     let flip: { from: number; start: number; ms: number } | null = null;
     let lean = 0;
     let leanTo = 0;
+    // The stop asked for by a button or the wheel, until the scroll gets there.
+    let asked: number | null = null;
+    let askedGap = Infinity;
 
     const draw = (position: number) => {
       const first = Math.floor(position) - 1;
@@ -191,28 +202,90 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
         dot?.style.setProperty("--near", near.toFixed(3));
         dot?.style.setProperty("--lit", Math.max(near, passed * 0.55).toFixed(3));
       });
-      const nearest = Math.round(progress);
-      if (nearest !== target) flipTo(nearest);
-      if (!reduced) {
-        leanTo = flip ? 0 : clamp((progress - nearest) * LEAN * 2, -LEAN, LEAN);
-        window.clearTimeout(idleTimer);
-        idleTimer = window.setTimeout(() => {
-          leanTo = 0;
-          wake();
-        }, LEAN_IDLE_MS);
-        wake();
+      if (asked !== null) {
+        const gap = Math.abs(progress - asked);
+        // Arrived, or the visitor scrolled the other way in the meantime.
+        if (gap < 0.02 || gap > askedGap + 0.05) asked = null;
+        else askedGap = Math.min(askedGap, gap);
       }
+      const nearest = asked ?? Math.round(progress);
+      if (nearest !== target) flipTo(nearest);
+      if (!reduced && asked === null) {
+        leanTo = flip ? 0 : clamp((progress - nearest) * LEAN * 2, -LEAN, LEAN);
+      }
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        leanTo = 0;
+        wake();
+        if (asked !== null) {
+          asked = null;
+          read();
+        }
+      }, LEAN_IDLE_MS);
+      wake();
+    };
+
+    turnRef.current = (index) => {
+      asked = index;
+      askedGap = Infinity;
+      read();
+    };
+
+    const readWheel = createWheelSteps();
+    // What the running wheel movement is for: turning the deck, or scrolling the page.
+    let wheelTurns = false;
+
+    const onWheel = (event: WheelEvent) => {
+      const { direction, delta, step } = readWheel(event);
+      if (!direction || !event.cancelable) return;
+      // Menus and dialogs scroll on their own.
+      if (document.body.style.overflow === "hidden") return;
+      if ((event.target as Element | null)?.closest?.('[aria-modal="true"], [data-lenis-prevent]')) return;
+
+      const rect = track.getBoundingClientRect();
+      const start = window.scrollY + rect.top;
+      const end = start + rect.height - stage.offsetHeight;
+      // On its way to a stop counts as there, so a quick second turn is not lost.
+      const pinned = asked !== null || (window.scrollY > start - 2 && window.scrollY < end + 2);
+      let next: number | null = null;
+
+      if (pinned) {
+        if (step) {
+          const wanted = target + direction;
+          wheelTurns = wanted >= 0 && wanted <= count;
+          if (wheelTurns) next = wanted;
+        }
+      } else if (step || !wheelTurns) {
+        // On the way in: stop at the near end of the deck instead of rushing past it.
+        const goal = getScrollGoal() + delta;
+        const reach = window.innerHeight * CATCH;
+        wheelTurns =
+          direction > 0
+            ? window.scrollY < start && goal > start - reach
+            : window.scrollY > end && goal < end + reach;
+        if (wheelTurns) next = direction > 0 ? 0 : count;
+      }
+
+      if (!wheelTurns) return;
+      event.preventDefault();
+      (event as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true;
+      if (next === null) return;
+      turnRef.current(next);
+      scrollPageTo(start + ((end - start) * next) / count, { quick: true });
     };
 
     draw(rest);
     read();
     window.addEventListener("scroll", read, { passive: true });
     window.addEventListener("resize", read);
+    // Capture: decide before the page's smooth scrolling sees the event.
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(idleTimer);
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
+      window.removeEventListener("wheel", onWheel, { capture: true });
     };
   }, [count, reduced]);
 
@@ -224,6 +297,7 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
       if (!track || !stage || index < 0 || index > count) return;
       const rect = track.getBoundingClientRect();
       const distance = rect.height - stage.offsetHeight;
+      turnRef.current(index);
       scrollPageTo(window.scrollY + rect.top + (distance * index) / count);
     },
     [count],
