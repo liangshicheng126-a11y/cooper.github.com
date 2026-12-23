@@ -7,11 +7,15 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 type ManifestEntry = { width: number; height: number };
 type GalleryManifest = Record<string, ManifestEntry>;
 
+/** More, smaller items per row on phones; from 560px up the list is unchanged. */
+const DENSE_PHONE_COLUMNS = 3;
+const ITEM_GAP_DENSE_PX = 8;
 const ITEM_GAP_MOBILE_PX = 12;
 const ITEM_GAP_DESKTOP_PX = 16;
 
-function getItemGap(containerWidth: number): number {
-  return containerWidth >= 640 ? ITEM_GAP_DESKTOP_PX : ITEM_GAP_MOBILE_PX;
+function getItemGap(containerWidth: number, dense: boolean): number {
+  if (containerWidth >= 640) return ITEM_GAP_DESKTOP_PX;
+  return dense ? ITEM_GAP_DENSE_PX : ITEM_GAP_MOBILE_PX;
 }
 
 function lookupAspectRatio(manifest: GalleryManifest | null, originalSrc: string): number {
@@ -26,6 +30,8 @@ type MasonryGalleryProps<T> = {
   getOriginalSrc: (item: T, index: number) => string;
   renderItem: (item: T, index: number) => ReactNode;
   className?: string;
+  /** Smaller items on phones, for long lists people skim. */
+  dense?: boolean;
 };
 
 export default function MasonryGallery<T>({
@@ -33,12 +39,14 @@ export default function MasonryGallery<T>({
   getOriginalSrc,
   renderItem,
   className = "",
+  dense = false,
 }: MasonryGalleryProps<T>) {
+  const phoneColumns = dense ? DENSE_PHONE_COLUMNS : 2;
   const containerRef = useRef<HTMLDivElement>(null);
   const getOriginalSrcRef = useRef(getOriginalSrc);
   getOriginalSrcRef.current = getOriginalSrc;
   const [manifest, setManifest] = useState<GalleryManifest | null>(null);
-  const [columnCount, setColumnCount] = useState(2);
+  const [columnCount, setColumnCount] = useState(phoneColumns);
   const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
@@ -62,7 +70,7 @@ export default function MasonryGallery<T>({
 
     const updateLayout = () => {
       const width = node.offsetWidth;
-      setColumnCount(getMasonryColumnCount(width));
+      setColumnCount(getMasonryColumnCount(width, phoneColumns));
       setContainerWidth(width);
     };
 
@@ -75,9 +83,9 @@ export default function MasonryGallery<T>({
       observer.disconnect();
       window.removeEventListener("resize", updateLayout);
     };
-  }, []);
+  }, [phoneColumns]);
 
-  const itemGap = getItemGap(containerWidth);
+  const itemGap = getItemGap(containerWidth, dense);
   const columnWidth =
     columnCount > 0 ? Math.max((containerWidth - itemGap * (columnCount - 1)) / columnCount, 1) : containerWidth;
 
@@ -93,7 +101,11 @@ export default function MasonryGallery<T>({
   );
 
   return (
-    <div ref={containerRef} className={`masonry-grid w-full ${className}`.trim()}>
+    <div
+      ref={containerRef}
+      data-dense={dense || undefined}
+      className={`masonry-grid w-full ${className}`.trim()}
+    >
       {columns.map((column, columnIndex) => (
         <div key={columnIndex} className="masonry-grid_column">
           {column.map(({ item, index }) => (

@@ -3,12 +3,13 @@ export type MasonryPlacedItem<T> = {
   index: number;
 };
 
-export function getMasonryColumnCount(containerWidth: number): number {
+/** `phoneColumns` applies below 560px, where a dense list can fit more than the usual two. */
+export function getMasonryColumnCount(containerWidth: number, phoneColumns = 2): number {
   if (containerWidth >= 1600) return 6;
   if (containerWidth >= 1280) return 5;
   if (containerWidth >= 960) return 4;
   if (containerWidth >= 560) return 3;
-  return 2;
+  return phoneColumns;
 }
 
 const DEFAULT_ASPECT_RATIO = 3 / 4;

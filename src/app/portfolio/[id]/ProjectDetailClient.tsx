@@ -310,6 +310,7 @@ export default function ProjectDetailClient({
                       </span>
                     </div>
                     <MasonryGallery
+                      dense
                       items={group.photos}
                       getOriginalSrc={(photo) => photo}
                       renderItem={(photo, index) => (
@@ -352,6 +353,7 @@ export default function ProjectDetailClient({
           >
           <PosterReveal>
           <MasonryGallery
+            dense
             items={shuffledPosters}
             getOriginalSrc={(poster) => poster}
             renderItem={(poster, index) => (

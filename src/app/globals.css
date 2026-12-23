@@ -860,6 +860,18 @@ html.dark[data-motion-tier="minimal"] .glass {
   }
 }
 
+/* Dense lists on phones: the gap and corners shrink with the items. */
+@media (max-width: 639.98px) {
+  .masonry-grid[data-dense],
+  .masonry-grid[data-dense] .masonry-grid_column {
+    gap: 0.5rem;
+  }
+
+  .masonry-grid[data-dense] .masonry-item {
+    border-radius: 0.625rem;
+  }
+}
+
 @keyframes year-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
