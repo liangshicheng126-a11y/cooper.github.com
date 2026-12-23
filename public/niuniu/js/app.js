@@ -56,7 +56,7 @@
     documentPage = null;
     html.removeAttribute('data-document-scroll');
     page.classList.remove('is-document-scroll');
-    window.scrollTo(0, 0);
+    jumpTo(0);
     page.querySelector('.scroll').scrollTop = top;
   }
 
@@ -69,7 +69,7 @@
     documentPage = page;
     page.classList.add('is-document-scroll');
     html.setAttribute('data-document-scroll', '');
-    window.scrollTo(0, top * scale);
+    jumpTo(top * scale);
     page.querySelector('.fixed-top').classList.toggle('is-scrolled', top > 1);
   }
 
@@ -83,25 +83,147 @@
     }
   };
 
-  /* iPhone Safari：往下滑时底部工具栏收起、往上滑又展开，可视高度跟着变。底部导航要停在「工具栏展开时」的位置不动，
-     所以把展开时的可视高度记下来写进 --nav-h，样式里从屏幕顶端往下量（css/style.css 的 html.nav-steady）。
-     - 页面刚打开时工具栏一定是展开的：手指第一次碰屏幕之前，以最新量到的为准；
-     - 之后只会改小、不会改大：变高是工具栏收起了，不理它；比记下的还矮，说明记下的不是展开时的高度，改成更矮的那个；
-     - 键盘弹出、横竖屏切换到一半时量到的高度太矮，双指放大时量到的不准，都不算。
-     只给 Safari 用；微信没有这条工具栏，别的浏览器工具栏在上面，都保持原来的定位。 */
-  var steadySafari = iphoneBrowser && /Version\/[\d.]+ Mobile\/\w+ Safari\//.test(navigator.userAgent);
-  var pinch0 = visual ? visual.scale : 1;
-  var navH = 0, navW = 0, lastVh = 0, touched = false;
-  if (steadySafari) window.addEventListener('touchstart', function () { touched = true; }, { capture: true, passive: true });
-  function holdTabbar(vw, vh) {
-    if (!steadySafari || (visual && Math.abs(visual.scale - pinch0) > 0.01)) return;
-    if (vw !== navW) { navW = vw; navH = 0; touched = false; }   // 横竖屏切换：重新量
-    var h = touched && navH ? Math.min(navH, Math.max(vh, window.innerHeight)) : vh;
-    if (vw <= 500 && (h / vw) / (screen.height / screen.width) > 0.7) navH = h;
-    if (navH) html.style.setProperty('--nav-h', navH + 'px');
-    html.classList.toggle('nav-steady', !!navH);
+  // 程序自己跳到某个滚动位置（不是手指滑的）：同时更新 navY，免得被当成「正在往上 / 往下滑」
+  function jumpTo(y) {
+    window.scrollTo(0, y);
+    navY = Math.max(0, window.scrollY);
   }
 
+  /* iPhone Safari：往下滑时底部工具栏收起、往上滑又展开，可视高度跟着变。底部导航要停在「工具栏展开时」的位置不动，
+     所以把展开时的可视高度记下来写进 --nav-h，样式里从屏幕顶端往下量（css/style.css 的 html.nav-steady）。
+     以前是「量到更矮的就记住，再也不改大」，只要有一瞬间量得偏矮（页面打开时被放大了一点、键盘或切换 App 的过渡），
+     导航就一直停得偏高，刷新才好。现在改成：
+     - 高度停稳了（约 0.4 秒没再变）才算数；正在打字、页面被放大、在后台、横着拿时量到的都不算；
+     - 往上滑、可视高度变矮并停稳 = 工具栏刚展开，这时量到的最准，以它为准并存在手机里，下次打开直接用；
+     - 没有往下滑，可视高度却变高了 = 之前记矮了，马上改回来；往下滑变高的是工具栏收起，不理它；
+     - 可视高度真的一直比记下的矮，导航先跟着上移，免得被挡住，但不记住，恢复了就回原位。
+     只给 Safari 用；微信没有这条工具栏，别的浏览器工具栏在上面，都保持原来的定位。 */
+  var steadySafari = iphoneBrowser && /Version\/[\d.]+ Mobile\/\w+ Safari\//.test(navigator.userAgent);
+  var navFit = html.classList.contains('native-fit');                    // ?native=1 测试模式：页面宽 375，由浏览器放大
+  var navW = navFit ? 375 : Math.min(screen.width, screen.height);        // 竖着拿时页面应有的宽度
+  var navZoom = navFit ? Math.min(screen.width, screen.height) / 375 : 1; // 没有被手指放大时的缩放
+  var navKey = 'niuniu.nav.v1.' + screen.width + 'x' + screen.height + (navFit ? 'n' : '');
+  var navH = 0;        // 现在用的高度（写进 --nav-h）
+  var navOpen = 0;     // 记下的「工具栏展开时」可视高度
+  var navSure = false; // navOpen 是不是在工具栏展开的那一刻量到的
+  var navFold = 0;     // 工具栏收起时的可视高度
+  var navLast = 0;     // 上一次停稳时量到的高度
+  var navSeen = 0, navAt = 0, navTimer = 0, navSaved = '';
+  var navY = 0, navDir = 0, navDown = false, navTouched = false;
+
+  function navOk(h) { return h > 0 && h < screen.height && (h / navW) / (screen.height / screen.width) > 0.7; }
+  function readNav() {   // 量现在的可视高度；这会儿量不准就返回 0
+    var el = document.activeElement;
+    if (document.hidden || Math.abs(window.innerWidth - navW) > 1) return 0;
+    if (visual && Math.abs(visual.scale - navZoom) > 0.002) return 0;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return 0;
+    var h = visual ? visual.height : 0;
+    if (window.innerHeight > h + 2) h = window.innerHeight;   // 键盘收起后 visual.height 有时会一直少一截，以 innerHeight 为准
+    return navOk(h) ? h : 0;
+  }
+  // 浏览器自己报的工具栏展开 / 收起高度（100svh / 100lvh）；两个一样说明这台手机上报得不准，返回 null
+  function unitHeights() {
+    var h = ['svh', 'lvh'].map(function (unit) {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:0;top:0;width:0;visibility:hidden;height:100' + unit;
+      document.body.appendChild(d);
+      var v = d.getBoundingClientRect().height;
+      document.body.removeChild(d);
+      return v;
+    });
+    return h[1] > h[0] + 8 ? { open: h[0], fold: h[1] } : null;
+  }
+  function saveNav() {
+    var text = JSON.stringify({ open: navOpen, fold: navFold });
+    if (text === navSaved) return;
+    navSaved = text;
+    try { localStorage.setItem(navKey, text); } catch (e) { /* 无痕模式等存不了就算了 */ }
+  }
+  function loadNav() {
+    try {
+      var o = JSON.parse(localStorage.getItem(navKey));
+      if (o && navOk(o.open)) { navOpen = o.open; navFold = navOk(o.fold) ? o.fold : 0; navSure = true; }
+    } catch (e) { /* 忽略 */ }
+  }
+  function paintNav() {
+    var h = navLast ? Math.min(navOpen, navLast) : navOpen;
+    if (!h || h === navH) return;
+    // 停在页面最底时换高度，页脚留白会跟着变，要继续停在最底
+    var end = navH && documentPage && window.scrollY > 0 && window.scrollY + window.innerHeight >= html.scrollHeight - 2;
+    navH = h;
+    html.style.setProperty('--nav-h', navH + 'px');
+    if (end) jumpTo(html.scrollHeight);
+  }
+  function settleNav(h) {   // h 已经停稳
+    var opened = navDir < 0 && navLast - h >= 20;   // 往上滑，变矮了一截：工具栏刚展开
+    if (opened || !navOpen) {
+      navOpen = h;
+      navSure = opened;
+      if (opened && !navFold) navFold = navLast;
+    } else if (h > navOpen + 1) {
+      var told = navSure ? null : unitHeights();
+      if (told && Math.abs(h - told.fold) > 2) told = null;
+      if (navDown && navDir > 0) {   // 往下滑变高：工具栏收起了
+        navFold = h;
+        // 还没等到过一次「刚展开」，记下的可能偏矮：浏览器报的收起高度和量到的对得上，就信它报的展开高度
+        if (told && told.open > navOpen + 8) navOpen = told.open;
+      } else if (!navDown && !told && Math.abs(h - navFold) > 2) {   // 没往下滑却变高，又不是收起时的高度：之前记矮了
+        navOpen = h;
+        navSure = false;
+      }
+    } else if (h < navOpen - 1 && !navSure && !navTouched) {
+      navOpen = h;
+    }
+    navLast = h;
+    navDir = 0;
+    navDown = false;
+    if (navSure) saveNav();
+    paintNav();
+  }
+  function tickNav() {
+    navTimer = 0;
+    var rest = navAt + 250 - performance.now();
+    if (rest > 0) { navTimer = setTimeout(tickNav, rest); return; }
+    var h = readNav();
+    if (h && h === navSeen) { if (h !== navLast || navDir) settleNav(h); return; }
+    navSeen = h;
+    if (h) navTimer = setTimeout(tickNav, 120);   // 隔一会儿再量一次，两次一样才算停稳
+  }
+  function checkNav() {
+    if (!steadySafari) return;
+    navAt = performance.now();
+    if (!navTimer) navTimer = setTimeout(tickNav, 250);
+  }
+  function holdTabbar(vw, vh) {
+    if (!steadySafari) return;
+    if (vw <= 500 && !navOpen) {   // 第一次：有存过的就用存的，没有就先用现在量到的（被放大时换算回来）
+      loadNav();
+      if (!navOpen) {
+        var h = readNav() || vh * (visual ? visual.scale : 1) / navZoom;
+        if (navOk(h)) navOpen = h;
+      }
+    }
+    paintNav();
+    html.classList.toggle('nav-steady', vw <= 500 && !!navH);
+    checkNav();
+  }
+  if (steadySafari) {
+    window.addEventListener('touchstart', function () { navTouched = true; }, { capture: true, passive: true });
+    window.addEventListener('scroll', function () {
+      var y = Math.max(0, window.scrollY), d = y - navY;
+      navY = y;
+      if (!d || !documentPage) return;
+      navDir = d;
+      if (d > 0) navDown = true;
+      checkNav();
+    }, { passive: true });
+    ['touchend', 'focusout', 'pageshow', 'orientationchange'].forEach(function (type) {
+      window.addEventListener(type, checkNav, { passive: true });
+    });
+    document.addEventListener('visibilitychange', checkNav);
+  }
+
+  var lastVh = 0;
   function layout() {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
@@ -125,7 +247,7 @@
     html.style.setProperty('--s', String(scale));
     html.style.setProperty('--H', H + 'px');
     holdTabbar(vw, vh);
-    if (keepEnd) window.scrollTo(0, html.scrollHeight);
+    if (keepEnd) jumpTo(html.scrollHeight);
   }
   layout();
   window.addEventListener('resize', function () {
@@ -513,7 +635,7 @@
     showPage(next);
     next.classList.add('is-document-scroll');
     documentPage = next;
-    window.scrollTo(0, yNext * scale);
+    jumpTo(yNext * scale);
     if (nextHead) nextHead.classList.toggle('is-scrolled', yNext > 1);
     tabbar.classList.remove('is-covered');
     setTabbar(to, false);
