@@ -821,7 +821,8 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
   /* 第一行跟着页面滚走，导航留在最上面 */
   .top { display: contents; }
   .top::before, .top::after { content: none; }
-  .top-row { display: flex; align-items: center; gap: 8px; width: calc(100% - 32px); margin: 0 auto; padding-top: 8px; }
+  /* 在最上面时，这一行不能被导航上方的遮挡盖住 */
+  .top-row { position: relative; z-index: 21; display: flex; align-items: center; gap: 8px; width: calc(100% - 32px); margin: 0 auto; padding-top: 8px; }
   .brand { margin: 0 auto 0 0; }
   .brand span { display: inline; }
   .home-link { min-height: 40px; margin: 0; padding: 0 10px 0 12px; }
@@ -841,8 +842,10 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
     background: rgba(7, 7, 9, 0.8);
     backdrop-filter: blur(20px);
     box-shadow: 0 -24px 0 12px var(--black);
-    clip-path: inset(-8px -16px 0);
+    clip-path: inset(-120px -16px 0);
   }
+  /* iPhone 的 Safari 会把滚走的内容画到状态栏下面，导航上方要一直遮到屏幕顶 */
+  .top nav::before { content: ""; position: absolute; inset: -120px -17px calc(100% + 1px); background: var(--black); pointer-events: none; }
   .top nav a { flex: 1 1 auto; padding: 0 8px; }
   .nav-line { bottom: 5px; }
   .stage-bar > :first-child { align-self: stretch; }
