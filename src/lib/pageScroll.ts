@@ -68,3 +68,9 @@ export function scrollPageTo(top: number, { instant = false, quick = false }: Sc
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top, behavior: instant || reduced ? "instant" : "smooth" });
 }
+
+/** Puts the page somewhere else in the same frame. Cheap enough to call for every wheel event. */
+export function jumpPageTo(top: number): void {
+  if (activeLenis) activeLenis.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo({ top, behavior: "instant" });
+}

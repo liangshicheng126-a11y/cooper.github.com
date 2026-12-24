@@ -17,6 +17,8 @@ export type WheelStep = {
   delta: number;
   /** A new step starts with this event. */
   step: boolean;
+  /** Comes from a mouse wheel with clicks, not from a trackpad. */
+  clicks: boolean;
 };
 
 export function createWheelSteps(): (event: WheelEvent) => WheelStep {
@@ -32,7 +34,7 @@ export function createWheelSteps(): (event: WheelEvent) => WheelStep {
     const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
     const delta = event.deltaY * unit;
     if (!delta || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-      return { direction: 0, delta: 0, step: false };
+      return { direction: 0, delta: 0, step: false, clicks: false };
     }
 
     const size = Math.abs(delta);
@@ -63,6 +65,6 @@ export function createWheelSteps(): (event: WheelEvent) => WheelStep {
       stepTime = now;
       slowest = size;
     }
-    return { direction, delta, step };
+    return { direction, delta, step, clicks };
   };
 }

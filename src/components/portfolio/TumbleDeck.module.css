@@ -1,17 +1,20 @@
-/* TumbleDeck — standing covers that tip over as the page scrolls (see the .tsx). */
+/* TumbleDeck — standing covers that tip over with the finger or the wheel (see the .tsx). */
 
-/* One screen for the stage plus a short scroll for every flip. */
+/*
+ * One screen for the stage plus a short scroll for every flip. On a phone that step is about
+ * the way the top edge of a falling cover travels, so the edge keeps up with the finger.
+ */
 .track {
   position: relative;
-  height: calc(100vh + var(--flips) * 44vh);
-  height: calc(100svh + var(--flips) * 44svh);
+  height: calc(100vh + var(--flips) * min(44vh, 420px));
+  height: calc(100svh + var(--flips) * min(44svh, 420px));
 }
 
 /* Snapping is switched on for touch screens only (see the .tsx). */
 .snap {
   position: absolute;
-  top: calc(var(--stop) * 44vh);
-  top: calc(var(--stop) * 44svh);
+  top: calc(var(--stop) * min(44vh, 420px));
+  top: calc(var(--stop) * min(44svh, 420px));
   left: 0;
   width: 1px;
   height: 1px;
