@@ -16,7 +16,7 @@ import TumbleDeck, { PhoneCover, ScreenCover, type DeckWork } from "@/components
 const COVERS = "/photos/portfolio/p2/covers/deck";
 
 export default function P2HubClient() {
-  const { t, language, mounted } = useTranslation();
+  const { t, mounted } = useTranslation();
   const tier = useMotionTier();
   const project = t.portfolio.projects.p2;
   const sub = t.portfolio.projectDetail.p2Subprojects;
@@ -27,7 +27,8 @@ export default function P2HubClient() {
   };
   const heroMask = heroMaskVariants(tier);
 
-  // Website covers are the real home page in the visitor's language where the site has it.
+  // Website covers are the real home page in one fixed language each, whatever the visitor reads:
+  // Korean for Daegu Aquarium and Seoul Dolsot, English for Seoul Smash Diner (the user's choice).
   const works = useMemo<DeckWork[]>(
     () => [
       {
@@ -35,7 +36,7 @@ export default function P2HubClient() {
         ...sub.daeguAquarium,
         href: "/portfolio/p2/daegu-aquarium/",
         linkLabel: sub.viewDetail,
-        cover: <ScreenCover src={`${COVERS}/daegu-aquarium${language === "zh" ? "-zh" : ""}.webp`} />,
+        cover: <ScreenCover src={`${COVERS}/daegu-aquarium.webp`} />,
       },
       {
         id: "smart-glasses",
@@ -61,7 +62,7 @@ export default function P2HubClient() {
         href: "https://seoul-dolsot.pages.dev/",
         external: true,
         linkLabel: sub.visitSite,
-        cover: <ScreenCover src={`${COVERS}/seoul-dolsot-${language === "ja" ? "en" : language}.webp`} />,
+        cover: <ScreenCover src={`${COVERS}/seoul-dolsot-ko.webp`} />,
       },
       {
         id: "hangzhou-box",
@@ -89,7 +90,7 @@ export default function P2HubClient() {
         href: "https://burger.cooper-github-com.pages.dev/",
         external: true,
         linkLabel: sub.visitSite,
-        cover: <ScreenCover src={`${COVERS}/seoul-smash-diner-${language === "ja" ? "en" : language}.webp`} />,
+        cover: <ScreenCover src={`${COVERS}/seoul-smash-diner-en.webp`} />,
       },
       {
         id: "niuniu",
@@ -120,7 +121,7 @@ export default function P2HubClient() {
         cover: <ScreenCover src={`${COVERS}/aurora.webp`} />,
       },
     ],
-    [sub, language],
+    [sub],
   );
 
   if (!mounted) {
