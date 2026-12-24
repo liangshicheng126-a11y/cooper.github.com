@@ -6,6 +6,19 @@
 
 const ENDPOINT = process.env.NEXT_PUBLIC_VISIT_LOG_URL ?? "https://log.cooperliang.top/api/hit";
 const LIVE_HOSTS = new Set(["cooperliang.top", "www.cooperliang.top"]);
+/**
+ * Cooper's other sites, which report their own time through log-admin/public/visit.js, and how
+ * each takes the visitor's number: after "?", or after "#" where the server refuses every address
+ * it does not know (the aquarium answers 403 to any "?"). List a site only once it carries
+ * visit.js, which takes the number back out of the address.
+ */
+const SISTER_SITES = new Map<string, "?" | "#">([
+  ["cooper1122.ccwu.cc", "?"],
+  ["cj-smart-glass.pages.dev", "?"],
+  ["seoul-dolsot.pages.dev", "?"],
+  ["hz-box.pages.dev", "?"],
+  ["burger-azure-rho.vercel.app", "?"],
+]);
 
 const VISITOR_KEY = "cooper-log-visitor";
 const VISIT_KEY = "cooper-log-visit";
@@ -34,6 +47,8 @@ type Visit = {
   nextClick: number;
   views: View[];
   clicks: Click[];
+  /** Someone moved, tapped, typed or turned the wheel: a person, not a program. */
+  touched?: boolean;
 };
 
 function randomId(length: number): string {
@@ -57,14 +72,35 @@ function writeStore(store: () => Storage, key: string, value: string): void {
   }
 }
 
+/** "Do not track me" browsers get a number for this page only. */
+function optedOut(): boolean {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
 function getVisitor(): string {
   const saved = readStore(() => localStorage, VISITOR_KEY);
   if (saved && /^[a-z0-9]{16}$/.test(saved)) return saved;
   const visitor = randomId(16);
-  // "Do not track me" browsers get a number for this page only.
-  const optedOut = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-  if (!optedOut) writeStore(() => localStorage, VISITOR_KEY, visitor);
+  if (!optedOut()) writeStore(() => localStorage, VISITOR_KEY, visitor);
   return visitor;
+}
+
+/**
+ * Hands the visitor's number to one of Cooper's other sites, so the log can tell that the person
+ * who clicked here is the one who stayed there. The link is put back right after the click, and the
+ * other site takes the number out of its address.
+ */
+function carryVisitor(link: HTMLAnchorElement, visitor: string): void {
+  const mark = SISTER_SITES.get(link.hostname);
+  if (!mark || optedOut()) return;
+  const plain = link.getAttribute("href");
+  const url = new URL(link.href);
+  if (mark === "?") url.searchParams.set("cv", visitor);
+  else if (!url.hash) url.hash = `cv=${visitor}`;
+  link.href = url.href;
+  window.setTimeout(() => {
+    if (plain !== null && link.href === url.href) link.setAttribute("href", plain);
+  });
 }
 
 function getVisit(): Visit {
@@ -160,6 +196,7 @@ export function startVisitLog(): VisitLog | null {
       r: visit.referrer,
       l: navigator.language,
       t: navigator.maxTouchPoints,
+      h: visit.touched ? 1 : 0,
       p: visit.views,
       c: visit.clicks,
     });
@@ -185,8 +222,10 @@ export function startVisitLog(): VisitLog | null {
     if ((isNew && view !== null) || sinceReport >= REPORT_MS) report();
   };
 
-  const onActive = () => {
+  const onActive = (event?: Event) => {
     lastActive = performance.now();
+    // A page can scroll itself, so scrolling alone does not prove a person.
+    if (event?.isTrusted && event.type !== "scroll") visit.touched = true;
   };
 
   const onVisibility = () => {
@@ -221,6 +260,7 @@ export function startVisitLog(): VisitLog | null {
     const url = isWeb ? `${link.origin}${link.pathname}` : link.protocol;
     visit.clicks = [...visit.clicks, [visit.nextClick++, page, url, elapsed()] as Click].slice(-MAX_CLICKS);
     report();
+    if (isWeb) carryVisitor(link, visitor);
   };
 
   const timer = window.setInterval(tick, TICK_MS);
