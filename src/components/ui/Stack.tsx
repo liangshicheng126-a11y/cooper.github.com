@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
@@ -26,9 +26,20 @@ type StackProps = {
   ariaLabel?: string;
 };
 
+type FlightDirection = 1 | -1;
+
+// Left: the pile fans out to the right, so this side is clear and stays on screen.
+const DEFAULT_DIRECTION: FlightDirection = -1;
+
+/** "out": sliding clear of the pile, still on top. "back": tucking in underneath. */
+type Flight = { direction: FlightDirection; phase: "out" | "back"; dragged: boolean };
+
 type CardRotateProps = {
   children: ReactNode;
-  onSendToBack: () => void;
+  onSendToBack: (direction: FlightDirection, dragged: boolean) => void;
+  onFlightCleared: () => void;
+  onFlightLanded: () => void;
+  flight?: Flight;
   sensitivity: number;
   disableDrag: boolean;
   enableClick: boolean;
@@ -37,9 +48,23 @@ type CardRotateProps = {
   animationConfig: AnimationConfig;
 };
 
+// Sending a photo to the back is one loop: out past the edge of the pile, then
+// in underneath it. The layer only changes at the far point, where the photo is
+// clear of the others and momentarily still, so the swap itself is never seen.
+const FLIGHT_OUT_SECONDS = 0.44;
+const FLIGHT_BACK_SECONDS = 0.6;
+const FLIGHT_TURN_DEG = 34;
+/** Of the photo's own width; the turn and the smaller back slot cover the rest. */
+const FLIGHT_REACH = 0.92;
+const EASE_IN_OUT_SINE = [0.37, 0, 0.63, 1] as const;
+const EASE_OUT_CUBIC = [0.33, 1, 0.68, 1] as const;
+
 function CardRotate({
   children,
   onSendToBack,
+  onFlightCleared,
+  onFlightLanded,
+  flight,
   sensitivity,
   disableDrag,
   enableClick,
@@ -47,67 +72,83 @@ function CardRotate({
   zIndex,
   animationConfig,
 }: CardRotateProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Sideways distance at which the turned photo no longer overlaps the pile.
+  const reach = useRef(280);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useTransform(y, [-100, 100], [12, -12]);
-  const rotateY = useTransform(x, [-100, 100], [-12, 12]);
+  const rotateY = useTransform(x, (value) => {
+    const progress = Math.max(-1, Math.min(1, value / reach.current));
+    return FLIGHT_TURN_DEG * Math.sin((progress * Math.PI) / 2);
+  });
   const didDrag = useRef(false);
-  const [returning, setReturning] = useState(false);
+  const flightCallbacks = useRef({ onFlightCleared, onFlightLanded });
+  const phase = flight?.phase;
+  const direction = flight?.direction ?? DEFAULT_DIRECTION;
+  const dragged = flight?.dragged ?? false;
+  const interactive = isTop && !phase;
 
-  const resetDrag = useCallback(() => {
-    // Finalize a return without leaving drag offsets on its stack slot.
+  useEffect(() => {
+    flightCallbacks.current = { onFlightCleared, onFlightLanded };
+  }, [onFlightCleared, onFlightLanded]);
+
+  useEffect(() => {
+    const element = cardRef.current;
+    if (!element) return;
+    const measure = () => {
+      if (element.offsetWidth) reach.current = element.offsetWidth * FLIGHT_REACH;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [disableDrag]);
+
+  useEffect(() => {
+    if (!phase) return;
+    // Starting after the reorder avoids competing with Framer's drag-end animation.
+    x.stop();
+    y.stop();
+    const out = phase === "out";
+    const transition = {
+      duration: out ? FLIGHT_OUT_SECONDS : FLIGHT_BACK_SECONDS,
+      // A flicked photo is already moving, so it only has to slow down.
+      ease: out && dragged ? EASE_OUT_CUBIC : EASE_IN_OUT_SINE,
+    };
+    const moveX = animate(x, out ? direction * reach.current : 0, transition);
+    const moveY = animate(y, out ? y.get() * 0.4 - reach.current * 0.05 : 0, transition);
+    let active = true;
+    void Promise.all([moveX, moveY]).then(() => {
+      if (!active) return;
+      if (out) flightCallbacks.current.onFlightCleared();
+      else flightCallbacks.current.onFlightLanded();
+    });
+    return () => {
+      active = false;
+      moveX.stop();
+      moveY.stop();
+    };
+  }, [phase, direction, dragged, x, y]);
+
+  useEffect(() => {
+    // Reduced motion drops any offset instead of animating it away.
+    if (!disableDrag) return;
     x.stop();
     y.stop();
     x.set(0);
     y.set(0);
-  }, [x, y]);
-
-  useEffect(() => {
-    if (isTop) {
-      // A very fast full cycle can expose a photo before its return finishes.
-      if (returning) {
-        resetDrag();
-        setReturning(false);
-      }
-      return;
-    }
-
-    if (!returning || disableDrag) {
-      resetDrag();
-      if (returning) setReturning(false);
-      return;
-    }
-
-    // Reorder first, then return the outgoing photo behind the fixed slots.
-    // Starting here also avoids competing with Framer's drag-end animation.
-    const transition = { type: "spring" as const, stiffness: animationConfig.stiffness, damping: animationConfig.damping };
-    const returnX = animate(x, 0, transition);
-    const returnY = animate(y, 0, transition);
-    let active = true;
-    void Promise.all([returnX, returnY]).then(() => {
-      if (!active) return;
-      resetDrag();
-      setReturning(false);
-    });
-    return () => {
-      active = false;
-      returnX.stop();
-      returnY.stop();
-    };
-  }, [isTop, returning, disableDrag, animationConfig.stiffness, animationConfig.damping, resetDrag, x, y]);
+  }, [disableDrag, x, y]);
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
     const passedThreshold =
       Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity;
 
+    x.stop();
+    y.stop();
     if (passedThreshold) {
-      x.stop();
-      y.stop();
-      setReturning(true);
-      onSendToBack();
+      onSendToBack(info.offset.x > sensitivity / 3 ? 1 : DEFAULT_DIRECTION, true);
     } else {
-      x.stop();
-      y.stop();
       animate(x, 0, { type: "spring", ...animationConfig });
       animate(y, 0, { type: "spring", ...animationConfig });
     }
@@ -119,15 +160,16 @@ function CardRotate({
     rotateX,
     rotateY,
     zIndex,
-    pointerEvents: isTop && !returning ? ("auto" as const) : ("none" as const),
+    pointerEvents: interactive ? ("auto" as const) : ("none" as const),
   };
 
   if (disableDrag) {
     return (
       <motion.div
+        ref={cardRef}
         className={styles.rotateDisabled}
         style={commonStyle}
-        onClick={() => enableClick && onSendToBack()}
+        onClick={() => enableClick && onSendToBack(DEFAULT_DIRECTION, false)}
       >
         {children}
       </motion.div>
@@ -136,9 +178,10 @@ function CardRotate({
 
   return (
     <motion.div
+      ref={cardRef}
       className={styles.rotate}
       style={commonStyle}
-      drag={isTop && !returning}
+      drag={interactive}
       dragMomentum={false}
       dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
       dragElastic={0.58}
@@ -151,9 +194,9 @@ function CardRotate({
       }}
       onDragEnd={handleDragEnd}
       onClick={() => {
-        if (enableClick && !didDrag.current) onSendToBack();
+        if (enableClick && !didDrag.current) onSendToBack(DEFAULT_DIRECTION, false);
       }}
-      data-stack-returning={returning || undefined}
+      data-stack-flight={phase}
     >
       {children}
     </motion.div>
@@ -182,12 +225,21 @@ export default function Stack({
     setStack(cards.map((content, index) => ({ id: index + 1, content })));
   }, [cards]);
 
+  const [flights, setFlights] = useState<Record<number, Flight>>({});
+
   const rotations = useMemo(
     () => cards.map((_, index) => (randomRotation ? ((index * 7 + 3) % 9) - 4 : 0)),
     [cards, randomRotation],
   );
 
-  const sendToBack = (id: number) => {
+  const sendToBack = (id: number, direction: FlightDirection = DEFAULT_DIRECTION, dragged = false) => {
+    if (!reduced) {
+      // Quick taps may overlap, but always leave settled photos to look at.
+      if (flights[id] || Object.keys(flights).length >= Math.max(1, stack.length - 2)) return;
+      if (stack.length > 1) {
+        setFlights((current) => ({ ...current, [id]: { direction, phase: "out", dragged } }));
+      }
+    }
     setStack((current) => {
       if (current.length < 2) return current;
       const next = [...current];
@@ -199,6 +251,24 @@ export default function Stack({
     });
   };
 
+  const tuckUnder = (id: number) => {
+    setFlights((current) =>
+      current[id] ? { ...current, [id]: { ...current[id], phase: "back" } } : current,
+    );
+  };
+
+  const land = (id: number) => {
+    setFlights((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (reduced) setFlights({});
+  }, [reduced]);
+
   useEffect(() => {
     if (!autoplay || reduced || stack.length < 2 || isPaused) return;
 
@@ -208,7 +278,7 @@ export default function Stack({
     }, autoplayDelay);
 
     return () => window.clearInterval(interval);
-  }, [autoplay, autoplayDelay, isPaused, reduced, stack]);
+  }, [autoplay, autoplayDelay, isPaused, reduced, stack, flights]);
 
   const topCard = stack[stack.length - 1];
 
@@ -232,12 +302,17 @@ export default function Stack({
         return (
           <CardRotate
             key={card.id}
-            onSendToBack={() => sendToBack(card.id)}
+            onSendToBack={(direction, dragged) => sendToBack(card.id, direction, dragged)}
+            onFlightCleared={() => tuckUnder(card.id)}
+            onFlightLanded={() => land(card.id)}
+            flight={flights[card.id]}
             sensitivity={sensitivity}
             disableDrag={reduced}
             enableClick={sendToBackOnClick || reduced}
             isTop={isTop}
-            zIndex={index + 1}
+            // An outgoing photo already owns the back slot but stays above the pile
+            // until it is clear. With two in the air, the earlier one is higher.
+            zIndex={flights[card.id]?.phase === "out" ? stack.length + index + 1 : index + 1}
             animationConfig={animationConfig}
           >
             <div

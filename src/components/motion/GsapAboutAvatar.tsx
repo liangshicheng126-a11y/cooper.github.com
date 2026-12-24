@@ -161,7 +161,7 @@ export default function GsapAboutAvatar({
   );
 
   return (
-    <div ref={wrapperRef} data-about-gallery={mobileGallery ? "mobile" : "desktop"} className="w-full h-full aspect-[4/5] max-h-[36rem]">
+    <div ref={wrapperRef} data-about-gallery={mobileGallery ? "mobile" : "desktop"} className="mx-auto w-[17.5rem] max-w-full aspect-[28/33] md:mx-0 md:w-full md:h-full md:aspect-[4/5] md:max-h-[36rem]">
       <GsapGlassHover
         accent={ACCENT}
         variant="avatar"
@@ -205,7 +205,7 @@ export default function GsapAboutAvatar({
         <div
           ref={badgeRef}
           data-gsh-badge
-          className="absolute -bottom-5 -left-3 sm:-bottom-6 sm:-left-6 z-30 w-32 h-32 sm:w-36 sm:h-36 rounded-full shadow-2xl border border-white/30 overflow-hidden text-center flex flex-col items-center justify-center will-change-transform pointer-events-none"
+          className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 z-30 w-24 h-24 md:w-36 md:h-36 rounded-full shadow-2xl border border-white/30 overflow-hidden text-center flex flex-col items-center justify-center will-change-transform pointer-events-none"
           style={{
             background:
               "radial-gradient(circle at 30% 30%, rgba(99,102,241,0.95), rgba(79,70,229,0.9) 45%, rgba(67,56,202,0.95))",
@@ -215,10 +215,10 @@ export default function GsapAboutAvatar({
             className="absolute inset-0 bg-black/40 pointer-events-none"
             aria-hidden
           />
-          <span className="relative z-10 text-4xl sm:text-5xl font-bold leading-none text-white tabular-nums">
+          <span className="relative z-10 text-3xl md:text-5xl font-bold leading-none text-white tabular-nums">
             5+
           </span>
-          <span className="relative z-10 mt-1.5 px-3 text-xs sm:text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
+          <span className="relative z-10 mt-1 md:mt-1.5 px-2 md:px-3 text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
             {experienceLabel}
           </span>
         </div>
