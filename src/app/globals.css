@@ -1726,6 +1726,14 @@ select option {
   overflow: visible;
 }
 
+/* Touch or stacked buttons: the invisible magnet area of the lower button covered the upper one. */
+@media (hover: none), (max-width: 639px) {
+  .hero-section-responsive .hero-cta-magnet {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
 .hero-section-responsive .hero-cta-magnet:first-child a {
   color: #09090b !important;
   background: #f4f4f5 !important;

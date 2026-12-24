@@ -89,6 +89,8 @@ export default function HomeSection() {
             zIndex: 0,
             duration: 0.2,
             overwrite: "auto",
+            // Back to z-index: auto, or this wrapper traps its button below the neighbour's magnet area.
+            onComplete: () => gsap.set(magnetWrapper, { clearProps: "zIndex" }),
           });
         }
         gsap.to(btn, {
@@ -185,7 +187,7 @@ export default function HomeSection() {
 
           {/* gap, not space-x: each Magnet wrapper sets an inline negative margin that cancels space-x. */}
           <motion.div variants={heroSoft} className="hero-actions relative z-[80] overflow-visible flex flex-col sm:flex-row sm:items-center gap-3">
-            <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative z-0">
+            <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative" innerClassName="relative z-[1]">
               <Link
                 ref={portfolioBtnRef}
                 href={sectionHref("portfolio")}
@@ -196,7 +198,7 @@ export default function HomeSection() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Magnet>
-            <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative z-0">
+            <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative" innerClassName="relative z-[1]">
               <Link
                 ref={aboutBtnRef}
                 href={sectionHref("about")}
