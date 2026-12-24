@@ -57,7 +57,7 @@ export default function P2SubClient({
 
   const live =
     subId === "daegu-aquarium"
-      ? { href: "https://daegu-aquarium.pages.dev/", label: sub.daeguAquarium.liveDemo }
+      ? { href: "https://daeguaqua-site.pages.dev/", label: sub.daeguAquarium.liveDemo }
       : subId === "smart-glasses"
         ? { href: "https://cj-smart-glass.pages.dev/", label: sub.smartGlasses.liveDemo }
         : null;
