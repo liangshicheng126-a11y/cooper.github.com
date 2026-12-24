@@ -11,7 +11,7 @@ export const SITES = [
   { key: "glasses", name: "CJ Smart Glass", url: "https://cj-smart-glass.pages.dev/", hosts: ["cj-smart-glass.pages.dev"] },
   { key: "dolsot", name: "首尔石锅", url: "https://seoul-dolsot.pages.dev/", hosts: ["seoul-dolsot.pages.dev"] },
   { key: "hangzhou", name: "盒子里的杭州", url: "https://hz-box.pages.dev/", hosts: ["hz-box.pages.dev"] },
-  { key: "burger", name: "首尔碎压汉堡店", url: "https://burger-azure-rho.vercel.app/", hosts: ["burger-azure-rho.vercel.app", "burger.cooper-github-com.pages.dev"] },
+  { key: "burger", name: "首尔碎压汉堡店", url: "https://burger.cooper-github-com.pages.dev/", hosts: ["burger.cooper-github-com.pages.dev", "burger-azure-rho.vercel.app"] },
   { key: "aurora", name: "AURORA 座舱", url: "https://cooperliang.top/aurora/", hosts: ["cooperliang.top", "www.cooperliang.top"], path: "/aurora" },
   { key: "xinggui", name: "星轨", url: "https://cooper1122.ccwu.cc/xinggui/", hosts: ["cooper1122.ccwu.cc"], path: "/xinggui" },
 ];
