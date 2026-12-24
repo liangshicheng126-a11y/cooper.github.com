@@ -19,6 +19,7 @@ const SISTER_SITES = new Map<string, "?" | "#">([
   ["seoul-dolsot.pages.dev", "?"],
   ["hz-box.pages.dev", "?"],
   ["burger-azure-rho.vercel.app", "?"],
+  ["burger.cooper-github-com.pages.dev", "?"],
 ]);
 
 /** Works in a folder of this domain, which opens from mainland China more often than other addresses do. */

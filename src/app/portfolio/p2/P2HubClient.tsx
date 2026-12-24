@@ -85,7 +85,8 @@ export default function P2HubClient() {
       {
         id: "seoul-smash-diner",
         ...sub.seoulSmashDiner,
-        href: "https://burger-azure-rho.vercel.app/",
+        // The same live site as burger-azure-rho.vercel.app, at an address mainland China can reach (branch "burger").
+        href: "https://burger.cooper-github-com.pages.dev/",
         external: true,
         linkLabel: sub.visitSite,
         cover: <ScreenCover src={`${COVERS}/seoul-smash-diner-${language === "ja" ? "en" : language}.webp`} />,
