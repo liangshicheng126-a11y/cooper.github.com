@@ -124,6 +124,14 @@ p { white-space: nowrap; }
   isolation: isolate;
   contain: layout paint;
 }
+/* 电脑上：手机外面铺品牌背景（荧光绿球场 + 放大的牛头，手机正好是牛的脸），外壳留一圈荧光绿把手机和黑色牛头分开。
+   只认脚本写好的 frame：手机上脚本没跑完前不会闪出背景，也不会去下载这两张图。 */
+html[data-mode="frame"] .viewport {
+  background:
+    url("../assets/desk/bull.svg") 50% 5vh / min(84vw, 122vh) auto no-repeat,
+    #cff434 url("../assets/desk/court.svg") center / cover no-repeat;
+}
+html[data-mode="frame"] .device { box-shadow: 0 0 0 1.5px #2b2b2e inset, 0 0 0 14px #cff434; }
 /* 手机上全屏，不画外壳 */
 /* 手机上不用 position: fixed：一个「固定在屏幕上、整屏大小」的外框会被 iPhone Safari 当成底栏，
    把底部工具栏那一块涂成实心底色（而且页面一打开就记住，之后整页滚动也不恢复），内容就透不到工具栏后面。
