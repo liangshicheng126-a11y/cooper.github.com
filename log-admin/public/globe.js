@@ -52,7 +52,7 @@ function apart(a, b) {
 
 export function globeView({ onPick }) {
   const canvas = h("canvas", { "aria-hidden": "true" });
-  // 标签只是给鼠标和手指的捷径；键盘和读屏软件用旁边的城市列表，内容一样而且更全。
+  // 标签只是给鼠标和手指的捷径；键盘和读屏软件用「按城市看」里的列表，内容一样而且更全。
   const pins = h("div", { class: "pins", "aria-hidden": "true" });
   const node = h("div", { class: "globe" }, canvas, pins);
 

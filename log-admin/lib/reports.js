@@ -7,6 +7,8 @@ const LIVE_MS = 40_000;
 const PAGE_SIZE = 15;
 /** People kept per site; the totals beside them count everyone. */
 const MAX_PEOPLE = 60;
+/** The latest visitors named on the overview. */
+const RECENT = 6;
 
 /** The owner's own browsers never appear anywhere. */
 const OTHERS = "visitor NOT IN (SELECT visitor FROM own)";
@@ -44,7 +46,7 @@ export async function getSummary(db, params, cf = {}) {
   const bind = (sql, ...more) => db.prepare(sql).bind(from, to, ...more);
   const step = (condition) => `COUNT(DISTINCT CASE WHEN ${condition} THEN visitor END)`;
 
-  const [totals, before, days, pages, places, sources, devices, clicks, live, edges] = await db.batch([
+  const [totals, before, days, pages, places, sources, devices, clicks, live, edges, recent] = await db.batch([
     bind(
       `SELECT COUNT(DISTINCT visitor) AS visitors, COUNT(*) AS visits, COALESCE(SUM(ms), 0) AS ms,
               ${step(STEPS.works)} AS works, ${step(STEPS.cases)} AS cases, ${step(STEPS.contact)} AS contact
@@ -80,6 +82,15 @@ export async function getSummary(db, params, cf = {}) {
               (SELECT COUNT(*) FROM visits WHERE started_at >= ?1 AND started_at < ?2 AND bot = 1 AND ${OTHERS}) AS bots,
               (SELECT COUNT(*) FROM own) AS own`,
     ),
+    // One row per person: their latest visit. With MAX(), SQLite takes the other columns from that visit.
+    bind(
+      `SELECT latest.*,
+              (SELECT COUNT(DISTINCT page) FROM views WHERE visit = latest.id) AS seen,
+              (SELECT page FROM views WHERE visit = latest.id GROUP BY page ORDER BY SUM(ms) DESC LIMIT 1) AS longest
+       FROM (SELECT id, visitor, nth, MAX(started_at) AS started_at, last_at, ms, country, region, city, device, browser
+             FROM visits WHERE ${inRange} GROUP BY visitor ORDER BY last_at DESC LIMIT ${RECENT}) AS latest
+       ORDER BY latest.last_at DESC`,
+    ),
   ]);
   const { works, cases, contact, ...sums } = totals.results[0];
   return {
@@ -89,6 +100,7 @@ export async function getSummary(db, params, cf = {}) {
     steps: { works, cases, contact },
     pages: pages.results,
     places: places.results,
+    recent: recent.results,
     sources: sources.results,
     devices: devices.results,
     clicks: clicks.results,

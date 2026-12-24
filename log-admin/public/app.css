@@ -281,7 +281,7 @@ main, .foot { width: min(1408px, 100% - var(--edge) * 2); margin: 0 auto; }
   z-index: 1;
   grid-area: 2 / 1;
   display: grid;
-  grid-template-columns: 336px 248px;
+  grid-template-columns: 336px 304px;
   justify-content: space-between;
   align-items: center;
   padding: 8px 0 16px;
@@ -358,8 +358,32 @@ main, .foot { width: min(1408px, 100% - var(--edge) * 2); margin: 0 auto; }
 .pin.is-held::before { border-top-color: var(--white); }
 .pin.is-here { color: var(--muted); pointer-events: none; }
 
-.places h2 { padding: 0 12px 8px; }
-.places p { padding: 0 12px; }
+.recent h2 { padding: 0 12px 4px; }
+.recent p { padding: 0 12px; }
+.recent-more { display: flex; justify-content: space-between; }
+.person {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background-color 0.15s;
+}
+.person .face { grid-row: 1 / 4; margin-top: 1px; }
+.person-line { grid-column: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.person-line > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.person-line > :last-child { flex: none; font-variant-numeric: tabular-nums; }
+/* 地名要看得全，放不下时省略的是设备 */
+.is-place > :first-child { flex: 0 1 auto; max-width: 100%; }
+.is-place > :last-child { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.person-line b + small { margin-left: 8px; }
+.person .is-live { display: flex; align-items: center; gap: 6px; color: var(--white); }
+.person .is-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--white); animation: breathe 2.4s ease-in-out infinite; }
+/* 电脑首屏的高度只放得下 4 位 */
+@media (min-width: 901px) {
+  .recent li:nth-child(n + 5) { display: none; }
+}
 .place {
   display: flex;
   align-items: center;
@@ -460,8 +484,8 @@ main, .foot { width: min(1408px, 100% - var(--edge) * 2); margin: 0 auto; }
 .mini li > .mini-name:only-child { display: block; line-height: 32px; }
 .mini .num { flex: none; color: var(--muted); }
 
-[data-busy] :is(.lead, .places, .strip), .columns[data-busy] { opacity: 0.5; }
-.lead, .places, .strip, .columns { transition: opacity 0.18s; }
+[data-busy] :is(.lead, .recent, .strip), .columns[data-busy] { opacity: 0.5; }
+.lead, .recent, .strip, .columns { transition: opacity 0.18s; }
 
 /* ---------- 各章 ---------- */
 
@@ -733,7 +757,7 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
   .chip:hover { background: rgba(165, 180, 252, 0.26); }
   .button:hover { background: #d4d4d8; }
   .button.is-quiet:hover { background: var(--hover); }
-  .place:hover, .step:hover:not(:disabled), .visit-row:hover, .ranking button:hover { background: var(--hover); }
+  .place:hover, .person:hover, .step:hover:not(:disabled), .visit-row:hover, .ranking button:hover { background: var(--hover); }
   .place:hover { color: var(--white); }
   .cell-link:hover .icon { translate: 0 2px; }
   .plot .bar:hover::before { background: var(--hover); }
@@ -747,7 +771,7 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
 /* ---------- 窄一些的屏幕 ---------- */
 
 @media (max-width: 1279px) {
-  .stage-body { grid-template-columns: 304px 224px; }
+  .stage-body { grid-template-columns: 304px 272px; }
   .globe { --room-left: 296px; --room-right: 296px; }
   .strip { grid-template-columns: 1.3fr 1fr; }
   .cell:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -780,8 +804,8 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
   .lead { order: 2; margin-top: 24px; }
   .stage-bar > :last-child { z-index: 2; order: 3; align-self: flex-end; margin: 24px 0 -40px; }
   .globe { --room-left: 0px; --room-right: 0px; order: 4; height: 340px; margin: 0 calc(var(--edge) * -1); }
-  .places { margin: 0 -12px; }
-  .places ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .recent { margin: 0 -12px; }
+  .recent ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
   .strip { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-top: 24px; }
   .cell { padding: 24px 0; }
   .cell + .cell { border-left: 0; border-top: 1px solid var(--line); }
@@ -823,7 +847,7 @@ mark { border-radius: 3px; background: rgba(165, 180, 252, 0.3); color: var(--wh
   .nav-line { bottom: 5px; }
   .stage-bar > :first-child { align-self: stretch; }
   .stage .choices:not(.is-small) button, .stage .choices:not(.is-small) .choices-top span { flex: 1 1 auto; padding: 0 8px; }
-  .places ol { grid-template-columns: minmax(0, 1fr); }
+  .recent ol { grid-template-columns: minmax(0, 1fr); }
   .count strong { font-size: 64px; line-height: 64px; }
   .digit-strip span { height: 64px; }
   .facts { grid-template-columns: repeat(2, 1fr); }

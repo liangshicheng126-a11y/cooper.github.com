@@ -305,6 +305,8 @@ function build() {
     state,
     onRange: setRange,
     onPlace: (place) => setFilter("places", JSON.stringify([placeKey(place)]), place.name),
+    onVisitor: (visitor) => setFilter("visitor", visitor, `${visitorCode(visitor)}的全部访问`),
+    onVisits: () => (clearFilter(), goTo("visits")),
     onSlot: (slot) => {
       state.slot = { from: slot.from, to: slot.to, label: slot.label };
       state.filter = null;

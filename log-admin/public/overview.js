@@ -1,10 +1,10 @@
 /** 总览：一屏看完重点。每个点是一位访客。 */
 import { digest } from "./digest.js";
 import { area, choices, h, icon } from "./dom.js";
-import { DAY, addDays, daySlot, dayName, lasted, midnight, shortDay, two } from "./format.js";
+import { DAY, addDays, clock, daySlot, dayName, face, lasted, midnight, moment, shortDay, two, visitorCode } from "./format.js";
 import { globeView } from "./globe.js";
 import { enter, enterRows, play, rollNumber } from "./motion.js";
-import { placeKey, placeName, spotOf, townName } from "./names.js";
+import { APPS, DEVICES, pageName, placeKey, placeName, spotOf, townName } from "./names.js";
 import { openPanel } from "./panel.js";
 import { SITES } from "./sites.js";
 
@@ -242,21 +242,15 @@ function compare({ totals, before, first }, range) {
 
 /* ---------- 组装 ---------- */
 
-export function overview({ state, onRange, onPlace, onSlot, onStep, onSites, onUpdates }) {
+export function overview({ state, onRange, onPlace, onVisitor, onVisits, onSlot, onStep, onSites, onUpdates }) {
   const globe = globeView({ onPick: onPlace });
   const count = h("strong", {}, "–");
   const compared = h("p", { class: "compare" });
   const words = area(h("p", { class: "digest" }), (parts) => parts.map((part) => (Array.isArray(part) ? h("b", {}, part[0]) : part)));
   const facts = area(h("dl", { class: "facts" }), (rows) => rows.map(([name, value, live]) => h("div", {}, h("dt", {}, name), h("dd", { class: live && "is-live" }, value))));
-  /** 城市列表里的一行。在首屏上，鼠标移到哪一行，地球就转到哪里。 */
-  const placeRow = (place, live, pick, spin) => {
+  /** 城市列表里的一行。 */
+  const placeRow = (place, live, pick) => {
     const key = placeKey(place);
-    const hold = spin && {
-      onPointerenter: (event) => event.pointerType === "mouse" && globe.hold(key),
-      onPointerleave: () => globe.release(),
-      onFocus: (event) => event.currentTarget.matches(":focus-visible") && globe.hold(key),
-      onBlur: () => globe.release(),
-    };
     return h(
       "li",
       {},
@@ -268,7 +262,6 @@ export function overview({ state, onRange, onPlace, onSlot, onStep, onSites, onU
           "data-key": `place-${key}`,
           "aria-label": `${placeName(place)}：${place.visitors} 位访客，只看这里的访问`,
           onClick: () => pick({ ...place, name: placeName(place) }),
-          ...hold,
         },
         h("span", { class: "place-name" }, h("i", { class: live.includes(key) ? "lamp is-live" : "lamp" }), placeName(place)),
         h("span", { class: "num" }, `${place.visitors} 位`),
@@ -282,13 +275,50 @@ export function overview({ state, onRange, onPlace, onSlot, onStep, onSites, onU
       body: h("ol", { class: "places-all" }, places.map((place) => placeRow(place, live, (picked) => (leave(), onPlace(picked))))),
     });
   };
-  const list = area(h("div", { class: "places" }), (data, motion) => {
-    const rows = data.places.slice(0, 6).map((place) => placeRow(place, data.live, onPlace, true));
+  /** 最近来过的一位：最近那次访问的时间、地点、设备、看了什么。鼠标移到哪一行，地球就转到哪里。 */
+  const personRow = (person) => {
+    const key = placeKey(person);
+    const often = person.nth > 1 ? `第 ${person.nth} 次来` : "第一次来";
+    const at = moment(person.started_at);
+    const when = person.live ? "正在浏览" : at.includes(":") ? at : `${at} ${clock(person.started_at)}`;
+    const tool = `${DEVICES[person.device] ?? DEVICES.other}，${APPS[person.browser] ?? APPS.other}`;
+    const what = person.seen > 1 ? `看了 ${person.seen} 个页面，最久：${pageName(person.longest)}` : person.seen ? `只看了${pageName(person.longest)}` : "打开后马上离开";
+    return h(
+      "li",
+      {},
+      h(
+        "button",
+        {
+          type: "button",
+          class: "person",
+          "data-key": `person-${person.visitor}`,
+          "aria-label": `${visitorCode(person.visitor)}，${often}，${when}，${placeName(person)}，${tool}，${what}，停留 ${lasted(person.ms)}。看这位访客的全部访问`,
+          onClick: () => onVisitor(person.visitor),
+          onPointerenter: (event) => event.pointerType === "mouse" && globe.hold(key),
+          onPointerleave: () => globe.release(),
+          onFocus: (event) => event.currentTarget.matches(":focus-visible") && globe.hold(key),
+          onBlur: () => globe.release(),
+        },
+        face(person.visitor),
+        h("span", { class: "person-line" }, h("span", {}, h("b", {}, visitorCode(person.visitor)), h("small", {}, often)), h("small", { class: person.live ? "is-live" : "" }, when)),
+        h("span", { class: "person-line is-place" }, h("span", {}, placeName(person)), h("small", {}, tool)),
+        h("span", { class: "person-line" }, h("small", {}, what), h("small", {}, lasted(person.ms))),
+      ),
+    );
+  };
+  const list = area(h("div", { class: "recent" }), (data, motion) => {
+    const rows = data.recent.map(personRow);
     if (motion) enterRows(rows, { delay: 200, lift: 8 });
     return [
-      h("h2", {}, "访客在哪里"),
-      rows.length ? h("ol", {}, rows) : h("p", { class: "muted" }, "有访客后，所在的城市会列在这里。"),
-      data.places.length > 6 && h("button", { type: "button", class: "text-button", "data-key": "places-all", onClick: () => openPlaces(data) }, `看全部 ${data.places.length} 个地方`),
+      h("h2", {}, "最近访问的人"),
+      rows.length ? h("ol", {}, rows) : h("p", { class: "muted" }, "这段时间还没有访客。有人来过后，会列在这里。"),
+      rows.length > 0 &&
+        h(
+          "div",
+          { class: "recent-more" },
+          h("button", { type: "button", class: "text-button", "data-key": "recent-all", onClick: onVisits }, "看全部访问"),
+          h("button", { type: "button", class: "text-button", "data-key": "places-all", onClick: () => openPlaces(data) }, `按城市看（${data.places.length}）`),
+        ),
     ];
   });
 
@@ -349,7 +379,8 @@ export function overview({ state, onRange, onPlace, onSlot, onStep, onSites, onU
       const live = summary.places.filter((place) => place.last_at > summary.now - summary.liveMs).map(placeKey);
       // 最后活动时间一直在变，不算内容变化
       const places = summary.places.map((place) => ({ ...place, last_at: undefined }));
-      list.update({ places, live }, motion);
+      const recent = summary.recent.map(({ last_at, ...person }) => ({ ...person, live: last_at > summary.now - summary.liveMs }));
+      list.update({ recent, places, live, today: midnight(Date.now()) }, motion);
       const spots = places.flatMap((place) => {
         const spot = spotOf(place);
         const key = placeKey(place);
