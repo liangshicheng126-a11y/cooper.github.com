@@ -1,0 +1,4 @@
+# 空的占位：这个仓库的每个分支都会顺带发布一次日志后台，这里不放任何内容和数据库。
+name = "cooper-log"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
