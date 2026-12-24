@@ -14,6 +14,7 @@ const LIVE_HOSTS = new Set(["cooperliang.top", "www.cooperliang.top"]);
  */
 const SISTER_SITES = new Map<string, "?" | "#">([
   ["cooper1122.ccwu.cc", "?"],
+  ["daeguaqua-site.pages.dev", "#"],
   ["cj-smart-glass.pages.dev", "?"],
   ["seoul-dolsot.pages.dev", "?"],
   ["hz-box.pages.dev", "?"],
