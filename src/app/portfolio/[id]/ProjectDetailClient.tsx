@@ -144,6 +144,12 @@ export default function ProjectDetailClient({
         poster: "/videos/thumbnails/unforgettable-summer.jpg",
         fallbackHref: "https://www.xiaohongshu.com/discovery/item/6a819f3d0000000027023121?source=webshare&xhsshare=pc_web&xsec_token=ABUaPwAQvOZOhnMlVvTV7qvX-Ql5QOc0hEi2j9GXVco8I=&xsec_source=pc_share",
       },
+      {
+        title: t.media.videoTitles[5],
+        href: "https://xhslink.com/o/An9nqYATGmn",
+        poster: "/videos/thumbnails/opus-5-5.jpg",
+        fallbackHref: "https://xhslink.com/o/An9nqYATGmn",
+      },
     ],
   };
   const hasVideoPreview = Boolean(videoByProject[id]?.length);
