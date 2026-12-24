@@ -35,8 +35,8 @@ const LOOK = {
   opacity: 0.82,
 };
 const WHITE = [0.957, 0.957, 0.961];
-/** 摊平以后没有边缘的暗部，陆地要再暗一点，光点才显眼。 */
-const FLAT_BRIGHTNESS = 1.2;
+/** 摊平以后点又小又密，要亮一点才看得清大陆；再亮就会盖过访客的光点。 */
+const FLAT_BRIGHTNESS = 2;
 
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
