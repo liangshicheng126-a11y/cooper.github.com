@@ -14,8 +14,8 @@ async function scan(directory) {
   }
 }
 
-// niuniu/ is the backup address of the demo for visitors in mainland China.
-for (const name of ["index.html", "niuniu/index.html"]) {
+// niuniu/ is the backup address of the demo for visitors in mainland China; aurora/ has no other address.
+for (const name of ["index.html", "niuniu/index.html", "aurora/index.html"]) {
   const file = await stat(path.join(root, name));
   if (!file.isFile() || file.size === 0) throw new Error(`Missing or empty required Pages file: ${name}`);
 }

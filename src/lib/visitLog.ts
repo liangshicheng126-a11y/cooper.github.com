@@ -21,8 +21,8 @@ const SISTER_SITES = new Map<string, "?" | "#">([
   ["burger-azure-rho.vercel.app", "?"],
 ]);
 
-/** Works that also live in a folder of this domain, because their own addresses are hard to reach from mainland China. */
-const WORK_FOLDERS = ["/niuniu/"];
+/** Works in a folder of this domain, which opens from mainland China more often than other addresses do. */
+const WORK_FOLDERS = ["/niuniu/", "/aurora/"];
 
 const VISITOR_KEY = "cooper-log-visitor";
 const VISIT_KEY = "cooper-log-visit";

@@ -201,6 +201,12 @@ export const baseTranslations = {
             category: "小程序设计",
             coverText: "订场、约球、找搭子，\n一个小程序就够了",
           },
+          aurora: {
+            name: "AURORA 座舱",
+            title: "AURORA 智能座舱",
+            desc: "为虚构新能源车品牌做的双屏车载界面概念设计，中控屏可以直接点。开始导航，仪表屏马上显示转向；挂 D 挡，视频和长文停用；昼夜模式两屏一起切换。",
+            category: "车载 HMI 设计",
+          },
           daeguAquarium: {
             name: "大邱水族馆",
             title: "大邱水族馆网站改版",
@@ -936,6 +942,12 @@ export const baseTranslations = {
             desc: "Court booking, meetups, clubs and membership in one mini program. Every page shares one design spec, and a clickable demo runs on phones.",
             category: "Mini Program Design",
             coverText: "Book a court, join a game,\nfind a partner.",
+          },
+          aurora: {
+            name: "AURORA",
+            title: "AURORA Smart Cockpit",
+            desc: "A clickable two-screen car interface for a fictional EV brand. Start navigation and the cluster shows the turns; shift to D and video locks. In Chinese with English headings.",
+            category: "Automotive HMI Design",
           },
           daeguAquarium: {
             name: "Daegu Aquarium",

@@ -202,6 +202,12 @@ export const ja: TranslationType = {
           category: "ミニプログラムデザイン",
           coverText: "コート予約も仲間探しも、\nミニプログラムひとつで",
         },
+        aurora: {
+          name: "AURORA",
+          title: "AURORA スマートコックピット",
+          desc: "架空の EV ブランドのための車載 2 画面コンセプト。画面は実際に操作できます。ナビを始めるとメーターに曲がる方向が表示され、D レンジに入れると動画と長文は使えなくなります。本文は中国語です。",
+          category: "車載 HMI デザイン",
+        },
         daeguAquarium: {
           name: "大邱アクアリウム",
           title: "大邱アクアリウム ウェブサイトリデザイン",

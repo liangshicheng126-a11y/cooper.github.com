@@ -110,6 +110,14 @@ export default function P2HubClient() {
           />
         ),
       },
+      {
+        id: "aurora",
+        ...sub.aurora,
+        href: "https://cooperliang.top/aurora/",
+        external: true,
+        linkLabel: sub.openDemo,
+        cover: <ScreenCover src={`${COVERS}/aurora.webp`} />,
+      },
     ],
     [sub, language],
   );

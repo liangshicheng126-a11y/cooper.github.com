@@ -748,7 +748,12 @@ export default function TumbleDeck({ heading, works, end, labels }: TumbleDeckPr
         <ul className={styles.names} aria-label={labels.list}>
           {works.map((work, index) => (
             <li key={work.id}>
-              <button type="button" aria-current={index === active} onClick={() => goTo(index)}>
+              <button
+                type="button"
+                data-name={work.name}
+                aria-current={index === active}
+                onClick={() => goTo(index)}
+              >
                 {work.name}
               </button>
             </li>

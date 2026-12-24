@@ -202,6 +202,12 @@ export const ko: TranslationType = {
           category: "미니 프로그램 디자인",
           coverText: "코트 예약부터 운동 친구 찾기까지,\n미니 프로그램 하나로",
         },
+        aurora: {
+          name: "AURORA",
+          title: "AURORA 스마트 콕핏",
+          desc: "가상의 전기차 브랜드를 위한 차량용 듀얼 디스플레이 콘셉트로, 직접 눌러 볼 수 있습니다. 길 안내를 시작하면 계기판에 회전 방향이 나오고, D단에 놓으면 영상과 긴 글이 잠깁니다. 본문은 중국어입니다.",
+          category: "차량용 HMI 디자인",
+        },
         daeguAquarium: {
           name: "대구아쿠아리움",
           title: "대구아쿠아리움 웹사이트 리디자인",

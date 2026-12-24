@@ -5,3 +5,4 @@
 /contact/ https://cooperliang.top/contact/ 302
 /xiaocoo/ https://cooperliang.top/xiaocoo/ 302
 /portfolio/* https://cooperliang.top/portfolio/:splat 302
+/aurora/* https://cooperliang.top/aurora/:splat 302
