@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 
@@ -36,10 +36,13 @@ type Flight = { direction: FlightDirection; phase: "out" | "back"; dragged: bool
 
 type CardRotateProps = {
   children: ReactNode;
-  onSendToBack: (direction: FlightDirection, dragged: boolean) => void;
+  /** False when the photo stays, because enough others are already in the air. */
+  onSendToBack: (direction: FlightDirection, dragged: boolean) => boolean;
   onFlightCleared: () => void;
   onFlightLanded: () => void;
   flight?: Flight;
+  /** Playback speed of the flight; raised while the visitor browses quickly. */
+  pace: number;
   sensitivity: number;
   disableDrag: boolean;
   enableClick: boolean;
@@ -53,7 +56,19 @@ type CardRotateProps = {
 // clear of the others and momentarily still, so the swap itself is never seen.
 const FLIGHT_OUT_SECONDS = 0.44;
 const FLIGHT_BACK_SECONDS = 0.6;
+/** Moving between slots in the pile takes about as long as the flight. */
+const SLOT_MS = 900;
 const FLIGHT_TURN_DEG = 34;
+// Quick browsing speeds the photos up instead of dropping taps.
+const PACE_CALM = 1;
+const PACE_OVERLAPPING = 1.6;
+const PACE_HURRIED = 2.6;
+/** Taps kept for later when too many photos are in the air. */
+const MAX_PENDING_TAPS = 3;
+/** How closely a held photo follows the pointer. */
+const DRAG_FOLLOW = 0.58;
+/** Movement that turns a press into a drag, in px. */
+const DRAG_SLOP = { mouse: 3, touch: 8 };
 /** Of the photo's own width; the turn and the smaller back slot cover the rest. */
 const FLIGHT_REACH = 0.92;
 const EASE_IN_OUT_SINE = [0.37, 0, 0.63, 1] as const;
@@ -65,6 +80,7 @@ function CardRotate({
   onFlightCleared,
   onFlightLanded,
   flight,
+  pace,
   sensitivity,
   disableDrag,
   enableClick,
@@ -83,7 +99,17 @@ function CardRotate({
     return FLIGHT_TURN_DEG * Math.sin((progress * Math.PI) / 2);
   });
   const didDrag = useRef(false);
+  const press = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+    dragging: boolean;
+  } | null>(null);
   const flightCallbacks = useRef({ onFlightCleared, onFlightLanded });
+  const flightMoves = useRef<ReturnType<typeof animate>[]>([]);
+  const paceRef = useRef(pace);
   const phase = flight?.phase;
   const direction = flight?.direction ?? DEFAULT_DIRECTION;
   const dragged = flight?.dragged ?? false;
@@ -106,8 +132,13 @@ function CardRotate({
   }, [disableDrag]);
 
   useEffect(() => {
+    paceRef.current = pace;
+    for (const move of flightMoves.current) move.speed = pace;
+  }, [pace]);
+
+  useEffect(() => {
     if (!phase) return;
-    // Starting after the reorder avoids competing with Framer's drag-end animation.
+    press.current = null;
     x.stop();
     y.stop();
     const out = phase === "out";
@@ -118,6 +149,9 @@ function CardRotate({
     };
     const moveX = animate(x, out ? direction * reach.current : 0, transition);
     const moveY = animate(y, out ? y.get() * 0.4 - reach.current * 0.05 : 0, transition);
+    moveX.speed = paceRef.current;
+    moveY.speed = paceRef.current;
+    flightMoves.current = [moveX, moveY];
     let active = true;
     void Promise.all([moveX, moveY]).then(() => {
       if (!active) return;
@@ -126,6 +160,7 @@ function CardRotate({
     });
     return () => {
       active = false;
+      flightMoves.current = [];
       moveX.stop();
       moveY.stop();
     };
@@ -140,18 +175,76 @@ function CardRotate({
     y.set(0);
   }, [disableDrag, x, y]);
 
-  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: { offset: { x: number; y: number } }) => {
-    const passedThreshold =
-      Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity;
+  // The gesture is handled here rather than by Framer's `drag`, which stops the
+  // spring when a returning photo is touched again and can leave it stranded.
+  // Every way a press can end goes through settle() or onSendToBack().
+  const settle = () => {
+    for (const value of [x, y]) {
+      value.stop();
+      // Springs may rest a fraction of a pixel away; always finish exactly home.
+      if (Math.abs(value.get()) < 0.5) value.set(0);
+      else animate(value, 0, { type: "spring", ...animationConfig, onComplete: () => value.set(0) });
+    }
+  };
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    didDrag.current = false;
+    if (!interactive || !event.isPrimary || event.button !== 0) return;
+    // Catch a photo that is still springing home.
     x.stop();
     y.stop();
-    if (passedThreshold) {
-      onSendToBack(info.offset.x > sensitivity / 3 ? 1 : DEFAULT_DIRECTION, true);
-    } else {
-      animate(x, 0, { type: "spring", ...animationConfig });
-      animate(y, 0, { type: "spring", ...animationConfig });
+    press.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: x.get(),
+      originY: y.get(),
+      dragging: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    const offsetX = event.clientX - current.startX;
+    const offsetY = event.clientY - current.startY;
+
+    if (!current.dragging) {
+      const touch = event.pointerType !== "mouse";
+      if (Math.hypot(offsetX, offsetY) < (touch ? DRAG_SLOP.touch : DRAG_SLOP.mouse)) return;
+      didDrag.current = true;
+      if (touch && Math.abs(offsetY) > Math.abs(offsetX)) {
+        // A vertical swipe scrolls the page (touch-action: pan-y), not the photo.
+        press.current = null;
+        settle();
+        return;
+      }
+      current.dragging = true;
+      // Follow from here, so passing the threshold does not make the photo jump.
+      current.startX = event.clientX;
+      current.startY = event.clientY;
+      return;
     }
+
+    x.set(current.originX + offsetX * DRAG_FOLLOW);
+    y.set(current.originY + offsetY * DRAG_FOLLOW);
+  };
+
+  const endPress = (event: ReactPointerEvent<HTMLDivElement>, released: boolean) => {
+    const current = press.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    press.current = null;
+
+    const offsetX = event.clientX - current.startX;
+    const offsetY = event.clientY - current.startY;
+    const passedThreshold =
+      Math.abs(offsetX) > sensitivity || Math.abs(offsetY) > sensitivity;
+
+    if (released && current.dragging && interactive && passedThreshold) {
+      if (onSendToBack(offsetX > sensitivity / 3 ? 1 : DEFAULT_DIRECTION, true)) return;
+    }
+    if (!phase) settle();
   };
 
   const commonStyle = {
@@ -181,18 +274,11 @@ function CardRotate({
       ref={cardRef}
       className={styles.rotate}
       style={commonStyle}
-      drag={interactive}
-      dragMomentum={false}
-      dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
-      dragElastic={0.58}
-      whileTap={{ cursor: "grabbing" }}
-      onPointerDownCapture={() => {
-        didDrag.current = false;
-      }}
-      onDrag={() => {
-        didDrag.current = true;
-      }}
-      onDragEnd={handleDragEnd}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={(event) => endPress(event, true)}
+      onPointerCancel={(event) => endPress(event, false)}
+      onLostPointerCapture={(event) => endPress(event, false)}
       onClick={() => {
         if (enableClick && !didDrag.current) onSendToBack(DEFAULT_DIRECTION, false);
       }}
@@ -226,19 +312,28 @@ export default function Stack({
   }, [cards]);
 
   const [flights, setFlights] = useState<Record<number, Flight>>({});
+  const [pace, setPace] = useState(PACE_CALM);
+  const pendingTaps = useRef(0);
 
   const rotations = useMemo(
     () => cards.map((_, index) => (randomRotation ? ((index * 7 + 3) % 9) - 4 : 0)),
     [cards, randomRotation],
   );
 
-  const sendToBack = (id: number, direction: FlightDirection = DEFAULT_DIRECTION, dragged = false) => {
+  const sendToBack = (id: number, direction: FlightDirection = DEFAULT_DIRECTION, dragged = false): boolean => {
+    if (stack.length < 2) return false;
     if (!reduced) {
       // Quick taps may overlap, but always leave settled photos to look at.
-      if (flights[id] || Object.keys(flights).length >= Math.max(1, stack.length - 2)) return;
-      if (stack.length > 1) {
-        setFlights((current) => ({ ...current, [id]: { direction, phase: "out", dragged } }));
+      const inTheAir = Object.keys(flights).length;
+      if (flights[id] || inTheAir >= Math.max(1, stack.length - 2)) {
+        if (!dragged) {
+          pendingTaps.current = Math.min(MAX_PENDING_TAPS, pendingTaps.current + 1);
+          setPace(PACE_HURRIED);
+        }
+        return false;
       }
+      if (inTheAir > 0) setPace((current) => Math.max(current, PACE_OVERLAPPING));
+      setFlights((current) => ({ ...current, [id]: { direction, phase: "out", dragged } }));
     }
     setStack((current) => {
       if (current.length < 2) return current;
@@ -249,6 +344,7 @@ export default function Stack({
       next.unshift(card);
       return next;
     });
+    return true;
   };
 
   const tuckUnder = (id: number) => {
@@ -266,8 +362,24 @@ export default function Stack({
   };
 
   useEffect(() => {
-    if (reduced) setFlights({});
+    if (!reduced) return;
+    pendingTaps.current = 0;
+    setFlights({});
   }, [reduced]);
+
+  useEffect(() => {
+    // A photo landed or cleared: play the next remembered tap, or calm down again.
+    const inTheAir = Object.keys(flights).length;
+    const top = stack[stack.length - 1];
+    if (pendingTaps.current > 0 && top && !flights[top.id] && inTheAir < Math.max(1, stack.length - 2)) {
+      pendingTaps.current -= 1;
+      sendToBack(top.id);
+    } else if (inTheAir === 0 && pendingTaps.current === 0) {
+      setPace(PACE_CALM);
+    }
+    // sendToBack reads this same flights/stack snapshot.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flights, stack]);
 
   useEffect(() => {
     if (!autoplay || reduced || stack.length < 2 || isPaused) return;
@@ -306,6 +418,7 @@ export default function Stack({
             onFlightCleared={() => tuckUnder(card.id)}
             onFlightLanded={() => land(card.id)}
             flight={flights[card.id]}
+            pace={pace}
             sensitivity={sensitivity}
             disableDrag={reduced}
             enableClick={sendToBackOnClick || reduced}
@@ -322,6 +435,7 @@ export default function Stack({
                 // Keep the front photo upright as identities cycle through.
                 transform: `rotate(${reduced || isTop ? 0 : (stack.length - index - 1) * 2.6 + rotations[index]}deg) scale(${1 + index * 0.048 - stack.length * 0.048})`,
                 transformOrigin: "88% 88%",
+                transitionDuration: reduced ? undefined : `${Math.round(SLOT_MS / pace)}ms`,
               }}
               aria-hidden={!isTop}
             >

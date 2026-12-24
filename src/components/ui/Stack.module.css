@@ -19,11 +19,19 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  touch-action: none;
+  /* Sideways swipes move the photo; vertical ones keep scrolling the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .rotate {
   cursor: grab;
+}
+
+.rotate:active {
+  cursor: grabbing;
 }
 
 .rotateDisabled {
@@ -41,7 +49,7 @@
   border-radius: 16px;
   background: #09090b;
   box-shadow: 0 22px 58px rgba(0, 0, 0, 0.42);
-  /* Moves between slots over the same time as the flight in Stack.tsx. */
+  /* Stack.tsx shortens this while photos are flipped quickly. */
   transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
