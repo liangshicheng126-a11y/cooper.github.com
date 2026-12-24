@@ -1,5 +1,5 @@
 /** 一句话小结：把数字说成大白话。只说数据里有的事，不猜原因。 */
-import { lasted, shortDay } from "./format.js";
+import { lasted } from "./format.js";
 import { linkName, pageName, placeName, sourceName, townName } from "./names.js";
 
 /** 返回几段文字；写成 [文字] 的是重点，页面上会加粗。 */
@@ -8,9 +8,12 @@ export function digest(summary, { days, started }) {
   const when = days === 1 ? "今天" : `近 ${days} 天`;
   if (!summary.first) return ["还没有任何记录。有人打开你的网站后，那座城市会在地球上亮起来。"];
   if (totals.visitors === 0) {
-    return started
-      ? [`从 ${shortDay(summary.first)}开始记录，${when}还没有访客。有人打开你的网站后，那座城市会在地球上亮起来。`]
-      : [`${when}还没有访客。换个时间范围看看，或者把网址发给别人。`];
+    // 人数是 0 时先说清哪些没算，免得以为是坏了
+    const left = [summary.own > 0 && "你自己的访问", summary.bots > 0 && `${summary.bots} 次像机器的访问`].filter(Boolean);
+    return [
+      left.length ? `${when}还没有别人来过。${left.join("和 ")}没有算进来。` : `${when}还没有访客。`,
+      started ? "有人打开你的网站后，那座城市会在地球上亮起来。" : "换个时间范围看看，或者把网址发给别人。",
+    ];
   }
 
   const text = [];
