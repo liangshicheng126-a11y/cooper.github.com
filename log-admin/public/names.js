@@ -1,4 +1,5 @@
 /** 把后台里的代号换成看得懂的中文名。 */
+import { siteForClick } from "./sites.js";
 
 export const PAGES = {
   home: "首页",
@@ -16,22 +17,16 @@ export const PAGES = {
 };
 export const pageName = (key) => PAGES[key] ?? `/${key}/`;
 
-/** 从个人网站点进的其他网址。前面的规则先匹配。 */
+/** 从个人网站点进的其他网址。自己的网站在 sites.js 里，这里只写别的。 */
 const LINKS = [
-  [/^cooper1122\.ccwu\.cc\/niuniu/, "牛牛运动演示"],
-  [/^cooper1122\.ccwu\.cc\/xinggui/, "星轨演示"],
-  [/^(daegu-aquarium|daeguaqua-site)\.pages\.dev/, "大邱水族馆"],
-  [/^cj-smart-glass\.pages\.dev/, "CJ Smart Glass 智能眼镜"],
-  [/^seoul-dolsot\.pages\.dev/, "首尔石锅"],
-  [/^hz-box\.pages\.dev/, "盒子里的杭州"],
-  [/^burger-azure-rho\.vercel\.app/, "首尔碎压汉堡店"],
   [/douyin\.com/, "抖音视频"],
   [/xiaohongshu\.com/, "小红书视频"],
   [/bilibili\.com/, "哔哩哔哩视频"],
   [/^mailto:/, "给你写邮件"],
   [/^tel:/, "给你打电话"],
 ];
-export const linkName = (url) => LINKS.find(([pattern]) => pattern.test(url))?.[1] ?? url.replace(/\/$/, "");
+export const linkName = (url) =>
+  siteForClick(url)?.name ?? LINKS.find(([pattern]) => pattern.test(url))?.[1] ?? url.replace(/\/$/, "");
 export const linkAddress = (url) => (/^(mailto|tel):/.test(url) ? "" : url.replace(/\/$/, ""));
 
 export const DEVICES = {
@@ -45,6 +40,14 @@ export const APPS = {
   qqbrowser: "QQ 浏览器", huawei: "华为浏览器", miui: "小米浏览器", firefox: "火狐", chrome: "Chrome", safari: "Safari",
   other: "其他浏览器",
 };
+
+/** 用什么看的：手机、平板、电脑。 */
+export const SCREENS = [
+  { key: "phone", name: "手机", devices: ["iphone", "android", "harmony"] },
+  { key: "tablet", name: "平板", devices: ["ipad", "android-tablet"] },
+  { key: "computer", name: "电脑", devices: ["windows", "mac", "chromebook", "linux"] },
+  { key: "other", name: "其他设备", devices: ["other"] },
+];
 
 const REFERRERS = [
   [/(^|\.)google\./, "谷歌搜索"], [/(^|\.)baidu\.com$/, "百度搜索"], [/(^|\.)bing\.com$/, "必应搜索"],
@@ -61,6 +64,7 @@ const REFERRERS = [
 ];
 export function sourceName(source) {
   if (source === "direct") return "直接打开";
+  if (source === "site") return "从个人网站点进";
   const [type, value] = [source.slice(0, 3), source.slice(4)];
   if (type === "app") return `在${APPS[value] ?? value}里打开`;
   return REFERRERS.find(([pattern]) => pattern.test(value))?.[1] ?? value;
@@ -95,13 +99,34 @@ const REGIONS = Object.fromEntries(
     }),
 );
 
-/** 城市名在前、国家在后：「大邱，韩国」。没有中文名的城市，用省份的中文名加原文。 */
-export function placeName({ country = "", region = "", city = "" }) {
-  const land = countryName(country);
-  const plain = city.replace(/-(si|gun|gu)$/, "");
+const landed = ({ country = "", region = "", city = "" }) => {
+  const plain = (city ?? "").replace(/-(si|gun|gu)$/, "");
   const known = CITIES[`${region}|${plain}`] ?? CITIES[city] ?? CITIES[plain];
-  const area = REGIONS[region];
-  const town = known ?? [area, plain].filter(Boolean).join(" ");
-  if (!town) return land;
-  return ["HK", "MO"].includes(country) ? land : `${town}，${land}`;
+  return { land: countryName(country ?? ""), town: known ?? [REGIONS[region], plain].filter(Boolean).join(" ") };
+};
+/** 只有城市名，地方小的时候用：「大邱」。 */
+export function townName(place) {
+  const { land, town } = landed(place);
+  return !town || ["HK", "MO"].includes(place.country) ? land.replace(/^中国/, "") : town;
+}
+/** 城市名在前、国家在后：「大邱，韩国」。没有中文名的城市，用省份的中文名加原文。 */
+export function placeName(place) {
+  const { land, town } = landed(place);
+  return !town || town === land || ["HK", "MO"].includes(place.country) ? land : `${town}，${land}`;
+}
+export const placeKey = ({ country, region, city }) => [country, region, city].map((part) => part ?? "").join("|");
+
+/** 早期的记录没有经纬度：几个已有的城市单独写，其余用国家的中心位置。 */
+const SPOTS = { "KR|Gyeongsangbuk-do|Gyeongsan-si": [35.8, 128.7], "ES|Madrid|Madrid": [40.4, -3.7], "US|California|San Jose": [37.3, -121.9] };
+const LANDS = Object.fromEntries(
+  `KR 36.4 127.9,CN 34 109,JP 36.2 138.3,TW 23.8 121,HK 22.3 114.2,MO 22.2 113.5,SG 1.4 103.8,MY 3.9 102,TH 15.1 101,VN 16.2 107.6,PH 12.9 121.8,ID -2.5 118,IN 22.4 79.1,AE 24.4 54.4,SA 24.1 45.1,TR 39 35.2,RU 58 60,UA 48.4 31.2,PL 52 19.4,DE 51.2 10.4,NL 52.2 5.3,BE 50.6 4.6,FR 46.6 2.4,GB 53.5 -1.9,IE 53.2 -8.1,ES 40.2 -3.6,PT 39.6 -8,IT 42.8 12.1,CH 46.8 8.2,AT 47.6 14.1,SE 62 16.7,NO 61.5 9,FI 64.3 26.3,DK 56 10,US 39.8 -98.6,CA 56 -96,MX 23.6 -102.5,BR -10.8 -52.9,AR -35.4 -65.2,CL -33.5 -70.7,CO 3.9 -73.1,AU -25.3 134.5,NZ -41.8 172.8,ZA -29 25.1,EG 26.5 29.9,NG 9.6 8.1,KE .5 37.9,IL 31.4 35`
+    .split(",")
+    .map((row) => row.split(" "))
+    .map(([code, lat, lng]) => [code, [Number(lat), Number(lng)]]),
+);
+/** 地点在地球上的位置；完全不知道在哪里就返回 null。 */
+export function spotOf(place) {
+  if (Number.isFinite(place.lat) && Number.isFinite(place.lng) && place.lat !== null) return { lat: place.lat, lng: place.lng };
+  const [lat, lng] = SPOTS[placeKey(place)] ?? LANDS[place.country] ?? [];
+  return lat === undefined ? null : { lat, lng };
 }

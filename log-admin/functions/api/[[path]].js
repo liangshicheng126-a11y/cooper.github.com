@@ -1,7 +1,8 @@
 import { withTables } from "../../lib/db.js";
 import { isOwner, logIn, logOut, sessionState, setUp } from "../../lib/auth.js";
 import { recordHit } from "../../lib/hit.js";
-import { getSummary, getUpdates, getVisits, saveUpdates } from "../../lib/reports.js";
+import { recordStay } from "../../lib/stay.js";
+import { getOwn, getSites, getStatus, getSummary, getUpdates, getVisits, saveUpdates, setBot, setOwn } from "../../lib/reports.js";
 
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const json = (data, status = 200, extra = {}) => Response.json(data, { status, headers: { ...HEADERS, ...extra } });
@@ -11,6 +12,7 @@ async function route(request, db) {
   const name = `${request.method} ${url.pathname.replace(/\/$/, "")}`;
 
   if (name === "POST /api/hit") return recordHit(request, db);
+  if (name === "POST /api/stay") return recordStay(request, db);
   if (name === "GET /api/session") return json(await sessionState(request, db));
 
   // Everything below changes or reveals something: only this page itself may ask.
@@ -30,13 +32,24 @@ async function route(request, db) {
   }
   if (!(await isOwner(request, db))) return json({ error: "signed-out" }, 401);
 
+  const saved = (result) => json(result, result.error ? 400 : 200);
   switch (name) {
     case "POST /api/logout":
       return json({}, 200, { "Set-Cookie": await logOut(request, db) });
     case "GET /api/summary":
-      return json(await getSummary(db, url.searchParams));
+      return json(await getSummary(db, url.searchParams, request.cf));
     case "GET /api/visits":
       return json(await getVisits(db, url.searchParams));
+    case "GET /api/sites":
+      return json(await getSites(db, url.searchParams));
+    case "GET /api/status":
+      return json(await getStatus(db, url.searchParams));
+    case "GET /api/own":
+      return json(await getOwn(db));
+    case "POST /api/own":
+      return saved(await setOwn(db, body));
+    case "POST /api/bot":
+      return saved(await setBot(db, body));
     case "GET /api/updates":
       return json(await getUpdates(db, url.searchParams));
     case "POST /api/updates":

@@ -22,7 +22,9 @@ export function readCommit({ sha, commit }) {
       ? "niuniu"
       : /xinggui/i.test(`${type} ${scope}`)
         ? "xinggui"
-        : "site";
+        : /^log$/i.test(scope)
+          ? "log"
+          : "site";
   let kind = KIND_OF[type] ?? (match && /^(chore|docs|ci|test|refactor|build|assets)$/.test(type) ? "upkeep" : "change");
   let title = plain.replace(/^niuniu\s*[:：]?\s*/i, "").trim();
   if (TITLES_ZH[short]) {
