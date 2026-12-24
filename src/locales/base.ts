@@ -204,7 +204,7 @@ export const baseTranslations = {
           aurora: {
             name: "AURORA 座舱",
             title: "AURORA 智能座舱",
-            desc: "为虚构新能源车品牌做的双屏车载界面概念设计，中控屏可以直接点。开始导航，仪表屏马上显示转向；挂 D 挡，视频和长文停用；昼夜模式两屏一起切换。",
+            desc: "为虚构新能源车品牌做的双屏车载界面概念设计，中控屏可以直接点。挂 D 挡，停车才用的功能直接收起，屏幕只留地图、路线和常用键；昼夜模式两屏一起切换。",
             category: "车载 HMI 设计",
           },
           daeguAquarium: {
@@ -946,7 +946,7 @@ export const baseTranslations = {
           aurora: {
             name: "AURORA",
             title: "AURORA Smart Cockpit",
-            desc: "A clickable two-screen car interface for a fictional EV brand. Start navigation and the cluster shows the turns; shift to D and video locks. In Chinese with English headings.",
+            desc: "A clickable two-screen car interface for a fictional EV brand. Shift to D and parked-only features disappear, leaving the map, the route and everyday controls. In Chinese.",
             category: "Automotive HMI Design",
           },
           daeguAquarium: {
