@@ -14,11 +14,12 @@ async function scan(directory) {
   }
 }
 
-for (const name of ["index.html"]) {
+// niuniu/ is the backup address of the demo for visitors in mainland China.
+for (const name of ["index.html", "niuniu/index.html"]) {
   const file = await stat(path.join(root, name));
   if (!file.isFile() || file.size === 0) throw new Error(`Missing or empty required Pages file: ${name}`);
 }
-for (const name of ["niuniu", "xinggui"]) {
+for (const name of ["xinggui"]) {
   try {
     await stat(path.join(root, name));
     throw new Error(`Root-domain output must not contain ${name}/`);

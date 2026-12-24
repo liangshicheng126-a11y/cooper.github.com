@@ -44,7 +44,7 @@ export async function recordStay(request, db) {
       .bind(
         body.v, site.key, body.u, stay.started_at, now,
         sender.country, sender.region, sender.city, sender.device, sender.browser,
-        site.hosts.includes(from) ? "direct" : /(^|\.)cooperliang\.top$/.test(from) ? "site" : source, bot,
+        /(^|\.)cooperliang\.top$/.test(from) ? "site" : site.hosts.includes(from) ? "direct" : source, bot,
       )
       .run();
   }

@@ -103,8 +103,9 @@
 整个文件夹要放在一起，不要单独拿走 index.html。
 
 七、上线
-正式网址：https://cooperliang.top/niuniu/
-部署到现有 GitHub Pages 的 public/niuniu/，由主站已有流水线构建并发布。
+正式网址：https://cooper1122.ccwu.cc/niuniu/（Cloudflare Pages）
+备用网址：https://cooperliang.top/niuniu/（GitHub Pages，国内打不开正式网址时用）
+两个网址用同一份 public/niuniu/，推送到 main 后各自自动更新；备用网址要等主站构建，约晚 5 分钟。
 
 八、笔记模块（2026-12-07）
 · 首页、社牛、搜索和互动消息可打开笔记；详情支持多图切换、视频播放、关注、点赞、收藏、评论与回复。

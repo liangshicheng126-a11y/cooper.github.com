@@ -55,9 +55,9 @@ jobs:
       - name: Leave poster and photography originals out of the published site
         run: node scripts/strip-gallery-originals.mjs out
 
-      # 根域名只保留个人网站；Niuniu 与星轨只由 Cloudflare Pages 部署
-      - name: Keep Niuniu and Xinggui off the root domain
-        run: rm -rf out/niuniu out/xinggui
+      # 牛牛的正式网址在 Cloudflare（cooper1122.ccwu.cc/niuniu/），根域名放同一份 public/niuniu 作国内备用地址；星轨只由 Cloudflare Pages 部署
+      - name: Keep Xinggui off the root domain
+        run: rm -rf out/xinggui
 
       - name: Retain the previous release static assets
         shell: bash

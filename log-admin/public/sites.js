@@ -6,7 +6,7 @@ export const HOME = "https://cooperliang.top/";
 
 export const SITES = [
   { key: "cooper", name: "个人网站", url: HOME, hosts: ["cooperliang.top", "www.cooperliang.top"] },
-  { key: "niuniu", name: "牛牛运动", url: "https://cooper1122.ccwu.cc/niuniu/", hosts: ["cooper1122.ccwu.cc"], path: "/niuniu" },
+  { key: "niuniu", name: "牛牛运动", url: "https://cooper1122.ccwu.cc/niuniu/", hosts: ["cooper1122.ccwu.cc", "cooperliang.top", "www.cooperliang.top"], path: "/niuniu" },
   { key: "aquarium", name: "大邱水族馆", url: "https://daeguaqua-site.pages.dev/", hosts: ["daeguaqua-site.pages.dev", "daegu-aquarium.pages.dev"], mark: "#" },
   { key: "glasses", name: "CJ Smart Glass", url: "https://cj-smart-glass.pages.dev/", hosts: ["cj-smart-glass.pages.dev"] },
   { key: "dolsot", name: "首尔石锅", url: "https://seoul-dolsot.pages.dev/", hosts: ["seoul-dolsot.pages.dev"] },
@@ -21,9 +21,10 @@ export const SITES = [
  */
 export const markedUrl = (site, value) => `${site.url}${site.mark ?? "?"}cv=${value}`;
 
-/** 网址属于哪个网站；不是自己的网站就返回 undefined。 */
+/** 网址属于哪个网站；不是自己的网站就返回 undefined。同一个域名下，写了 path 的先对：cooperliang.top/niuniu/ 是牛牛，不是个人网站。 */
 export function siteFor(host, path = "/") {
-  return SITES.find((site) => site.hosts.includes(host) && (!site.path || path === site.path || path.startsWith(`${site.path}/`)));
+  const here = SITES.filter((site) => site.hosts.includes(host));
+  return here.find((site) => site.path && (path === site.path || path.startsWith(`${site.path}/`))) ?? here.find((site) => !site.path);
 }
 
 /** 点击记录里的网址没有开头的 https://，例如 "hz-box.pages.dev/"。 */
