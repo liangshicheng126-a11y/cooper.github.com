@@ -217,7 +217,7 @@ export default function SiteHeader() {
           </LayoutGroup>
         </AnimatedGroup>
 
-        <div className="flex items-center gap-2">
+        <div className="site-header__controls flex items-center gap-2">
           <StaggeredMenu
             items={languageOptions}
             value={language}

@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Camera, Clapperboard, Layout, Palette } from "lucide-react";
 
 import CardDealSection, { type DealWork } from "@/components/portfolio/CardDealSection";
+import StaticWorkList from "@/components/StaticWorkList";
 import { useTranslation } from "@/locales/LanguageProvider";
 
 export default function PortfolioSection() {
@@ -48,7 +49,14 @@ export default function PortfolioSection() {
     [t],
   );
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <div className="static-fallback py-12">
+        <h2 className="mb-6 text-3xl font-bold tracking-tight">{t.portfolio.title}</h2>
+        <StaticWorkList works={works} />
+      </div>
+    );
+  }
 
   return (
     <CardDealSection

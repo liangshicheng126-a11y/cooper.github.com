@@ -230,7 +230,8 @@ html[data-viewport-canvas="on"] {
  * The intro is pure CSS, so it plays from the first paint while the scripts download.
  * OpeningSequence.tsx adds <html data-intro-release> once the entrance has played (2.44s)
  * AND the page is ready; until then the last frame holds and the signal dot breathes.
- * If the scripts never arrive, the 10s failsafes below reveal the page anyway.
+ * If the scripts are late or never arrive, clientRecovery.ts releases the intro and sets
+ * <html data-static-fallback>; the 10s failsafes below are the last resort.
  * Eases mirror the former GSAP ones: power4.out, power2.inOut, power2.in.
  */
 html[data-intro-active] body {
@@ -552,7 +553,7 @@ html[data-intro-release] .opening-sequence__aperture {
   display: none;
 }
 
-html:not([data-app-ready]):not([data-intro-active]) .page-skeleton {
+html:not([data-app-ready]):not([data-intro-active]):not([data-static-fallback]) .page-skeleton {
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -560,6 +561,41 @@ html:not([data-app-ready]):not([data-intro-active]) .page-skeleton {
   pointer-events: none;
   opacity: 0;
   animation: page-skeleton-in 0.3s ease-out 0.8s forwards;
+}
+
+/*
+ * The scripts did not arrive in time (clientRecovery.ts): show the server-rendered page.
+ * Entrance animations left their start state (opacity 0, blur, offset) in the style attribute.
+ */
+html[data-static-fallback] .site-shell .until-ready,
+html[data-static-fallback] .site-shell [style*="opacity:0"]:not(.pointer-events-none),
+html[data-static-fallback] .site-shell [style*="opacity: 0"]:not(.pointer-events-none) {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.static-fallback {
+  display: none;
+}
+
+html[data-static-fallback]:not([data-app-ready]) .static-fallback {
+  display: block;
+}
+
+html[data-static-fallback]:not([data-app-ready]) .project-loading {
+  display: none;
+}
+
+/* Parts that do nothing, or lead to chapters that stay empty, without the scripts. */
+html[data-static-fallback]:not([data-app-ready]) .site-header__controls,
+html[data-static-fallback]:not([data-app-ready]) .site-nav {
+  visibility: hidden;
+}
+
+html[data-static-fallback]:not([data-app-ready]) .screening-stats-section,
+html[data-static-fallback]:not([data-app-ready]) .hero-cta-magnet:nth-child(2) {
+  display: none !important;
 }
 
 .page-skeleton__header {

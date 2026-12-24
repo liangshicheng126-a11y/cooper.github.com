@@ -11,7 +11,19 @@ import { getScrollTargetFor, scrollPageTo } from "@/lib/pageScroll";
 import { useTranslation } from "@/locales/LanguageProvider";
 import styles from "./PosterFlight.module.css";
 
-const InfiniteGallery = dynamic(() => import("@/components/ui/3d-gallery-photography"), { ssr: false });
+/** Stands in when the 3D files do not arrive: the page then shows the complete list instead. */
+function GalleryMissing({ onUnavailable }: { onUnavailable?: () => void }) {
+  React.useEffect(() => onUnavailable?.(), [onUnavailable]);
+  return null;
+}
+
+const InfiniteGallery = dynamic(
+  () =>
+    import("@/components/ui/3d-gallery-photography").catch(() => ({
+      default: GalleryMissing as unknown as typeof import("@/components/ui/3d-gallery-photography").default,
+    })),
+  { ssr: false },
+);
 
 type PosterFlightProps = {
   images: GalleryImage[];

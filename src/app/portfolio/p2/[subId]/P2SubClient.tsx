@@ -15,6 +15,7 @@ import {
 import { useTranslation } from "@/locales/LanguageProvider";
 import useMotionTier from "@/hooks/useMotionTier";
 import { heroMaskVariants } from "@/lib/motion";
+import ProjectLoading from "@/components/ProjectLoading";
 import GroupedDesignGallerySection from "@/components/portfolio/GroupedDesignGallerySection";
 import DesignAnalysisSection from "@/components/portfolio/DesignAnalysisSection";
 import DesignChallengesSection from "@/components/portfolio/DesignChallengesSection";
@@ -146,12 +147,7 @@ export default function P2SubClient({
       : [];
 
   if (!mounted) {
-    return (
-      <div className="pb-8 animate-pulse w-full">
-        <div className="mb-8 h-6 w-40 rounded-lg bg-white/10" />
-        <div className="mb-6 h-10 w-2/3 max-w-md rounded-xl bg-white/10" />
-      </div>
-    );
+    return <ProjectLoading compact />;
   }
 
   return (

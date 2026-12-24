@@ -2,9 +2,11 @@
 
 import dynamic from "next/dynamic";
 
-const FloatingLines = dynamic(() => import("@/components/ui/FloatingLines"), {
-  ssr: false,
-});
+// Decoration only: if its files do not arrive, the page goes on without the lines.
+const FloatingLines = dynamic(
+  () => import("@/components/ui/FloatingLines").catch(() => ({ default: () => null })),
+  { ssr: false },
+);
 
 const NIGHT_LINE_GRADIENT = ["#E945F5", "#2F4BC0", "#E945F5"];
 

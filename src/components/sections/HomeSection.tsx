@@ -139,7 +139,7 @@ export default function HomeSection() {
 
   return (
     <div
-      className={cn("flex flex-col flex-1 w-full min-w-0 overflow-x-clip", !mounted && "opacity-0")}
+      className={cn("flex flex-col flex-1 w-full min-w-0 overflow-x-clip", !mounted && "until-ready opacity-0")}
     >
       <motion.div
         variants={container}
