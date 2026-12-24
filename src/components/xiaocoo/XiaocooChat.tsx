@@ -31,6 +31,7 @@ import {
   type ChatErrorCode,
 } from "@/lib/xiaocoo/localization";
 import {
+  chooseXiaocooRoute,
   getOrCreateDeviceId,
   readOpenAiSseStream,
   streamXiaocooChat,
@@ -301,6 +302,7 @@ export default function XiaocooChat() {
 
   const joinAs = (name: string) => {
     justJoinedRef.current = true;
+    void chooseXiaocooRoute();
     setVisitorName(name);
     try {
       sessionStorage.setItem(VISITOR_NAME_KEY, name);

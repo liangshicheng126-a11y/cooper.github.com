@@ -21,6 +21,9 @@ const SISTER_SITES = new Map<string, "?" | "#">([
   ["burger-azure-rho.vercel.app", "?"],
 ]);
 
+/** Works that also live in a folder of this domain, because their own addresses are hard to reach from mainland China. */
+const WORK_FOLDERS = ["/niuniu/"];
+
 const VISITOR_KEY = "cooper-log-visitor";
 const VISIT_KEY = "cooper-log-visit";
 /** Back after a longer break: that is a new visit. */
@@ -86,13 +89,17 @@ function getVisitor(): string {
   return visitor;
 }
 
+function isWork(link: HTMLAnchorElement): boolean {
+  return LIVE_HOSTS.has(link.hostname) && WORK_FOLDERS.some((folder) => link.pathname.startsWith(folder));
+}
+
 /**
  * Hands the visitor's number to one of Cooper's other sites, so the log can tell that the person
  * who clicked here is the one who stayed there. The link is put back right after the click, and the
  * other site takes the number out of its address.
  */
 function carryVisitor(link: HTMLAnchorElement, visitor: string): void {
-  const mark = SISTER_SITES.get(link.hostname);
+  const mark = isWork(link) ? "?" : SISTER_SITES.get(link.hostname);
   if (!mark || optedOut()) return;
   const plain = link.getAttribute("href");
   const url = new URL(link.href);
@@ -255,7 +262,8 @@ export function startVisitLog(): VisitLog | null {
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || page === null) return;
     const isWeb = /^https?:$/.test(link.protocol);
-    if (isWeb ? LIVE_HOSTS.has(link.hostname) || link.host === window.location.host : !/^(mailto|tel):$/.test(link.protocol)) return;
+    const isOwnPage = (LIVE_HOSTS.has(link.hostname) || link.host === window.location.host) && !isWork(link);
+    if (isWeb ? isOwnPage : !/^(mailto|tel):$/.test(link.protocol)) return;
     count();
     // Addresses can carry private tokens after "?", so only the plain address is sent.
     const url = isWeb ? `${link.origin}${link.pathname}` : link.protocol;

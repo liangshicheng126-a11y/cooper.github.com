@@ -16,6 +16,34 @@ export function getXiaocooApiUrl(): string {
   return XIAOCOO_API_PATH;
 }
 
+/** Same answers by another way in, for networks that cannot reach the first one: functions/api/xiaocoo.js. */
+const BACKUP_API_URL = "https://www.cooperliang.top/api/xiaocoo";
+const ROUTE_CHECK_MS = 2500;
+
+let route: Promise<string> | null = null;
+
+/**
+ * Mainland China cannot reach *.workers.dev, and a blocked address often hangs instead of failing.
+ * So a small request that costs nothing asks first whether the direct way answers at all.
+ */
+export function chooseXiaocooRoute(): Promise<string> {
+  route ??= (async () => {
+    const direct = getXiaocooApiUrl();
+    if (!/^https:/.test(direct)) return direct;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ROUTE_CHECK_MS);
+    try {
+      await fetch(direct, { cache: "no-store", signal: controller.signal });
+      return direct;
+    } catch {
+      return BACKUP_API_URL;
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+  return route;
+}
+
 export function getOrCreateDeviceId(): string {
   try {
     const existing = localStorage.getItem(XIAOCOO_DEVICE_ID_KEY)?.trim();
@@ -40,7 +68,7 @@ export async function streamXiaocooChat(
     deviceId?: string;
   }
 ): Promise<Response> {
-  const url = getXiaocooApiUrl();
+  const url = await chooseXiaocooRoute();
   return fetch(url, {
     method: "POST",
     headers: {

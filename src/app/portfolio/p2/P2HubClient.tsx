@@ -93,7 +93,8 @@ export default function P2HubClient() {
       {
         id: "niuniu",
         ...sub.niuniu,
-        href: "https://cooper1122.ccwu.cc/niuniu/",
+        // The copy on this domain: from mainland China it opens far more often than cooper1122.ccwu.cc.
+        href: "https://cooperliang.top/niuniu/",
         external: true,
         linkLabel: sub.openDemo,
         cover: (
