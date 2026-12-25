@@ -642,7 +642,7 @@ export const ko: TranslationType = {
     yearsExperience: "년 디자인 경력",
     ticketConversion: "대구아쿠아리움 예매 전환율 상승",
     pageTitle: "문의하기",
-    pageSubtitle: "안녕하세요, Cooper입니다. UI 디자이너 포지션을 찾고 있습니다. 채용 제안, 협업, 가벼운 인사까지 언제든 편하게 연락해 주세요.",
+    pageSubtitle: "안녕하세요, Cooper입니다. 디자이너 포지션을 찾고 있습니다. 채용 제안, 협업, 가벼운 인사까지 언제든 편하게 연락해 주세요.",
     emailTitle: "이메일",
     emailHint: "‘이메일 쓰기’를 누르면 메일 앱이 열립니다. 메일 앱이 없다면 주소를 복사해 보내 주세요.",
     writeEmail: "이메일 쓰기",

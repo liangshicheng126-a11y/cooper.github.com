@@ -642,7 +642,7 @@ export const ja: TranslationType = {
     yearsExperience: "年のデザイン経験",
     ticketConversion: "大邱アクアリウム チケット購入率の向上",
     pageTitle: "お問い合わせ",
-    pageSubtitle: "Cooperです。UIデザイナーとしての仕事を探しています。採用のご相談、協働、ちょっとした交流まで、お気軽にご連絡ください。",
+    pageSubtitle: "Cooperです。デザイナーとしての仕事を探しています。採用のご相談、協働、ちょっとした交流まで、お気軽にご連絡ください。",
     emailTitle: "メール",
     emailHint: "「メールを書く」でメールアプリが開きます。アプリがない場合は、アドレスをコピーして送ってください。",
     writeEmail: "メールを書く",
