@@ -166,7 +166,7 @@ export default function GsapAboutAvatar({
         accent={ACCENT}
         variant="avatar"
         className={cn(
-          "h-full w-full rounded-2xl glass p-3 sm:p-4 border-white/10 overflow-visible",
+          "h-full w-full rounded-2xl glass p-2 sm:p-4 border-white/10 overflow-visible",
           className
         )}
         onHoverChange={(hovered) => {
@@ -177,7 +177,7 @@ export default function GsapAboutAvatar({
       >
         <div
           ref={frameRef}
-          className="relative h-full w-full p-3 sm:p-4"
+          className="relative h-full w-full p-4"
         >
           <div
             ref={imageRef}
@@ -197,7 +197,7 @@ export default function GsapAboutAvatar({
           <div
             ref={overlayRef}
             data-gsh-overlay
-            className="absolute inset-3 sm:inset-4 rounded-2xl bg-indigo-500/[0.06] mix-blend-overlay pointer-events-none"
+            className="absolute inset-4 rounded-2xl bg-indigo-500/[0.06] mix-blend-overlay pointer-events-none"
             aria-hidden
           />
         </div>
@@ -218,7 +218,7 @@ export default function GsapAboutAvatar({
           <span className="relative z-10 text-3xl md:text-5xl font-bold leading-none text-white tabular-nums">
             5+
           </span>
-          <span className="relative z-10 mt-1 md:mt-1.5 px-2 md:px-3 text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
+          <span className="relative z-10 mt-1 px-2 text-xs leading-tight uppercase font-bold text-white/90 tracking-wider">
             {experienceLabel}
           </span>
         </div>

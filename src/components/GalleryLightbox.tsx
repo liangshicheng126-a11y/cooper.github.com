@@ -330,10 +330,10 @@ export default function GalleryLightbox({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <header className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-white/10 px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
+      <header className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-white/10 px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-6">
         <button
           type="button"
-          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 active:scale-[0.98] sm:px-4"
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 active:scale-[0.98] sm:px-4"
           onClick={onClose}
         >
           <ArrowLeft className="h-5 w-5 shrink-0" />
@@ -360,7 +360,7 @@ export default function GalleryLightbox({
 
       <div
         ref={stageRef}
-        className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 ${zoomed ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-6 ${zoomed ? "cursor-grab active:cursor-grabbing" : ""}`}
         onTouchStart={(event) => {
           if (zoomed) return;
           const touch = event.changedTouches[0];

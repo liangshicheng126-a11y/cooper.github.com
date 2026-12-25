@@ -181,7 +181,7 @@ export default function ProjectDetailClient({
   };
   const videoResultsSection = (
     <section className="text-center max-w-3xl mx-auto">
-      <h2 className="text-2xl sm:text-4xl font-bold mb-8 flex items-center justify-center space-x-3">
+      <h2 className="text-2xl sm:text-4xl font-bold mb-8 flex items-center justify-center space-x-2">
         <CheckCircle className="w-6 h-6 text-indigo-500" />
         <span>{t.portfolio.projectDetail.results}</span>
       </h2>
@@ -213,14 +213,14 @@ export default function ProjectDetailClient({
       <div className="mb-8 sm:mb-12">
         <Link
           href={`/#portfolio-project-${id}`}
-          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{t.portfolio.projectDetail.back}</span>
         </Link>
       </div>
 
-      <header className="mb-10 sm:mb-16">
+      <header className="mb-8 sm:mb-16">
         <motion.div variants={heroMask} className="overflow-hidden mb-6">
           <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
             {project.title}
@@ -267,7 +267,7 @@ export default function ProjectDetailClient({
 
       {hasPhotographyGallery && (
         <section className="gallery-section">
-          <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="flex items-center justify-between gap-4 mb-6">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">{t.portfolio.projectDetail.photoGallery}</h2>
             <span className="text-base sm:text-lg text-foreground/55 font-medium">
               {t.portfolio.projectDetail.photoCount}{" "}
@@ -275,7 +275,7 @@ export default function ProjectDetailClient({
             </span>
           </div>
           <GsapGalleryStagger>
-          <div className="space-y-10">
+          <div className="space-y-12">
             {years.map((year, yearIndex) => (
               <div key={year} className="space-y-6">
                 {yearIndex > 0 && (
@@ -299,10 +299,10 @@ export default function ProjectDetailClient({
                 )}
 
                 {photographyByYear[year].map((group) => (
-                  <div key={`${year}-${group.dateLabel}-${group.location}`} className="space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                  <div key={`${year}-${group.dateLabel}-${group.location}`} className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
                       <h3 className="leading-none">
-                        <span className="inline-flex flex-wrap items-center gap-2 sm:gap-3 bg-gradient-to-r from-fuchsia-500 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">
+                        <span className="inline-flex flex-wrap items-center gap-2 bg-gradient-to-r from-fuchsia-500 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">
                           <span className="text-4xl sm:text-5xl font-extrabold tracking-[0.08em]">{year === "Unknown" ? t.media.unknown : year}</span>
                           <span className="text-xl sm:text-2xl font-bold opacity-80">·</span>
                           <span className="text-lg sm:text-2xl font-bold tracking-[0.14em] uppercase">{formatGalleryDate(group.dateLabel, language)}</span>
@@ -391,7 +391,7 @@ export default function ProjectDetailClient({
           </div>
         )}
         <section className="gallery-section">
-          <div className="mb-5 flex items-center justify-between gap-4">
+          <div className="mb-6 flex items-center justify-between gap-4">
             <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">{t.portfolio.projectDetail.videoPreview}</h2>
             <span className="text-base font-medium text-foreground/55 sm:text-lg">
               {t.portfolio.projectDetail.videoCount} {videoByProject[id]!.length}

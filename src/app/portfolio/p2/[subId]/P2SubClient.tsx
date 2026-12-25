@@ -155,17 +155,17 @@ export default function P2SubClient({
       <div className="mb-8 sm:mb-12">
         <Link
           href="/portfolio/p2"
-          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{sub.backToP2}</span>
         </Link>
       </div>
 
-      <header className="mb-10 sm:mb-16">
+      <header className="mb-8 sm:mb-16">
         <motion.p
           variants={item}
-          className="text-sm font-semibold uppercase tracking-widest text-indigo-500/80 mb-3"
+          className="text-sm font-semibold uppercase tracking-widest text-indigo-500/80 mb-2"
         >
           {t.portfolio.projects.p2.title}
         </motion.p>
@@ -186,7 +186,7 @@ export default function P2SubClient({
             href={live.href}
             target="_blank"
             rel="noopener"
-            className="group mt-9 inline-flex min-h-[4.5rem] min-w-[13.5rem] items-center justify-between gap-6 rounded-2xl border border-sky-300/35 bg-gradient-to-br from-sky-400/20 to-cyan-300/10 px-6 py-4 text-lg font-bold text-sky-100 shadow-[0_18px_50px_rgba(14,165,233,0.16)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-sky-200/60 hover:from-sky-400/30 hover:to-cyan-300/15 hover:shadow-[0_22px_60px_rgba(14,165,233,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/80"
+            className="group mt-8 inline-flex min-h-[4.5rem] min-w-[13.5rem] items-center justify-between gap-6 rounded-2xl border border-sky-300/35 bg-gradient-to-br from-sky-400/20 to-cyan-300/10 px-6 py-4 text-lg font-bold text-sky-100 shadow-[0_18px_50px_rgba(14,165,233,0.16)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-sky-200/60 hover:from-sky-400/30 hover:to-cyan-300/15 hover:shadow-[0_22px_60px_rgba(14,165,233,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/80"
           >
             <span>{live.label}</span>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200/30 bg-sky-100/10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

@@ -217,7 +217,7 @@ export default function SiteHeader() {
           </LayoutGroup>
         </AnimatedGroup>
 
-        <div className="site-header__controls flex items-center gap-2">
+        <div className="site-header__controls flex items-center gap-4">
           <StaggeredMenu
             items={languageOptions}
             value={language}
@@ -302,7 +302,7 @@ export default function SiteHeader() {
                 })}
               </nav>
 
-              <div className="mt-5 grid gap-2 border-t border-white/10 pt-5 text-sm text-zinc-400">
+              <div className="mt-4 grid gap-2 border-t border-white/10 pt-4 text-sm text-zinc-400">
                 <a className="site-mobile-menu__contact" href={mailtoHref()}>
                   <Mail className={navIconClassName} />
                   <span className="truncate">{CONTACT_EMAIL}</span>

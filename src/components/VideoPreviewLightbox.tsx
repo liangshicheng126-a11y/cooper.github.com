@@ -92,7 +92,7 @@ export default function VideoPreviewLightbox({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-xl min-h-11 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           {backLabel}
@@ -140,7 +140,7 @@ export default function VideoPreviewLightbox({
           )}
         </div>
 
-        <div className="mt-5 flex w-full max-w-5xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex w-full max-w-5xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-lg font-semibold text-white sm:text-xl">{video.title}</p>
             {videos.length > 1 && (
@@ -153,7 +153,7 @@ export default function VideoPreviewLightbox({
             href={originalHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-600"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-500 px-4 min-h-11 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-600"
           >
             {openOriginalLabel}
             <ExternalLink className="h-4 w-4" />
@@ -166,7 +166,7 @@ export default function VideoPreviewLightbox({
               type="button"
               onClick={goPrev}
               aria-label={t.media.previousVideo}
-              className="rounded-xl border border-white/15 p-2.5 text-white/80 transition-colors hover:bg-white/10"
+              className="rounded-xl border border-white/15 grid h-11 w-11 place-items-center p-2 text-white/80 transition-colors hover:bg-white/10"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -174,7 +174,7 @@ export default function VideoPreviewLightbox({
               type="button"
               onClick={goNext}
               aria-label={t.media.nextVideo}
-              className="rounded-xl border border-white/15 p-2.5 text-white/80 transition-colors hover:bg-white/10"
+              className="rounded-xl border border-white/15 grid h-11 w-11 place-items-center p-2 text-white/80 transition-colors hover:bg-white/10"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

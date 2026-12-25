@@ -680,7 +680,7 @@ html[data-static-fallback]:not([data-app-ready]) .hero-cta-magnet:nth-child(2) {
 
 @media (max-width: 640px) {
   .page-skeleton__main {
-    padding: 7.5rem 0.85rem 1rem;
+    padding: 7.5rem 1rem 1rem;
   }
 }
 
@@ -779,7 +779,7 @@ html.dark[data-motion-tier="minimal"] .glass {
   overflow: hidden;
   width: 100%;
   max-width: 100%;
-  padding: 0.65rem 0;
+  padding: 0.5rem 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -815,7 +815,7 @@ html.dark[data-motion-tier="minimal"] .glass {
 
 @media (max-width: 1024px) {
   .year-divider {
-    padding: 0.45rem 0;
+    padding: 0.5rem 0;
   }
 
   .year-divider-track {
@@ -827,12 +827,12 @@ html.dark[data-motion-tier="minimal"] .glass {
   }
 
   .year-divider-group {
-    gap: 1.25rem;
-    padding-right: 1.25rem;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   .year-divider-item {
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 }
 
@@ -854,7 +854,7 @@ html.dark[data-motion-tier="minimal"] .glass {
 .masonry-grid {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.5rem;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -866,7 +866,7 @@ html.dark[data-motion-tier="minimal"] .glass {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .masonry-item-slot {
@@ -1069,7 +1069,8 @@ body.lightbox-open {
   --night-accent: #a5b4fc;
   --night-accent-strong: #818cf8;
   --mobile-topbar-offset: 5.25rem;
-  --footer-separation: clamp(2.5rem, 5vw, 4.5rem);
+  /* 4pt spacing scale: 4 / 8 / 16 / 24 / 32 / 48 / 64px, plus 96px between chapters on computers. */
+  --footer-separation: 4rem;
   color-scheme: dark;
 }
 
@@ -1221,7 +1222,7 @@ select option {
   width: min(88rem, 100%);
   min-height: 3.75rem;
   margin-inline: auto;
-  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.105);
   border-radius: 14px;
   background: rgba(7, 7, 9, 0.7);
@@ -1240,7 +1241,7 @@ select option {
 .site-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   color: #fff;
   font-size: 0.875rem;
   font-weight: 800;
@@ -1257,12 +1258,15 @@ select option {
 
 .site-nav {
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.25rem;
 }
 
 .site-nav__link {
   position: relative;
-  padding: 0.7rem 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
   border-radius: 10px;
   color: rgba(244, 244, 245, 0.62);
   font-size: 0.75rem;
@@ -1299,18 +1303,18 @@ select option {
 
 .site-nav__active-underline {
   position: absolute;
-  right: 0.72rem;
-  bottom: 0.3rem;
-  left: 0.72rem;
+  right: 1rem;
+  bottom: 0.375rem;
+  left: 1rem;
   height: 1px;
   background: rgba(199, 210, 254, 0.75);
 }
 
 /* Phones and tablets: the menu button also names the chapter on screen. */
 .site-menu-button {
-  gap: 0.6rem;
+  gap: 0.5rem;
   height: 2.75rem;
-  padding: 0 0.7rem 0 0.85rem;
+  padding: 0 1rem;
   border-color: var(--night-line);
   background: rgba(255, 255, 255, 0.035);
 }
@@ -1335,6 +1339,12 @@ select option {
 .site-menu-button__name[data-active="true"] {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 389px) {
+  .site-menu-button {
+    padding-inline: 0.5rem;
+  }
 }
 
 /* Small phones: trim the names first, then the wordmark's dot, so the bar never overflows. */
@@ -1362,13 +1372,13 @@ select option {
   position: fixed;
   inset: 0;
   z-index: -1;
-  padding: 5.65rem 1rem 1rem;
+  padding: 5.75rem 1rem 1rem;
 }
 
 .site-mobile-menu__panel {
   position: relative;
   z-index: 1;
-  max-height: calc(100dvh - 6.65rem);
+  max-height: calc(100dvh - 6.75rem);
   overflow-y: auto;
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -1381,9 +1391,9 @@ select option {
 .site-mobile-menu__contact {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.5rem;
   min-height: 3rem;
-  padding: 0.7rem 0.85rem;
+  padding: 0.5rem 1rem;
   border-radius: 11px;
   color: rgba(244, 244, 245, 0.72);
   transition: color 180ms ease, background-color 180ms ease;
@@ -1414,7 +1424,7 @@ select option {
 }
 
 .page-section + .page-section {
-  margin-top: clamp(6rem, 11vw, 10rem);
+  margin-top: 6rem;
 }
 
 /* The works stage fills the screen by itself and centres its own title (CardDealSection). */
@@ -1431,6 +1441,10 @@ select option {
   .page-section {
     scroll-margin-top: 7.5rem;
   }
+
+  .page-section + .page-section {
+    margin-top: 4rem;
+  }
 }
 
 :where(.site-main h1, .site-main h2, .site-footer__brand) {
@@ -1441,7 +1455,7 @@ select option {
   display: grid;
   grid-template-columns: 1fr;
   justify-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
   width: min(88rem, 100%);
   margin: var(--footer-separation) auto 0;
   padding: 2rem 0.25rem 0.5rem;
@@ -1462,7 +1476,7 @@ select option {
 }
 
 .site-footer__note {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
   color: var(--night-muted);
   font-size: 0.875rem;
 }
@@ -1472,7 +1486,7 @@ select option {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -1480,10 +1494,10 @@ select option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
   min-width: 0;
-  padding: 0.7rem 0.85rem;
+  padding: 0.5rem;
   border: 1px solid transparent;
   border-radius: 11px;
   background: transparent;
@@ -1518,13 +1532,13 @@ select option {
 .site-footer__qr {
   position: absolute;
   z-index: 80;
-  bottom: calc(100% + 0.75rem);
+  bottom: calc(100% + 0.5rem);
   left: 50%;
   display: grid;
   justify-items: center;
-  gap: 0.85rem;
+  gap: 1rem;
   width: 15rem;
-  padding: 1.15rem 1.15rem 1rem;
+  padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   background: rgba(24, 24, 28, 0.96);
@@ -1546,7 +1560,7 @@ select option {
   top: 100%;
   left: 0;
   right: 0;
-  height: 0.85rem;
+  height: 0.5rem;
 }
 
 .site-footer__qr-anchor:hover .site-footer__qr,
@@ -1567,7 +1581,7 @@ select option {
 
 .site-footer__qr-frame {
   width: 100%;
-  padding: 0.55rem;
+  padding: 0.5rem;
   border-radius: 14px;
   background: #fff;
 }
@@ -1594,7 +1608,7 @@ select option {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.7rem 1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(165, 180, 252, 0.28);
   border-radius: 12px;
   background: rgba(15, 15, 19, 0.94);
@@ -1701,7 +1715,7 @@ select option {
 
 .home-scroll-stack {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   padding-bottom: 0;
 }
 
@@ -1735,7 +1749,7 @@ select option {
   align-items: center;
   width: 100%;
   /* Balance the title's top inset so the entire visible hero group is centered. */
-  padding-block: clamp(0.5rem, 2svh, 1.25rem) 1.25rem;
+  padding-block: 1rem;
 }
 
 .hero-section-responsive h1 {
@@ -1754,7 +1768,7 @@ select option {
 .hero-depth-title {
   width: 100%;
   margin-block: 0;
-  padding: 1.25rem clamp(0.75rem, 3vw, 2rem);
+  padding: 1rem;
   overflow: visible;
 }
 
@@ -1801,9 +1815,9 @@ select option {
   align-content: center;
   overflow: hidden;
   isolation: isolate;
-  column-gap: 1.25rem;
+  column-gap: 1rem;
   min-width: 0;
-  padding: clamp(1.75rem, 3vw, 3rem);
+  padding: 2rem;
   border-right: 1px solid var(--night-line);
   border-bottom: 1px solid var(--night-line);
   background: #070709;
@@ -1884,7 +1898,7 @@ select option {
 }
 
 .screening-service-card p {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   max-width: 48ch;
   color: rgba(244, 244, 245, 0.76) !important;
 }
@@ -1902,9 +1916,9 @@ select option {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  column-gap: 1.25rem;
+  column-gap: 1rem;
   min-height: 10rem;
-  padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
+  padding: 1.5rem 2rem;
 }
 
 .screening-stat + .screening-stat {
@@ -1936,9 +1950,9 @@ select option {
 .screening-workflow__step {
   display: grid;
   grid-template-columns: minmax(4.5rem, 0.28fr) minmax(9rem, 0.72fr) minmax(0, 1.45fr);
-  gap: clamp(1rem, 3vw, 3rem);
+  gap: 2rem;
   align-items: baseline;
-  padding: 1.6rem 0;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--night-line);
 }
 
@@ -1957,8 +1971,8 @@ select option {
 .screening-analysis__chapter {
   display: grid;
   grid-template-columns: minmax(12rem, 0.58fr) minmax(0, 1.42fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(2rem, 5vw, 4.5rem) 0;
+  gap: 2rem 4rem;
+  padding: 3rem 0;
   border-bottom: 1px solid var(--night-line);
 }
 
@@ -1993,12 +2007,12 @@ select option {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   max-width: 72ch;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
   border-top: 1px solid var(--night-line);
 }
 
 .screening-analysis__points li {
-  padding: 0.9rem 1rem 0.9rem 0;
+  padding: 1rem 1rem 1rem 0;
   border-bottom: 1px solid var(--night-line);
 }
 
@@ -2029,7 +2043,7 @@ select option {
 
 .case-note {
   max-width: 72ch;
-  padding-left: 0.9rem;
+  padding-left: 1rem;
   border-left: 1px solid var(--night-line-strong);
   color: var(--night-muted);
   font-size: 0.875rem;
@@ -2068,7 +2082,7 @@ select option {
 }
 
 .case-facts__item {
-  padding: 1.25rem clamp(1.1rem, 2vw, 1.6rem);
+  padding: 1.5rem;
 }
 
 .case-facts__item dd {
@@ -2082,15 +2096,15 @@ select option {
 .case-metric {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+  padding: 2rem;
 }
 
 .case-metric__value {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.1em 0.45em;
-  margin-bottom: 0.9rem;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
   font-size: clamp(1.45rem, 2.3vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -2153,11 +2167,11 @@ select option {
 /* Highlights: which changes each result points to. */
 .case-related {
   margin-top: auto;
-  padding-top: 1.35rem;
+  padding-top: 1.5rem;
 }
 
 .case-related__label {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.5rem;
   color: rgba(244, 244, 245, 0.5);
   font-size: 0.75rem;
 }
@@ -2165,14 +2179,14 @@ select option {
 .case-related__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .case-related__chip {
-  padding: 0.3rem 0.65rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid rgba(165, 180, 252, 0.28);
   border-radius: 999px;
   background: rgba(165, 180, 252, 0.08);
@@ -2184,7 +2198,7 @@ select option {
 /* Items: small drawings of the change itself, in place of bars. */
 .case-viz {
   margin-top: auto;
-  padding-top: 1.35rem;
+  padding-top: 1.5rem;
   font-size: 0.75rem;
   line-height: 1.2;
 }
@@ -2204,7 +2218,7 @@ select option {
 .case-viz--screens {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .case-viz__page {
@@ -2215,12 +2229,12 @@ select option {
 }
 
 .case-viz__page .case-viz__tag {
-  padding-top: 0.3rem;
+  padding-top: 0.25rem;
 }
 
 .case-viz__screens {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2229,9 +2243,9 @@ select option {
 .case-viz__screen {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   height: 1.45rem;
-  padding: 0 0.45rem;
+  padding: 0 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.025);
@@ -2245,7 +2259,7 @@ select option {
 
 .case-viz__ticket {
   margin-left: auto;
-  padding: 0.12rem 0.5rem;
+  padding: 0 0.5rem;
   border-radius: 4px;
   background: rgba(244, 244, 245, 0.16);
   color: rgba(244, 244, 245, 0.72);
@@ -2272,7 +2286,7 @@ select option {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
-  gap: 0.75rem 0.75rem;
+  gap: 0.5rem;
 }
 
 .case-viz__row {
@@ -2280,14 +2294,14 @@ select option {
 }
 
 .case-viz__row .case-viz__tag {
-  padding-top: 0.3rem;
+  padding-top: 0.25rem;
 }
 
 .case-viz__path {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0;
+  gap: 0.25rem 0;
   min-width: 0;
 }
 
@@ -2298,7 +2312,7 @@ select option {
 
 .case-viz__chevron {
   flex: none;
-  margin: 0 0.2rem;
+  margin: 0 0.25rem;
   color: rgba(244, 244, 245, 0.3);
 }
 
@@ -2306,8 +2320,8 @@ select option {
 .case-viz__button {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.55rem;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 6px;
   white-space: nowrap;
 }
@@ -2344,7 +2358,7 @@ select option {
 
 .case-viz__langs {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
@@ -2409,7 +2423,7 @@ select option {
 
 .case-metrics__source {
   margin: 0;
-  padding: 0.85rem clamp(1.4rem, 2.6vw, 2.25rem);
+  padding: 1rem 2rem;
   border-top: 1px solid var(--night-line);
   color: rgba(244, 244, 245, 0.45);
   font-size: 0.75rem;
@@ -2426,7 +2440,7 @@ select option {
 .case-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  gap: 2rem;
 }
 
 .case-compare__figure {
@@ -2438,7 +2452,7 @@ select option {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
   color: rgba(244, 244, 245, 0.62);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2532,7 +2546,7 @@ select option {
 
 .case-compare__notes {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
@@ -2541,7 +2555,7 @@ select option {
 .case-compare__notes li {
   display: flex;
   align-items: flex-start;
-  gap: 0.7rem;
+  gap: 0.5rem;
   color: rgba(244, 244, 245, 0.8);
   font-size: 0.875rem;
   line-height: 1.6;
@@ -2580,23 +2594,23 @@ select option {
 
 .case-problems__item {
   min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 2.5vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem) 0;
+  padding: 2rem 2rem 2rem 0;
   border-bottom: 1px solid var(--night-line);
 }
 
 .case-problems__item:nth-child(even) {
   padding-right: 0;
-  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  padding-left: 2rem;
   border-left: 1px solid var(--night-line);
 }
 
 .case-problems__item .case-index,
 .case-funnel__step .case-index {
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .case-action__label {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   color: var(--night-accent);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2609,7 +2623,7 @@ select option {
 }
 
 .case-funnel__step {
-  padding: clamp(1.4rem, 2.4vw, 2rem);
+  padding: 2rem;
 }
 
 .case-funnel__changes {
@@ -2629,7 +2643,7 @@ select option {
 }
 
 .case-measure__title {
-  margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0 0 2rem;
   font-size: 3rem;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -2653,7 +2667,7 @@ select option {
 
 .case-measure__table th,
 .case-measure__table td {
-  padding: 1.5rem clamp(1rem, 1.8vw, 1.75rem);
+  padding: 1.5rem;
   border-bottom: 1px solid var(--night-line);
   text-align: left;
   vertical-align: middle;
@@ -2661,7 +2675,7 @@ select option {
 }
 
 .case-measure__table thead th {
-  padding-block: 1.1rem;
+  padding-block: 1rem;
   background: rgba(255, 255, 255, 0.025);
   color: var(--night-muted);
   font-size: 0.875rem;
@@ -2734,7 +2748,7 @@ select option {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
-  gap: 0.65rem 0.75rem;
+  gap: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -2785,7 +2799,7 @@ select option {
 }
 
 .case-measure__illustration .case-viz__page {
-  padding: 0.65rem;
+  padding: 0.5rem;
   border: 1px solid var(--night-line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.025);
@@ -2799,8 +2813,8 @@ select option {
 .case-measure__illustration .case-viz__screen {
   height: 1.65rem;
   min-width: 0;
-  gap: 0.3rem;
-  padding-inline: 0.35rem;
+  gap: 0.25rem;
+  padding-inline: 0.25rem;
 }
 
 .case-measure__illustration .case-viz__screen-no {
@@ -2818,7 +2832,7 @@ select option {
 }
 
 .case-measure__illustration .case-viz__ticket {
-  padding-inline: 0.35rem;
+  padding-inline: 0.25rem;
   font-size: 0.75rem;
 }
 
@@ -2828,13 +2842,13 @@ select option {
 }
 
 .case-measure__illustration .case-viz__row--after .case-viz__tag {
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
 }
 
 .case-measure__illustration .case-viz__path {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.5rem;
   align-items: stretch;
 }
 
@@ -2848,7 +2862,7 @@ select option {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-width: 0;
   min-height: 3.75rem;
   padding: 0.5rem;
@@ -2880,7 +2894,7 @@ select option {
 
 .case-measure__illustration .case-viz__button {
   min-height: 2.5rem;
-  padding: 0.55rem 0.75rem;
+  padding: 0.5rem;
   background: var(--night-accent);
   white-space: normal;
 }
@@ -2892,9 +2906,9 @@ select option {
 }
 
 .case-measure__illustration .case-viz__lang {
-  gap: 0.6rem;
+  gap: 0.5rem;
   min-height: 2.4rem;
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem;
   border: 1px solid var(--night-line);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.025);
@@ -2916,7 +2930,7 @@ select option {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 0.4rem;
+  padding: 0.5rem;
   border-color: rgba(165, 180, 252, 0.28);
   background: rgba(165, 180, 252, 0.06);
   text-align: center;
@@ -2926,8 +2940,8 @@ select option {
 
 .case-measure__notes {
   display: grid;
-  gap: 0.4rem;
-  padding: 1.25rem clamp(1rem, 1.8vw, 1.75rem);
+  gap: 0.5rem;
+  padding: 1.5rem;
   color: var(--night-muted);
   font-size: 0.875rem;
   line-height: 1.65;
@@ -2977,8 +2991,8 @@ select option {
   .case-measure__table td {
     display: grid;
     grid-template-columns: minmax(5.5rem, 20%) minmax(0, 1fr);
-    gap: 0.75rem;
-    margin-top: 0.65rem;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
   }
 
   .case-measure__table td::before {
@@ -2989,14 +3003,14 @@ select option {
 
   .case-measure__table td:last-child {
     display: block;
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(165, 180, 252, 0.16);
     border-left: 0;
     background: none;
   }
 
-  .case-measure__table td:last-child::before { display: block; margin-bottom: 0.75rem; }
+  .case-measure__table td:last-child::before { display: block; margin-bottom: 0.5rem; }
   .case-measure__result { max-width: 28rem; }
   .case-measure__notes { border-top: 1px solid var(--night-line); padding: 1.5rem; }
 }
@@ -3018,9 +3032,9 @@ select option {
   .case-funnel { grid-template-columns: 1fr; }
 
   .case-measure__title { font-size: 2rem; }
-  .case-measure__table tbody tr { padding: 1.25rem; }
+  .case-measure__table tbody tr { padding: 1.5rem; }
   .case-measure__table td { grid-template-columns: 1fr; gap: 0.25rem; }
-  .case-measure__notes { padding: 1.25rem; }
+  .case-measure__notes { padding: 1.5rem; }
 }
 
 
@@ -3034,7 +3048,7 @@ select option {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: 1fr;
-  gap: 0.65rem;
+  gap: 0.5rem;
   width: 100%;
   height: clamp(28rem, 48vw, 38rem);
   transition:
@@ -3148,7 +3162,7 @@ select option {
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   border: 1px solid rgba(199, 210, 254, 0.24);
   border-radius: 10px;
   color: #c7d2fe;
@@ -3177,10 +3191,10 @@ select option {
 .portfolio-expanding-card__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
   margin-top: 1.5rem;
-  padding: 0.65rem 0.85rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 11px;
   color: #09090b;
@@ -3205,7 +3219,7 @@ select option {
 /* Operate surfaces: Xiaocoo and Task Brief join the same nocturnal material system. */
 .screening-page-intro {
   width: min(64rem, 100%);
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 3rem;
 }
 
 .xiaocoo-gate,
@@ -3220,7 +3234,7 @@ select option {
 
 /* ---------- Xiaocoo ---------- */
 .xiaocoo-page .screening-page-intro {
-  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: 2rem;
 }
 
 .xiaocoo-eyebrow {
@@ -3328,18 +3342,18 @@ select option {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 2rem;
 }
 
 .xiaocoo-gate__aside {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 2rem;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(129, 140, 248, 0.04);
 }
 
 .xiaocoo-gate__form {
   display: flex;
-  gap: 0.625rem;
+  gap: 1rem;
 }
 
 .xiaocoo-gate__submit {
@@ -3354,7 +3368,8 @@ select option {
 .xiaocoo-gate__sample {
   display: block;
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   color: rgba(244, 244, 245, 0.72);
@@ -3402,8 +3417,8 @@ select option {
 .xiaocoo-chat__header {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.75rem 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(10, 10, 14, 0.6);
 }
@@ -3423,10 +3438,10 @@ select option {
 .xiaocoo-ghost-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
   flex-shrink: 0;
   min-height: 2rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   color: rgba(244, 244, 245, 0.75);
@@ -3447,7 +3462,7 @@ select option {
   flex-direction: column;
   gap: 1rem;
   min-height: 0;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem 1rem;
   overflow-y: auto;
   background: linear-gradient(180deg, rgba(14, 14, 18, 0.42), rgba(5, 5, 7, 0.2));
   scrollbar-color: rgba(165, 180, 252, 0.42) transparent;
@@ -3458,7 +3473,7 @@ select option {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 1rem;
   min-height: 100%;
   margin: auto 0;
   padding: 0.5rem 0;
@@ -3468,7 +3483,7 @@ select option {
 .xiaocoo-empty__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 1rem;
   width: min(36rem, 100%);
   margin-top: 0.5rem;
 }
@@ -3476,7 +3491,7 @@ select option {
 .xiaocoo-row {
   display: flex;
   align-items: flex-end;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .xiaocoo-row--user {
@@ -3485,7 +3500,7 @@ select option {
 
 .xiaocoo-message {
   max-width: min(46rem, 86%);
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 18px;
   font-size: 1rem;
   line-height: 1.7;
@@ -3510,7 +3525,7 @@ select option {
 .xiaocoo-typing {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   height: 1.6rem;
 }
 
@@ -3544,8 +3559,8 @@ select option {
 /* Follow-up prompts: one scrollable row so they never crowd the conversation. */
 .xiaocoo-suggestions {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
   overflow-x: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(10, 10, 14, 0.72);
@@ -3565,7 +3580,7 @@ select option {
 
 .xiaocoo-suggestion {
   flex-shrink: 0;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(165, 180, 252, 0.2);
   border-radius: 999px;
   color: rgba(244, 244, 245, 0.88);
@@ -3596,7 +3611,7 @@ select option {
 
 .xiaocoo-suggestion--card {
   min-height: 2.75rem;
-  padding: 0.7rem 0.9rem;
+  padding: 0.5rem 1rem;
   border-radius: 12px;
   text-align: left;
   white-space: normal;
@@ -3605,7 +3620,7 @@ select option {
 }
 
 .xiaocoo-composer {
-  padding: 0.75rem 1rem 0.6rem;
+  padding: 0.5rem 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(7, 7, 10, 0.9);
 }
@@ -3614,7 +3629,7 @@ select option {
   display: flex;
   align-items: flex-end;
   gap: 0.5rem;
-  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.045);
@@ -3630,7 +3645,7 @@ select option {
   display: block;
   width: 100%;
   max-height: 160px;
-  padding: 0.55rem 0;
+  padding: 0.5rem 0;
   border: 0;
   outline: none;
   resize: none;
@@ -3655,7 +3670,7 @@ select option {
 }
 
 .xiaocoo-composer__hint {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
   color: rgba(244, 244, 245, 0.38);
   font-size: 0.75rem;
   text-align: center;
@@ -3683,7 +3698,7 @@ select option {
 }
 
 .xiaocoo-error {
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 1rem;
   border-top: 1px solid rgba(244, 63, 94, 0.2);
   color: #fda4af;
   background: rgba(244, 63, 94, 0.06);
@@ -3697,7 +3712,7 @@ select option {
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
-  padding: 0.65rem 0.8rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.025);
@@ -3706,15 +3721,15 @@ select option {
 
 .xiaocoo-contact {
   display: grid;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .xiaocoo-contact__btn {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.6rem 0.85rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   color: rgba(244, 244, 245, 0.85);
@@ -3756,7 +3771,7 @@ select option {
   }
 
   .xiaocoo-chat__transcript {
-    padding: 1.75rem 1.5rem;
+    padding: 1.5rem;
   }
 }
 
@@ -3769,7 +3784,7 @@ select option {
   .xiaocoo-profile {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
     padding: 1.5rem;
     border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 16px;
@@ -3822,13 +3837,15 @@ select option {
     min-height: 26rem;
   }
 
+  /* 8px here keeps all six questions in view above the composer. */
   .xiaocoo-empty__grid {
+    gap: 0.5rem;
     grid-template-columns: 1fr;
   }
 
   .xiaocoo-message {
     max-width: 88%;
-    padding: 0.65rem 0.875rem;
+    padding: 0.5rem 1rem;
     font-size: 0.875rem;
   }
 
@@ -3841,7 +3858,7 @@ select option {
   }
 
   .xiaocoo-composer {
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
   }
 
   .xiaocoo-composer__input {
@@ -3934,7 +3951,7 @@ select option {
 
   .screening-service-card {
     min-height: 11.5rem;
-    padding-inline: 1.25rem;
+    padding-inline: 1.5rem;
     border-right: 0;
   }
 }
@@ -3976,7 +3993,7 @@ select option {
   .portfolio-expanding-card__icon {
     width: 2.5rem;
     height: 2.5rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
   }
 
   .portfolio-expanding-card__link {
@@ -4006,8 +4023,16 @@ select option {
     min-height: 3.5rem;
   }
 
+  .site-mobile-menu {
+    padding-top: 5.25rem;
+  }
+
+  .site-footer {
+    --footer-separation: 3rem;
+  }
+
   .site-main {
-    padding: 7.5rem 0.85rem 1rem;
+    padding: 7.5rem 1rem 1rem;
   }
 
   .night-backdrop__lines {
@@ -4029,16 +4054,14 @@ select option {
   .site-footer__contacts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 1rem;
     max-width: 28rem;
     margin-inline: auto;
-    padding: 0.15rem 0 0.5rem;
+    padding: 0 0 0.5rem;
   }
 
   .site-footer__contact {
     width: 100%;
-    gap: 0.5rem;
-    padding-inline: 0.5rem;
     font-size: 0.875rem;
     line-height: 1.5;
     white-space: normal;
@@ -4083,7 +4106,7 @@ select option {
 
   .screening-workflow__step {
     grid-template-columns: 3.25rem minmax(0, 1fr);
-    gap: 0.75rem 1rem;
+    gap: 0.5rem 1rem;
   }
 
   .screening-workflow__step p {
@@ -4141,9 +4164,9 @@ select option {
 .project-meta__item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   min-height: 3.5rem;
-  padding: 0.75rem 1rem;
+  padding: 1rem;
 }
 
 .project-meta__item + .project-meta__item {
@@ -4222,6 +4245,73 @@ select option {
   .project-meta {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
-    margin-bottom: 6rem;
+    margin-bottom: 4rem;
   }
+}
+
+/* 4pt spacing scale: smaller steps for tablets and phones. */
+@media (max-width: 1023px) {
+  .case-facts__item {
+    padding: 1rem;
+  }
+
+  .case-metric,
+  .case-funnel__step,
+  .xiaocoo-gate__main,
+  .xiaocoo-gate__aside {
+    padding: 1.5rem;
+  }
+
+  .case-metrics__source {
+    padding-inline: 1.5rem;
+  }
+
+  .case-measure__title {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-problems__item {
+    padding-block: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-depth-title {
+    padding-inline: 0.5rem;
+  }
+
+  .screening-service-card {
+    padding: 1.5rem;
+  }
+
+  .screening-stat {
+    padding-inline: 1rem;
+  }
+
+  .screening-analysis__chapter {
+    padding-block: 2rem;
+  }
+
+  .screening-page-intro {
+    margin-bottom: 2rem;
+  }
+
+  .xiaocoo-page .screening-page-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .case-facts__item {
+    padding: 1.5rem;
+  }
+
+  .case-compare {
+    gap: 1.5rem;
+  }
+}
+
+/* The footer brings its own distance: the last chapter of a case page adds none. */
+.site-main section.mb-16:last-child {
+  margin-bottom: 0;
 }

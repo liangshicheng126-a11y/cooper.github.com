@@ -111,7 +111,7 @@ const COMPARE_SHOTS = {
 const ACTION_ICONS: LucideIcon[] = [Ticket, CalendarClock, Eraser, Languages, Waves];
 
 const sectionTitleClass =
-  "text-2xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-10";
+  "text-2xl sm:text-4xl font-bold tracking-tight mb-8";
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -580,7 +580,7 @@ export default function DaeguAquariumCaseStudy({
           {problems.items.map((item, index) => (
             <li key={item.title} className="case-problems__item">
               <span className="case-index">{pad(index)}</span>
-              <h3 className="mb-3 text-lg font-bold tracking-tight sm:text-xl">{item.title}</h3>
+              <h3 className="mb-2 text-lg font-bold tracking-tight sm:text-xl">{item.title}</h3>
               <p className="text-sm leading-relaxed text-foreground/70 sm:text-base">{item.body}</p>
             </li>
           ))}
@@ -620,7 +620,7 @@ export default function DaeguAquariumCaseStudy({
                     {item.points.map((point) => (
                       <li
                         key={point}
-                        className="flex gap-3 text-sm leading-relaxed text-foreground/65 sm:text-base"
+                        className="flex gap-2 text-sm leading-relaxed text-foreground/65 sm:text-base"
                       >
                         <span className="screening-analysis__bullet" aria-hidden />
                         <span>{point}</span>
@@ -646,7 +646,7 @@ export default function DaeguAquariumCaseStudy({
             {impact.funnel.map((step, index) => (
               <li key={step.stage} className="case-funnel__step">
                 <span className="case-index">{pad(index)}</span>
-                <h3 className="mb-3 text-lg font-bold tracking-tight sm:text-xl">{step.stage}</h3>
+                <h3 className="mb-2 text-lg font-bold tracking-tight sm:text-xl">{step.stage}</h3>
                 <p className="case-funnel__changes">{step.changes}</p>
                 <p className="case-funnel__effect">
                   <ArrowRight className="mt-[0.2em] h-4 w-4 flex-none text-indigo-400" aria-hidden />

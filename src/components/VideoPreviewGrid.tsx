@@ -15,7 +15,7 @@ function thumbnailFor(video: VideoPreviewItem) {
 
 export default function VideoPreviewGrid({ videos, watchVideoLabel, openOriginalLabel }: Props) {
   return (
-    <div className="video-preview-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+    <div className="video-preview-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
       {videos.map((video, index) => {
         const thumb = thumbnailFor(video);
         const platformHref = video.href || video.fallbackHref;
@@ -53,7 +53,7 @@ export default function VideoPreviewGrid({ videos, watchVideoLabel, openOriginal
               </span>
             </a>
 
-            <div className="mt-3 flex min-w-0 flex-col gap-2">
+            <div className="mt-2 flex min-w-0 flex-col gap-2">
               <a
                 href={platformHref}
                 target="_blank"
@@ -62,7 +62,7 @@ export default function VideoPreviewGrid({ videos, watchVideoLabel, openOriginal
               >
                 {video.title}
               </a>
-              <span className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-foreground/55 sm:text-sm">
+              <span className="inline-flex w-fit items-center gap-1 text-xs font-medium text-foreground/55 sm:text-sm">
                 <span>{openOriginalLabel}</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </span>

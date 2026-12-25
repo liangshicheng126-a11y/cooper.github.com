@@ -498,7 +498,7 @@ export default function XiaocooChat() {
     return (
       <div className="xiaocoo-gate">
         <div className="xiaocoo-gate__main">
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-2 mb-6">
             <XiaocooAvatar size="md" live />
             <div className="min-w-0">
               <p className="text-base font-semibold text-white">{t.xiaocoo.title}</p>
@@ -545,8 +545,8 @@ export default function XiaocooChat() {
           </form>
         </div>
         <div className="xiaocoo-gate__aside">
-          <p className="xiaocoo-eyebrow mb-3">{t.xiaocoo.askMe}</p>
-          <ul className="space-y-2">
+          <p className="xiaocoo-eyebrow mb-4">{t.xiaocoo.askMe}</p>
+          <ul className="space-y-4">
             {allSuggestions.map((suggestion) => (
               <li key={suggestion.id}>
                 <button
@@ -574,7 +574,7 @@ export default function XiaocooChat() {
         <div>
           <p className="text-xl font-bold tracking-tight text-white">{t.xiaocoo.title}</p>
           <p className="mt-1 text-sm text-foreground/60">{t.xiaocoo.role}</p>
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400/90">
+          <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-emerald-400/90">
             <span className="xiaocoo-status-dot" aria-hidden />
             {t.xiaocoo.status}
           </p>
@@ -588,7 +588,7 @@ export default function XiaocooChat() {
           </button>
         </div>
         <div>
-          <p className="xiaocoo-eyebrow mb-2.5">{t.xiaocoo.contactTitle}</p>
+          <p className="xiaocoo-eyebrow mb-2">{t.xiaocoo.contactTitle}</p>
           {contactButtons}
         </div>
       </aside>

@@ -8,10 +8,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   min-width: 5.8rem;
   min-height: 2.75rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--night-line);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.035);
@@ -49,6 +49,7 @@
 @media (max-width: 430px) {
   .toggle {
     min-width: 2.75rem;
+    padding-inline: 0.5rem;
   }
 
   .toggleIcon {
@@ -64,10 +65,10 @@
 
 .viewport {
   position: absolute;
-  inset-inline-end: 0.6rem;
-  top: calc(100% + 0.65rem);
+  inset-inline-end: 0.5rem;
+  top: calc(100% + 0.5rem);
   z-index: 5;
-  width: min(20rem, calc(100% - 1.2rem));
+  width: min(20rem, calc(100% - 1rem));
   max-height: calc(100dvh - 7rem);
   overflow: hidden;
   border-radius: 14px;
@@ -96,14 +97,14 @@
   max-height: calc(100dvh - 7rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 1.25rem;
+  padding: 1rem;
   background: var(--menu-surface);
   color: var(--foreground);
 }
 
 .title {
-  margin: 0 0 0.6rem;
-  padding: 0 0.5rem 0.65rem;
+  margin: 0 0 0.5rem;
+  padding: 0 1rem 0.5rem;
   border-bottom: 1px solid var(--night-line);
   color: var(--night-muted);
   font-size: 0.875rem;
@@ -119,7 +120,7 @@
   gap: 1rem;
   width: 100%;
   min-height: 3.6rem;
-  padding: 0.65rem 0.75rem;
+  padding: 0.5rem 1rem;
   border: 0;
   border-radius: 10px;
   color: var(--foreground);
@@ -141,7 +142,7 @@
 }
 
 .option[aria-checked="true"] { color: var(--night-accent); }
-.labelMask { overflow: hidden; padding-block: 0.12rem; }
+.labelMask { overflow: hidden; padding-block: 0.25rem; }
 .label {
   display: inline-block;
   font-family: var(--font-archivo), var(--font-script), sans-serif;
@@ -150,7 +151,7 @@
   line-height: 1.25;
   transform-origin: 50% 100%;
 }
-.detail { display: inline-flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+.detail { display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .code { color: var(--night-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; }
 .check { opacity: 0; }
 .option[aria-checked="true"] .check { opacity: 1; }

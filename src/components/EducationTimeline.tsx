@@ -39,7 +39,7 @@ export default function EducationTimeline() {
   const lastIndex = items.length - 1;
 
   return (
-    <section aria-labelledby="education-title" className="mb-16 sm:mb-24">
+    <section aria-labelledby="education-title" className="mb-16">
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-8 sm:mb-12">
         <h3 id="education-title" className="text-2xl sm:text-4xl font-bold flex items-center gap-4">
           <span aria-hidden className="w-12 h-1 bg-indigo-500 rounded-full" />
@@ -67,7 +67,7 @@ export default function EducationTimeline() {
           return (
             <motion.li
               key={item.period}
-              className="relative md:pt-10"
+              className="relative md:pt-8"
               initial={reduced ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -95,13 +95,13 @@ export default function EducationTimeline() {
                   autoplayOffset={index * 1000}
                 />
 
-                <div className="p-6 sm:p-7">
+                <div className="p-6">
                   <p className="text-sm font-semibold text-indigo-400 tabular-nums">{item.period}</p>
                   <h4 className="mt-2 text-xl font-bold leading-snug">{item.school}</h4>
                   {"major" in item && item.major ? (
                     <p className="mt-1 text-base text-foreground/75">{item.major}</p>
                   ) : null}
-                  <p className="mt-3 text-sm text-foreground/45">{item.place}</p>
+                  <p className="mt-2 text-sm text-foreground/45">{item.place}</p>
                 </div>
               </article>
             </motion.li>

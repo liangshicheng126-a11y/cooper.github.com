@@ -186,13 +186,13 @@ export default function HomeSection() {
           </div>
 
           {/* gap, not space-x: each Magnet wrapper sets an inline negative margin that cancels space-x. */}
-          <motion.div variants={heroSoft} className="hero-actions relative z-[80] overflow-visible flex flex-col sm:flex-row sm:items-center gap-3">
+          <motion.div variants={heroSoft} className="hero-actions relative z-[80] overflow-visible flex flex-col sm:flex-row sm:items-center gap-4">
             <Magnet padding={50} magnetStrength={4.5} wrapperClassName="hero-cta-magnet relative" innerClassName="relative z-[1]">
               <Link
                 ref={portfolioBtnRef}
                 href={sectionHref("portfolio")}
                 onClick={(event) => handleSectionLinkClick(event, "portfolio")}
-                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl text-sm font-bold flex items-center justify-center space-x-3 hover:bg-indigo-700 transition-all"
+                className="relative z-0 w-full sm:w-auto px-8 py-4 bg-indigo-600 text-white rounded-2xl text-sm font-bold flex items-center justify-center space-x-2 hover:bg-indigo-700 transition-all"
               >
                 <span>{t.nav.portfolio}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -203,7 +203,7 @@ export default function HomeSection() {
                 ref={aboutBtnRef}
                 href={sectionHref("about")}
                 onClick={(event) => handleSectionLinkClick(event, "about")}
-                className="relative z-0 w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 glass rounded-2xl text-sm font-bold flex items-center justify-center space-x-3 hover:bg-white/10 transition-all"
+                className="relative z-0 w-full sm:w-auto px-8 py-4 glass rounded-2xl text-sm font-bold flex items-center justify-center space-x-2 hover:bg-white/10 transition-all"
               >
                 <span>{t.nav.about}</span>
               </Link>
@@ -219,7 +219,7 @@ export default function HomeSection() {
         {/* Services / Focus Section */}
         <section
           id="services-block"
-          className="section-block rounded-[40px] p-6 sm:p-8 lg:p-10"
+          className="section-block rounded-[40px] p-6 sm:p-8"
         >
           <div className="flex items-center space-x-4 mb-6">
             <h2 className="text-2xl font-bold">{t.hero.servicesTitle}</h2>
@@ -261,7 +261,7 @@ export default function HomeSection() {
         </section>
 
         {/* Stats Section */}
-        <section className="section-block screening-stats-section rounded-[40px] p-6 sm:p-8 lg:p-10">
+        <section className="section-block screening-stats-section rounded-[40px] p-6 sm:p-8">
           <div className="screening-stats">
           {[
             { icon: Briefcase, label: t.contact.projectsCompleted, countTo: 50, prefix: "", suffix: "+" },
@@ -272,7 +272,7 @@ export default function HomeSection() {
               <div className="screening-stat__icon">
                 <stat.icon className="w-8 h-8 text-indigo-500" />
               </div>
-              <h3 className="text-5xl font-bold mb-3 tabular-nums">
+              <h3 className="text-5xl font-bold mb-2 tabular-nums">
                 {stat.prefix}
                 <CountUp
                   to={stat.countTo}
@@ -289,7 +289,7 @@ export default function HomeSection() {
         </section>
 
         {/* Tools / Skills Section */}
-        <section id="featured-block" className="section-block rounded-[40px] p-6 sm:p-8 lg:p-10">
+        <section id="featured-block" className="section-block rounded-[40px] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-6">
             <h2 className="text-2xl font-bold">{t.hero.tools.title}</h2>
             <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
@@ -312,7 +312,7 @@ export default function HomeSection() {
         </section>
 
         {/* Workflow Section */}
-        <section className="section-block rounded-[40px] p-6 sm:p-8 lg:p-10">
+        <section className="section-block rounded-[40px] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-12">
             <h2 className="text-2xl font-bold">{t.hero.workflow.title}</h2>
             <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />

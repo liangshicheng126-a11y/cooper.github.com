@@ -138,14 +138,14 @@ export default function P2HubClient() {
       <div className="mb-8 sm:mb-12">
         <Link
           href="/#portfolio-project-p2"
-          className="inline-flex min-h-11 -my-2.5 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
+          className="inline-flex min-h-11 -my-2 items-center gap-2 text-sm text-foreground/60 hover:text-indigo-500 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           <span className="font-medium">{t.portfolio.projectDetail.back}</span>
         </Link>
       </div>
 
-      <header className="mb-10 sm:mb-16">
+      <header className="mb-8 sm:mb-16">
         <motion.div variants={heroMask} className="overflow-hidden mb-6">
           <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
             {project.title}

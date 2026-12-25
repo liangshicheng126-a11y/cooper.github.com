@@ -20,7 +20,7 @@
   position: absolute;
   left: 16px;
   bottom: 16px;
-  padding: 5px 12px;
+  padding: 4px 8px;
   border-radius: 100px;
   background: rgb(0 0 0 / 55%);
   color: white;
@@ -35,7 +35,7 @@
   bottom: 18px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   color: white;
   font-size: 12px;
   font-weight: 600;
@@ -44,7 +44,7 @@
   pointer-events: none;
 }
 .separator { margin: 0 4px; opacity: .6; }
-.progress { display: flex; gap: 3px; }
+.progress { display: flex; gap: 4px; }
 .progress i { width: 9px; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 40%); }
 .progress i[data-active="true"] { background: white; }
 .control {

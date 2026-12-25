@@ -14,7 +14,7 @@ export default function ProjectLoading({ compact, children }: { compact?: boolea
       </div>
       <div className="static-fallback pb-8 w-full">
         {children}
-        <p className="mt-10 text-sm leading-relaxed text-foreground/60">
+        <p className="mt-8 text-sm leading-relaxed text-foreground/60">
           网络不稳定，页面没有完整载入。
           <br />
           <span lang="en">The connection is unstable, so this page did not load completely.</span>
@@ -22,7 +22,7 @@ export default function ProjectLoading({ compact, children }: { compact?: boolea
         {/* A plain link to the current address reloads the page without any script. */}
         <a
           href=""
-          className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#f4f4f5] px-5 text-sm font-bold text-[#09090b]"
+          className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#f4f4f5] px-6 text-sm font-bold text-[#09090b]"
         >
           重新载入 / Reload
         </a>

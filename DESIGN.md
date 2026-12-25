@@ -52,13 +52,15 @@ rounded:
   surface: "16px"
   pill: "999px"
 spacing:
+  hair: "0.25rem"
   tight: "0.5rem"
-  compact: "0.65rem"
-  control: "0.75rem"
   content: "1rem"
-  block: "1.25rem"
-  section: "2rem"
-  footer-separation: "clamp(2.5rem, 5vw, 4.5rem)"
+  block: "1.5rem"
+  panel: "2rem"
+  section: "3rem"
+  chapter: "4rem"
+  chapter-desktop: "6rem"
+  footer-separation: "4rem (3rem at 640px and below)"
 components:
   button-primary:
     backgroundColor: "{colors.cold-white}"
@@ -81,7 +83,7 @@ components:
     textColor: "rgba(244, 244, 245, 0.62)"
     typography: "{typography.label}"
     rounded: "{rounded.nav}"
-    padding: "0.7rem 0.78rem"
+    padding: "0.5rem 1rem"
   nav-link-active:
     backgroundColor: "rgba(255, 255, 255, 0.065)"
     textColor: "{colors.pure-white}"
@@ -91,7 +93,7 @@ components:
     backgroundColor: "{colors.floating-obsidian}"
     textColor: "{colors.cold-white}"
     rounded: "{rounded.chrome}"
-    padding: "0.5rem 0.6rem 0.5rem 1rem"
+    padding: "0.5rem 0.5rem 0.5rem 1rem"
     height: "3.75rem"
     width: "min(88rem, 100%)"
   panel:
@@ -104,7 +106,7 @@ components:
     textColor: "{colors.cold-white}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
-    padding: "0.75rem 1rem"
+    padding: "0.5rem 1rem"
 ---
 
 # Design System: Cooper Nocturnal Screening Room
@@ -188,16 +190,25 @@ The UI palette is near-monochrome and nocturnal. Indigo is a navigational and in
 
 The page shell is centered at a maximum width of `88rem` and isolated over a fixed backdrop. Main content begins below the floating chrome with `8.5rem` top padding on wider screens. The home hero offsets that shell padding and keeps a minimum height of `100svh`. Across Chinese, English, Japanese, and Korean, the visible title, supporting description, and two actions form one horizontally and vertically centered group.
 
-The first viewport has a fixed hierarchy: compact floating top bar, then one centered group containing the oversized title, supporting statement, and two actions in reading order. The hero section is a flex column with `justify-content: center`, a `100svh` minimum height, and symmetric `7rem` top/bottom clearance. The title retains its `1.25rem` vertical inset; the support area uses `clamp(0.5rem, 2svh, 1.25rem)` above and `1.25rem` below, balancing the visible group's outer insets. Normal flow accommodates font loading, translated wrapping, and viewport changes without title-specific measurement. When the combined content exceeds the available height, the section grows naturally and remains scrollable, preserving navigation clearance rather than clipping content. Existing title, text-reveal, and action motion remain unchanged. Do not insert promotional modules, scroll prompts, carousels, counters, or extra proof above the professional-services section.
+The first viewport has a fixed hierarchy: compact floating top bar, then one centered group containing the oversized title, supporting statement, and two actions in reading order. The hero section is a flex column with `justify-content: center`, a `100svh` minimum height, and symmetric `7rem` top/bottom clearance. The title keeps a `1rem` vertical inset; the support area uses `1rem` above and below, balancing the visible group's outer insets. Normal flow accommodates font loading, translated wrapping, and viewport changes without title-specific measurement. When the combined content exceeds the available height, the section grows naturally and remains scrollable, preserving navigation clearance rather than clipping content. Existing title, text-reveal, and action motion remain unchanged. Do not insert promotional modules, scroll prompts, carousels, counters, or extra proof above the professional-services section.
 
 Professional services use three equal desktop columns in one row. Every service receives the same dimensions, padding, icon treatment, and typographic weight; none is promoted above the others. At `900px` and below, the grid becomes a natural-height single column. Stats use three equal columns. Workflow rows divide number, title, and description into three editorial columns. P2 analysis uses a `0.58fr / 1.42fr` chapter grid with text constrained to readable measure. Hairlines, not card gutters, carry most of the information architecture.
+
+### Spacing scale (4pt grid)
+
+- **Allowed values only:** every `margin`, `padding`, and `gap` is one of `4 / 8 / 16 / 24 / 32 / 48 / 64px` (`0.25 / 0.5 / 1 / 1.5 / 2 / 3 / 4rem`), `0`, or `auto`. Never `12`, `20`, `28`, `40px`, or fluid `clamp()` values in between; step down at a breakpoint instead.
+- **One extra step:** `96px` (`6rem`, `mb-24`) separates large chapters on wide screens only. Phones use `64px`.
+- **Tightly bound** (icon + label, title + subtitle): `4–8px`. **Inside components and between list items:** `16–24px`, large desktop panels `32px`. **Between blocks:** `32–48px`.
+- **Neighbouring controls:** `16px` between bordered or filled buttons, `24px` between bare text actions, measured between the visible labels.
+- **Relationship first:** tighten within a group, open up between groups; never one uniform distance everywhere.
+- **Outside the scale:** hairline overlaps (`-1px`), visually hidden text, the `6–8.5rem` clearance under the fixed header, optical alignment of bullets and numbers with their text line, screen safe areas, artwork inside the cover deck that scales with the cover, and the opening animation.
 
 ### Responsive rules
 
 - The supported viewport floor is `320px`.
 - At `1024px`, the full desktop navigation yields to the menu control and modal navigation panel.
-- At `900px` and below, professional services and analysis become natural-height single columns; the footer keeps its centered single-column close and uses the same fluid `2.5rem–4.5rem` separation from preceding content as every other route.
-- At `640px` and below, header insets contract to `0.75rem`, main padding becomes `7.5rem 0.85rem 1rem`, footer contacts use a two-column grid with full-width email and location rows and a shared phone/WeChat row, workflow becomes a two-column number/content structure, and analysis point grids become single-column.
+- At `900px` and below, professional services and analysis become natural-height single columns; the footer keeps its centered single-column close and uses the same `4rem` separation from preceding content (`3rem` at `640px` and below) as every other route.
+- At `640px` and below, header insets contract to `0.75rem`, main padding becomes `7.5rem 1rem 1rem`, footer contacts use a two-column grid with full-width email and location rows and a shared phone/WeChat row, workflow becomes a two-column number/content structure, and analysis point grids become single-column.
 - The hero has a `100svh` minimum and centers the visible title, description, and actions as one group whenever the content fits, including at `1440px`, `390px`, and `320px` widths. Mobile actions remain full-width and stacked; long translations or very short screens extend the whole section naturally without clipping, preserving symmetric `7rem` top/bottom clearance and keeping the content below the fixed navigation.
 - At `640px` and below, the FloatingLines layer drops from `0.58` to `0.44` opacity, reduces saturation/brightness, and caps renderer device pixel ratio at `1.25` instead of the wider-screen cap of `2`.
 
@@ -265,7 +276,7 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 - **Material:** 28 restrained cold-white-to-deep-indigo layers, shallow `1.55px` depth, six-degree maximum tilt, and a slow `0.12` orbit within the existing `6rem` display ceiling.
 - **Behavior:** pointer tracking is available only on fine-pointer full-motion devices. Intersection and page-visibility state pause its animation loop; reduced and minimal tiers hold an intentional static perspective.
 - **Accessibility:** only the front face is exposed to assistive technology; extrusion copies are decorative and hidden.
-- **Placement:** the title leads one centered flex-column group with the description and two actions in all four languages. Its `1.25rem` top inset is balanced by the support area's `1.25rem` bottom inset; the section's symmetric `7rem` clearance protects the fixed navigation, and short screens or long copy extend the section naturally without clipping or changing the title's motion.
+- **Placement:** the title leads one centered flex-column group with the description and two actions in all four languages. Its `1rem` top inset is balanced by the support area's `1rem` bottom inset; the section's symmetric `7rem` clearance protects the fixed navigation, and short screens or long copy extend the section naturally without clipping or changing the title's motion.
 
 ### MetallicPaint footer signature
 
@@ -402,9 +413,9 @@ Hairlines are essential geometry. One-pixel zinc rules organize capabilities, st
 
 ### Footer
 
-- **Structure:** a centered single-column close separated from the preceding page content by the global `clamp(2.5rem, 5vw, 4.5rem)` rhythm: brand and note lead, followed by email, phone, WeChat, and location on one centered desktop row when space allows, wrapping naturally when it does not. All four contacts remain keyboard-operable copy actions with a minimum height of `44px`.
+- **Structure:** a centered single-column close separated from the preceding page content by the global `4rem` rhythm (`3rem` at `640px` and below): brand and note lead, followed by email, phone, WeChat, and location on one centered desktop row when space allows, wrapping naturally when it does not. All four contacts remain keyboard-operable copy actions with a minimum height of `44px`.
 - **Small-screen contacts:** at `640px` and below, use a centered two-column grid capped at `28rem`. Email and location each span both columns; phone and WeChat share the middle row. Allow labels to wrap, including long email addresses, without a horizontal scrolling or dragging rail.
-- **Portfolio endings:** the final gallery on `p1`, `p3`, and `p4`, and the project picker on `p2`, have no trailing section margin. Keep their existing page-shell bottom padding, matching About, and let the global footer separation provide the remaining gap; do not stack an extra `mb-16` / `lg:mb-24` before the footer.
+- **Portfolio endings:** the final gallery on `p1`, `p3`, and `p4`, and the project picker on `p2`, have no trailing section margin. Keep their existing page-shell bottom padding, matching About, and let the global footer separation provide the remaining gap; do not stack an extra `mb-16` / `lg:mb-24` before the footer. The last chapter of each P2 case page follows the same rule.
 - **Locale readiness:** preserve the footer's layout space but keep it visually hidden, inert, and hidden from assistive technology until the initial language is resolved, so the note and contact feedback never flash in the wrong language.
 - **Feedback:** successful copy displays a small localized fixed toast for `1.8s`; failure states are honest, keyboard focus remains visible, and reduced motion removes the entrance animation.
 - **Tone:** quiet and factual. The localized MetallicPaint wordmark is the sole expressive close; hover may brighten actionable contact links while non-action contact facts remain visually stable.
@@ -445,7 +456,7 @@ This design system governs presentation only. The names **COOPER.**, **梁世城
 
 ### Maintenance checklist
 
-- [ ] In all four languages, the visible home title, description, and two actions center as one group. The hero has a `100svh` minimum, symmetric `7rem` top/bottom clearance, and balanced `1.25rem` outer content insets; it grows naturally for long copy or very short screens without clipping or header overlap, with all existing motion preserved.
+- [ ] In all four languages, the visible home title, description, and two actions center as one group. The hero has a `100svh` minimum, symmetric `7rem` top/bottom clearance, and balanced `1rem` outer content insets; it grows naturally for long copy or very short screens without clipping or header overlap, with all existing motion preserved.
 - [ ] Saved manual language choices take priority over supported browser preferences; all Chinese variants use Simplified Chinese, unsupported preferences fall back to English, and automatic detection never writes `localStorage`.
 - [ ] Header and footer remain visually hidden and inert until the locale is ready, avoiding a wrong-language flash.
 - [ ] The personal-website case selects eight real screenshots for the active language, resets its lightbox on language change, and uses the language-menu capture instead of the removed Task Brief image.

@@ -12,7 +12,7 @@ export default function StaticWorkList({ works }: { works: StaticWork[] }) {
     <ul className="divide-y divide-white/10 border-y border-white/10">
       {works.map((work) => (
         <li key={work.id}>
-          <a href={work.href} className="block py-5">
+          <a href={work.href} className="block py-4">
             <span className="block text-lg font-bold">{work.title}</span>
             {work.desc && (
               <span className="mt-1 block text-sm leading-relaxed text-foreground/60">{work.desc}</span>

@@ -21,7 +21,7 @@ type Props = {
 export default function DesignChallengesSection({ sectionTitle, challenges }: Props) {
   return (
     <section className="mb-16 lg:mb-24">
-      <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-10 sm:mb-12">
+      <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-12">
         {sectionTitle}
       </h2>
       <div className="screening-analysis">
@@ -39,7 +39,7 @@ export default function DesignChallengesSection({ sectionTitle, challenges }: Pr
                 {points.map((point) => (
                   <li
                     key={point}
-                    className="flex gap-3 text-sm sm:text-base text-foreground/65 leading-relaxed"
+                    className="flex gap-2 text-sm sm:text-base text-foreground/65 leading-relaxed"
                   >
                     <span className="screening-analysis__bullet" aria-hidden />
                     <span>{point}</span>

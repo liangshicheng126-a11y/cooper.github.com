@@ -44,7 +44,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .heading {
@@ -270,7 +270,7 @@
   gap: 0.5rem;
   min-height: 2.75rem;
   margin-top: clamp(0.75rem, 3cqw, 1.5rem);
-  padding-inline: 1.125rem;
+  padding-inline: 1rem;
   border: 1px solid var(--night-line-strong);
   border-radius: 12px;
   font-size: 0.875rem;
@@ -365,7 +365,7 @@
   position: absolute;
   top: 50%;
   right: calc(50% + 0.875rem);
-  padding: 0.375rem 0.625rem;
+  padding: 0.5rem;
   border: 1px solid var(--night-line);
   border-radius: 10px;
   color: #fff;
@@ -423,7 +423,7 @@
   display: grid;
   grid-area: 1 / 1;
   width: 100%;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .caption {
@@ -613,10 +613,10 @@
 
 @media (max-width: 640px) {
   .stage {
-    --h: min((100svh - 24rem) / 1.81, (100vw - 1.7rem) / var(--ratio));
+    --h: min((100svh - 24rem) / 1.81, (100vw - 2rem) / var(--ratio));
     --gap-top: 0.27;
-    --widest: calc((100vw - 1.7rem) / var(--ratio));
-    padding: 5.25rem 0 0.75rem;
+    --widest: calc((100vw - 2rem) / var(--ratio));
+    padding: 5.25rem 0 0.5rem;
   }
 
   .head {
@@ -628,7 +628,7 @@
   }
 
   .deck {
-    flex-basis: calc((100vw - 1.7rem) / var(--ratio) * (1.54 + var(--gap-top)));
+    flex-basis: calc((100vw - 2rem) / var(--ratio) * (1.54 + var(--gap-top)));
   }
 }
 
@@ -667,7 +667,7 @@
 
   .info {
     justify-items: start;
-    margin-top: clamp(1.25rem, 4svh, 2.75rem);
+    margin-top: 1.5rem;
     text-align: left;
   }
 
@@ -693,7 +693,7 @@
 
   .desc {
     max-width: 26rem;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -705,9 +705,9 @@
   .controls {
     align-self: auto;
     justify-content: flex-start;
-    gap: 0.75rem;
+    gap: 1rem;
     width: auto;
-    margin-top: 0.75rem;
+    margin-top: 1rem;
   }
 
   .controls .count {
@@ -719,7 +719,7 @@
   .names {
     display: block;
     max-width: 26rem;
-    margin-top: clamp(1rem, 3svh, 1.75rem);
+    margin-top: 1rem;
     padding-top: 0.5rem;
     border-top: 1px solid var(--night-line);
     text-wrap: balance;
@@ -727,7 +727,7 @@
 
   .names li {
     display: inline-block;
-    margin-right: 1.125rem;
+    margin-right: 1rem;
   }
 }
 

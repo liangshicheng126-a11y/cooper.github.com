@@ -52,7 +52,7 @@
   bottom: 1rem;
   z-index: 2;
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .controls button {
@@ -107,7 +107,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.5rem 1.125rem;
+  padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 12px;
   color: #f4f4f5;

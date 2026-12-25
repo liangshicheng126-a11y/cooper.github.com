@@ -54,7 +54,7 @@ export default function GroupedDesignGallerySection({ groups, labels }: Props) {
   return (
     <>
       <section className="gallery-section mb-16 lg:mb-24">
-        <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex items-center justify-between gap-4 mb-8">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">{labels.sectionTitle}</h2>
           <span className="text-base sm:text-lg text-foreground/55 font-medium">
             {labels.countLabel} {flatScreenshots.length}
@@ -64,7 +64,7 @@ export default function GroupedDesignGallerySection({ groups, labels }: Props) {
         <div className="space-y-12 sm:space-y-16">
           {groups.map((group) => (
             <div key={group.groupId}>
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-3">{group.title}</h3>
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">{group.title}</h3>
               <p className="text-base sm:text-lg text-foreground/60 leading-relaxed max-w-3xl mb-6 sm:mb-8">
                 {group.caption}
               </p>

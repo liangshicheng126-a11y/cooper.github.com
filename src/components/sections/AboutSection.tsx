@@ -12,7 +12,7 @@ import GsapGlassHover from "@/components/motion/GsapGlassHover";
 import EducationTimeline from "@/components/EducationTimeline";
 
 const aboutGlassTile =
-  "about-media-tile px-8 py-7 sm:px-12 sm:py-10 rounded-[1.25rem] sm:rounded-3xl min-h-0 h-full border-white/15 bg-white/[0.11] dark:bg-white/[0.07]";
+  "about-media-tile px-8 py-6 sm:px-12 sm:py-8 rounded-[1.25rem] sm:rounded-3xl min-h-0 h-full border-white/15 bg-white/[0.11] dark:bg-white/[0.07]";
 
 const skillBackgrounds = [
   "/photos/about-modules/brand-system.webp",
@@ -39,7 +39,7 @@ export default function AboutSection() {
 
   return (
     <div className="flex flex-col w-full min-w-0">
-      <header className="mb-14 sm:mb-20">
+      <header className="mb-12 sm:mb-16">
         <GsapScrollReveal as="div" className="mb-8 sm:mb-12">
           <p className="mb-4 text-xl font-medium text-indigo-500">{t.about.name}</p>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
@@ -47,7 +47,7 @@ export default function AboutSection() {
           </h2>
         </GsapScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-stretch">
           <div className="flex flex-col justify-center space-y-8 lg:space-y-12 py-2 lg:py-4 min-h-0">
             <div>
               <h3 className="text-xs uppercase font-bold text-foreground/40 tracking-widest mb-4 flex items-center space-x-2">
@@ -77,13 +77,13 @@ export default function AboutSection() {
       <EducationTimeline />
 
       {/* Philosophy Quote */}
-      <GsapScrollReveal as="section" className="mb-16 sm:mb-24 p-6 sm:p-12 rounded-[28px] sm:rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 italic">
+      <GsapScrollReveal as="section" className="mb-16 p-6 sm:p-12 rounded-[28px] sm:rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 italic">
         <p className="text-lg sm:text-2xl text-indigo-500/80 leading-relaxed text-center">
           &ldquo;{t.about.philosophy}&rdquo;
         </p>
       </GsapScrollReveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-x-12 sm:gap-y-14 sm:items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-x-12 sm:gap-y-12 sm:items-stretch">
         {/* Skills Section */}
         <section className="min-w-0 flex flex-col h-full">
           <motion.h3
@@ -91,14 +91,14 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={scrollSlideViewport}
             transition={{ duration: 0.4, ease: scrollEase }}
-            className="text-2xl sm:text-4xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
+            className="text-2xl sm:text-4xl font-bold mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
           >
             <div className="w-12 h-1 bg-indigo-500 rounded-full" />
             <span>{t.about.skills}</span>
           </motion.h3>
 
           <GsapScrollBatch
-            className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 min-h-0"
+            className="flex-1 flex flex-col justify-between gap-4 min-h-0"
             itemSelector="[data-scroll-batch-item]"
             stagger={0.08}
             duration={0.4}
@@ -133,7 +133,7 @@ export default function AboutSection() {
                   />
                   <div aria-hidden className="about-media-tile__wash" />
                   <div className="relative z-10">
-                    <div className="flex gap-3 text-xl font-medium leading-snug w-full">
+                    <div className="flex gap-2 text-xl font-medium leading-snug w-full">
                       <span
                         aria-hidden
                         className="mt-[0.55em] w-2.5 h-2.5 shrink-0 rounded-full bg-indigo-500 transition-transform duration-300 group-hover:scale-125"
@@ -156,14 +156,14 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={scrollSlideViewport}
             transition={{ duration: 0.4, ease: scrollEase }}
-            className="text-2xl sm:text-4xl font-bold mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
+            className="text-2xl sm:text-4xl font-bold mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0"
           >
             <div className="w-12 h-1 bg-purple-500 rounded-full" />
             <span>{t.about.hobbiesTitle}</span>
           </motion.h3>
 
           <GsapScrollBatch
-            className="flex-1 flex flex-col justify-between gap-4 sm:gap-5 min-h-0"
+            className="flex-1 flex flex-col justify-between gap-4 min-h-0"
             itemSelector="[data-scroll-batch-item]"
             stagger={0.08}
             duration={0.4}
@@ -198,7 +198,7 @@ export default function AboutSection() {
                   />
                   <div aria-hidden className="about-media-tile__wash" />
                   <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex items-center gap-2 mb-4">
                       <div className="w-2 h-2 shrink-0 rounded-full bg-purple-500 transition-transform duration-300 group-hover:scale-125" />
                       <h4 className="text-base font-semibold text-foreground/90 transition-colors group-hover:text-foreground">
                         {group.title}

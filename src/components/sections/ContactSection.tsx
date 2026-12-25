@@ -21,7 +21,7 @@ const cardClass =
 const iconBoxClass =
   "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-indigo-300";
 const actionBase =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300";
 const primaryAction = `${actionBase} bg-[#f4f4f5] text-[#09090b] hover:bg-[#d4d4d8]`;
 const secondaryAction = `${actionBase} border border-white/15 bg-white/5 text-white hover:bg-white/10`;
 
@@ -75,7 +75,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {/* Email: opens the visitor's mail app; copying covers computers without one. */}
           <article className={cardClass}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <span className={iconBoxClass} aria-hidden>
                 <Mail className="h-5 w-5" />
               </span>
@@ -87,7 +87,7 @@ export default function ContactSection() {
               </p>
               <p className="text-sm leading-relaxed text-foreground/60">{t.contact.emailHint}</p>
             </div>
-            <div className="mt-auto flex flex-col sm:flex-row gap-3">
+            <div className="mt-auto flex flex-col sm:flex-row gap-4">
               <a className={primaryAction} href={mailtoHref(t.contact.emailSubject)}>
                 <Send className="h-4 w-4" aria-hidden />
                 <span>{t.contact.writeEmail}</span>
@@ -106,7 +106,7 @@ export default function ContactSection() {
           {/* WeChat: the QR code is shown directly, so phones need no hover.
               Computers: text and button on the left, the QR code on the right. */}
           <article className={`${cardClass} lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_auto_1fr]`}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <span className={iconBoxClass} aria-hidden>
                 <WeChatIcon className="h-5 w-5" />
               </span>
@@ -132,7 +132,7 @@ export default function ContactSection() {
                 <p className="text-sm leading-relaxed text-foreground/60">{t.contact.wechatHint}</p>
               </div>
             </div>
-            <div className="mt-auto flex flex-col sm:flex-row gap-3 lg:col-start-1 lg:row-start-3">
+            <div className="mt-auto flex flex-col sm:flex-row gap-4 lg:col-start-1 lg:row-start-3">
               <button
                 type="button"
                 className={primaryAction}
