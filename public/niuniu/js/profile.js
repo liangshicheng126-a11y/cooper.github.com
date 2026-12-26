@@ -134,7 +134,7 @@
   NM.openProfile = function (uid) { syncPeople(); N.profile(uid); };
   window.addEventListener('hashchange', function () {
     var h = location.hash.replace(/^#\/?/, '');
-    if (['home', 'shequ', 'map', 'juniu', 'mine', ''].indexOf(h) >= 0) pstack = [];
+    if (['home', 'niuniu', 'map', 'msg', 'mine', ''].indexOf(h) >= 0) pstack = [];
   });
   var baseHook = NN.hooks.noteprofile || {};
   NN.hooks.noteprofile = {
@@ -249,7 +249,7 @@
     var b;
     if ((b = e.target.closest('#ntProfileEdit'))) { e.stopPropagation(); M.openPage('myprofile'); return; }
     if ((b = e.target.closest('#nyMe'))) { e.stopPropagation(); M.openPage('myprofile'); return; }   // New友页顶部头像 → 修改new友资料
-    if ((b = e.target.closest('#jnMe, #sqMe'))) { e.stopPropagation(); openMyProfile(); return; }   // 聚牛、社牛页左上角头像 → 社交主页（未登录先弹演示账号）
+    if ((b = e.target.closest('#niuMe'))) { e.stopPropagation(); openMyProfile(); return; }   // 牛牛页左上角头像 → 社交主页（未登录先弹演示账号）
     if ((b = e.target.closest('[data-nt-profile-tab="played"]'))) {
       e.stopPropagation();
       S.profileTab = 'played';
@@ -257,7 +257,7 @@
       syncProfile();
     }
   }, true);
-  ['jnMe', 'sqMe'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMyProfile(); } }); });
+  $('niuMe').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMyProfile(); } });
   // 其他标签由原逻辑重画后，这里补上
   app.addEventListener('click', function (e) {
     if (e.target.closest('[data-nt-profile-tab]') && NN.current() === 'noteprofile') syncProfile();

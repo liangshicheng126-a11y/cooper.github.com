@@ -253,7 +253,7 @@
     settings: { needReview: true, searchable: true, aa: true, deadline: '活动前 3 小时', nNew: true, nSign: true, nStart: true, nResult: false }
   };
 
-  /* 其余 5 个俱乐部：设计稿只画了广场卡片，详情页按访客身份展示，内容从广场卡片和聚牛活动里取 */
+  /* 其余 5 个俱乐部：设计稿只画了广场卡片，详情页按访客身份展示，内容从广场卡片和「活动」栏里取 */
   function lite(o) {
     o.lite = true;
     o.logo = MASCOT;

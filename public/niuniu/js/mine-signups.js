@@ -39,7 +39,7 @@
       note: a.status === 'up' && a.wait ? (a.pos ? '候补第 ' + a.pos + ' 位，' : '') + '有名额会通知你' : ''
     };
   }
-  /* 我发起的：聚牛里自己发布的组局、活动、赛事 */
+  /* 我发起的：自己发布的组局、活动、赛事 */
   function fromMade(it) {
     var ph = NN.juniu.phase(it), tags = ph === 'over' ? [['已结束', 'mute']] : ph === 'live' ? [['进行中', 'live']]
       : [ph === 'closed' ? ['报名截止', 'mute'] : ['报名中', 'open'], leftTag(it.date, it.s)];
@@ -85,7 +85,7 @@
     var list = rows(q);
     if (!list.length) {
       if (q) return '<div class="my-empty">' + U.image('assets/notes/draft.svg') + '<p>没有找到「' + esc(q) + '」相关的报名</p><button class="my-outline" data-my-action="signup-clear">清空搜索</button></div>';
-      return filter === 'made' ? U.empty('还没有发起过组局或活动', 'juniu', '去聚牛发布') : U.empty(EMPTY[filter], 'juniu', '发现活动');
+      return filter === 'made' ? U.empty('还没有发起过组局或活动', 'niuniu:act', '去牛牛发布') : U.empty(EMPTY[filter], 'niuniu:act', '发现活动');
     }
     if (filter === 'ended' || filter === 'cancelled') {                       // 上面的分类已经写了状态，这里改成按月份分
       var months = [];

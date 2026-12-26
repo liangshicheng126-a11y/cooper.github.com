@@ -1,5 +1,5 @@
 /* =========================================================
-   聚牛 · 活动 / 组局 / 赛事：详情 → 报名确认 → 支付 → 报名成功
+   牛牛「活动」栏 · 活动 / 组局 / 赛事：详情 → 报名确认 → 支付 → 报名成功
    设计来源：Figma「13 / 活动报名」「14 / 候补」「20B / 赛事」
    场次数据在 js/juniu.js（NN.juniu.items），报名后生成的订单在 js/store.js；
    俱乐部自己的活动、赛事直接进俱乐部那一页，不在这里重复做
@@ -223,7 +223,7 @@
       NN.followFx(b, function () { b.textContent = on ? '已关注' : '＋关注'; b.className = 'cl-btn is-xs ff-btn ' + (on ? 'is-gray' : 'is-out'); b.setAttribute('aria-pressed', String(on)); }, on);
     },
     unpub: function (it) {
-      K.dialog({ title: '取消发布这场' + J.typeLabel(it.type) + '？', text: it.n > (it.have || 0) ? '已经报名的 ' + (it.n - (it.have || 0)) + ' 人会收到通知，付过的钱全部退回。' + (it.book ? '订好的场地不受影响。' : '') : '取消后聚牛里不再展示。' + (it.book ? '订好的场地不受影响，可以重新发布。' : ''),
+      K.dialog({ title: '取消发布这场' + J.typeLabel(it.type) + '？', text: it.n > (it.have || 0) ? '已经报名的 ' + (it.n - (it.have || 0)) + ' 人会收到通知，付过的钱全部退回。' + (it.book ? '订好的场地不受影响。' : '') : '取消后牛牛里不再展示。' + (it.book ? '订好的场地不受影响，可以重新发布。' : ''),
         okText: '取消发布', cancelText: '再想想', danger: true,
         onOk: function () { EV.unpublish(it); NN.toast('已取消发布'); if (NN.current() === 'event') NN.back(); } });
     }

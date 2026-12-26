@@ -1,6 +1,6 @@
 /* =========================================================
    牛牛运动 · 小程序前端演示 —— 核心：适配、路由、转场、弹层
-   - 底部胶囊导航（首页 / 社牛 / 聚牛 / 我的）：页面顺着方向淡入轻移 360ms，选中块弹簧滑动，进出地图 420ms
+   - 底部胶囊导航（首页 / 牛牛 / 消息 / 我的）：页面顺着方向淡入轻移 360ms，选中块弹簧滑动，进出地图 420ms
    - 二级页面：从右侧推入 / 向右退出 240ms（规范「页面进入」曲线）
    - 底部弹层：从底部滑出 260ms + 半透明遮罩，点遮罩关闭
    - 动效时长、曲线全部来自设计规范「05 图标 · 触控 · 动效」
@@ -20,7 +20,7 @@
   var DUR_PAGE = 240;       // 二级页面推入 / 退出
   var PARALLAX = -112.5;    // 被盖住的页面同时左移 30%
   var TAB_SHIFT = 28;      // 底部导航切换时页面横移的距离
-  var TAB_INDEX = { home: 0, shequ: 1, map: 2, juniu: 3, mine: 4 };
+  var TAB_INDEX = { home: 0, niuniu: 1, map: 2, msg: 3, mine: 4 };
   var DEFAULT_TOAST = '演示版暂未开放';
 
   var NN = window.NN = {
@@ -76,7 +76,7 @@
   NN.pageScrollTop = function (scroll, top) {
     if (documentPage && scroll === documentPage.querySelector('.scroll')) {
       if (top === undefined) return Math.max(0, window.scrollY / scale);
-      window.scrollTo(0, top * scale);
+      jumpTo(top * scale);
     } else {
       if (top === undefined) return scroll.scrollTop;
       scroll.scrollTop = top;
@@ -280,11 +280,11 @@
     return '';
   }
   /* 底部导航的 5 个主页面：顶部 / 底部颜色直接用预设值，不去页面上探测（探测会强制整页重算样式）。
-     聚牛、社牛顶部是品牌绿渐变，「我的」是浅绿渐变，地图顶部是白色搜索栏 */
+     牛牛顶部是品牌绿渐变，「我的」是浅绿渐变，消息是白底，地图顶部是白色搜索栏 */
   var TINT_PRESET = {
     home:  ['#cff434', '#fafafa'],
-    shequ: ['#cff434', '#fafafa'],
-    juniu: ['#cff434', '#fafafa'],
+    niuniu: ['#cff434', '#fafafa'],
+    msg:   ['#ffffff', '#ffffff'],
     mine:  ['#f6ffd0', '#fafafa'],
     map:   ['#ffffff', '#ffffff']
   };
@@ -353,7 +353,7 @@
   NN.pages = pages;
 
   // 主页面的滚动内容经过顶部边缘时才显示渐变模糊。
-  ['home', 'shequ', 'juniu', 'mine'].forEach(function (name) {
+  ['home', 'niuniu', 'msg', 'mine'].forEach(function (name) {
     var scroll = pages[name].querySelector('.scroll');
     var head = pages[name].querySelector('.fixed-top');
     function syncEdge() { head.classList.toggle('is-scrolled', NN.pageScrollTop(scroll) > 1); }
@@ -394,7 +394,7 @@
   /* 选中块滑动：参考 Claude Duet 的导航栏，用弹簧算出每一帧，
      跑得快时块会被「拉长」一点，到站时轻轻回弹；中途再点别的标签，会从当前位置接着滑。 */
   var capsule = tabbar.querySelector('.tab-capsule');
-  var CAP_X = { home: 0, shequ: 44, juniu: 186, mine: 230 }; // 按横向胶囊的左边位置计算
+  var CAP_X = { home: 0, niuniu: 44, msg: 186, mine: 230 }; // 按横向胶囊的左边位置计算
   var CAP_MAX = CAP_X.mine;
   var CAP_WIDTH = 74;
   var SPRING_K = 420, SPRING_ZETA = 0.72;     // 弹簧硬度、阻尼（0.72：到站轻轻回弹一下）
@@ -461,8 +461,8 @@
   function setTabbar(name, mapMove) {
     tabbar.classList.toggle('is-map-move', !!mapMove);
     tabbar.setAttribute('data-active', name);
-    tabbar.setAttribute('data-center', (name === 'shequ' || name === 'juniu') ? 'publish' : 'map');
-    tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'shequ' ? '发布笔记' : name === 'juniu' ? '发布' : '地图');
+    tabbar.setAttribute('data-center', name === 'niuniu' ? 'publish' : 'map');     // 牛牛页中间是「+」发布，其他页是地图
+    tabbar.querySelector('.tab-center').setAttribute('aria-label', name === 'niuniu' ? '发布' : '地图');
     if (name !== 'map') moveCapsule(CAP_X[name], !mapMove);
     Array.prototype.forEach.call(tabbar.querySelectorAll('.tab'), function (t) {
       t.classList.toggle('is-active', name !== 'map' && t.getAttribute('data-tab') === name);
@@ -512,6 +512,7 @@
     if (!jobs.length) return null;
     return Promise.race([Promise.all(jobs), new Promise(function (res) { setTimeout(res, 150); })]);
   }
+  NN.playAfterPaint = playAfterPaint;   // 牛牛页三栏切换也这样起步
   function playAfterPaint(anims, warm) {
     var list = anims.filter(Boolean);
     list.forEach(function (a) { try { a.pause(); } catch (e) { /* 忽略 */ } });
@@ -616,6 +617,15 @@
     if (p._nnScroll) for (var i = 0; i < p._nnScroll.length; i++) if (p._nnScroll[i][0] === sc) return p._nnScroll[i][1];
     return sc ? sc.scrollTop : 0;
   }
+  /* 某个主页面滑到了哪里；传 y 就改到那里。页面藏着时，改的是它下次显示出来的位置（牛牛页三栏各记各的，见 js/niuniu.js） */
+  NN.pageTop = function (name, y) {
+    var p = pages[name], sc = p.querySelector('.scroll');
+    if (name === current || p === documentPage) return NN.pageScrollTop(sc, y);
+    if (y === undefined) return savedTop(p);
+    p._docTop = null;
+    p._nnScroll = y ? [[sc, y, 0]] : null;
+    sc.scrollTop = y;
+  };
   function docFadeSwap(from, to) {
     var prev = pages[from], next = pages[to];
     var yPrev = Math.max(0, window.scrollY / scale);
@@ -766,10 +776,12 @@
       });
     }
   })();
-  function hookKeep(name, type, arg) {
+  NN.keepSame = function (fn) {       // 在 fn 里写入的内容和上次一样就不动（消息列表每次切过来也用）
+    var was = keepSame;
     keepSame = true;
-    try { hook(name, type, arg); } finally { keepSame = false; }
-  }
+    try { fn(); } finally { keepSame = was; }
+  };
+  function hookKeep(name, type, arg) { NN.keepSame(function () { hook(name, type, arg); }); }
 
   function transition(from, to, mode, animate_) {
     endTransition();
@@ -801,9 +813,20 @@
   }
 
   /* ---------- 6. 路由：地址栏 # 记录当前页面，浏览器返回键也能用 ---------- */
+  /* 页面名后面可以带「:栏」：niuniu:act 就是牛牛页的「活动」栏。
+     shequ、juniu 是社牛、聚牛合并前的旧名字：以前存下来的链接（…/#shequ、…/#juniu）照样能打开，落到牛牛里对应的那一栏 */
+  var OLD_NAME = { shequ: 'niuniu:feed', juniu: 'niuniu:act' };
+  function pageOf(name) { return (OLD_NAME[name] || name || '').split(':')[0]; }
+  function land(name) {                 // 带了栏的，先把那一栏切好（从头看起）；返回真正的页面名
+    var t = (OLD_NAME[name] || name || '').split(':');
+    if (t[1] && t[0] === 'niuniu') NN.niuniu.show(t[1], { top: true });
+    return t[0];
+  }
   function nameFromHash() {
-    var h = location.hash.replace(/^#\/?/, '').split('?')[0];
-    return pages[h] ? h : 'home';
+    var h = location.hash.replace(/^#\/?/, '').split('?')[0], p = pageOf(h);
+    if (!pages[p]) return 'home';
+    if (p !== h) { land(h); history.replaceState(history.state, '', '#' + p); }   // 旧地址：换成现在的名字
+    return p;
   }
 
   window.addEventListener('hashchange', function () {
@@ -828,7 +851,9 @@
 
   // 跳转到新页面（记一条历史）
   NN.go = function (name, mode) {
-    if (!pages[name] || name === current) return;
+    if (!pages[pageOf(name)]) return;
+    name = land(name);
+    if (name === current) return;
     navMode = mode || 'push';
     if (navMode === 'push') location.hash = name;
     else location.replace('#' + name);
@@ -836,7 +861,7 @@
   /* 图片按需下载：不在首页的大图写了 loading="lazy"。手指按到入口的那一刻就先去取那一页的图，
      首页显示稳定后，再悄悄取几个主页面的，切过去时图已经在了 */
   function fetchImages(name) {
-    var p = pages[name];
+    var p = pages[pageOf(name)];
     if (p) Array.prototype.forEach.call(p.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = 'eager'; });
   }
   NN.fetchImages = fetchImages;
@@ -845,14 +870,14 @@
     if (g) fetchImages(g.getAttribute('data-go') || g.getAttribute('data-tab'));
   }, { capture: true, passive: true });
   window.addEventListener('load', function () {
-    setTimeout(function () { ['shequ', 'juniu', 'map', 'mine', 'book'].forEach(fetchImages); }, 1500);
+    setTimeout(function () { ['niuniu', 'msg', 'map', 'mine', 'book'].forEach(fetchImages); }, 1500);
   });
   // 返回上一页
   NN.back = function () {
     if (NN.isSheetOpen && NN.isSheetOpen()) { NN.closeSheet(); return; }
     if (stack.length > 1) { navMode = 'pop'; history.back(); return; }
     var p = PARENT[current] || (KIND[current] === 'map' ? 'home' : null);
-    if (p) { navMode = 'popReplace'; location.replace('#' + p); }
+    if (p) { navMode = 'popReplace'; location.replace('#' + land(p)); }
   };
   // 一路返回首页
   NN.home = function () {
@@ -866,7 +891,7 @@
     var i = stack.lastIndexOf(name);
     if (i > 0) { navMode = 'pop'; history.go(-(stack.length - i)); return; }
     navMode = 'popReplace';
-    location.replace('#' + (PARENT[name] || 'home'));
+    location.replace('#' + land(PARENT[name] || 'home'));
   };
   NN.current = function () { return current; };
   NN.stackNow = function () { return stack.slice(); };   // 当前的页面历史（俱乐部模块用来「回到某一页」）
@@ -934,12 +959,7 @@
     var t = e.target.closest('.tab');
     if (!t) return;
     var name = t.getAttribute('data-tab');
-    if (name === 'map' && tabbar.getAttribute('data-center') === 'publish') {
-      if (current === 'shequ' && NN.notes) { NN.notes.compose(); return; }
-      if (NN.publish) { NN.publish.choose(); return; }
-      toast('发布功能' + DEFAULT_TOAST);
-      return;
-    }
+    if (name === 'map' && tabbar.getAttribute('data-center') === 'publish') { NN.publish.choose(); return; }   // 牛牛页的「+」：选要发布什么
     goTab(name);
   });
 
@@ -1256,7 +1276,7 @@
       st.anim.onfinish = function () { st.anim = null; };
     };
   }
-  NN.lineMover = lineMover;   // 聚牛日期条的绿色选中块也用它
+  NN.lineMover = lineMover;   // 牛牛「活动」日期条的绿色选中块也用它
 
   /* root：页签容器；o.on：选中项选择器；o.line：已有的下划线元素（不传就新建）；
      o.w / o.cx / o.top：下划线宽度、中心点、顶部位置；o.auto：页签被点后自动跟过去 */
@@ -1366,12 +1386,12 @@
     return { select: function (key) { var b = root.querySelector('[data-tab-key="' + key + '"]'); if (b) select(b, true); } };
   };
 
-  /* 其他左右切换的页签：聚牛（全部 / 俱乐部）、会员中心、我的钱包、我的卡券、个人主页、地图筛选 */
+  /* 其他左右切换的页签：牛牛（发现 / 活动 / 俱乐部）、会员中心、我的钱包、我的卡券、个人主页、地图筛选 */
   (function () {
     function $q(s) { return document.querySelector(s); }
     var g;
-    if ((g = $q('#page-juniu .juniu-tab-group'))) NN.tabLine(g, {
-      auto: true, on: '[aria-selected="true"]', w: 24, cls: 'is-juniu',
+    if ((g = $q('#niuTabs'))) NN.tabLine(g, {
+      auto: true, on: '[aria-selected="true"]', w: 24, cls: 'is-niu',
       cx: function (t) { var b = t.querySelector('.bar'); return t.offsetLeft + b.offsetLeft + b.offsetWidth / 2; },
       top: function (t) { return t.offsetTop + t.offsetHeight - 6; }
     });

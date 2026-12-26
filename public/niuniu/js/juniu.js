@@ -1,7 +1,7 @@
 /* =========================================================
-   聚牛页 · 活动广场
+   牛牛页「活动」栏 · 活动广场（原来的聚牛页）
    1. 示例内容（组局 / 活动 / 赛事）  2. 条件判断  3. 列表
-   4. 「全部」下拉菜单（滑出、跟手亮条、松开换勾、原路缩回）
+   4. 类型下拉菜单（滑出、跟手亮条、松开换勾、原路缩回）
    5. 筛选弹层  6. 日期条和日历弹层
    三种条件一起生效：下拉菜单选类型、日期条选哪天、筛选弹层选其他条件
    ========================================================= */
@@ -13,7 +13,7 @@
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var app = $('app');
-  var page = NN.pages.juniu;
+  var page = NN.pages.niuniu;
 
   /* ---------- 0. 日期：「今天」是手机上的真实日期（见 clock.js），能看今天起 30 天 ---------- */
   var CK = NN.clock;
@@ -75,7 +75,7 @@
     row.src = src; row.club = club; row.act = id;
     return row;
   }
-  /* 我已经报名的几场（订单中心里有记录）：聚牛里也能看到，取消后人数跟着变 */
+  /* 我已经报名的几场（订单中心里有记录）：活动栏里也能看到，取消后人数跟着变 */
   function mineRow(type, key, level, played) {
     var o = NN.store.byKey(key), row = [type, o.name, o.sport, o.date, o.s, o.e, o.place, o.km, o.org, o.n, o.cap, o.total, level, played, o.img];
     row.order = o;
@@ -276,17 +276,18 @@
     var a = b.getAttribute('data-jn');
     if (a === 'all-date' || a === 'reset') S.date = '';
     if (a === 'clear' || a === 'reset') S.F = emptyF();
-    if (a === 'all-type' || a === 'reset') { S.type = 'all'; labelEl.textContent = '全部'; }
+    if (a === 'all-type' || a === 'reset') { S.type = 'all'; setLabel(); }
     render(true);
   });
 
-  /* ---------- 4. 「全部」下拉菜单 ----------
+  /* ---------- 4. 类型下拉菜单：全部 / 组局 / 活动 / 赛事 ----------
+     页签平时写「活动」，选了组局、赛事就换成对应的名字。先点一下切到这一栏，已经在这一栏时再点才展开菜单。
      按下按钮就滑出（按住不放可以直接滑到选项上，松开即选中）；
      面板大小由弹簧驱动，和底部导航同一组参数，到位时轻轻弹一下；
      点一下某个选项：绿色选中块用和底部导航完全相同的弹簧滑过去（跑快时略拉长、到站轻轻回弹），
      块到站时文字和勾才换过去，弹完再收起菜单、换列表；
      关闭时用同一条路径缩回按钮，不回弹；中途再点会从当前位置接着走。 */
-  var btn = page.querySelector('.juniu-all-tab'), labelEl = $('jnTypeLabel');
+  var btn = page.querySelector('.niu-act-tab'), labelEl = $('jnTypeLabel');
   var menu = $('jnMenu'), panel = $('jnMenuPanel'), bar = $('jnMenuBar'), back = $('jnMenuBack');
   var ROW = 44, PAD = 6, W = 148, H = PAD * 2 + ROW * TYPES.length;
   var W0 = 56, H0 = 20, RISE = 22;               // 收起时的大小，以及藏进按钮里的高度
@@ -400,7 +401,7 @@
     if (!menu.classList.contains('is-shown')) return;
     M.open = false; M.p = M.v = M.to = 0;
     btn.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false');
-    menu.classList.remove('is-open'); labelEl.textContent = typeLabel(S.type);
+    menu.classList.remove('is-open'); setLabel();
     finishClose();
   }
 
@@ -460,8 +461,13 @@
       if (changed) { swapLabel(); render(true); }
     }, NN.reduced() ? 200 : CLOSE_AFTER);
   }
+  function tabText() { return S.type === 'all' ? '活动' : typeLabel(S.type); }
+  function setLabel() { labelEl.textContent = tabText(); nameTab(); }
+  function nameTab() { btn.setAttribute('aria-label', S.type === 'all' ? '活动' : '活动，只看' + typeLabel(S.type)); }
   function swapLabel() {
-    var t = typeLabel(S.type);
+    var t = tabText();
+    nameTab();
+    if (labelEl.textContent === t) return;
     if (NN.reduced() || !labelEl.animate) { labelEl.textContent = t; return; }
     // 面板快缩回按钮时，按钮上的字换成新选的
     labelEl.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(6px)' }], { duration: 110, easing: NN.EASE_OUT, fill: 'forwards' }).onfinish = function () {
@@ -511,13 +517,13 @@
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
   btn.addEventListener('pointerdown', function (e) {
-    if (e.button || btn.getAttribute('aria-selected') !== 'true') return;   // 正在看「俱乐部」时，点它只是切回来
+    if (e.button || btn.getAttribute('aria-selected') !== 'true') return;   // 正在看别的栏时，点它只是切过来
     openMenu();
     down(e, btn);
   });
   panel.addEventListener('pointerdown', function (e) { if (M.open && !echoOfTouch(e)) down(e, panel); });
   window.addEventListener('pointermove', move);   // 跟手、松手都在整页上听：手指滑到挡板上也不会丢
-  /* 点外面取消。iPhone 上点一下「全部」，手指抬起后 Safari 还会在同一位置补发一次「鼠标」按下和抬起；
+  /* 点外面取消。iPhone 上点一下「活动」，手指抬起后 Safari 还会在同一位置补发一次「鼠标」按下和抬起；
      这时菜单的挡板已经盖住了按钮，那次补发就落在挡板上，被当成「点外面」，菜单刚弹出就缩回去。
      所以只认：在挡板上按下、又在挡板上抬起的同一次点击，并且不是触摸后补发的那一次、也不是刚打开的一瞬间。 */
   var lastTouch = 0, backDown = null;
@@ -562,7 +568,7 @@
   /* ---------- 5. 筛选弹层 ---------- */
   var draft = emptyF(), okMode = '';
   var body = $('jfBody'), ok = $('jfOk'), openSw = $('jfOpen');
-  /* 类型（活动 / 组局 / 赛事）也能在这里选，和顶部「全部」菜单是同一个条件：草稿里记在 draft.type，点「查看」才生效 */
+  /* 类型（活动 / 组局 / 赛事）也能在这里选，和顶部「活动」菜单是同一个条件：草稿里记在 draft.type，点「查看」才生效 */
   function dType() { return draft.type || 'all'; }
   function scopeText() { return S.date ? (relDay(S.date) ? relDay(S.date) + ' · ' + longDay(S.date) : longDay(S.date)) : '全部日期'; }
   function paintFilter() {
@@ -786,19 +792,20 @@
     }
   };
 
-  /* ---------- 7. 离开聚牛页时，菜单直接收起 ---------- */
+  /* ---------- 7. 离开牛牛页时，菜单直接收起；切到这一栏时，日期条的绿色选中块摆好 ---------- */
   window.addEventListener('hashchange', closeNow);
+  NN.niuniu.onShow('act', function () { paintDates(false); });   // 这一栏藏着时量不到按钮位置，显示出来再摆
   // 只在宽度变了（转屏、换窗口）时收起；iPhone 上地址栏伸缩只改高度，不该把刚打开的菜单关掉
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; closeNow(); } });
 
-  /* 发布的新场次加进来：回到聚牛时直接停在那一天 */
+  /* 发布的新场次加进来：回到活动栏时直接停在那一天 */
   function add(it, groups) {
     it.id = 'm' + (ITEMS.length + 1) + Date.now().toString(36).slice(-4);
     it.mine = true;
     ITEMS.unshift(ready(it, groups));
     sortItems();
-    S.type = 'all'; labelEl.textContent = '全部'; S.F = emptyF(); S.date = it.date;
+    S.type = 'all'; setLabel(); S.F = emptyF(); S.date = it.date;
     render(false);
     return it;
   }

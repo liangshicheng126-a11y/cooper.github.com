@@ -18,8 +18,7 @@
     evTab: 'intro',     // 赛事详情页签
     photo: [0, 0],      // 相册详情：第几组、第几张
     mm: 'm1',           // 主理人正在管理的成员
-    cf: null,           // 俱乐部广场筛选条件（见第 4 节 emptyCF）
-    juniuTab: 'all'     // 聚牛页：全部 / 俱乐部
+    cf: null            // 俱乐部广场筛选条件（见第 4 节 emptyCF）
   };
 
   function esc(s) {
@@ -238,25 +237,8 @@
     closing[1].onfinish = function () { closing.forEach(function (a) { a.cancel(); }); closing = []; box.hidden = true; box.style.pointerEvents = ''; };
   }
 
-  /* ---------- 4. 聚牛页：全部 / 俱乐部 页签 + 俱乐部广场 ---------- */
-  var juniu = NN.pages.juniu;
-  function setJuniuTab(tab, animate) {
-    S.juniuTab = tab;
-    var on = tab === 'club';
-    juniu.classList.toggle('is-club', on);
-    var allTab = juniu.querySelector('.juniu-all-tab'), clubTab = juniu.querySelector('.juniu-club-tab');
-    allTab.setAttribute('aria-selected', String(!on));
-    clubTab.setAttribute('aria-selected', String(on));
-    var sc = juniu.querySelector('.scroll');
-    if (animate) NN.pageScrollTop(sc, 0);
-    if (on) renderSquare();
-    var panel = on ? el('clSquare') : juniu.querySelector('.content');
-    if (animate && panel && !reduceMQ.matches) {
-      panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-    }
-    NN.updateTint();
-  }
-
+  /* ---------- 4. 牛牛页「俱乐部」栏：俱乐部广场（切换三栏在 js/niuniu.js） ---------- */
+  var niuniu = NN.pages.niuniu;
   function sqTag(id) {
     var r = roleOf(id);
     if (r === 'owner') return '<span class="cl-tag is-brand">主理人</span>';
@@ -376,7 +358,7 @@
     S.cf = cloneCF(cfDraft);
     NN.closeSheet(true);
     renderSquare();
-    var sc = juniu.querySelector('.scroll'), head = el('clSquare') && el('clSquare').querySelector('.cl-sq-head');
+    var sc = niuniu.querySelector('.scroll'), head = el('clSquare') && el('clSquare').querySelector('.cl-sq-head');
     if (sc && head && head.getBoundingClientRect().top < 0) NN.pageScrollTop(sc, Math.max(0, NN.pageScrollTop(sc) + head.getBoundingClientRect().top / NN.scale() - 120));
     if (!reduceMQ.matches) el('clSquareList').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
   });
@@ -385,14 +367,8 @@
   };
 
   var squareVer = -1;
-  R.juniu = function () { if (S.juniuTab === 'club') renderSquare(); };
-  var oldJuniu = NN.hooks.juniu || {};
-  NN.hooks.juniu = {
-    show: function (m) {
-      if (oldJuniu.show) oldJuniu.show(m);
-      if (S.juniuTab === 'club' && squareVer !== ver) renderSquare();
-    }
-  };
+  R.niuniu = function () { if (NN.niuniu.tab() === 'club') renderSquare(); };
+  NN.niuniu.onShow('club', function () { if (squareVer !== ver) renderSquare(); });
 
   /* ---------- 5. 俱乐部详情 ---------- */
   function miniCard(a) {
@@ -525,13 +501,13 @@
     var tip = { owner: '已切换为主理人', member: '已切换为成员', visitor: '已切换为未加入', pending: '已切换为申请中', restricted: '已切换为被限制访问', removed: '已切换为被移出俱乐部' }[k];
     if (k === 'removed') {
       NN.toast(tip);
-      if (cur !== 'clremoved') NN.go('clremoved', (cur === 'club' || cur === 'juniu') ? 'push' : 'replace');
+      if (cur !== 'clremoved') NN.go('clremoved', (cur === 'club' || cur === 'niuniu') ? 'push' : 'replace');
       else rerender();
       return;
     }
     NN.toast(tip);
     if (prev === k) return;
-    if (cur === 'juniu' || cur === 'club') { rerender(); return; }
+    if (cur === 'niuniu' || cur === 'club') { rerender(); return; }
     // 当前页面换了身份还能不能看：不能看就回到俱乐部详情
     var ok = k !== 'restricted' &&
       !(OWNER_ONLY[cur] && k !== 'owner') &&
@@ -551,15 +527,13 @@
     var cur = NN.current();
     if (!cap) return;
     if (CLUB_PAGES[cur]) { e.preventDefault(); e.stopPropagation(); openRoleSheet(); return; }
-    // 聚牛 · 俱乐部广场：切换的是「夜行跑步俱乐部」里的身份（广场卡片上的标签跟着变）
-    if (cur === 'juniu' && S.juniuTab === 'club') { e.preventDefault(); e.stopPropagation(); S.club = 'night'; openRoleSheet(); return; }
+    // 牛牛 · 俱乐部广场：切换的是「夜行跑步俱乐部」里的身份（广场卡片上的标签跟着变）
+    if (cur === 'niuniu' && NN.niuniu.tab() === 'club') { e.preventDefault(); e.stopPropagation(); S.club = 'night'; openRoleSheet(); return; }
     if (cur === 'clprogress' && NN.club.openReviewDemo) { e.preventDefault(); e.stopPropagation(); NN.club.openReviewDemo(); }
   }, true);
 
   /* ---------- 7. 点击：所有 data-cl 操作 ---------- */
   var ACTIONS = {
-    'jn-all': function () { if (S.juniuTab === 'club') setJuniuTab('all', true); },   // 已经在这一栏时是下拉菜单，见 js/juniu.js
-    'jn-club': function () { if (S.juniuTab !== 'club') setJuniuTab('club', true); },
     'open-club': function (t) { openClub(t.getAttribute('data-id')); },
     filter: function () { NN.openSheet('clfilter'); },
     'cf-clear': function () { S.cf = emptyCF(); renderSquare(); },
@@ -593,7 +567,7 @@
     },
     'restrict-ok': function () { NN.closeSheet(); },
     'restrict-kefu': function () { NN.closeSheet(true); if (NN.msg && NN.msg.openSupport) NN.msg.openSupport(); else NN.go('kefu'); },
-    square: function () { S.juniuTab = 'club'; setJuniuTab('club', false); NN.go('juniu', 'tab'); }
+    square: function () { NN.go('niuniu:club', 'tab'); }
   };
   NN.clubActions = ACTIONS;
 
@@ -602,7 +576,7 @@
     if (S.clubBack && NN.current() === 'club' && e.target.closest('#page-club [data-back]')) {
       e.preventDefault(); e.stopPropagation();
       var to = S.clubBack; S.clubBack = null;
-      S.juniuTab = 'club'; setJuniuTab('club', false);
+      NN.niuniu.show('club');
       NN.leave(to);
       return;
     }
@@ -675,13 +649,14 @@
       }
       if (i < files.length) idle(next);
     }
-    var started = false, jh = NN.hooks.juniu, oldShow = jh.show;
-    jh.show = function (mode) {
-      if (oldShow) oldShow.call(jh, mode);
+    var started = false;
+    function start() {                   // 第一次看到「活动」或「俱乐部」栏后，空闲时开始
       if (started) return;
       started = true;
       setTimeout(function () { idle(next); }, 300);
-    };
+    }
+    NN.niuniu.onShow('act', start);
+    NN.niuniu.onShow('club', start);
   })();
 
   /* 取消关注前先确认（俱乐部、消息、笔记、社交主页的关注按钮共用）。who：{ name, av } */
@@ -701,7 +676,7 @@
     actSigned: actSigned, actCap: actCap, actFull: actFull, actStatus: actStatus, evStatus: evStatus, priceText: priceText,
     reg: reg, R: R, rerender: rerender, el: el, setHTML: setHTML, btn: btn, statusPill: statusPill, visPill: visPill,
     optSheet: optSheet, textSheet: textSheet, dialog: dialog, closeDialog: closeDialog, openClub: openClub,
-    setJuniuTab: setJuniuTab, renderSquare: renderSquare, askOwner: askOwner, applyJoin: applyJoin, backTo: backTo,
+    renderSquare: renderSquare, askOwner: askOwner, applyJoin: applyJoin, backTo: backTo,
     bump: bump, resetPhotoHead: resetPhotoHead
   };
 })();

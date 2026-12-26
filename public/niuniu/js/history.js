@@ -19,11 +19,11 @@
   /* 每一类没有记录时：说一句 + 去哪里看 */
   var EMPTY = {
     all: ['还没有浏览记录，看过的内容会出现在这里', 'home', '去首页看看'],
-    note: ['还没看过笔记', 'shequ', '去社牛看看'],
+    note: ['还没看过笔记', 'niuniu:feed', '去牛牛看看'],
     venue: ['还没看过场馆', 'book', '去订场看看'],
-    game: ['还没看过组局', 'juniu', '去聚牛看看'],
-    activity: ['还没看过活动', 'juniu', '去聚牛看看'],
-    match: ['还没看过赛事', 'juniu', '去聚牛看看']
+    game: ['还没看过组局', 'niuniu:act', '去牛牛看看'],
+    activity: ['还没看过活动', 'niuniu:act', '去牛牛看看'],
+    match: ['还没看过赛事', 'niuniu:act', '去牛牛看看']
   };
   function el(html) { var box = document.createElement('div'); box.innerHTML = html; return box.firstElementChild; }
   function rowOf(r) {
@@ -151,7 +151,7 @@
     later = setTimeout(render, 500);
   });
 
-  /* ---------- 3. 俱乐部的活动页、赛事页也记进来（笔记、场馆在 mine.js 里记，聚牛的场次在 event.js 里记） ---------- */
+  /* ---------- 3. 俱乐部的活动页、赛事页也记进来（笔记、场馆在 mine.js 里记，「活动」栏的场次在 event.js 里记） ---------- */
   function watch(name, target) {
     var h = NN.hooks[name], shown = h.show;
     h.show = function () {

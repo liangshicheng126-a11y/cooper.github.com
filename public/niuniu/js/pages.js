@@ -295,7 +295,7 @@
 })();
 
 /* =========================================================
-   细节动效：笔记点赞、社牛 / 聚牛首次进入的骨架屏
+   细节动效：笔记点赞、第一次看「发现」时的骨架屏
    ========================================================= */
 (function () {
   'use strict';
@@ -317,8 +317,8 @@
     if (on) NN.pop(img);
   }, true);
 
-  // 2. 骨架屏：第一次进入社牛时，先显示占位色块，内容准备好后淡入
-  //    聚牛的活动卡片是写死在页面里的静态内容，不需要等，进来直接显示（不再有骨架屏）
+  // 2. 骨架屏：第一次看到牛牛页的「发现」栏时，先显示占位色块，内容准备好后淡入（之后来回切换直接显示内容）
+  //    「活动」「俱乐部」的内容不需要等，直接显示
   function blocks(list) {
     return list.map(function (b) {
       return '<i style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px' + (b[4] ? ';border-radius:' + b[4] : '') + '"></i>';
@@ -327,31 +327,21 @@
   function noteSkel(x, y) {
     return [[x, y, 165, 200, '12px 12px 0 0'], [x + 7, y + 210, 150, 14], [x + 7, y + 230, 96, 14], [x, y + 258, 25, 25, '50%'], [x + 31, y + 263, 60, 12]];
   }
-  var SKEL = {
-    shequ: { sel: '.shequ-notes', top: 155, html: function () { return blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 298), noteSkel(178, 298))); } }
-  };
-  var seen = {};
-  function showSkeleton(name) {
-    if (seen[name]) return;
-    seen[name] = true;
-    var page = NN.pages[name];
-    var cfg = SKEL[name];
-    var content = page.querySelector('.content');
+  var seen = false;
+  NN.niuniu.onShow('feed', function () {
+    if (seen) return;
+    seen = true;
+    var feed = document.getElementById('niuFeed');
     var sk = document.createElement('div');
-    sk.className = 'skel';
-    sk.style.top = cfg.top + 'px';
+    sk.className = 'skel';                          // 位置在 css/niuniu.css，和第一排笔记对齐
     sk.style.width = '343px';
-    sk.innerHTML = cfg.html();
-    content.appendChild(sk);
-    content.classList.add('is-loading');
+    sk.innerHTML = blocks([].concat(noteSkel(0, 0), noteSkel(178, 0), noteSkel(0, 310), noteSkel(178, 310)));
+    feed.appendChild(sk);
+    feed.classList.add('is-loading');
     setTimeout(function () {
-      content.classList.remove('is-loading');
+      feed.classList.remove('is-loading');
       sk.classList.add('is-out');
       setTimeout(function () { sk.remove(); }, 220);
     }, 700);
-  }
-  // 骨架屏只在第一次打开时出现，之后来回切换直接显示内容
-  var skelShown = {};
-  function firstSkeleton(name) { if (skelShown[name]) return; skelShown[name] = true; showSkeleton(name); }
-  NN.hooks.shequ = { show: function () { firstSkeleton('shequ'); } };
+  });
 })();

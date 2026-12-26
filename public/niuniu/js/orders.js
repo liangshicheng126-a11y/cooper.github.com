@@ -254,7 +254,7 @@
 
   /* ---------- 6. 各个按钮 ---------- */
   function ask(cfg) { NN.club.dialog(cfg); }
-  /* 报名订单 → 回到那一场：聚牛的去活动详情，俱乐部的去俱乐部活动页 */
+  /* 报名订单 → 回到那一场：「活动」栏的去活动详情，俱乐部的去俱乐部活动页 */
   function openEvent(o) {
     if (o.ref.ev) { NN.event.open(o.ref.ev); return; }
     NN.club.S.club = o.ref.club;
@@ -300,7 +300,7 @@
         onOk: function () { ST.cancel(o.id, o.wait ? '你已退出候补' : '你已取消报名'); NN.toast(o.wait ? '已退出候补' : '已取消报名'); if (NN.current() === 'orderd') renderDetail(); } });
     },
     again: function (o) {
-      if (o.kind === 'join') { if (o.ref && (!o.ref.ev || NN.juniu.get(o.ref.ev))) openEvent(o); else NN.go('juniu', 'tab'); return; }
+      if (o.kind === 'join') { if (o.ref && (!o.ref.ev || NN.juniu.get(o.ref.ev))) openEvent(o); else NN.go('niuniu:act', 'tab'); return; }
       if (o.deal) { NN.deals.openKey(o.deal); return; }
       if (o.v != null) { NN.booking.S.v = NN.booking.VENUES[o.v]; NN.booking.S.sport = o.sport; NN.go('venue'); return; }
       NN.go('book');

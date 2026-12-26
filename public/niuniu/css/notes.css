@@ -1,4 +1,4 @@
-/* 笔记：Figma 03 / 社牛笔记。沿用全站 375px 设计坐标与动效。 */
+/* 笔记：Figma 03 / 社牛 笔记。沿用全站 375px 设计坐标与动效。 */
 /* The phone frame clips pages; only each page's .scroll area may scroll. */
 #app { overflow:clip; }
 .nt-page { overflow:clip; font-size:14px; line-height:20px; }

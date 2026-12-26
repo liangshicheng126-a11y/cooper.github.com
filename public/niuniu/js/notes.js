@@ -44,7 +44,7 @@
   }
   function syncFeeds() {
     var extra = N.visibleFeed().filter(function (n) { return ['hoop', 'run', 'tennis', 'stadium'].indexOf(n.id) < 0; });
-    ['page-home', 'page-shequ'].forEach(function (id) {
+    ['page-home', 'page-niuniu'].forEach(function (id) {
       var page = $(id), columns = page.querySelectorAll('.notes > .notes-col');
       each(page.querySelectorAll('.nt-created-note'), function (c) { c.remove(); });
       var html = ['', '']; extra.forEach(function (n, i) { html[i % 2] += cardHTML(n, '笔记').replace('note tap', 'note tap nt-created-note'); });
@@ -142,7 +142,7 @@
     setTimeout(function () { publishBusy = false; $('ntPublish').disabled = false; }, 300);
   });
   $('ntSuccessView').addEventListener('click', function () { closeDialog(false); S.currentId = lastPublished; NN.go('note', 'replace'); });
-  $('ntSuccessHome').addEventListener('click', function () { closeDialog(false); NN.go('shequ', 'tab'); });
+  $('ntSuccessHome').addEventListener('click', function () { closeDialog(false); NN.go('niuniu:feed', 'tab'); });
   NN.hooks['sheet-noteprivacy'] = { enter: function () { var e = S.editor || N.begin(); each(document.querySelectorAll('[data-nt-privacy]'), function (b) { var on = b.getAttribute('data-nt-privacy') === e.privacy; b.querySelector('b').textContent = on ? '✓' : ''; b.setAttribute('aria-pressed', String(on)); }); } };
   $('ntPickImages').addEventListener('click', function () { NN.closeSheet(); $('ntImageFiles').click(); });
   $('ntPickVideos').addEventListener('click', function () { NN.closeSheet(); $('ntVideoFiles').click(); });
@@ -261,11 +261,10 @@
   window.addEventListener('beforeunload', N.dispose);
   window.addEventListener('nn:followchange', function () { if (NN.current() === 'note') syncDetail(); if (NN.current() === 'noteprofile') renderProfile(); });
 
-  // 复用原有「我的」菜单入口，不改变原有按钮位置（社牛、聚牛头像入口在 profile.js 的 #sqMe / #jnMe）。
+  // 复用原有「我的」菜单入口，不改变原有按钮位置（牛牛页头像入口在 profile.js 的 #niuMe）。
   each(document.querySelectorAll('#page-mine .menu-item'), function (item) { var label = item.querySelector('.label'); if (!label) return; if (label.textContent === '收藏' || label.textContent === '草稿箱') { item.removeAttribute('data-toast'); item.addEventListener('click', function () { if (label.textContent === '草稿箱') N.openDrafts(); else N.profile('me', 'saved'); }); } });
   N.subscribe(function () { syncCards(); if (NN.current() === 'note') { syncDetail(); renderComments(); } if (NN.current() === 'noteprofile') renderProfile(); if (NN.current() === 'notedrafts') renderDrafts(); });
-  var shequHooks = NN.hooks.shequ || {}, originalShequShow = shequHooks.show;
-  shequHooks.show = function (mode) { syncFeeds(); if (originalShequShow) originalShequShow(mode); }; NN.hooks.shequ = shequHooks;
+  NN.niuniu.onShow('feed', syncFeeds);
   var homeHooks = NN.hooks.home || {}, originalHomeShow = homeHooks.show;
   homeHooks.show = function (mode) { syncFeeds(); if (originalHomeShow) originalHomeShow(mode); }; NN.hooks.home = homeHooks;
   decorateCards(document); syncFeeds(); renderDetail(true); renderDrafts();

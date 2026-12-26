@@ -46,8 +46,8 @@
     if(saveOff)return;
     try{localStorage.setItem(HISTORY_KEY,JSON.stringify(state.history.map(function(h){return{type:h.type,target:h.target,at:h.at};})));}catch(e){saveOff=true;}
   }
-  var KIND={act:'activity',game:'game',match:'match'};          // 聚牛里的三种类型 → 浏览记录的分类
-  /* 俱乐部的活动 / 赛事。聚牛里也有这一场的，分类跟聚牛一致（俱乐部的球局在聚牛里算「组局」） */
+  var KIND={act:'activity',game:'game',match:'match'};          // 「活动」栏里的三种类型 → 浏览记录的分类
+  /* 俱乐部的活动 / 赛事。「活动」栏里也有这一场的，分类跟那边一致（俱乐部的球局在那边算「组局」） */
   function clubItem(target){
     var a=target.split(':'),c=NN.clubData&&NN.clubData.byId[a[1]],list=c&&!c.dissolved&&(a[2]==='ev'?c.events:c.acts);
     var it=list&&list.filter(function(x){return x.id===a[3];})[0];
