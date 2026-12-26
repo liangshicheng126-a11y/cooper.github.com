@@ -1,6 +1,5 @@
 /* =========================================================
-   牛牛 · 发布：点中间「+」选类型（笔记 / 组局 / 活动 / 赛事）→ 填表 → 发布成功 → 邀请好友
-   笔记的编辑页在 js/notes.js
+   聚牛 · 发布：点中间「+」选类型 → 填表 → 发布成功 → 邀请好友
    组局：先有一场付过款的订场（Figma「21 / 组局发布」）
    活动、赛事：填表 → 发布前确认 → 发布（Figma「15 / 活动发布」「16 / 赛事发布」）
    发布后的场次加进 js/juniu.js 的列表里，详情页和别人的一样
@@ -17,18 +16,14 @@
   var ME = 'niuniu', PHONE = '138 **** 9807';
 
   /* ---------- 1. 选类型 ---------- */
-  var TYPES = [['note', '发布笔记', '图文视频，分享日常'], ['game', '发布组局', '一键约球，轻松开局'], ['act', '发布活动', '趣味运动，多样体验'], ['match', '发布赛事', '分组竞技，赛场争锋']];
-  var pick = 'note';
+  var TYPES = [['act', '发布活动', '趣味运动，多样体验'], ['match', '发布赛事', '分组竞技，赛场争锋'], ['game', '发布组局', '一键约球，轻松开局']];
+  var pick = 'act';
   function paintPick() {
     $('puOpts').innerHTML = TYPES.map(function (t) { var on = t[0] === pick; return '<button class="' + (on ? 'is-on' : '') + '" data-k="' + t[0] + '" role="radio" aria-checked="' + on + '"><b>' + t[1] + '</b><span>' + t[2] + '</span><i></i></button>'; }).join('');
   }
   PB.choose = function () { paintPick(); NN.openSheet('publish'); };
   $('puOpts').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) { pick = b.getAttribute('data-k'); paintPick(); } });
-  $('puGo').addEventListener('click', function () {
-    if (pick === 'game') { startGame(); return; }
-    NN.closeSheet(true);
-    if (pick === 'note') NN.notes.compose(); else openForm(pick);
-  });
+  $('puGo').addEventListener('click', function () { if (pick === 'game') startGame(); else { NN.closeSheet(true); openForm(pick); } });
 
   /* ---------- 2. 组局：引导 → 规则 → 选一场已订的场地 ---------- */
   var ruleOk = false, guided = false, want = null;
@@ -63,7 +58,7 @@
   /* ---------- 3. 表单数据 ---------- */
   var P = null;                 // { type, order, d, tried, draft }
   var SPORTS = { '羽毛球': 'assets/img/act-badminton-cover.jpg', '篮球': 'assets/img/venue-xingyue.jpg', '网球': 'assets/img/act-tennis.jpg', '足球': 'assets/img/banner-football.jpg', '跑步': 'assets/img/act-run-cover.jpg', '匹克球': 'assets/club/cover-pickle.jpg' };
-  var VIS = [['所有人可见', '在牛牛公开展示，所有人都能报名'], ['仅邀请可见', '不公开展示，只有收到邀请的人能看到']];
+  var VIS = [['所有人可见', '在聚牛公开展示，所有人都能报名'], ['仅邀请可见', '不公开展示，只有收到邀请的人能看到']];
   var REFUND = [['24', '24 小时退', '开始前 24 小时以上全额退，之后收 20% 手续费'], ['any', '随时退', '开始前都可以全额退']];
   var SAFE = [['none', '不添加保障', '由参加的人自己购买'], ['std', '标准保障 ¥2 / 人', '意外医疗 1 万元，当天有效'], ['full', '全面保障 ¥5 / 人', '意外医疗 5 万元，含紧急救援']];
   var FORMAT = [['个人计时赛', '按个人净计时排名'], ['小组循环 + 淘汰赛', '小组前两名进入淘汰赛'], ['单败淘汰赛', '输一场出局，决出冠亚军'], ['多人轮转赛', '随机换搭档，按个人积分排名']];
@@ -385,7 +380,7 @@
 
   /* ---------- 10. 发布成功 ---------- */
   function okHTML(it) {
-    var w = J.typeLabel(it.type), h = '<div class="ek-top"><i><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22.5 9" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h2>' + w + '发布成功</h2><p>' + (it.invite ? '只有收到邀请的人能看到，快把它发给朋友吧' : w + '已在牛牛开放报名，快邀请伙伴加入') + '</p></div>', i, bar = '';
+    var w = J.typeLabel(it.type), h = '<div class="ek-top"><i><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22.5 9" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h2>' + w + '发布成功</h2><p>' + (it.invite ? '只有收到邀请的人能看到，快把它发给朋友吧' : w + '已在聚牛开放报名，快邀请伙伴加入') + '</p></div>', i, bar = '';
     if (it.type !== 'game') return h + '<section class="ev-box pk-big"><img src="' + it.cover + '" alt=""><h3>' + esc(it.title) + '</h3><p>' + EV.when(it) + '</p><p>' + esc(it.place) + ' · ' + esc(it.sport) + '</p><i class="ev-pill is-on">' + J.priceText(it) + '</i></section>' + okBtns(it);
     h += '<section class="ev-box"><div class="ev-h"><h3>' + esc(it.title) + '</h3><span class="ev-pill is-on">报名中</span></div><p class="pb-sub">' + esc(it.sport) + '  ·  ' + C.full(it.date) + ' ' + C.week(it.date) + '  ·  ' + it.s + '–' + it.e + '</p><p class="pb-sub is-dark">' + esc(it.place) + '</p></section>';
     for (i = 0; i < it.cap; i++) bar += '<i class="' + (i < it.n ? 'is-in' : i < it.min ? 'is-min' : '') + '"></i>';
@@ -395,7 +390,7 @@
     return h + okBtns(it);
   }
   function okBtns(it) {
-    return '<div class="pk-two"><button class="btn btn-primary btn-lg tap" data-pk="wx">通知微信好友</button><button class="btn btn-white btn-lg tap" data-pk="nn">通知牛牛好友</button></div><div class="pk-links"><button data-pk="ev">查看' + J.typeLabel(it.type) + '</button>' + (it.book ? '<button data-order="' + it.book + '">查看订单</button>' : '') + '<button data-pk="list">回到牛牛</button></div>';
+    return '<div class="pk-two"><button class="btn btn-primary btn-lg tap" data-pk="wx">通知微信好友</button><button class="btn btn-white btn-lg tap" data-pk="nn">通知牛牛好友</button></div><div class="pk-links"><button data-pk="ev">查看' + J.typeLabel(it.type) + '</button>' + (it.book ? '<button data-order="' + it.book + '">查看订单</button>' : '') + '<button data-pk="list">回到聚牛</button></div>';
   }
   function leaveOk() { if (NN.stackNow().indexOf('pubform') > 0) NN.leave('pubform'); else NN.back(); }        // 成功页往回走：跳过填表和预览
   $('pkBack').addEventListener('click', leaveOk);
@@ -404,7 +399,7 @@
     var b = e.target.closest('[data-pk]'), it = J.get(made), k = b && b.getAttribute('data-pk');
     if (!b || !it) return;
     if (k === 'ev') EV.open(it.id);
-    if (k === 'list') NN.go('niuniu:act', 'tab');
+    if (k === 'list') NN.go('juniu', 'tab');
     if (k === 'wx') NN.invite.wechat(EV.shareCard(it));
     if (k === 'nn') NN.invite.friends(EV.shareCard(it));
   });

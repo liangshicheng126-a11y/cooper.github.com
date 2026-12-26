@@ -246,9 +246,10 @@
     var b = e.target.closest('[data-bk-open]');
     if (!b) return;
     want = b.getAttribute('data-bk-open');
-    if (want === 'act' || want === 'club') {               // 去牛牛：看活动，或者直接看俱乐部
-      NN.go('niuniu:' + want, 'tab');
+    if (want === 'juniu' || want === 'club') {             // 去聚牛：看全部场次，或者直接看俱乐部
+      document.querySelector('#page-juniu .juniu-' + (want === 'club' ? 'club' : 'all') + '-tab').click();
       want = null;
+      NN.go('juniu', 'tab');
       return;
     }
     NN.go('book');

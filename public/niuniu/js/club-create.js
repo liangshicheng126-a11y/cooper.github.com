@@ -242,7 +242,7 @@
     },
     'cr-submit': function () { submit(false); },
     'reg-progress': function () { NN.go('clprogress', 'replace'); },
-    'reg-exit': function () { NN.niuniu.show('club'); NN.leave('clreg'); },
+    'reg-exit': function () { S.juniuTab = 'club'; K.setJuniuTab('club', false); NN.leave('clreg'); },
     'reg-redo': function () { R.state = 'none'; NN.go('clreg', 'replace'); },
     'reg-create-now': function () { R.skipped = false; R.state = 'none'; NN.go('clcreate', 'replace'); },
     'reg-enter': function () {

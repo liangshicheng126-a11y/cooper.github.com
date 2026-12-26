@@ -51,7 +51,7 @@
     {
       name: '小雨', age: 28, img: 'ny-xiaoyu', photos: ['ny-xiaoyu', 'act-tennis'],
       loc: '约 8 km · 杨浦区', bio: '认真练球，也认真享受每一个好天气。', tags: ['网球 · 进阶', '周末可约', '一起进步'],
-      common: '你们都参加过牛牛网球局', commons: ['都参加过牛牛网球局', '都喜欢晴天户外运动'], active: '昨天活跃',
+      common: '你们都参加过聚牛网球局', commons: ['都参加过聚牛网球局', '都喜欢晴天户外运动'], active: '昨天活跃',
       sport: '网球', times: ['周末', '工作日'], dist: 8, purpose: '参赛伙伴', level: '进阶',
       time: '网球 · 每周 2 次<br>周末可约 · 参赛伙伴', area: '杨浦区 · 江湾体育场<br>想找一起备赛的双打搭档。',
       gone: true        // 演示「资料失效」：打开她的完整资料会显示「这位搭子暂时离开了」
@@ -493,7 +493,7 @@
     }, NN.reduced() ? 400 : 900);
   }
   $('nyStB1').addEventListener('click', function () { NN.openSheet('nyfilter'); });
-  $('nyStB2').addEventListener('click', function () { NN.go('niuniu:act', 'tab'); });
+  $('nyStB2').addEventListener('click', function () { NN.go('juniu', 'tab'); });
   // 筛选无结果：点条件上的 ✕ 去掉这一项，重新找
   $('nyStChips').addEventListener('click', function (e) {
     var b = e.target.closest('button');

@@ -48,8 +48,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="牛牛运动">
 <link rel="stylesheet" href="css/fonts.css?v=220cc2bc3d59">
-<link rel="stylesheet" href="css/style.css?v=80b1f9c9d87b">
-<link rel="stylesheet" href="css/notes.css?v=ee431712a866">
+<link rel="stylesheet" href="css/style.css?v=b17e40c9deskbg2">
+<link rel="stylesheet" href="css/notes.css?v=3a41632c4119">
 <link rel="stylesheet" href="css/mine.css?v=b83d6e50ticket1">
 <link rel="stylesheet" href="css/map.css?v=7d41a9c6motion1">
 <link rel="stylesheet" href="css/profile.css?v=513ad59ea714">
@@ -57,12 +57,11 @@
 <link rel="stylesheet" href="css/vip-fan.css?v=516281ad9965">
 <link rel="stylesheet" href="css/vip-wallet.css?v=3ecfc2e8b544">
 <link rel="stylesheet" href="css/vip-tilt.css?v=670f2646c787">
-<link rel="stylesheet" href="css/club.css?v=cbae63360356">
+<link rel="stylesheet" href="css/club.css?v=c1u8create1a">
 <link rel="stylesheet" href="css/orders.css?v=7f0bf3f8cd73">
-<link rel="stylesheet" href="css/event.css?v=4b0270ae2d0a">
+<link rel="stylesheet" href="css/event.css?v=06c38cc58863">
 <link rel="stylesheet" href="css/venue.css?v=f375616d0d6b">
-<link rel="stylesheet" href="css/juniu.css?v=061dfe7bad1d">
-<link rel="stylesheet" href="css/niuniu.css?v=000a955946b7">
+<link rel="stylesheet" href="css/juniu.css?v=c70434af812bft3">
 </head>
 <body>
 <div class="viewport">
@@ -83,7 +82,10 @@
         </a>
         <a class="search-pill home-search tap" data-go="search">
           <p class="ph">足球/三林体育场</p>
-          <img class="ico" src="assets/icons/search-18.svg" alt="">
+          <img class="ico" style="left:207px;top:6px;width:16px;height:16px" src="assets/icons/search-18.svg" alt="">
+        </a>
+        <a class="icon-btn tap" style="left:333px;top:119px;width:24px;height:24px" data-go="msg" aria-label="消息">
+          <img src="assets/icons/msg-24.svg" width="24" height="24" alt="">
         </a>
 
         <!-- 顶部海报：弯曲流动带（js/poster-ribbon.js），海报尺寸和文字位置不变 -->
@@ -94,7 +96,7 @@
 Let’s Go.</p>
             <p class="b-sub">一键订场，马上开动</p>
           </div></div>
-          <div class="ribbon-item tap" data-bk-open="act"><div class="banner">
+          <div class="ribbon-item tap" data-bk-open="juniu"><div class="banner">
             <img src="assets/img/banner-2.jpg" alt="">
             <p class="b-title" style="left:18px;top:11.62px">Play More</p>
           </div></div>
@@ -206,125 +208,92 @@ Running Crew.</p>
     </header>
   </section>
 
-  <!-- =================== 牛牛（社牛、聚牛合成一页） ===================
-       顶部一行页签：发现（笔记）/ 活动（组局、活动、赛事）/ 俱乐部，最右边是 New友 入口；切换、记住滑动位置在 js/niuniu.js -->
-  <section class="page" id="page-niuniu" data-page="niuniu">
+  <!-- =================== 社牛首页 =================== -->
+  <section class="page" id="page-shequ" data-page="shequ">
     <div class="scroll">
-      <div class="niu-body grad-lime" id="niuBody">
-        <!-- 发现：笔记（js/notes.js） -->
-        <div class="niu-pane niu-feed is-on" id="niuFeed" data-pane="feed" role="tabpanel" aria-label="发现">
-          <div class="notes niu-notes is-flow">
-            <div class="notes-col">
-              <div class="note tap" data-toast>
-                <div class="pic"><img loading="lazy" src="assets/img/note-hoop.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">下班投篮一小时，出了一身汗，太爽了！</p>
-                  <div class="meta">
-                    <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">阿凯爱运动</p>
-                    <span class="like"><img src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="note tap" data-toast>
-                <div class="pic" style="--note-r-top:8px"><img loading="lazy" src="assets/img/note-run.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">追着晚风跑完西岸 8 公里，今天也打卡</p>
-                  <div class="meta">
-                    <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">小林的运动日常</p>
-                    <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="note tap" data-toast>
-                <div class="pic"><img loading="lazy" decoding="async" src="assets/img/note-hoop.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">下班投篮一小时，出了一身汗，太爽了！</p>
-                  <div class="meta">
-                    <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">阿凯爱运动</p>
-                    <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
+      <div class="content grad-lime" style="padding-top:155px">
+        <div class="notes shequ-notes is-flow">
+          <div class="notes-col">
+            <div class="note tap" data-toast>
+              <div class="pic"><img loading="lazy" src="assets/img/note-hoop.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">下班投篮一小时，出了一身汗，太爽了！</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
                 </div>
               </div>
             </div>
-            <div class="notes-col">
-              <div class="note tap" data-toast>
-                <div class="pic"><img loading="lazy" src="assets/img/note-tennis.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">第一次打周末网球双打，认识一群新球友</p>
-                  <div class="meta">
-                    <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">阿凯爱运动</p>
-                    <span class="like"><img src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img loading="lazy" src="assets/img/note-run.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">追着晚风跑完西岸 8 公里，今天也打卡</p>
+                <div class="meta">
+                  <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">小林的运动日常</p>
+                  <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
                 </div>
               </div>
-              <div class="note tap" data-toast>
-                <div class="pic" style="--note-r-top:8px"><img loading="lazy" src="assets/img/note-stadium.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
-                  <div class="meta">
-                    <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">阿凯爱运动</p>
-                    <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="note tap" data-toast>
-                <div class="pic"><img loading="lazy" decoding="async" src="assets/img/note-tennis.jpg" alt=""></div>
-                <p class="tag" style="width:37px;justify-content:center">笔记</p>
-                <div class="panel">
-                  <p class="title">第一次打周末网球双打，认识一群新球友</p>
-                  <div class="meta">
-                    <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
-                    <p class="author">阿凯爱运动</p>
-                    <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
-                  </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic"><img loading="lazy" decoding="async" src="assets/img/note-hoop.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">下班投篮一小时，出了一身汗，太爽了！</p>
+                <div class="meta">
+                  <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
                 </div>
               </div>
             </div>
           </div>
-          <p class="tab-foot" lang="en">Get Moving Play Now</p>
-        </div>
-        <!-- 活动：卡片、日期条由 js/juniu.js 生成 -->
-        <div class="niu-pane niu-act" id="niuAct" data-pane="act" role="tabpanel" aria-label="活动">
-          <div class="date-row" id="jnDates" role="group" aria-label="选择日期"></div>
-          <div class="feed" id="jnFeed">
-            <div class="feed-head">
-              <p class="fs16 w7">活动广场</p>
-              <div class="ops">
-                <p class="fs12 c-sec" id="jnCount" aria-live="polite">共 0 场</p>
-                <button class="jn-filter" id="jnFilter" data-sheet="jnfilter"><img src="assets/icons/filter-16.svg" alt=""><span id="jnFilterText">筛选</span></button>
+          <div class="notes-col">
+            <div class="note tap" data-toast>
+              <div class="pic"><img loading="lazy" src="assets/img/note-tennis.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">第一次打周末网球双打，认识一群新球友</p>
+                <div class="meta">
+                  <img class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
+                </div>
               </div>
             </div>
-            <div class="jn-chips" id="jnChips" role="group" aria-label="已选条件" hidden></div>
-            <div id="jnList"></div>
+            <div class="note tap" data-toast>
+              <div class="pic" style="--note-r-top:8px"><img loading="lazy" src="assets/img/note-stadium.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">我的天！刚刚发现一个宝藏足球场馆，爽爆了！</p>
+                <div class="meta">
+                  <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="note tap" data-toast>
+              <div class="pic"><img loading="lazy" decoding="async" src="assets/img/note-tennis.jpg" alt=""></div>
+              <p class="tag" style="width:37px;justify-content:center">笔记</p>
+              <div class="panel">
+                <p class="title">第一次打周末网球双打，认识一群新球友</p>
+                <div class="meta">
+                  <img loading="lazy" decoding="async" class="avatar-mascot" src="assets/img/avatar-mascot-33.png" alt="">
+                  <p class="author">阿凯爱运动</p>
+                  <span class="like"><img loading="lazy" decoding="async" src="assets/icons/heart-16.svg" alt=""><span>250</span></span>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="tab-foot" lang="en">Get Moving Play Now</p>
         </div>
-        <!-- 俱乐部：俱乐部广场（js/club.js） -->
-        <div class="niu-pane cl-square" id="clSquare" data-pane="club" role="tabpanel" aria-label="俱乐部">
-          <div class="cl-banner">
-            <div class="tx"><h2>让热爱，聚成俱乐部</h2><p>俱乐部创建，召集你的运动同好</p></div>
-            <button class="cl-btn is-dark" data-cl="create">立即创建<i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></i></button>
-          </div>
-          <div class="cl-sq-head">
-            <h3>俱乐部广场</h3>
-            <div class="ops"><p class="cl-sec" id="clSquareCount">共 6 个俱乐部</p><button class="filter" id="clSquareFilter" data-cl="filter"><img src="assets/club/filter-16.svg" alt="">筛选</button></div>
-          </div>
-          <div class="cl-sq-list" id="clSquareList"></div>
-          <p class="tab-foot" lang="en">Get Moving Play Now</p>
-        </div>
+        <p class="tab-foot" lang="en">Get Moving Play Now</p>
       </div>
     </div>
-    <header class="fixed-top niu-top grad-lime-head">
+    <header class="fixed-top shequ-top grad-lime-head">
       <i class="top-blur" aria-hidden="true"></i>
       <div class="row-search">
         <a class="city tap" style="left:16px;top:6px;height:32px" data-go="city" aria-label="切换城市">
@@ -338,17 +307,11 @@ Running Crew.</p>
           <img class="voice" src="assets/img/voice-18.png" alt="">
         </a>
       </div>
-      <div class="niu-bar">
-        <a class="top-avatar tap" id="niuMe" role="button" tabindex="0" aria-label="进入社交主页"><img loading="lazy" src="assets/img/avatar-me-44.png" alt=""></a>
-        <div class="niu-tabs" id="niuTabs" role="tablist" aria-label="牛牛分类">
-          <button class="niu-tab tap" type="button" data-niu="feed" role="tab" aria-selected="true" aria-controls="niuFeed"><span class="fs16 w7">发现</span><i class="bar" aria-hidden="true"></i></button>
-          <button class="niu-tab niu-act-tab tap" type="button" data-niu="act" role="tab" aria-selected="false" aria-controls="niuAct" aria-haspopup="menu" aria-expanded="false">
-            <span class="niu-act-label"><span class="fs16 w7" id="jnTypeLabel">活动</span><img class="jn-caret" src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
-            <i class="bar" aria-hidden="true"></i>
-          </button>
-          <button class="niu-tab tap" type="button" data-niu="club" role="tab" aria-selected="false" aria-controls="clSquare"><span class="fs16 w7">俱乐部</span><i class="bar" aria-hidden="true"></i></button>
-        </div>
-        <a class="niu-newyou tap" data-go="newyou" role="button" aria-label="New友"><img src="assets/icons/newyou-logo.svg" alt=""></a>
+      <div class="shequ-tabs">
+        <a class="top-avatar tap jn-me" id="sqMe" role="button" tabindex="0" aria-label="进入社交主页"><img loading="lazy" src="assets/img/avatar-me-44.png" alt=""></a>
+        <div class="top-tab" style="left:84px;width:90px"><p class="fs16 w7">发现</p><i class="bar"></i></div>
+        <a class="top-tab tap" style="left:198px;width:90px" data-go="newyou" aria-label="New友"><img src="assets/icons/newyou-logo.svg" style="width:59px;height:18px" alt="New友"></a>
+        <a class="icon-btn top-msg tap" data-go="msg" aria-label="消息"><img src="assets/icons/msg-24b.svg" width="24" height="24" alt=""></a>
       </div>
     </header>
   </section>
@@ -394,63 +357,63 @@ Running Crew.</p>
     </div>
   </section>
 
-  <!-- =================== 消息（底部导航的主页面） =================== -->
-  <section class="page page-msg" id="page-msg" data-page="msg">
+  <!-- =================== 聚牛首页 =================== -->
+  <section class="page" id="page-juniu" data-page="juniu">
     <div class="scroll">
-      <div class="content" id="msgContent">
-        <div class="msg-pane is-on" data-pane="pm">
-          <div class="chat-list" id="msgPm"></div>
-          <div class="msg-none" id="msgPmNone">
-            <span class="ic"><img src="assets/icons/m-empty-chat.svg" alt=""></span>
-            <p class="t">还没有聊天消息</p>
-            <p class="d">认识兴趣相投的伙伴，<br>从一句问候开始。</p>
-            <a class="b tap" data-tabgo="niuniu:feed">去找运动伙伴</a>
+      <!-- 活动广场：卡片、日期条由 js/juniu.js 生成 -->
+      <div class="content jn-content grad-lime">
+        <div class="date-row" id="jnDates" role="group" aria-label="选择日期"></div>
+        <div class="feed" id="jnFeed">
+          <div class="feed-head">
+            <p class="fs16 w7">活动广场</p>
+            <div class="ops">
+              <p class="fs12 c-sec" id="jnCount" aria-live="polite">共 0 场</p>
+              <button class="jn-filter" id="jnFilter" data-sheet="jnfilter"><img src="assets/icons/filter-16.svg" alt=""><span id="jnFilterText">筛选</span></button>
+            </div>
           </div>
-          <p class="msg-hit" id="msgHit">没有找到相关会话</p>
-        </div>
-        <div class="msg-pane" data-pane="hd">
-          <div class="tabs msg-sub" id="msgHdTabs" style="left:22px;top:0;width:331px;height:40px;background:#fff">
-            <button data-tab-key="like" style="left:9.5px">收到的赞</button>
-            <button data-tab-key="cmt" class="is-on" style="left:92px">评论</button>
-            <button data-tab-key="at" style="left:175px">@我的</button>
-            <button data-tab-key="fans" style="left:257.5px">新关注</button>
-            <i class="tabs-ind" data-w="28" style="top:36px;width:28px"></i>
-          </div>
-          <div class="note-list" id="msgHdList"></div>
-          <div class="msg-none" id="msgHdNone">
-            <span class="ic"><img src="assets/icons/m-empty-hd.svg" alt=""></span>
-            <p class="t">期待你的下一次互动</p>
-            <p class="d">分享运动日常，<br>让热爱与回应在这里相遇。</p>
-            <a class="b tap" data-tabgo="niuniu:feed">去逛逛牛牛</a>
-          </div>
-        </div>
-        <div class="msg-pane" data-pane="fw">
-          <div class="tabs msg-sub" id="msgFwTabs" style="left:0;top:0;width:375px;height:32px">
-            <button data-tab-key="all" class="is-on" style="left:28.5px">全部</button>
-            <button data-tab-key="book" style="left:113px">订场</button>
-            <button data-tab-key="join" style="left:198px">报名</button>
-            <button data-tab-key="wait" style="left:282.5px">候补</button>
-          </div>
-          <div class="svc-list" id="msgFwList"></div><!-- 内容由 js/msg.js 按「我的订单」生成 -->
-          <div class="msg-none" id="msgFwNone">
-            <span class="ic"><img src="assets/icons/m-empty-fw.svg" alt=""></span>
-            <p class="t">暂时没有新的服务通知</p>
-            <p class="d">订场、订单、赛事和候补的最新进展，<br>都会及时出现在这里。</p>
-            <a class="b tap" data-go="book">去看看场地</a>
-          </div>
+          <div class="jn-chips" id="jnChips" role="group" aria-label="已选条件" hidden></div>
+          <div id="jnList"></div>
         </div>
         <p class="tab-foot" lang="en">Get Moving Play Now</p>
       </div>
+        <div class="cl-square grad-lime" id="clSquare">
+          <div class="cl-banner">
+            <div class="tx"><h2>让热爱，聚成俱乐部</h2><p>俱乐部创建，召集你的运动同好</p></div>
+            <button class="cl-btn is-dark" data-cl="create">立即创建<i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></i></button>
+          </div>
+          <div class="cl-sq-head">
+            <h3>俱乐部广场</h3>
+            <div class="ops"><p class="cl-sec" id="clSquareCount">共 6 个俱乐部</p><button class="filter" id="clSquareFilter" data-cl="filter"><img src="assets/club/filter-16.svg" alt="">筛选</button></div>
+          </div>
+          <div class="cl-sq-list" id="clSquareList"></div>
+          <p class="tab-foot" lang="en">Get Moving Play Now</p>
+        </div>
     </div>
-    <header class="fixed-top msg-head">
+    <header class="fixed-top juniu-top grad-lime-head">
       <i class="top-blur" aria-hidden="true"></i>
-      <h1 class="msg-title fs16 w7">消息</h1>
-      <button class="msg-cat is-on" data-cat="pm" style="left:59px"><span class="tile" style="background:#edf3ff"><img src="assets/icons/msg-pm.svg" alt=""></span><span class="badge">2</span><span class="lb">私信</span></button>
-      <button class="msg-cat" data-cat="hd" style="left:157.5px"><span class="tile" style="background:#fdedeb"><img src="assets/icons/msg-hd.svg" alt=""></span><span class="badge">2</span><span class="lb">互动</span></button>
-      <button class="msg-cat" data-cat="fw" style="left:256px"><span class="tile" style="background:#e6ff7e"><img src="assets/icons/msg-fw.svg" alt=""></span><span class="badge">2</span><span class="lb">服务</span></button>
-      <i class="msg-ind" id="msgInd"></i>
-      <label class="msg-search"><img src="assets/icons/search-gray-18.svg" alt=""><input id="msgSearch" type="search" placeholder="搜索消息" autocomplete="off" enterkeyhint="search" aria-label="搜索消息"></label>
-      <a class="msg-read tap" id="msgRead"><img src="assets/icons/check-14.svg" alt=""><span>全部已读</span></a>
+      <div class="row-search">
+        <a class="city tap" style="left:16px;top:6px;height:32px" data-go="city" aria-label="切换城市">
+          <p class="name c-body" style="top:-1px">上海</p>
+          <img class="arrow" style="top:4px" src="assets/icons/city-arrow.svg" alt="">
+          <p class="temp" style="top:19px">24°C</p>
+          <img class="weather" style="left:25.06px;top:20.25px;width:11.42px;height:10.35px" src="assets/icons/weather-cloudy.svg" alt="">
+        </a>
+        <a class="search-pill small-search tap" data-go="search">
+          <p class="ph">搜索笔记、场馆或用户</p>
+          <img class="voice" src="assets/img/voice-18.png" alt="">
+        </a>
+      </div>
+      <div class="juniu-tabs">
+        <a class="top-avatar tap jn-me" id="jnMe" role="button" tabindex="0" aria-label="进入社交主页"><img loading="lazy" src="assets/img/avatar-me-44.png" alt=""></a>
+        <div class="juniu-tab-group" role="tablist" aria-label="聚牛分类">
+          <a class="top-tab juniu-all-tab tap" data-cl="jn-all" role="tab" aria-selected="true" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-controls="jnMenu">
+            <span class="juniu-all-label"><span class="fs16 w7" style="color:#000" id="jnTypeLabel">全部</span><img class="jn-caret" src="assets/icons/dropdown-arrow.svg" style="width:9.4px;height:5.4px;margin-right:-0.7px" alt=""></span>
+            <i class="bar" aria-hidden="true"></i>
+          </a>
+          <a class="top-tab juniu-club-tab tap" data-cl="jn-club" role="tab" aria-selected="false"><span class="fs16 w7">俱乐部</span><i class="bar" aria-hidden="true"></i></a>
+        </div>
+        <a class="icon-btn top-msg tap" data-go="msg" aria-label="消息"><img src="assets/icons/msg-24b.svg" width="24" height="24" alt=""></a>
+      </div>
     </header>
   </section>
 
@@ -836,6 +799,78 @@ Running Crew.</p>
     </header>
   </section>
 
+  <!-- =================== 消息 =================== -->
+  <section class="page sub" id="page-msg" data-page="msg" data-parent="home" style="background:#fff">
+    <div class="scroll">
+      <div class="content" id="msgContent" style="height:880px">
+        <div class="msg-pane is-on" data-pane="pm">
+          <div class="chat-list" id="msgPm"></div>
+          <div class="msg-none" id="msgPmNone">
+            <span class="ic"><img src="assets/icons/m-empty-chat.svg" alt=""></span>
+            <p class="t">还没有聊天消息</p>
+            <p class="d">认识兴趣相投的伙伴，<br>从一句问候开始。</p>
+            <a class="b tap" data-tabgo="shequ">去找运动伙伴</a>
+          </div>
+          <p class="msg-hit" id="msgHit">没有找到相关会话</p>
+        </div>
+        <div class="msg-pane" data-pane="hd">
+          <div class="tabs msg-sub" id="msgHdTabs" style="left:22px;top:0;width:331px;height:40px;background:#fff">
+            <button data-tab-key="like" style="left:9.5px">收到的赞</button>
+            <button data-tab-key="cmt" class="is-on" style="left:92px">评论</button>
+            <button data-tab-key="at" style="left:175px">@我的</button>
+            <button data-tab-key="fans" style="left:257.5px">新关注</button>
+            <i class="tabs-ind" data-w="28" style="top:36px;width:28px"></i>
+          </div>
+          <div class="note-list" id="msgHdList"></div>
+          <div class="msg-none" id="msgHdNone">
+            <span class="ic"><img src="assets/icons/m-empty-hd.svg" alt=""></span>
+            <p class="t">期待你的下一次互动</p>
+            <p class="d">分享运动日常，<br>让热爱与回应在这里相遇。</p>
+            <a class="b tap" data-tabgo="shequ">去逛逛社牛</a>
+          </div>
+        </div>
+        <div class="msg-pane" data-pane="fw">
+          <div class="tabs msg-sub" id="msgFwTabs" style="left:0;top:0;width:375px;height:32px">
+            <button data-tab-key="all" class="is-on" style="left:28.5px">全部</button>
+            <button data-tab-key="book" style="left:113px">订场</button>
+            <button data-tab-key="join" style="left:198px">报名</button>
+            <button data-tab-key="wait" style="left:282.5px">候补</button>
+          </div>
+          <div class="svc-list" id="msgFwList"></div><!-- 内容由 js/msg.js 按「我的订单」生成 -->
+          <div class="msg-none" id="msgFwNone">
+            <span class="ic"><img src="assets/icons/m-empty-fw.svg" alt=""></span>
+            <p class="t">暂时没有新的服务通知</p>
+            <p class="d">订场、订单、赛事和候补的最新进展，<br>都会及时出现在这里。</p>
+            <a class="b tap" data-go="book">去看看场地</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="msg-head">
+      <button class="back-btn" data-back aria-label="返回">
+        <img src="assets/icons/back-btn.svg" alt="">
+        <img class="pressed" src="assets/icons/back-btn-pressed.svg" alt="">
+      </button>
+      <p class="abs fs16 w7" style="left:56px;top:53px">消息</p>
+      <button class="msg-cat is-on" data-cat="pm" style="left:59px"><span class="tile" style="background:#edf3ff"><img src="assets/icons/msg-pm.svg" alt=""></span><span class="badge">2</span><span class="lb">私信</span></button>
+      <button class="msg-cat" data-cat="hd" style="left:157.5px"><span class="tile" style="background:#fdedeb"><img src="assets/icons/msg-hd.svg" alt=""></span><span class="badge">2</span><span class="lb">互动</span></button>
+      <button class="msg-cat" data-cat="fw" style="left:256px"><span class="tile" style="background:#e6ff7e"><img src="assets/icons/msg-fw.svg" alt=""></span><span class="badge">2</span><span class="lb">服务</span></button>
+      <i class="msg-ind" id="msgInd"></i>
+      <label class="msg-search"><img src="assets/icons/search-gray-18.svg" alt=""><input id="msgSearch" type="search" placeholder="搜索消息" autocomplete="off" enterkeyhint="search" aria-label="搜索消息"></label>
+      <a class="msg-read tap" id="msgRead"><img src="assets/icons/check-14.svg" alt=""><span>全部已读</span></a>
+    </header>
+    <div class="msg-toast" id="msgToast" aria-live="polite"><img src="assets/icons/check-16-white.svg" alt=""><span id="msgToastText">聊天消息已全部标为已读</span></div>
+    <!-- 删除会话确认 -->
+    <div class="m-dialog" id="msgDel" aria-hidden="true">
+      <div class="mask" data-close></div>
+      <div class="box" role="dialog" aria-label="删除这条会话">
+        <p class="t">删除这条会话？</p>
+        <p class="d">删除后将清空聊天记录，对方不受影响。</p>
+        <button class="btn btn-outline b1 tap" data-close>取消</button>
+        <button class="btn b2 tap" id="msgDelOk">删除</button>
+      </div>
+    </div>
+  </section>
   <!-- =================== 消息 · 会话（群聊 / 私信共用） =================== -->
   <section class="page sub" id="page-chat" data-page="chat" data-parent="msg" style="background:#fafafa">
     <div class="scroll ch-scroll" id="chScroll">
@@ -1110,7 +1145,7 @@ Running Crew.</p>
 
 
   <!-- =================== New友（左右滑卡片） =================== -->
-  <section class="page sub" id="page-newyou" data-page="newyou" data-parent="niuniu:feed" data-sb="light" style="background:#2a3133">
+  <section class="page sub" id="page-newyou" data-page="newyou" data-parent="shequ" data-sb="light" style="background:#2a3133">
     <div class="ny-bg"><img id="nyBgA" src="assets/img/ny-xiaolin-bg.jpg" alt=""><img id="nyBgB" class="is-off" src="assets/img/ny-xiaolin-bg.jpg" alt=""></div>
     <div class="ny-shade"></div>
     <div class="ny-deck" id="nyDeck"></div>
@@ -1156,7 +1191,7 @@ Running Crew.</p>
         <p class="st-d" id="nyStDesc">扩大一点范围，也许下一位合拍的朋友<br>就在附近等你。</p>
         <div class="st-chips" id="nyStChips"></div>
         <a class="btn btn-primary st-b1 is-soft tap" id="nyStB1">调整筛选</a>
-        <a class="btn btn-outline btn-lg st-b2 tap" id="nyStB2">去牛牛看看附近活动</a>
+        <a class="btn btn-outline btn-lg st-b2 tap" id="nyStB2">去聚牛看看附近活动</a>
       </div>
       <header class="nav">
         <button class="back-btn" data-back aria-label="返回">
@@ -1357,7 +1392,7 @@ Running Crew.</p>
   </section>
 
   <!-- 笔记模块：沿用 375px 设计坐标，内容区可自然增长 -->
-  <section class="page sub nt-page" id="page-note" data-page="note" data-parent="niuniu:feed">
+  <section class="page sub nt-page" id="page-note" data-page="note" data-parent="shequ">
     <div class="scroll nt-detail-scroll" id="ntDetailScroll">
       <div class="nt-gallery carousel" id="ntGallery" data-gap="0"><div class="carousel-track" id="ntGalleryTrack"></div></div>
       <div class="nt-dots" id="ntDots" aria-label="笔记媒体"></div>
@@ -1373,7 +1408,7 @@ Running Crew.</p>
     <footer class="nt-detail-bar"><button class="nt-say" id="ntSay">说点什么</button><button id="ntLike" class="nt-stat" aria-label="点赞" aria-pressed="false"><img src="assets/notes/heart.svg" alt=""><span></span></button><button id="ntCollect" class="nt-stat" aria-label="收藏笔记" aria-pressed="false"><img src="assets/notes/star.svg" alt=""><span></span></button><button id="ntCommentJump" class="nt-stat" aria-label="查看评论"><img src="assets/notes/comment.svg" alt=""><span></span></button></footer>
   </section>
 
-  <section class="page sub nt-page nt-compose" id="page-notecompose" data-page="notecompose" data-parent="niuniu:feed">
+  <section class="page sub nt-page nt-compose" id="page-notecompose" data-page="notecompose" data-parent="shequ">
     <div class="scroll nt-compose-scroll" id="ntComposeScroll"><div class="nt-compose-main">
       <div class="nt-media-list" id="ntMediaList"></div>
       <label class="nt-title-field"><span class="nt-sr">笔记标题</span><input id="ntComposeTitle" placeholder="添加笔记标题" autocomplete="off"></label>
@@ -1397,7 +1432,7 @@ Running Crew.</p>
     <footer class="nt-report-footer"><button id="ntReportSubmit" class="btn btn-primary" disabled>提交</button></footer>
   </section>
 
-  <section class="page sub nt-page nt-profile" id="page-noteprofile" data-page="noteprofile" data-parent="niuniu:feed" data-sb="light">
+  <section class="page sub nt-page nt-profile" id="page-noteprofile" data-page="noteprofile" data-parent="shequ" data-sb="light">
     <div class="scroll" id="ntProfileScroll"><div class="nt-profile-hero"><div class="nt-profile-person" id="ntProfilePerson"><img id="ntProfileAvatar" alt=""><span><strong id="ntProfileName"></strong><button type="button" class="pf-profile-id-copy" id="pfProfileCopyId" aria-label="复制 ID"><small id="ntProfileId"></small><img src="assets/icons/m-copy.svg" alt=""></button></span></div><div class="nt-profile-actions"><button data-nt-footprint><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/footprint-glyph.svg" alt=""><span>足迹</span></button><button id="ntProfileShare"><span class="nt-profile-share-icon"><img src="assets/notes/share-circle.svg" alt=""><img class="nt-profile-share-arrow" src="assets/notes/share-arrow.svg" alt=""></span><span>分享</span></button><button class="pf-scan-btn" data-go="scan"><img src="assets/notes/footprint.svg" alt=""><img class="pf-glyph" src="assets/profile/scan-glyph.svg" alt=""><span>扫一扫</span></button></div><div class="nt-profile-counts"><button data-nt-follow-list="follow"><strong id="ntProfileFollowing">233</strong><span>关注</span></button><button data-nt-follow-list="fans"><strong id="pfFansCount">433</strong><span>粉丝</span></button><button id="ntProfileStats"><strong id="ntProfileReceived">3.6万</strong><span>获赞与收藏</span></button></div><button class="nt-profile-edit" id="ntProfileEdit">编辑资料</button><div class="pf-other-actions" id="pfOtherActions" hidden><button class="pf-follow ff-btn" id="pfFollow">关注</button><button class="pf-chat" id="pfChat">私信</button></div></div>
       <div class="nt-profile-surface"><div class="nt-profile-search" hidden id="ntProfileSearchLabel"><label class="pf-search-field"><img src="assets/icons/search-gray-18.svg" alt=""><input type="search" id="ntProfileSearch" placeholder="搜索我的笔记/收藏、赞过" aria-label="搜索主页内容" autocomplete="off" enterkeyhint="search"><button type="button" class="pf-search-clear" id="pfSearchClear" aria-label="清空搜索" hidden><img src="assets/icons/clear-16.svg" alt=""></button></label><button type="button" id="ntProfileSearchCancel">取消</button></div><div class="nt-profile-tabs" role="tablist" aria-label="个人主页内容"><button role="tab" aria-selected="true" data-nt-profile-tab="notes">笔记<span class="pf-count" data-pf-count="notes"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="saved">收藏<span class="pf-count" data-pf-count="saved"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="liked">赞过<span class="pf-count" data-pf-count="liked"></span></button><button role="tab" aria-selected="false" data-nt-profile-tab="played">玩过</button><button id="ntProfileSearchToggle" aria-label="搜索主页内容"><img src="assets/icons/search-gray-18.svg" alt=""></button></div><div class="nt-profile-grid" id="ntProfileGrid"></div><div class="pf-played" id="pfPlayed" hidden></div><div class="nt-empty" id="ntProfileEmpty" hidden><div class="nt-empty-art" aria-hidden="true"><img class="outline" src="assets/notes/empty-outline.svg" alt=""><img class="fill" src="assets/notes/empty-fill.svg" alt=""><img class="line1" src="assets/notes/empty-line1.svg" alt=""><img class="line2" src="assets/notes/empty-line2.svg" alt=""><img class="line3" src="assets/notes/empty-line2.svg" alt=""></div><p id="pfEmptyText">没有其他笔记了</p></div></div></div>
     <header class="nav nt-nav nt-profile-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-photo.svg" alt=""></button><h1 class="nav-title">社交主页</h1><img class="pf-nav-avatar" id="pfNavAvatar" alt=""></header>
@@ -1412,7 +1447,7 @@ Running Crew.</p>
   <section class="sheet nt-privacy-sheet" id="sheet-noteprivacy" aria-hidden="true" aria-label="笔记隐私设置"><div><button data-nt-privacy="public"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle.svg" alt=""><img class="nt-unlock" src="assets/notes/unlock.svg" alt=""></span><span>公开可见</span><b></b></button><button data-nt-privacy="mutual"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle.svg" alt=""><img class="nt-mutual-person" src="assets/notes/mutual-person.svg" alt=""><img class="nt-mutual-line1" src="assets/notes/mutual-line1.svg" alt=""><img class="nt-mutual-line2" src="assets/notes/mutual-line2.svg" alt=""></span><span>仅互关好友可见</span><b></b></button><button data-nt-privacy="private"><span class="nt-privacy-icon"><img src="assets/notes/privacy-circle-on.svg" alt=""><img class="nt-privacy-lock" src="assets/notes/privacy-lock.svg" alt=""></span><span>仅自己可见</span><b></b></button></div></section>
 
   <div class="nt-dialog" id="ntCommentDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="关闭评论输入"></button><form class="nt-comment-box" id="ntCommentForm" role="dialog" aria-modal="true" aria-labelledby="ntCommentFormTitle"><div><h2 id="ntCommentFormTitle">说点什么</h2><button type="button" data-nt-dialog-close aria-label="关闭"><img src="assets/icons/clear-16.svg" alt=""></button></div><textarea id="ntCommentInput" aria-label="评论内容" placeholder="友善交流，一起运动" required></textarea><button class="btn btn-primary" type="submit">发送</button></form></div>
-  <div class="nt-dialog" id="ntSuccessDialog" hidden><div class="nt-dialog-mask"></div><div class="nt-success-box" role="dialog" aria-modal="true" aria-labelledby="ntSuccessHeading"><img src="assets/notes/success.svg" alt=""><h2 id="ntSuccessHeading">笔记发布成功</h2><p id="ntSuccessPrivacy"></p><button class="btn btn-primary" id="ntSuccessView">查看笔记</button><button id="ntSuccessHome">返回牛牛</button></div></div>
+  <div class="nt-dialog" id="ntSuccessDialog" hidden><div class="nt-dialog-mask"></div><div class="nt-success-box" role="dialog" aria-modal="true" aria-labelledby="ntSuccessHeading"><img src="assets/notes/success.svg" alt=""><h2 id="ntSuccessHeading">笔记发布成功</h2><p id="ntSuccessPrivacy"></p><button class="btn btn-primary" id="ntSuccessView">查看笔记</button><button id="ntSuccessHome">返回社牛</button></div></div>
   <div class="nt-dialog" id="ntReportSuccess" hidden><div class="nt-dialog-mask"></div><div class="nt-success-box" role="dialog" aria-modal="true" aria-labelledby="ntReportSuccessHeading"><img src="assets/notes/success.svg" alt=""><h2 id="ntReportSuccessHeading">举报成功</h2><p>感谢你的反馈，我们会尽快核实处理</p><small>2 秒后自动返回笔记</small><button class="btn btn-primary" id="ntReportBack">返回笔记</button></div></div>
   <div class="nt-dialog" id="ntDeleteDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="取消删除"></button><div class="nt-delete-box" role="dialog" aria-modal="true" aria-labelledby="ntDeleteHeading"><h2 id="ntDeleteHeading">删除草稿？</h2><p>删除后无法恢复，请确认是否继续。</p><div><button data-nt-dialog-close>取消</button><button class="btn btn-primary" id="ntDeleteConfirm">确认删除</button></div></div></div>
   <div class="nt-dialog" id="ntTopicDialog" hidden><button class="nt-dialog-mask" data-nt-dialog-close aria-label="取消添加话题"></button><form class="nt-delete-box" id="ntTopicForm" role="dialog" aria-modal="true" aria-labelledby="ntTopicHeading"><h2 id="ntTopicHeading">添加话题</h2><input id="ntTopicInput" aria-label="话题名称" placeholder="输入话题名称" required><div><button type="button" data-nt-dialog-close>取消</button><button class="btn btn-primary" type="submit">添加</button></div></form></div>
@@ -1434,8 +1469,8 @@ Running Crew.</p>
 <section class="page sub my-page " id="page-myabout" data-page="myabout" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">关于我们</h1></header><div class="scroll my-scroll my-settings-scroll"><div class="my-card my-about-card"><button data-my-action="agreement"><strong>服务条款</strong><img src="assets/mine/settings-arrow.svg" alt=""></button><button data-my-action="privacy-guide"><strong>小程序隐私保护指引</strong><img src="assets/mine/settings-arrow.svg" alt=""></button><button data-my-action="contact-phone"><strong>联系电话</strong><span>12345678</span></button></div></div></section>
 <section class="page sub my-page " id="page-mycourses" data-page="mycourses" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的课包</h1></header><div class="scroll my-scroll"><label class="my-search"><img src="assets/mine/search.svg" alt=""><input type="search" id="myCourseSearch" aria-label="搜索我的课包" placeholder="搜索我的课包" autocomplete="off"></label><div class="my-pills my-tk-bar" role="tablist" aria-label="按状态筛选" data-my-filters="courses"><button role="tab" aria-selected="true" class="is-on" data-my-filter="available"><span>可使用</span></button><button role="tab" aria-selected="false" class="" data-my-filter="completed"><span>已用完</span></button><button role="tab" aria-selected="false" class="" data-my-filter="expired"><span>已过期</span></button></div><div id="myCourseList" class="my-tk-list"></div></div></section>
 <section class="page sub my-page " id="page-mycards" data-page="mycards" data-parent="mine"><header class="nav my-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">我的卡券</h1></header><div class="scroll my-scroll my-cards-scroll"><div class="my-card-banner"><img loading="lazy" src="assets/mine/card-banner.webp" alt=""><span>场馆预订<br>满¥100减 <b>¥10</b></span></div><div class="my-card-tabs" role="tablist" aria-label="卡券场馆"><button class="is-on" data-my-card-filter="reco">推荐</button><button data-my-card-filter="near">附近</button><button data-my-card-filter="fav">收藏</button></div><div id="myCardVenues"></div></div></section>
-<!-- =================== 牛牛：活动 / 组局 / 赛事 详情、报名、成功（内容由 js/event.js 生成） =================== -->
-<section class="page sub ev-page" id="page-event" data-page="event" data-parent="niuniu:act" data-sb="light">
+<!-- =================== 聚牛：活动 / 组局 / 赛事 详情、报名、成功（内容由 js/event.js 生成） =================== -->
+<section class="page sub ev-page" id="page-event" data-page="event" data-parent="juniu" data-sb="light">
   <div class="scroll" id="evScroll">
     <div class="cl-hero"><div class="carousel" id="evCar" data-gap="0"><div class="carousel-track" id="evTrack"></div></div><span class="cnt" id="evCnt">1 / 1</span></div>
     <div class="ev-body" id="evBody"></div>
@@ -1443,33 +1478,33 @@ Running Crew.</p>
   <header class="cl-ph" id="evHead"><div class="bg"></div><button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="evTitle">活动详情</h1></header>
   <div class="ev-bar" id="evBar"></div>
 </section>
-<section class="page sub ev-page" id="page-evsign" data-page="evsign" data-parent="niuniu:act">
+<section class="page sub ev-page" id="page-evsign" data-page="evsign" data-parent="juniu">
   <div class="scroll ev-scroll" id="esScroll"><div class="ev-list" id="esBody"></div></div>
   <header class="nav" style="background:#fafafa"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="esTitle">报名确认</h1></header>
   <div class="ev-foot"><button class="btn btn-primary btn-lg tap" id="esOk">确认报名</button></div>
 </section>
-<section class="page sub ev-page ek-page" id="page-evok" data-page="evok" data-parent="niuniu:act">
+<section class="page sub ev-page ek-page" id="page-evok" data-page="evok" data-parent="juniu">
   <div class="scroll ev-scroll is-ok" id="ekScroll"><div class="ev-list" id="ekBody"></div></div>
   <header class="nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="ekTitle">报名成功</h1></header>
   <div class="ev-foot is-two"><button class="btn btn-outline btn-lg tap" id="ekEv">查看活动</button><button class="btn btn-primary btn-lg tap" id="ekOk">查看我的报名</button></div>
 </section>
-<!-- =================== 牛牛：发布组局 / 活动 / 赛事（内容由 js/publish.js 生成） =================== -->
-<section class="page sub ev-page" id="page-pubform" data-page="pubform" data-parent="niuniu:act">
+<!-- =================== 聚牛：发布组局 / 活动 / 赛事（内容由 js/publish.js 生成） =================== -->
+<section class="page sub ev-page" id="page-pubform" data-page="pubform" data-parent="juniu">
   <div class="scroll ev-scroll" id="pbScroll"><p class="pb-save" id="pbSave">已自动保存 · 仅自己可见</p><div class="ev-list" id="pbBody"></div></div>
   <header class="nav" style="background:#fafafa"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="pbTitle">发布组局</h1></header>
   <div class="ev-foot is-two" id="pbFoot"></div>
 </section>
-<section class="page sub ev-page" id="page-pubview" data-page="pubview" data-parent="niuniu:act">
+<section class="page sub ev-page" id="page-pubview" data-page="pubview" data-parent="juniu">
   <div class="scroll ev-scroll" id="pvScroll"><p class="pb-save">以下是别人将看到的内容</p><div class="ev-list" id="pvBody"></div></div>
   <header class="nav" style="background:#fafafa"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">发布前确认</h1></header>
   <div class="ev-foot is-two"><button class="btn btn-outline btn-lg tap" data-back>返回编辑</button><button class="btn btn-primary btn-lg tap" id="pvOk">确认发布</button></div>
 </section>
-<section class="page sub ev-page ek-page" id="page-pubok" data-page="pubok" data-parent="niuniu:act">
+<section class="page sub ev-page ek-page" id="page-pubok" data-page="pubok" data-parent="juniu">
   <div class="scroll ev-scroll is-ok" id="pkScroll"><div class="ev-list" id="pkBody"></div></div>
   <header class="nav"><button class="back-btn" id="pkBack" aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">发布成功</h1></header>
 </section>
 <!-- =================== 邀请好友（js/invite.js） =================== -->
-<section class="page sub iv-page" id="page-invite" data-page="invite" data-parent="niuniu:act">
+<section class="page sub iv-page" id="page-invite" data-page="invite" data-parent="juniu">
   <div class="scroll" id="ivScroll">
     <div class="iv-top"><label class="iv-search"><img src="assets/icons/search-gray-18.svg" alt=""><input id="ivSearch" type="search" placeholder="搜索好友" autocomplete="off" enterkeyhint="search" aria-label="搜索好友"></label>
       <div id="ivRecent"><h2>最近转发</h2><div class="iv-row" id="ivRow" data-dragscroll></div></div></div>
@@ -1610,7 +1645,7 @@ Running Crew.</p>
     <div class="cl-input-row"><label class="cl-chat-in"><img src="assets/club/smile-20.svg" alt=""><input id="clChatIn" type="text" maxlength="200" placeholder="发信息…" aria-label="发信息" autocomplete="off" enterkeyhint="send"><button class="cl-chat-plus" data-cl="chat-plus" aria-label="更多"><img src="assets/club/plus-20.svg" alt=""></button></label><button class="cl-btn is-pri" data-cl="chat-send">发送</button></div>
   </div>
 </section>
-<section class="page sub cl-page" id="page-clremoved" data-page="clremoved" data-parent="niuniu:club">
+<section class="page sub cl-page" id="page-clremoved" data-page="clremoved" data-parent="juniu">
   <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title" id="clRemovedTitle">夜行跑步俱乐部群</h1></header>
   <div class="cl-gone"><i><img src="assets/club/join-way-28.svg" alt=""></i><b>你已不在该俱乐部</b><p>历史消息已不可查看，去俱乐部广场找找新的运动同好吧</p><button class="cl-btn is-pri" data-cl="square">去俱乐部广场</button></div>
   <div class="cl-mute"><div><img src="assets/club/lock-16.svg" alt="">你已被俱乐部移除，无法发言</div></div>
@@ -1662,7 +1697,7 @@ Running Crew.</p>
   <header class="cl-ph" id="clInfoHead"><div class="bg"></div><button class="back-btn" data-back aria-label="返回"><img class="ph" src="assets/club/back-photo.svg" alt=""><img class="ph-pressed" src="assets/club/back-photo-pressed.svg" alt=""><img class="base" src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><p class="nav-title is-left">基本信息</p></header>
   <div class="cl-savebar"><button class="cl-btn is-l is-pri is-full" data-cl="info-save">保存修改</button></div>
 </section>
-<section class="page sub cl-page cl-reg-page" id="page-clreg" data-page="clreg" data-parent="niuniu:club">
+<section class="page sub cl-page cl-reg-page" id="page-clreg" data-page="clreg" data-parent="juniu">
   <div class="scroll"><div class="cl-body" id="clRegBody"></div></div>
   <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">主理人注册</h1></header>
   <div class="cl-dock is-page" id="clRegDock"></div>
@@ -1672,18 +1707,18 @@ Running Crew.</p>
   <header class="nav cl-nav"><button class="back-btn" data-back aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">创建俱乐部</h1></header>
   <div class="cl-dock is-page" id="clCreateDock"></div>
 </section>
-<section class="page sub cl-page cl-reg-page" id="page-clsubmitted" data-page="clsubmitted" data-parent="niuniu:club">
+<section class="page sub cl-page cl-reg-page" id="page-clsubmitted" data-page="clsubmitted" data-parent="juniu">
   <div class="scroll"><div class="cl-body" id="clSubBody"></div></div>
   <header class="nav cl-nav"><button class="back-btn" data-cl="reg-exit" aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">提交成功</h1></header>
   <div class="cl-dock is-page" id="clSubDock"></div>
 </section>
-<section class="page sub cl-page cl-reg-page" id="page-clprogress" data-page="clprogress" data-parent="niuniu:club">
+<section class="page sub cl-page cl-reg-page" id="page-clprogress" data-page="clprogress" data-parent="juniu">
   <div class="scroll"><div class="cl-body" id="clProgBody"></div></div>
   <header class="nav cl-nav"><button class="back-btn" data-cl="reg-exit" aria-label="返回"><img src="assets/icons/back-btn.svg" alt=""><img class="pressed" src="assets/icons/back-btn-pressed.svg" alt=""></button><h1 class="nav-title">审核进度</h1></header>
   <div class="cl-dock is-page" id="clProgDock"></div>
 </section>
 <!-- 俱乐部详情（主理人 / 成员 / 未加入 / 申请中 / 被限制访问，靠右上角胶囊里的演示身份切换） -->
-<section class="page sub cl-page" id="page-club" data-page="club" data-parent="niuniu:club" data-sb="light">
+<section class="page sub cl-page" id="page-club" data-page="club" data-parent="juniu" data-sb="light">
   <div class="scroll" id="clDtScroll">
     <div class="cl-dt">
       <div class="cl-dt-cover"><img loading="lazy" id="clDtCover" decoding="async" src="assets/club/photo-hands.jpg" alt=""></div>
@@ -1719,12 +1754,12 @@ Running Crew.</p>
       </span>
       <span class="tab-label">首页</span>
     </button>
-    <button class="tab" data-tab="niuniu" aria-label="牛牛">
+    <button class="tab" data-tab="shequ" aria-label="社牛">
       <span class="tab-icon">
-        <img class="i i-gray" src="assets/icons/nav-niuniu-gray.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
-        <img class="i i-white" src="assets/icons/nav-niuniu-white.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
+        <img class="i i-gray" src="assets/icons/nav-shequ-gray.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
+        <img class="i i-white" src="assets/icons/nav-shequ-white.svg" style="left:2.25px;top:4.11px;width:19.5px;height:15.77px" alt="">
       </span>
-      <span class="tab-label">牛牛</span>
+      <span class="tab-label">社牛</span>
     </button>
     <button class="tab tab-center" data-tab="map" aria-label="地图">
       <span class="center-icon">
@@ -1732,12 +1767,18 @@ Running Crew.</p>
         <span class="publish" aria-hidden="true"></span>
       </span>
     </button>
-    <button class="tab" data-tab="msg" aria-label="消息">
+    <button class="tab" data-tab="juniu" aria-label="聚牛">
       <span class="tab-icon">
-        <img class="i i-gray" src="assets/icons/nav-msg-gray.svg" style="left:0;top:0;width:24px;height:24px" alt="">
-        <img class="i i-white" src="assets/icons/nav-msg-white.svg" style="left:0;top:0;width:24px;height:24px" alt="">
+        <span class="i i-gray" style="left:0;top:0;width:24px;height:24px">
+          <img class="abs" src="assets/icons/nav-juniu-ring-gray.svg?v=54e31ea8fe75" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-gray.svg?v=97809781303d" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+        </span>
+        <span class="i i-white" style="left:0;top:0;width:24px;height:24px">
+          <img class="abs" src="assets/icons/nav-juniu-ring-white.svg?v=b70b1b0f9c28" style="left:1.92px;top:2.70px;width:20.17px;height:18.62px" alt="">
+          <img class="abs" src="assets/icons/nav-juniu-needle-white.svg?v=1936d9873591" style="left:7.42px;top:7.77px;width:9.61px;height:8.87px" alt="">
+        </span>
       </span>
-      <span class="tab-label">消息</span>
+      <span class="tab-label">聚牛</span>
     </button>
     <button class="tab" data-tab="mine" aria-label="我的">
       <span class="tab-icon">
@@ -1748,21 +1789,8 @@ Running Crew.</p>
     </button>
   </nav>
 
-  <!-- 消息：「全部已读」提示条 -->
-  <div class="msg-toast" id="msgToast" aria-live="polite"><img src="assets/icons/check-16-white.svg" alt=""><span id="msgToastText">聊天消息已全部标为已读</span></div>
-  <!-- 消息：删除会话确认 -->
-  <div class="m-dialog is-root is-gone" id="msgDel" aria-hidden="true">
-    <div class="mask" data-close></div>
-    <div class="box" role="dialog" aria-label="删除这条会话">
-      <p class="t">删除这条会话？</p>
-      <p class="d">删除后将清空聊天记录，对方不受影响。</p>
-      <button class="btn btn-outline b1 tap" data-close>取消</button>
-      <button class="btn b2 tap" id="msgDelOk">删除</button>
-    </div>
-  </div>
-
   <!-- =================== 底部弹层 =================== -->
-  <!-- 牛牛 · 活动：类型下拉菜单 -->
+  <!-- 聚牛：「全部」下拉菜单 -->
   <div class="jn-menu" id="jnMenu" role="menu" aria-label="选择类型">
     <div class="jn-menu-back" id="jnMenuBack"></div>
     <div class="jn-menu-panel" id="jnMenuPanel"><div class="jn-menu-in"><i class="jn-menu-bar" id="jnMenuBar"></i><div id="jnMenuList"></div></div></div>
@@ -1958,7 +1986,7 @@ Running Crew.</p>
     </div>
   </section>
 
-  <!-- 牛牛 · 筛选活动广场 -->
+  <!-- 聚牛 · 筛选活动广场 -->
   <section class="sheet nf-sheet jf-sheet" id="sheet-jnfilter" aria-hidden="true" aria-labelledby="jfTitle">
     <i class="nf-grab"></i>
     <p class="nf-title" id="jfTitle">筛选活动广场</p>
@@ -1999,7 +2027,7 @@ Running Crew.</p>
     </div>
   </section>
 
-  <!-- 牛牛 · 筛选俱乐部（选项在 js/club.js 里生成） -->
+  <!-- 聚牛 · 筛选俱乐部（选项在 js/club.js 里生成） -->
   <section class="sheet nf-sheet jf-sheet cf-sheet" id="sheet-clfilter" aria-hidden="true" aria-labelledby="cfTitle">
     <i class="nf-grab"></i>
     <p class="nf-title" id="cfTitle">筛选俱乐部</p>
@@ -2012,7 +2040,7 @@ Running Crew.</p>
     </div>
   </section>
 
-  <!-- 牛牛 · 活动日历 -->
+  <!-- 聚牛 · 日历 -->
   <section class="sheet jc-sheet" id="sheet-jndate" aria-hidden="true" aria-labelledby="jcSheetTitle">
     <p class="sheet-title" id="jcSheetTitle">选择日期</p>
     <button class="sheet-close" data-sheet-close aria-label="关闭"><img src="assets/icons/close-44.svg" alt=""></button>
@@ -2035,7 +2063,7 @@ Running Crew.</p>
     </div>
   </section>
 
-  <!-- 牛牛「+」：选择要发布的内容（笔记 / 组局 / 活动 / 赛事） -->
+  <!-- 聚牛「+」：选择要发布的内容 -->
   <section class="sheet pub-sheet" id="sheet-publish" aria-hidden="true" aria-labelledby="puTitle">
     <img class="bull" src="assets/event/bull.svg" alt=""><img class="eyes" src="assets/event/eyes.webp" alt="">
     <h2 id="puTitle">快去发布吧！</h2><p class="d">选择你要发布的内容类型<br>和大家互动起来吧</p>
@@ -2180,46 +2208,45 @@ Running Crew.</p>
 </div>
 </div>
 </div>
-<script src="js/app.js?v=647fa7f29a45"></script>
-<script src="js/niuniu.js?v=41378cb4da2d"></script>
+<script src="js/app.js?v=c3bfcafbnavhold2"></script>
 <script src="js/poster-ribbon.js?v=5e82f0c3nofade1"></script>
 <script src="js/clock.js?v=2179cfa475a6"></script>
 <script src="js/store.js?v=b83d6e50ticket1"></script>
 <script src="js/pay.js?v=9b4201d87e66"></script>
-<script src="js/booking.js?v=a428f3f24f50"></script>
-<script src="js/pages.js?v=4e065c53c20b"></script>
-<script src="js/msg.js?v=aa714028304e"></script>
-<script src="js/newyou.js?v=6cf6b0d5f278"></script>
+<script src="js/booking.js?v=75c4fac45a1b"></script>
+<script src="js/pages.js?v=7bed944ebe46"></script>
+<script src="js/msg.js?v=4e8c1b70sendgap1"></script>
+<script src="js/newyou.js?v=8805c93646d1"></script>
 <script src="js/newyou-pages.js?v=1d7a682d8e6e"></script>
 <script src="js/notes-data.js?v=a193a6ee4bc8"></script>
-<script src="js/notes.js?v=41e899576dcb"></script>
-<script src="js/mine-data.js?v=a9f2fdfd269f"></script>
+<script src="js/notes.js?v=f88bb3df1437"></script>
+<script src="js/mine-data.js?v=b83d6e50ticket1"></script>
 <script src="js/mine.js?v=317f8c809e68"></script>
 <script src="js/mine-content.js?v=b83d6e50ticket1"></script>
-<script src="js/mine-signups.js?v=310949da8119"></script>
+<script src="js/mine-signups.js?v=b3d9e2f7plan1"></script>
 <script src="js/mine-wallet.js?v=2a8748a41dae"></script>
 <script src="js/map-data.js?v=8c94ed4376ad"></script>
 <script src="js/map.js?v=7d41a9c6motion1"></script>
-<script src="js/profile.js?v=7c90fd22ef1e"></script>
+<script src="js/profile.js?v=58ee1608405f"></script>
 <script src="js/vip.js?v=6215c92fd1f3"></script>
 <script src="js/vip-fan.js?v=b5553608af64"></script>
 <script src="js/vip-wallet.js?v=f5ca628c106a"></script>
 <script src="js/vip-tilt.js?v=c7cb05348171"></script>
-<script src="js/club-data.js?v=10d6fe5e22ab"></script>
-<script src="js/club.js?v=83cb69b84876"></script>
+<script src="js/club-data.js?v=0d17d21d5d87"></script>
+<script src="js/club.js?v=dae0c048b6ec"></script>
 <script src="js/club-pages.js?v=a9dac1835ba5"></script>
 <script src="js/club-admin.js?v=b944109efe78"></script>
-<script src="js/club-create.js?v=41b198f2ba87"></script>
-<script src="js/juniu.js?v=ba0a2cdf5493"></script>
+<script src="js/club-create.js?v=4a63cc0aaea9"></script>
+<script src="js/juniu.js?v=667a64d9e191"></script>
 <script src="js/picker.js?v=0afdc31b055e"></script>
-<script src="js/event.js?v=f032193bb7b8"></script>
+<script src="js/event.js?v=058cc101961e"></script>
 <script src="js/invite.js?v=879c85ccd319"></script>
-<script src="js/publish.js?v=6e5939d74127"></script>
+<script src="js/publish.js?v=276948a1b9f1"></script>
 <script src="js/venue-data.js?v=88c6b79c719c"></script>
 <script src="js/venue.js?v=3a32530e2e7f"></script>
 <script src="js/deals.js?v=0b80c02dfd16"></script>
-<script src="js/orders.js?v=a96353891040"></script>
-<script src="js/history.js?v=12c2b254e8e0"></script>
+<script src="js/orders.js?v=da8508bc7dcc"></script>
+<script src="js/history.js?v=9c4e27f1hist1"></script>
 <script src="js/courses.js?v=b83d6e50ticket1"></script>
 <script>NN.start();</script>
 <script async src="https://log.cooperliang.top/visit.js"></script>

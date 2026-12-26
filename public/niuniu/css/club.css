@@ -147,8 +147,12 @@
 .cl-ph.is-solid .back-btn .base { opacity: 1; }
 .cl-ph.is-solid .back-btn:active .pressed { opacity: 1; }
 
-/* ---------- 牛牛 ·「俱乐部」栏 ---------- */
-.niu-pane.cl-square.is-on, .niu-pane.cl-square.is-leaving { display: flex; flex-direction: column; gap: 16px; }   /* 位置、切换见 css/niuniu.css */
+/* ---------- 聚牛 · 俱乐部页签 ---------- */
+.juniu-club-tab { position: relative; width: 72px; }
+.juniu-club-tab .bar { left: 24px; }
+.cl-square { display: none; position: relative; width: 375px; min-height: 100%; padding: 155px 16px 0; }   /* 底部留白由统一页脚 .tab-foot 负责（style.css） */
+#page-juniu.is-club .content { display: none; }
+#page-juniu.is-club .cl-square { display: flex; flex-direction: column; gap: 16px; }
 .cl-square > .tab-foot { margin-top: -16px; }   /* 抵消上面的 gap，和其他页一样离最后一张卡 24 */
 .cl-banner { display: flex; align-items: center; gap: 16px; height: 96px; padding: 16px; border-radius: 20px; background: var(--brand); box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); overflow: hidden; flex: none; }
 .cl-banner .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }

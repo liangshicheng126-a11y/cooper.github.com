@@ -105,7 +105,7 @@
   /* ---------- 2. 消息列表：三个分类 ---------- */
   var msgCat = 'pm';
   var IND_X = { pm: 75, hd: 173.5, fw: 272 };
-  var pm = $('msgPm'), query = '', navTab = document.querySelector('#tabbar .tab[data-tab="msg"]');
+  var pm = $('msgPm'), query = '';
   var catRead = { hd: false, fw: false };
 
   function avatarHTML(c) {
@@ -140,10 +140,9 @@
     if (fw) catBadge('fw').textContent = fw;
     catRead.fw = !fw;
     catBadge('fw').classList.toggle('is-read', !fw);
-    // 底部导航的「消息」：还有没读的就亮红点
+    // 首页 / 社牛 / 聚牛右上角的消息图标：还有没读的就亮红点
     var dot = n > 0 || !catRead.hd || !catRead.fw;
-    navTab.classList.toggle('has-dot', dot);
-    navTab.setAttribute('aria-label', dot ? '消息，有未读' : '消息');
+    each(document.querySelectorAll('.icon-btn[data-go="msg"]'), function (b) { b.classList.toggle('has-dot', dot); b.setAttribute('aria-label', dot ? '消息，有未读' : '消息'); });
     var off = msgCat === 'pm' ? !CHATS.some(function (c) { return !c.deleted && c.badge > 0; }) : catRead[msgCat];
     $('msgRead').classList.toggle('is-off', !!off);
   }
@@ -285,14 +284,13 @@
   // 服务：全部 / 订场 / 报名 / 候补
   NN.initTabs($('msgFwTabs'), function (key) { fwTab = key; renderSvc(); fitHeight(); });
 
-  /* 当前这一类占多高：聊天有内容时由列表自己撑开（删掉一条，页脚跟着平滑上移），其他情况按内容算 */
   function paneH() {
-    if (msgCat === 'pm') return pm.children.length ? 0 : $('msgPmNone').classList.contains('is-on') ? 380 : 120;
+    if (msgCat === 'pm') return Math.max(pm.children.length * 76, $('msgPmNone').classList.contains('is-on') ? 380 : 0, query.trim() ? 120 : 0);
     if (msgCat === 'hd') return Math.max(68 + 104 * HD[hdKey].length, HD[hdKey].length ? 0 : 380);
     var n = $('msgFwList').querySelectorAll('.svc:not(.is-hidden)').length;
     return Math.max(36 + 140 * n, n ? 0 : 380);
   }
-  function fitHeight() { document.querySelector('#page-msg .msg-pane[data-pane="' + msgCat + '"]').style.minHeight = paneH() + 'px'; }
+  function fitHeight() { $('msgContent').style.height = Math.max(812, 216 + paneH() + 40) + 'px'; }
   function showCat(cat) {
     msgCat = cat;
     each(document.querySelectorAll('#page-msg .msg-cat'), function (b) { b.classList.toggle('is-on', b.getAttribute('data-cat') === cat); });
@@ -335,11 +333,6 @@
     query = msgSearch.value;
     if (msgCat !== 'pm') showCat('pm');
     renderPm();
-  });
-  msgSearch.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) msgSearch.blur(); });   // 键盘上的「搜索」：收起键盘
-  // 打字时收起底部导航：有的手机键盘弹出来会把它顶到键盘上面，挡住结果
-  ['focus', 'blur'].forEach(function (type) {
-    msgSearch.addEventListener(type, function () { document.getElementById('tabbar').classList.toggle('is-typing', type === 'focus'); });
   });
 
   // 空态按钮
@@ -476,16 +469,8 @@
   }
 
   // 居中弹窗（删除会话、添加备注共用）
-  function openDialog(d) {
-    clearTimeout(d._goneTimer);
-    if (d.classList.contains('is-gone')) { d.classList.remove('is-gone'); void d.offsetHeight; }   // 先排一次版，淡入才会动
-    d.classList.add('is-on'); d.setAttribute('aria-hidden', 'false');
-  }
-  function closeDialog(d) {
-    if (!d.classList.contains('is-on')) return;
-    d.classList.remove('is-on'); d.setAttribute('aria-hidden', 'true');
-    if (d.classList.contains('is-root')) d._goneTimer = setTimeout(function () { d.classList.add('is-gone'); }, 240);   // 淡出放完再撤掉
-  }
+  function openDialog(d) { d.classList.add('is-on'); d.setAttribute('aria-hidden', 'false'); }
+  function closeDialog(d) { d.classList.remove('is-on'); d.setAttribute('aria-hidden', 'true'); }
   each(document.querySelectorAll('.m-dialog'), function (d) {
     d.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeDialog(d); });
   });
@@ -533,12 +518,12 @@
   NN.hooks.msghide = { enter: function () { if (NM.op) $('mhSub').textContent = '「' + NM.op.name + '」已从列表移除'; } };
 
   NN.hooks.msg = {
-    // 从底部导航切过来：停在上次看的那一类，搜索清空；内容没变就不重画（iPhone 上不闪）
-    show: function (mode) {
-      if (mode === 'pop') return;                    // 从会话等页面返回：下面的 resume 已经刷新过
-      query = msgSearch.value = '';
-      NN.keepSame(function () { renderHd(); renderPm(false); });
-      showCat(msgCat);
+    enter: function () {
+      query = '';
+      msgSearch.value = '';
+      renderHd();
+      renderPm(false);
+      showCat('pm');
     },
     resume: function () {
       renderPm(pendingFlip);
@@ -548,7 +533,6 @@
     }
   };
   syncBadges();                                      // 打开时就算好红点
-  window.addEventListener('hashchange', function () { $('msgToast').classList.remove('is-show'); closeDialog($('msgDel')); });   // 这两个在最外层，离开时一起收起
 
   /* ---------- 5. 会话页（群聊 / 私信） ---------- */
   var chPage = $('page-chat'), chMsgs = $('chMsgs'), chScroll = $('chScroll'), chInput = $('chInput');
@@ -790,7 +774,7 @@
     if (CHATS.indexOf(c) < 0) { var at = 0; while (at < CHATS.length && CHATS[at].pin) at++; CHATS.splice(at, 0, c); }
   };
   function openChat(c) {
-    if (c.badge) { c.badge = 0; syncBadges(); }
+    if (c.badge) c.badge = 0;
     if (c.kind === 'friend') { NN.ny.chat = c.person; NN.go('nychat'); return; }
     NM.cur = c;
     NN.go(c.kind === 'kefu' ? 'kefu' : 'chat');

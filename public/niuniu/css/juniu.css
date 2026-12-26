@@ -1,10 +1,11 @@
 /* =========================================================
-   牛牛页「活动」栏 · 活动广场：列表、类型下拉菜单、筛选弹层、日历弹层（配合 js/juniu.js）
+   聚牛页 · 活动广场：列表、「全部」下拉菜单、筛选弹层、日历弹层（配合 js/juniu.js）
    ========================================================= */
 
 /* ---------- 列表 ---------- */
-.niu-act .feed { position: relative; left: 0; }
-.niu-act .feed-head .ops { display: flex; align-items: center; gap: 8px; }
+.jn-content { min-height: 100%; padding: 220px 16px 0; }   /* 底部留白由统一页脚 .tab-foot 负责（style.css） */
+.jn-content .feed { position: relative; left: 0; }
+.jn-content .feed-head .ops { display: flex; align-items: center; gap: 8px; }
 #jnList { display: flex; flex-direction: column; gap: 12px; }
 .jn-cards.is-on { display: flex; flex-direction: column; gap: 12px; }
 .date-chip.cal.is-on { border-color: transparent; }
@@ -43,11 +44,12 @@
 .jn-empty .ops { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 16px; }
 .jn-empty .ops .btn { height: 44px; font-size: 14px; line-height: 20px; font-weight: 700; }
 
-/* ---------- 类型下拉菜单 ---------- */
-.jn-menu .it:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: var(--r-12); }
+/* ---------- 「全部」下拉菜单 ---------- */
+.juniu-all-tab { touch-action: none; outline: none; }
+.juniu-all-tab:focus-visible, .jn-menu .it:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: var(--r-12); }
 #jnTypeLabel { display: block; }
 .jn-caret { flex: none; transition: transform 240ms var(--ease-out); }
-.niu-act-tab.is-open .jn-caret { transform: rotate(180deg); }
+.juniu-all-tab.is-open .jn-caret { transform: rotate(180deg); }
 
 .jn-menu { position: absolute; inset: 0; z-index: 45; visibility: hidden; pointer-events: none; }
 .jn-menu.is-shown { visibility: visible; }
