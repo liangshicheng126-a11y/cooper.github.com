@@ -193,6 +193,8 @@
   min-width: 0;
   scroll-margin-block: 6rem;
   perspective: 1400px;
+  /* An empty cell must not cover a card still flying past it. */
+  pointer-events: none;
 }
 
 .card {
@@ -205,13 +207,16 @@
   outline: none;
   transform-origin: 0% 100%;
   will-change: transform, opacity;
+  pointer-events: auto;
 }
 
 .card[data-side="right"] {
   transform-origin: 100% 100%;
 }
 
-.card[data-landed="false"] {
+/* Clickable as soon as it can be seen, also mid-flight; never while invisible. */
+.pinned .card[data-shown="false"],
+.column .card[data-landed="false"] {
   pointer-events: none;
 }
 

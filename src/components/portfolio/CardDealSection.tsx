@@ -57,6 +57,8 @@ const HEADING_END = 0.1;
 const DEAL_START = 0.06;
 const DEAL_STEP = 0.18;
 const DEAL_DURATION = 0.36;
+/** A flying card takes clicks from here on, when it is about a fifth faded in. */
+const CLICKABLE_FROM = 0.03;
 const LANDED_PROGRESS = DEAL_START + DEAL_STEP * 3 + DEAL_DURATION; // ≈ 0.96
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -179,6 +181,7 @@ export default function CardDealSection({
       card.style.opacity = String(clamp01(t / 0.14));
       card.style.setProperty("--deal-sheen", (1 - easeOutCubic(t)).toFixed(3));
       card.dataset.landed = landed ? "true" : "false";
+      card.dataset.shown = t >= CLICKABLE_FROM ? "true" : "false";
     };
 
     const update = () => {
@@ -301,7 +304,10 @@ export default function CardDealSection({
             data-landed={mode === "static" ? "true" : "false"}
             data-side={index % 2 === 0 ? "left" : "right"}
             aria-label={`${work.title} ${work.linkLabel}`}
-            onFocus={() => {
+            onFocus={(event) => {
+              // Keyboard only: a mouse press also focuses the link, and scrolling
+              // then would pull the card from under the pointer and lose the click.
+              if (!event.currentTarget.matches(":focus-visible")) return;
               if (mode === "pinned" && progressRef.current < LANDED_PROGRESS) {
                 revealWork(index, "auto");
               }
