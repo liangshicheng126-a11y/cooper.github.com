@@ -4,9 +4,8 @@
  * InfiniteGallery — pictures fly out of the dark towards the visitor, like a walk
  * through a tunnel of posters. Adapted from "3D Gallery Photography" (21st.dev).
  *
- * Kept from the original: wheel and arrow keys drive the flight, it flies on by
- * itself after 3 seconds without input, fade and blur by depth, the bend while
- * moving fast, and the flag wave under the pointer.
+ * Kept from the original: wheel and arrow keys drive the flight, fade and blur
+ * by depth, the bend while moving fast, and the flag wave under the pointer.
  *
  * Changed for this site:
  * - Pictures load just before they come into view (the original loads all at once).
@@ -14,6 +13,7 @@
  *   while an up/down swipe keeps scrolling the page.
  * - The wheel is only taken over once the stage is in view, and never in the middle
  *   of a page scroll that is already under way.
+ * - Wheel movement adds to the automatic flight without delaying or slowing it.
  * - Same speed on every screen refresh rate; stops while out of view.
  */
 
@@ -61,10 +61,11 @@ const NEAR = -2.6;
 const DEPTH = NEAR - FAR;
 /** World units per second when nobody touches it. */
 const CRUISE = 1.5;
-const RESUME_MS = 3000;
 /** Speed kept after 1/60 s, as in the original. */
 const DAMPING = 0.95;
 const MAX_VELOCITY = 34;
+/** World units of direct travel per pixel of wheel movement. */
+const WHEEL_DISTANCE = 0.006;
 /** Square root of a picture's area in world units: landscape and portrait weigh the same. */
 const PICTURE_SIZE = 3;
 const WHEEL_GESTURE_MS = 180;
@@ -236,7 +237,7 @@ class PictureStore {
 /** Shared between the DOM listeners and the render loop; never causes a React render. */
 type Flight = {
   velocity: number;
-  lastInput: number;
+  wheelTravel: number;
   pointer: { x: number; y: number } | null;
   /** Picture under the pointer, or null. */
   hovered: number | null;
@@ -325,16 +326,18 @@ function GalleryScene({ images, speed, zSpacing, autoPlay, fade, blur, flight, o
 
     // A tab that was in the background must not jump ahead.
     const delta = Math.min(rawDelta, 1 / 20);
-    const resting = performance.now() - current.lastInput > RESUME_MS;
-    // Slower under the pointer, so a picture is easy to hit.
-    const cruise = autoPlay && resting ? CRUISE * speed * (current.hovered === null ? 1 : 0.3) : 0;
+    const cruise = autoPlay ? CRUISE * speed : 0;
     const keep = Math.pow(DAMPING, delta * 60);
     current.velocity = clamp(cruise + (current.velocity - cruise) * keep, -MAX_VELOCITY, MAX_VELOCITY);
-    travelRef.current += current.velocity * delta;
+    // Consume wheel input once. On the next frame without input, flight is back at its cruise speed.
+    const wheelTravel = current.wheelTravel;
+    current.wheelTravel = 0;
+    const distance = current.velocity * delta + wheelTravel;
+    travelRef.current += distance;
 
     const travel = travelRef.current;
     const aspect = size.width / Math.max(1, size.height);
-    const force = clamp((current.velocity - cruise) / 10, -2.2, 2.2);
+    const force = clamp((current.velocity - cruise + wheelTravel / Math.max(delta, 1 / 60)) / 10, -2.2, 2.2);
     const first = Math.ceil((travel - DEPTH) / zSpacing);
 
     for (let k = first; k < first + slots.length; k += 1) {
@@ -379,7 +382,7 @@ function GalleryScene({ images, speed, zSpacing, autoPlay, fade, blur, flight, o
     }
 
     // One more picture ahead in the direction of travel.
-    const ahead = current.velocity < -0.1 ? first - 1 : first + slots.length;
+    const ahead = distance < 0 ? first - 1 : first + slots.length;
     store.get(modulo(ahead, images.length));
 
     // The pictures move under a still pointer too, so this runs every frame.
@@ -424,7 +427,7 @@ export default function InfiniteGallery({
   ref,
 }: InfiniteGalleryProps) {
   const stageRef = React.useRef<HTMLDivElement>(null);
-  const flight = React.useRef<Flight>({ velocity: 0, lastInput: Number.NEGATIVE_INFINITY, pointer: null, hovered: null });
+  const flight = React.useRef<Flight>({ velocity: 0, wheelTravel: 0, pointer: null, hovered: null });
   const mountedRef = React.useRef(true);
   const [ready, setReady] = React.useState(false);
   const [inView, setInView] = React.useState(false);
@@ -433,10 +436,9 @@ export default function InfiniteGallery({
   const push = React.useCallback((amount: number) => {
     const current = flight.current;
     current.velocity = clamp(current.velocity + amount, -MAX_VELOCITY, MAX_VELOCITY);
-    current.lastInput = performance.now();
   }, []);
 
-  // With this damping a push of v travels about v / 3.08 units before it stops.
+  // With this damping a push of v adds about v / 3.08 units to the flight.
   const step = React.useCallback((pictures: number) => push(pictures * zSpacing * 3.08), [push, zSpacing]);
 
   React.useImperativeHandle(ref, () => ({ step }), [step]);
@@ -487,7 +489,7 @@ export default function InfiniteGallery({
       event.preventDefault();
       event.stopPropagation();
       const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
-      push(clamp(event.deltaY * unit, -240, 240) * 0.1 * speed);
+      flight.current.wheelTravel += clamp(event.deltaY * unit, -240, 240) * WHEEL_DISTANCE * speed;
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -511,7 +513,7 @@ export default function InfiniteGallery({
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [push, speed, step, suspended]);
+  }, [speed, step, suspended]);
 
   // Pointer: hover and click for a mouse, tap and sideways swipe for a finger.
   const pressRef = React.useRef<{ id: number; x: number; y: number; lastX: number; moved: boolean } | null>(null);
