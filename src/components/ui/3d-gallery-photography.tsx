@@ -13,7 +13,7 @@
  *   while an up/down swipe keeps scrolling the page.
  * - The wheel is only taken over once the stage is in view, and never in the middle
  *   of a page scroll that is already under way.
- * - Wheel movement adds to the automatic flight without delaying or slowing it.
+ * - Wheel input eases back to the automatic flight speed from the next frame.
  * - Same speed on every screen refresh rate; stops while out of view.
  */
 
@@ -63,9 +63,11 @@ const DEPTH = NEAR - FAR;
 const CRUISE = 1.5;
 /** Speed kept after 1/60 s, as in the original. */
 const DAMPING = 0.95;
+/** Preserve the original inertia during a wheel gesture, then settle quickly. */
+const WHEEL_RELEASE_MS = 100;
+const WHEEL_RELEASE_DAMPING = 0.72;
+const WHEEL_SETTLED_SPEED = 0.05;
 const MAX_VELOCITY = 34;
-/** World units of direct travel per pixel of wheel movement. */
-const WHEEL_DISTANCE = 0.006;
 /** Square root of a picture's area in world units: landscape and portrait weigh the same. */
 const PICTURE_SIZE = 3;
 const WHEEL_GESTURE_MS = 180;
@@ -237,7 +239,7 @@ class PictureStore {
 /** Shared between the DOM listeners and the render loop; never causes a React render. */
 type Flight = {
   velocity: number;
-  wheelTravel: number;
+  lastWheelAt: number | null;
   pointer: { x: number; y: number } | null;
   /** Picture under the pointer, or null. */
   hovered: number | null;
@@ -326,18 +328,20 @@ function GalleryScene({ images, speed, zSpacing, autoPlay, fade, blur, flight, o
 
     // A tab that was in the background must not jump ahead.
     const delta = Math.min(rawDelta, 1 / 20);
+    // Always ease toward the automatic speed, including between wheel events.
     const cruise = autoPlay ? CRUISE * speed : 0;
-    const keep = Math.pow(DAMPING, delta * 60);
+    const wheelReleased = current.lastWheelAt !== null && performance.now() - current.lastWheelAt > WHEEL_RELEASE_MS;
+    const keep = Math.pow(wheelReleased ? WHEEL_RELEASE_DAMPING : DAMPING, delta * 60);
     current.velocity = clamp(cruise + (current.velocity - cruise) * keep, -MAX_VELOCITY, MAX_VELOCITY);
-    // Consume wheel input once. On the next frame without input, flight is back at its cruise speed.
-    const wheelTravel = current.wheelTravel;
-    current.wheelTravel = 0;
-    const distance = current.velocity * delta + wheelTravel;
-    travelRef.current += distance;
+    if (wheelReleased && Math.abs(current.velocity - cruise) < WHEEL_SETTLED_SPEED) {
+      current.velocity = cruise;
+      current.lastWheelAt = null;
+    }
+    travelRef.current += current.velocity * delta;
 
     const travel = travelRef.current;
     const aspect = size.width / Math.max(1, size.height);
-    const force = clamp((current.velocity - cruise + wheelTravel / Math.max(delta, 1 / 60)) / 10, -2.2, 2.2);
+    const force = clamp((current.velocity - cruise) / 10, -2.2, 2.2);
     const first = Math.ceil((travel - DEPTH) / zSpacing);
 
     for (let k = first; k < first + slots.length; k += 1) {
@@ -382,7 +386,7 @@ function GalleryScene({ images, speed, zSpacing, autoPlay, fade, blur, flight, o
     }
 
     // One more picture ahead in the direction of travel.
-    const ahead = distance < 0 ? first - 1 : first + slots.length;
+    const ahead = current.velocity < -0.1 ? first - 1 : first + slots.length;
     store.get(modulo(ahead, images.length));
 
     // The pictures move under a still pointer too, so this runs every frame.
@@ -427,15 +431,16 @@ export default function InfiniteGallery({
   ref,
 }: InfiniteGalleryProps) {
   const stageRef = React.useRef<HTMLDivElement>(null);
-  const flight = React.useRef<Flight>({ velocity: 0, wheelTravel: 0, pointer: null, hovered: null });
+  const flight = React.useRef<Flight>({ velocity: 0, lastWheelAt: null, pointer: null, hovered: null });
   const mountedRef = React.useRef(true);
   const [ready, setReady] = React.useState(false);
   const [inView, setInView] = React.useState(false);
   const [hovering, setHovering] = React.useState(false);
 
-  const push = React.useCallback((amount: number) => {
+  const push = React.useCallback((amount: number, fromWheel = false) => {
     const current = flight.current;
     current.velocity = clamp(current.velocity + amount, -MAX_VELOCITY, MAX_VELOCITY);
+    current.lastWheelAt = fromWheel ? performance.now() : null;
   }, []);
 
   // With this damping a push of v adds about v / 3.08 units to the flight.
@@ -489,7 +494,7 @@ export default function InfiniteGallery({
       event.preventDefault();
       event.stopPropagation();
       const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
-      flight.current.wheelTravel += clamp(event.deltaY * unit, -240, 240) * WHEEL_DISTANCE * speed;
+      push(clamp(event.deltaY * unit, -240, 240) * 0.1 * speed, true);
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -513,7 +518,7 @@ export default function InfiniteGallery({
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [speed, step, suspended]);
+  }, [push, speed, step, suspended]);
 
   // Pointer: hover and click for a mouse, tap and sideways swipe for a finger.
   const pressRef = React.useRef<{ id: number; x: number; y: number; lastX: number; moved: boolean } | null>(null);
