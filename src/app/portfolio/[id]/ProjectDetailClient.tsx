@@ -150,6 +150,18 @@ export default function ProjectDetailClient({
         poster: "/videos/thumbnails/opus-5-5.jpg",
         fallbackHref: "https://xhslink.com/o/An9nqYATGmn",
       },
+      {
+        title: t.media.videoTitles[6],
+        href: "https://xhslink.com/o/4qCvfDgwsrR",
+        poster: "/videos/thumbnails/forest-to-atom.jpg",
+        fallbackHref: "https://xhslink.com/o/4qCvfDgwsrR",
+      },
+      {
+        title: t.media.videoTitles[7],
+        href: "https://xhslink.com/o/3eMyNzFVM0q",
+        poster: "/videos/thumbnails/if-physics-changed.jpg",
+        fallbackHref: "https://xhslink.com/o/3eMyNzFVM0q",
+      },
     ],
   };
   const hasVideoPreview = Boolean(videoByProject[id]?.length);
