@@ -162,6 +162,12 @@ export default function ProjectDetailClient({
         poster: "/videos/thumbnails/if-physics-changed.jpg",
         fallbackHref: "https://xhslink.com/o/3eMyNzFVM0q",
       },
+      {
+        title: t.media.videoTitles[8],
+        href: "https://xhslink.com/o/A5eP2LMyyG7",
+        poster: "/videos/thumbnails/pulse-68.jpg",
+        fallbackHref: "https://xhslink.com/o/A5eP2LMyyG7",
+      },
     ],
   };
   const hasVideoPreview = Boolean(videoByProject[id]?.length);
