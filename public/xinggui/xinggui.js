@@ -1,11 +1,12 @@
 'use strict';
-window.XINGGUI_DEMO={"base":"2026-12-22","state":{"content":[{"id":"241e4749ad3649abb188bf6fa2b9d99c","title":"周末手冲体验：一杯咖啡的两小时","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"7cf705873a744d758e9d9fd0cc5151a6","title":"60 秒讲清 V60 和法压壶的区别","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"9d390ca80d3a46b88d81d4a0764685d9","title":"新品滤杯开箱脚本","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"8bf6919027a046bea112ed99b3818267","title":"一间社区咖啡店的早晨","kind":"分镜脚本","platform":"视频号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"b75678463b5f468d9d6739b882c43f2e","title":"做精品咖啡三年，我们改掉了什么","kind":"公众号文章","platform":"公众号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"a5c240cc810047d7818fbf3bdebd959a","title":"春季菜单上新预告","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"81458fb1897e4ad7860acd212dc5f225","title":"租房党也能放下的手冲角","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"acb70533f2f74512bf1d72ec8e9d6746","title":"滤杯怎么洗才不留味","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"cc04c7406b184542956ace06eb01a6a4","title":"门店招募：周末咖啡师","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"1fcc8c4890fa4139a6f5cc42d7376ec2","title":"新手入门：第一套手冲器具怎么买","kind":"公众号文章","platform":"公众号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"68c2f5c651d9400e9283174451f35aad","title":"顾客问得最多的 5 个问题","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"6c5cca5512c245bf9b4522fad5325302","title":"杯测活动回顾","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"assets":[{"id":"039fc58e7cda49828f5df8703156d8c5","name":"春季新品主图.jpg","filename":"039fc58e7cda49828f5df8703156d8c5.jpg","mime":"image/jpeg","size":25853,"tags":"产品、封面","created_at":"2026-12-22T05:33:03+00:00"},{"id":"bfef87a874154f23b1f6248bba114e98","name":"门店外景.jpg","filename":"bfef87a874154f23b1f6248bba114e98.jpg","mime":"image/jpeg","size":25301,"tags":"门店","created_at":"2026-12-22T05:33:03+00:00"},{"id":"63dd8a6105534b1b81ba25c54e3be273","name":"手冲咖啡特写.jpg","filename":"63dd8a6105534b1b81ba25c54e3be273.jpg","mime":"image/jpeg","size":26111,"tags":"产品","created_at":"2026-12-22T05:33:03+00:00"},{"id":"b330b28c089f49a6a2fdc175d91fa62e","name":"周末活动合影.jpg","filename":"b330b28c089f49a6a2fdc175d91fa62e.jpg","mime":"image/jpeg","size":25446,"tags":"活动","created_at":"2026-12-22T05:33:03+00:00"},{"id":"8f4c5f1b05434827ad99b333bceeb079","name":"包装细节.png","filename":"8f4c5f1b05434827ad99b333bceeb079.png","mime":"image/png","size":24463,"tags":"包装","created_at":"2026-12-22T05:33:03+00:00"},{"id":"2efcf938e01b429e8b8795f55834ee2d","name":"达人试用截图.jpg","filename":"2efcf938e01b429e8b8795f55834ee2d.jpg","mime":"image/jpeg","size":25466,"tags":"达人","created_at":"2026-12-22T05:33:03+00:00"}],"knowledge":[{"id":"a3da03b33a254ad1a3f5b16f0aaa3d04","title":"品牌介绍与写作语气","body":"我们是一家做精品咖啡器具的品牌，语气自然、具体，不夸大。避免使用\"最\"、\"第一\"等绝对化用词。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"e4fbf152178347c29d2ac4dd358356ce","title":"春季新品卖点","body":"滤杯采用食品级树脂，重 86 克，可拆洗。单杯 1-2 人份，建议水温 92℃。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"8c5668f9c8fa470b8fd01ff9a5cbb11d","title":"常见售后问题","body":"7 天无理由退换，30 天质量问题包换。滤纸为 V60 通用 01 号。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"828ee32892364b138ce0a561ad62eb1a","title":"周末手冲体验活动","body":"每周六 14:00-16:00，每场 8 人，需提前一天预约，地点在一层吧台。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"0aa96ad60aea4de8842c01bb4ed85308","title":"达人合作要求","body":"内容需如实体验，不得虚构效果，发布前先发文案审核。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"accounts":[{"id":"e07156aee72c495ea7a6875a23d10773","name":"品牌主账号","platform":"抖音","note":"产品介绍，每周三篇","created_at":"2026-12-22T05:33:03+00:00"},{"id":"3c43461a20234315869cd62c0fff3608","name":"街角设计日常","platform":"抖音","note":"个人号","created_at":"2026-12-22T05:33:03+00:00"},{"id":"3ae3797f4df04c5bba803e6421b6e58e","name":"精品咖啡研究所","platform":"小红书","note":"种草图文","created_at":"2026-12-22T05:33:03+00:00"},{"id":"ea36e4efb3314848aab98733feee8409","name":"门店小助手","platform":"小红书","note":"活动通知","created_at":"2026-12-22T05:33:03+00:00"},{"id":"909bc8c7292b4470a413c6f40acd557e","name":"咖啡研究所","platform":"公众号","note":"长文，每周一篇","created_at":"2026-12-22T05:33:03+00:00"},{"id":"f93068b6f6c54eada18ac35672d63bae","name":"品牌视频号","platform":"视频号","note":"同步短视频","created_at":"2026-12-22T05:33:03+00:00"}],"publications":[{"id":"9798681103f144578d466416840a56ab","content_id":"241e4749ad3649abb188bf6fa2b9d99c","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-22T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"1e93f65a4e4e46178d862625017b1a62","content_id":"7cf705873a744d758e9d9fd0cc5151a6","account_id":"e07156aee72c495ea7a6875a23d10773","platform":"抖音","scheduled_at":"2026-12-23T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"46789f42faad4f7c965688849054f6b4","content_id":"b75678463b5f468d9d6739b882c43f2e","account_id":"909bc8c7292b4470a413c6f40acd557e","platform":"公众号","scheduled_at":"2026-12-24T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"c570ae3803964280a83a864b8b84af40","content_id":"a5c240cc810047d7818fbf3bdebd959a","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-25T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"dd48b65370794872bfaa856b5decb37a","content_id":"81458fb1897e4ad7860acd212dc5f225","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-26T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"c2d9028ba7224078a052a68dc56980c2","content_id":"cc04c7406b184542956ace06eb01a6a4","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-27T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"assistant":{"profile":{"name":"小星","salutation":"主编","style":"简短具体"},"threads":[]},"brand_keywords":[{"keyword":"周末体验","created_at":"2026-12-22T05:33:03+00:00"},{"keyword":"手冲咖啡","created_at":"2026-12-22T05:33:03+00:00"},{"keyword":"精品咖啡器具","created_at":"2026-12-22T05:33:03+00:00"}],"content_media":[],"libraries":[],"attachments":[],"agents":[{"id":"ae0645aefb084a6993776b3ddb7390bc","name":"公众号长文作者","type":"article","brand":"精品咖啡研究所","industry":"咖啡器具","product":"手冲套装","audience":"老客户","style":"克制、有细节","notes":"","knowledge_library":null,"asset_library":null,"created_at":"2026-12-22T05:33:04+00:00","updated_at":"2026-12-22T05:33:04+00:00"},{"id":"d13b3c5b7a62498baa08b8011d0fa52b","name":"咖啡种草小编","type":"post","brand":"精品咖啡研究所","industry":"咖啡器具","product":"V60 滤杯","audience":"刚入门的上班族","style":"自然、具体","notes":"","knowledge_library":null,"asset_library":null,"created_at":"2026-12-22T05:33:04+00:00","updated_at":"2026-12-22T05:33:04+00:00"}],"agent_runs":[],"content_reviews":[],"wechat_content_refs":{},"sourcing_cases":[],"amazon_bestseller_lists":[],"marketplace_product_scopes":[{"platform":"aliexpress","market":"ZZ","category":"猫玩具"},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架"},{"platform":"amazon_products","market":"US","category":"沐浴香皂"},{"platform":"etsy","market":"US","category":"个性礼品"},{"platform":"etsy","market":"US","category":"家居"},{"platform":"jd","market":"CN","category":"游戏鼠标"},{"platform":"shopee","market":"PH","category":"游戏鼠标"},{"platform":"shopee","market":"SG","category":"鼠标"},{"platform":"tiktok","market":"US","category":"护肤"},{"platform":"tiktok","market":"US","category":"清洁工具"},{"platform":"tiktok","market":"US","category":"营养补充品"},{"platform":"wholesale1688","market":"CN","category":"保温壶"}],"wholesale_image_offers":[{"product_id":"demo-19","title":"【示例】温显焖茶壶礼盒","indexed":false},{"product_id":"demo-18","title":"【示例】茶水分离保温壶","indexed":false}],"radar_watches":[{"platform":"抖音","account":"咖啡研究所","created_at":"2026-12-22T05:33:04+00:00","latest_observation":"2026-12-22"}],"douyin_cli_links":[],"workspace_profile":{"name":"演示","avatar_id":null,"updated_at":""},"workspace_notices":[{"id":"listing-handoff","title":"Listing 套图可转为图文草稿","published_at":"2026-12-13","body":"电商图片的套图记录支持整套 ZIP 下载，也可以把四张图片和商品卖点带入图文草稿。审核通过后，发布包会按用途保留四张图的顺序。","page":"images","page_id":"product","action":"打开电商图片","read_at":""},{"id":"local-images","title":"本机图片生成已接入","published_at":"2026-12-13","body":"通用图片支持输入画面描述或选择参考图，生成的 PNG 会存入素材库。电商图片提供白底主图、细节微距等场景。","page":"images","page_id":"","action":"打开图片生成","read_at":""}],"wechat_publish_jobs":[],"douyin_publish_jobs":[],"wordpress_publications":[],"wordpress_publish":{"accounts":[],"jobs":[]},"douyin_publish":{"configured":false,"account":"","schedule":null},"publication_observations_enabled":true,"wechat_publish":{"configured":false,"account":"","schedule":null},"douyin_configured":false,"douyin_cli_available":false,"image_runtime_available":false,"video_runtime_available":false,"thumbnails":true,"settings":{"base_url":"","model":"","has_key":false,"configured":false,"provider":"none","provider_label":""},"token":"demo","protected":false,"version":"0.2.34"},"get":{"phone-bridge/status":{"configured":false,"commands":{"状态":"查看星轨版本及本机记录总数","待发布":"查看当前待发布计划数量","任务":"查看当前已建立及待审核的渠道任务数量"},"events":[]},"image/jobs?mode=general":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"image/jobs?mode=product":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"image/scenes":{"groups":[{"label":"商品展示","scenes":[{"id":"white","label":"白底主图","example":"一只陶瓷杯居中摆放，柔光，白色无缝背景"},{"id":"lifestyle","label":"生活场景","example":"保温杯放在晨光下的木餐桌上，旁边一本书"},{"id":"flat","label":"平铺图","example":"俯拍咖啡冲煮套装，物品在浅灰桌面上整齐排列"},{"id":"detail","label":"细节微距","example":"贴近皮包的针脚与边缘，表现皮纹和缝线"},{"id":"model_display","label":"模特展示","example":"成年模特在纯灰影棚展示蓝色外套，保留衣领和袖口细节"},{"id":"ghost_mannequin","label":"隐形模特","example":"棉质深蓝衬衫立体展示，领口可见内衬，无人体"},{"id":"angle_grid","label":"产品多角度网格","example":""},{"id":"bundle_grid","label":"商品组合图","example":""},{"id":"packaging","label":"包装展示","example":"一只打开的素色纸盒和原装内托，强调包装结构"},{"id":"unboxing_steps","label":"包装开箱步骤图","example":""},{"id":"gift","label":"节日礼盒","example":"冬日送礼场景，将礼盒和商品摆放在暖色桌面"},{"id":"try_on","label":"试穿与商品融入","example":"成年徒步者试穿橙色背包，清楚呈现肩带和容量"}]},{"label":"品牌与营销","scenes":[{"id":"promo","label":"促销海报背景","example":"红色影棚背景配几何展台，右侧留空用于活动信息"},{"id":"feature","label":"卖点展示背景","example":"简洁浅蓝背景，展示防水袋封口，左侧留白用于标签"},{"id":"aplus_banner","label":"A+ 模块图","example":""},{"id":"product_compare","label":"同类商品对比图","example":""},{"id":"before_after","label":"使用前后对比","example":""},{"id":"spec_steps","label":"规格与步骤图","example":""},{"id":"social","label":"社交媒体配图","example":"竖屏展示一套彩色马克杯，上下留出平台界面位置"},{"id":"buyer","label":"买家秀","example":"室内自然光下有人手持新买的深绿马克杯"},{"id":"livestream","label":"直播陈列场景","example":"直播桌上陈列三只箱包，后方有柔光和空白展板"},{"id":"editorial","label":"杂志封面背景","example":"旅用箱包的杂志风摄影，顶部留空，主体偏右"},{"id":"brand_story","label":"工艺与品牌叙事","example":"陶艺工作台上的手作杯和陶土工具，表现成型过程"},{"id":"concept","label":"概念广告","example":"香水瓶立在蓝色玻璃棱镜间，投射几何光影"},{"id":"luxury","label":"高端商品氛围","example":"香水瓶在深色石台上，轮廓光突出瓶身"},{"id":"season_grid","label":"四季商品网格","example":""},{"id":"fitness","label":"运动广告","example":"跑鞋置于红色跑道，清晨边缘光，画面有动势"},{"id":"storefront","label":"门店与空间","example":"临街咖啡店和木质展示窗，室内外光线自然"},{"id":"device_mock","label":"设备展示图","example":"白色桌上一台显示浅蓝抽象画面的平板，略微俯拍"},{"id":"exploded","label":"零件拆解示意","example":"手电筒的电池、外壳、镜片与尾盖沿同一轴线分开"}]},{"label":"商品编辑","scenes":[{"id":"replace_background","label":"保留商品并换背景","example":"阳光照在浅木台面，中央留出商品位置"},{"id":"recolor","label":"商品改色","example":""},{"id":"seasonal_edit","label":"同款商品换季","example":"同款商品的冬季背景，窗外雪景，室内暖光"},{"id":"local_market","label":"面向不同市场换场景","example":"用于日本市场的家居展示，浅木背景和留白，无文字"},{"id":"inpaint","label":"商品局部重绘","example":"在选区内替换为简单圆形徽章"}]},{"label":"批量与输出","scenes":[{"id":"animation","label":"产品动图","example":""},{"id":"replace_product","label":"保留版式换商品","example":""},{"id":"translate","label":"商品图批量翻译","example":""},{"id":"cutout","label":"透明抠图","example":""}]}]},"image/jobs?mode=wardrobe":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"video/jobs":{"available":true,"speech":false,"ai":false,"jobs":[]},"voice-clone":{"available":false,"profiles":[],"jobs":[]},"avatar":{"available":false,"profiles":[],"jobs":[]},"video/remix":{"projects":[],"available":true,"ai_available":false},"publications/observed-douyin?account=&keyword=&start=&end=":{"items":[],"total":0},"operations?period=all":{"period":"all","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:18+00:00","trend":[{"at":"2026-12","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=today":{"period":"today","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=week":{"period":"week","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-21","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=month":{"period":"month","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-01","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-02","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-03","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-04","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-05","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-06","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-07","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-08","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-09","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-10","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-11","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-12","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-13","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-14","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-15","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-16","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-17","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-18","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-19","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-20","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-21","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=year":{"period":"year","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:20+00:00","trend":[{"at":"2026-01","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-02","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-03","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-04","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-05","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-06","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-07","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-08","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-09","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-10","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-11","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"radar/lookup?view=douyin-archive&date=&category=&query=":{"items":[],"date":null,"category":"全部","categories":[],"snapshot_count":0,"available_dates":[],"archive":true,"baseline":null,"source":"达多多热门视频榜","source_url":"https://www.daduoduo.com/aweme/hotAwemeRank"},"radar/lookup?view=douyin-popular&date=&category=&query=":{"items":[{"platform":"抖音","work_id":"700000007","account":"街角咖啡","title":"办公室手冲角改造","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":8137,"reads":null,"followers":17600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":56993,"comments":87,"shares":37,"observed_stamp":"","collects":67,"score":8137},{"platform":"抖音","work_id":"700000006","account":"豆子哥","title":"拉花失败合集","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":7274,"reads":null,"followers":16800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":55994,"comments":86,"shares":36,"observed_stamp":"","collects":66,"score":7274},{"platform":"抖音","work_id":"700000005","account":"手冲日记","title":"咖啡豆保存方法","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":6411,"reads":null,"followers":16000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":54995,"comments":85,"shares":35,"observed_stamp":"","collects":65,"score":6411},{"platform":"抖音","work_id":"700000004","account":"咖啡研究所","title":"新手第一套器具","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":5548,"reads":null,"followers":15200,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":53996,"comments":84,"shares":34,"observed_stamp":"","collects":64,"score":5548},{"platform":"抖音","work_id":"700000003","account":"街角咖啡","title":"周末去哪喝咖啡","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":4685,"reads":null,"followers":14400,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":52997,"comments":83,"shares":33,"observed_stamp":"","collects":63,"score":4685},{"platform":"抖音","work_id":"700000002","account":"豆子哥","title":"一杯咖啡的成本拆解","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":3822,"reads":null,"followers":13600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":51998,"comments":82,"shares":32,"observed_stamp":"","collects":62,"score":3822},{"platform":"抖音","work_id":"700000001","account":"手冲日记","title":"滤杯怎么选","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2959,"reads":null,"followers":12800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50999,"comments":81,"shares":31,"observed_stamp":"","collects":61,"score":2959},{"platform":"抖音","work_id":"700000000","account":"咖啡研究所","title":"在家做手冲的五个误区","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2096,"reads":null,"followers":12000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50000,"comments":80,"shares":30,"observed_stamp":"","collects":60,"score":2096}],"date":"2026-12-22","baseline":null,"snapshot_count":16,"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"categories":["咖啡","美食"],"available_dates":[]},"radar/lookup?view=douyin-daily&date=&category=&query=":{"items":[{"platform":"抖音","work_id":"700000000","account":"咖啡研究所","title":"在家做手冲的五个误区","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2096,"reads":null,"followers":12000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50000,"comments":80,"shares":30,"observed_stamp":"","collects":60,"score":1096,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":1000,"current_value":2096},{"platform":"抖音","work_id":"700000001","account":"手冲日记","title":"滤杯怎么选","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2959,"reads":null,"followers":12800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50999,"comments":81,"shares":31,"observed_stamp":"","collects":61,"score":959,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":2000,"current_value":2959},{"platform":"抖音","work_id":"700000002","account":"豆子哥","title":"一杯咖啡的成本拆解","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":3822,"reads":null,"followers":13600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":51998,"comments":82,"shares":32,"observed_stamp":"","collects":62,"score":822,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":3000,"current_value":3822},{"platform":"抖音","work_id":"700000003","account":"街角咖啡","title":"周末去哪喝咖啡","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":4685,"reads":null,"followers":14400,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":52997,"comments":83,"shares":33,"observed_stamp":"","collects":63,"score":685,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":4000,"current_value":4685},{"platform":"抖音","work_id":"700000004","account":"咖啡研究所","title":"新手第一套器具","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":5548,"reads":null,"followers":15200,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":53996,"comments":84,"shares":34,"observed_stamp":"","collects":64,"score":548,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":5000,"current_value":5548},{"platform":"抖音","work_id":"700000005","account":"手冲日记","title":"咖啡豆保存方法","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":6411,"reads":null,"followers":16000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":54995,"comments":85,"shares":35,"observed_stamp":"","collects":65,"score":411,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":6000,"current_value":6411},{"platform":"抖音","work_id":"700000006","account":"豆子哥","title":"拉花失败合集","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":7274,"reads":null,"followers":16800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":55994,"comments":86,"shares":36,"observed_stamp":"","collects":66,"score":274,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":7000,"current_value":7274},{"platform":"抖音","work_id":"700000007","account":"街角咖啡","title":"办公室手冲角改造","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":8137,"reads":null,"followers":17600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":56993,"comments":87,"shares":37,"observed_stamp":"","collects":67,"score":137,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":8000,"current_value":8137}],"date":"2026-12-22","baseline":"2026-12-21","snapshot_count":16,"categories":["咖啡","美食"],"paired_works":8,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=douyin-weekly&date=&category=&query=":{"items":[],"date":"2026-12-22","baseline":"2026-12-15","snapshot_count":16,"categories":["咖啡","美食"],"paired_works":0,"available_dates":[],"missing_baseline":8,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-darkhorse&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-daily&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-low&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"categories":[],"available_dates":[]},"radar/lookup?view=wechat-growth&date=&category=&query=&group=account":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"accounts":[]},"radar/lookup?view=wechat-popular&date=&category=&query=&date_by=observation&start_date=":{"items":[],"date":null,"start_date":null,"date_by":"observation","snapshot_count":0,"categories":[],"baseline":null,"missing_baseline":0,"imprecise_growth":0},"radar/discovery/history":{"items":[]},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=week&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-21","end":"2026-12-27","selected":"2026-12-22"},"wechat/account-ranking?period=month&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-01","end":"2026-12-31","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=100&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=reads":{"items":[],"accounts":0,"comparable":0,"metric":"reads","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=likes":{"items":[],"accounts":0,"comparable":0,"metric":"likes","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=recommends":{"items":[],"accounts":0,"comparable":0,"metric":"recommends","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=shares":{"items":[],"accounts":0,"comparable":0,"metric":"shares","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"risk?q=":{"rules":[{"id":"guide-0","term":"国家级","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},{"id":"guide-2","term":"最佳","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},{"id":"guide-1","term":"最高级","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"}],"history":[],"guidance":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},"leads?id=":{"agents":[],"cases":[],"defaults":["怎么下单","报价","多少钱","如何购买","收费标准"],"case":null,"platform":"抖音"},"leads/comments?keyword=&account=&work_id=":{"total":0,"items":[],"queue":[],"agents":[]},"leads?platform=%E5%BE%AE%E4%BF%A1":{"agents":[],"cases":[],"defaults":["怎么下单","报价","多少钱","如何购买","收费标准"],"case":null,"platform":"微信"},"channel-tasks?kind=seeding&id=":{"tasks":[],"detail":null,"wecom":{"configured":false,"account":"","member":"","operations":[]},"wordpress":{"configured":false,"site":"","channel":"","operations":[]}},"channel-tasks?kind=article-publish&id=":{"tasks":[],"detail":null,"wecom":{"configured":false,"account":"","member":"","operations":[]},"wordpress":{"configured":false,"site":"","channel":"","operations":[]}},"service/feedback?status=all":{"items":[]},"usage?start=&end=&feature=&status=&view=points":{"account":{"enabled":false,"available":0,"held":0,"spent":0,"granted":0},"rates":{"writing":1,"agent":1,"storyboard":1,"discovery":2},"entries":[],"grants":[],"more":false},"payments/sandbox":{"configured":false,"points":0,"offer":{"amount":100,"currency":"usd","points":100},"orders":[],"reconciliations":[]}},"media":{"039fc58e7cda49828f5df8703156d8c5":"sample-1.jpg","bfef87a874154f23b1f6248bba114e98":"sample-2.jpg","63dd8a6105534b1b81ba25c54e3be273":"sample-3.jpg","b330b28c089f49a6a2fdc175d91fa62e":"sample-4.jpg","8f4c5f1b05434827ad99b333bceeb079":"sample-5.png","2efcf938e01b429e8b8795f55834ee2d":"sample-6.jpg"},"products":[{"platform":"shopee","market":"PH","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-1","title":"【示例】静音游戏鼠标","price":"1387","currency":"PHP","rating":null,"sold_label":"","rank":null,"signal":"","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"wholesale1688","market":"CN","category":"保温壶","observed_date":"2026-11-29","product_id":"demo-2","title":"【示例】温显焖茶壶礼盒","price":"208","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"1688_wholesale_quote","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"示例供应商","minimum_order":1,"unit":"个","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"wholesale1688","market":"CN","category":"保温壶","observed_date":"2026-11-29","product_id":"demo-3","title":"【示例】茶水分离保温壶","price":"2","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"1688_wholesale_quote","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":"10","supplier":"示例供应商","minimum_order":2,"unit":"个","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"个性礼品","observed_date":"2026-12-16","product_id":"demo-4","title":"【示例】定制宠物插画","price":"31","currency":"USD","rating":"4.4","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"家居","observed_date":"2026-12-16","product_id":"demo-5","title":"【示例】手工木质搁板","price":"75","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"家居","observed_date":"2026-12-16","product_id":"demo-6","title":"【示例】陶瓷咖啡杯","price":"23","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"amazon_products","market":"US","category":"沐浴香皂","observed_date":"2025-01-30","product_id":"demo-7","title":"【示例】檀香手工皂","price":"5","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"amazon_product_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":860,"reviews_count":190,"reviews_observed_date":"2025-01-31"},{"platform":"jd","market":"CN","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-8","title":"【示例】白色双模鼠标","price":"277","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"jd_price_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"jd","market":"CN","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-9","title":"【示例】轻量电竞鼠标","price":"123","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"jd_price_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"shopee","market":"SG","category":"鼠标","observed_date":"2026-12-16","product_id":"demo-10","title":"【示例】轻巧无线鼠标","price":"14","currency":"SGD","rating":null,"sold_label":"","rank":null,"signal":"","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-11","title":"【示例】自动滚动逗猫球","price":"6","currency":"USD","rating":null,"sold_label":"示例销量","rank":1,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-12","title":"【示例】羽毛逗猫棒","price":"5","currency":"USD","rating":null,"sold_label":"示例销量","rank":2,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-13","title":"【示例】毛毡益智玩具","price":"9","currency":"USD","rating":null,"sold_label":"示例销量","rank":3,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-14","title":"【示例】六档笔记本支架","price":"3","currency":"USD","rating":null,"sold_label":"示例销量","rank":1,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-15","title":"【示例】折叠笔记本支脚","price":"3","currency":"USD","rating":null,"sold_label":"示例销量","rank":2,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-16","title":"【示例】铝制笔记本支架","price":"6","currency":"USD","rating":null,"sold_label":"示例销量","rank":3,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"营养补充品","observed_date":"2026-12-16","product_id":"demo-17","title":"【示例】每日营养软糖","price":"20","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":1,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"护肤","observed_date":"2026-12-16","product_id":"demo-18","title":"【示例】温和护肤套装","price":"62","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":2,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"清洁工具","observed_date":"2026-12-16","product_id":"demo-19","title":"【示例】无线清洁刷","price":"35","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":3,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"营养补充品","observed_date":"2026-12-16","product_id":"demo-20","title":"【示例】软糖三件套","price":"49","currency":"USD","rating":"4.4","sold_label":"示例销量","rank":4,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""}],"package":{"version":"0.2.34","current":true,"bytes":462772,"sha256":"4848c78905cd3a0ead3075fa64320ac17cb248cdc6d814889e512e2ee1e9038e","url":"https://github.com/liangshicheng126-a11y/cooper.github.com/releases/download/xinggui-v0.2.34/xinggui-ai-0.2.34.zip"}};
+window.XINGGUI_DEMO={"base":"2026-12-22","state":{"content":[{"id":"241e4749ad3649abb188bf6fa2b9d99c","title":"周末手冲体验：一杯咖啡的两小时","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"7cf705873a744d758e9d9fd0cc5151a6","title":"60 秒讲清 V60 和法压壶的区别","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"9d390ca80d3a46b88d81d4a0764685d9","title":"新品滤杯开箱脚本","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"8bf6919027a046bea112ed99b3818267","title":"一间社区咖啡店的早晨","kind":"分镜脚本","platform":"视频号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"b75678463b5f468d9d6739b882c43f2e","title":"做精品咖啡三年，我们改掉了什么","kind":"公众号文章","platform":"公众号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"a5c240cc810047d7818fbf3bdebd959a","title":"春季菜单上新预告","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"81458fb1897e4ad7860acd212dc5f225","title":"租房党也能放下的手冲角","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"acb70533f2f74512bf1d72ec8e9d6746","title":"滤杯怎么洗才不留味","kind":"视频脚本","platform":"抖音","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"cc04c7406b184542956ace06eb01a6a4","title":"门店招募：周末咖啡师","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"1fcc8c4890fa4139a6f5cc42d7376ec2","title":"新手入门：第一套手冲器具怎么买","kind":"公众号文章","platform":"公众号","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"68c2f5c651d9400e9283174451f35aad","title":"顾客问得最多的 5 个问题","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"这周六下午，我们在一层吧台准备了四支豆子。\n\n先闻干香，再看水温，最后慢慢喝完一杯。整个过程两个小时，不赶时间。\n\n报名后会收到确认短信，每场 8 人。","status":"ready","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"6c5cca5512c245bf9b4522fad5325302","title":"杯测活动回顾","kind":"图文文案","platform":"小红书","prompt":"面向刚接触手冲的上班族，语气自然，不夸大。","body":"","status":"draft","error":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"assets":[{"id":"039fc58e7cda49828f5df8703156d8c5","name":"春季新品主图.jpg","filename":"039fc58e7cda49828f5df8703156d8c5.jpg","mime":"image/jpeg","size":25853,"tags":"产品、封面","created_at":"2026-12-22T05:33:03+00:00"},{"id":"bfef87a874154f23b1f6248bba114e98","name":"门店外景.jpg","filename":"bfef87a874154f23b1f6248bba114e98.jpg","mime":"image/jpeg","size":25301,"tags":"门店","created_at":"2026-12-22T05:33:03+00:00"},{"id":"63dd8a6105534b1b81ba25c54e3be273","name":"手冲咖啡特写.jpg","filename":"63dd8a6105534b1b81ba25c54e3be273.jpg","mime":"image/jpeg","size":26111,"tags":"产品","created_at":"2026-12-22T05:33:03+00:00"},{"id":"b330b28c089f49a6a2fdc175d91fa62e","name":"周末活动合影.jpg","filename":"b330b28c089f49a6a2fdc175d91fa62e.jpg","mime":"image/jpeg","size":25446,"tags":"活动","created_at":"2026-12-22T05:33:03+00:00"},{"id":"8f4c5f1b05434827ad99b333bceeb079","name":"包装细节.png","filename":"8f4c5f1b05434827ad99b333bceeb079.png","mime":"image/png","size":24463,"tags":"包装","created_at":"2026-12-22T05:33:03+00:00"},{"id":"2efcf938e01b429e8b8795f55834ee2d","name":"达人试用截图.jpg","filename":"2efcf938e01b429e8b8795f55834ee2d.jpg","mime":"image/jpeg","size":25466,"tags":"达人","created_at":"2026-12-22T05:33:03+00:00"}],"knowledge":[{"id":"a3da03b33a254ad1a3f5b16f0aaa3d04","title":"品牌介绍与写作语气","body":"我们是一家做精品咖啡器具的品牌，语气自然、具体，不夸大。避免使用\"最\"、\"第一\"等绝对化用词。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"e4fbf152178347c29d2ac4dd358356ce","title":"春季新品卖点","body":"滤杯采用食品级树脂，重 86 克，可拆洗。单杯 1-2 人份，建议水温 92℃。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"8c5668f9c8fa470b8fd01ff9a5cbb11d","title":"常见售后问题","body":"7 天无理由退换，30 天质量问题包换。滤纸为 V60 通用 01 号。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"828ee32892364b138ce0a561ad62eb1a","title":"周末手冲体验活动","body":"每周六 14:00-16:00，每场 8 人，需提前一天预约，地点在一层吧台。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"0aa96ad60aea4de8842c01bb4ed85308","title":"达人合作要求","body":"内容需如实体验，不得虚构效果，发布前先发文案审核。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"accounts":[{"id":"e07156aee72c495ea7a6875a23d10773","name":"品牌主账号","platform":"抖音","note":"产品介绍，每周三篇","created_at":"2026-12-22T05:33:03+00:00"},{"id":"3c43461a20234315869cd62c0fff3608","name":"街角设计日常","platform":"抖音","note":"个人号","created_at":"2026-12-22T05:33:03+00:00"},{"id":"3ae3797f4df04c5bba803e6421b6e58e","name":"精品咖啡研究所","platform":"小红书","note":"种草图文","created_at":"2026-12-22T05:33:03+00:00"},{"id":"ea36e4efb3314848aab98733feee8409","name":"门店小助手","platform":"小红书","note":"活动通知","created_at":"2026-12-22T05:33:03+00:00"},{"id":"909bc8c7292b4470a413c6f40acd557e","name":"咖啡研究所","platform":"公众号","note":"长文，每周一篇","created_at":"2026-12-22T05:33:03+00:00"},{"id":"f93068b6f6c54eada18ac35672d63bae","name":"品牌视频号","platform":"视频号","note":"同步短视频","created_at":"2026-12-22T05:33:03+00:00"}],"publications":[{"id":"9798681103f144578d466416840a56ab","content_id":"241e4749ad3649abb188bf6fa2b9d99c","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-22T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"1e93f65a4e4e46178d862625017b1a62","content_id":"7cf705873a744d758e9d9fd0cc5151a6","account_id":"e07156aee72c495ea7a6875a23d10773","platform":"抖音","scheduled_at":"2026-12-23T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"46789f42faad4f7c965688849054f6b4","content_id":"b75678463b5f468d9d6739b882c43f2e","account_id":"909bc8c7292b4470a413c6f40acd557e","platform":"公众号","scheduled_at":"2026-12-24T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"c570ae3803964280a83a864b8b84af40","content_id":"a5c240cc810047d7818fbf3bdebd959a","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-25T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"dd48b65370794872bfaa856b5decb37a","content_id":"81458fb1897e4ad7860acd212dc5f225","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-26T07:33","status":"pending","note":"补充封面后发布，检查活动日期。","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"},{"id":"c2d9028ba7224078a052a68dc56980c2","content_id":"cc04c7406b184542956ace06eb01a6a4","account_id":"3ae3797f4df04c5bba803e6421b6e58e","platform":"小红书","scheduled_at":"2026-12-27T07:33","status":"pending","note":"","created_at":"2026-12-22T05:33:03+00:00","updated_at":"2026-12-22T05:33:03+00:00"}],"assistant":{"profile":{"name":"小星","salutation":"主编","style":"简短具体"},"threads":[]},"brand_keywords":[{"keyword":"周末体验","created_at":"2026-12-22T05:33:03+00:00"},{"keyword":"手冲咖啡","created_at":"2026-12-22T05:33:03+00:00"},{"keyword":"精品咖啡器具","created_at":"2026-12-22T05:33:03+00:00"}],"content_media":[],"libraries":[],"attachments":[],"agents":[{"id":"ae0645aefb084a6993776b3ddb7390bc","name":"公众号长文作者","type":"article","brand":"精品咖啡研究所","industry":"咖啡器具","product":"手冲套装","audience":"老客户","style":"克制、有细节","notes":"","knowledge_library":null,"asset_library":null,"created_at":"2026-12-22T05:33:04+00:00","updated_at":"2026-12-22T05:33:04+00:00"},{"id":"d13b3c5b7a62498baa08b8011d0fa52b","name":"咖啡种草小编","type":"post","brand":"精品咖啡研究所","industry":"咖啡器具","product":"V60 滤杯","audience":"刚入门的上班族","style":"自然、具体","notes":"","knowledge_library":null,"asset_library":null,"created_at":"2026-12-22T05:33:04+00:00","updated_at":"2026-12-22T05:33:04+00:00"}],"agent_runs":[],"content_reviews":[],"wechat_content_refs":{},"sourcing_cases":[],"amazon_bestseller_lists":[],"marketplace_product_scopes":[{"platform":"aliexpress","market":"ZZ","category":"猫玩具"},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架"},{"platform":"amazon_products","market":"US","category":"沐浴香皂"},{"platform":"etsy","market":"US","category":"个性礼品"},{"platform":"etsy","market":"US","category":"家居"},{"platform":"jd","market":"CN","category":"游戏鼠标"},{"platform":"shopee","market":"PH","category":"游戏鼠标"},{"platform":"shopee","market":"SG","category":"鼠标"},{"platform":"tiktok","market":"US","category":"护肤"},{"platform":"tiktok","market":"US","category":"清洁工具"},{"platform":"tiktok","market":"US","category":"营养补充品"},{"platform":"wholesale1688","market":"CN","category":"保温壶"}],"wholesale_image_offers":[{"product_id":"demo-19","title":"【示例】温显焖茶壶礼盒","indexed":false},{"product_id":"demo-18","title":"【示例】茶水分离保温壶","indexed":false}],"radar_watches":[{"platform":"抖音","account":"咖啡研究所","created_at":"2026-12-22T05:33:04+00:00","latest_observation":"2026-12-22"}],"douyin_cli_links":[],"workspace_profile":{"name":"演示","avatar_id":null,"updated_at":""},"workspace_notices":[{"id":"listing-handoff","title":"Listing 套图可转为图文草稿","published_at":"2026-12-13","body":"电商图片的套图记录支持整套 ZIP 下载，也可以把四张图片和商品卖点带入图文草稿。审核通过后，发布包会按用途保留四张图的顺序。","page":"images","page_id":"product","action":"打开电商图片","read_at":""},{"id":"local-images","title":"本机图片生成已接入","published_at":"2026-12-13","body":"通用图片支持输入画面描述或选择参考图，生成的 PNG 会存入素材库。电商图片提供白底主图、细节微距等场景。","page":"images","page_id":"","action":"打开图片生成","read_at":""}],"wechat_publish_jobs":[],"douyin_publish_jobs":[],"wordpress_publications":[],"wordpress_publish":{"accounts":[],"jobs":[]},"douyin_publish":{"configured":false,"account":"","schedule":null},"publication_observations_enabled":true,"wechat_publish":{"configured":false,"account":"","schedule":null},"douyin_configured":false,"douyin_cli_available":false,"image_runtime_available":false,"video_runtime_available":false,"thumbnails":true,"settings":{"base_url":"","model":"","has_key":false,"configured":false,"provider":"none","provider_label":""},"token":"demo","protected":false,"version":"0.3.0","ai":{"local":{},"services":[],"routes":{},"engines":{}},"history":{},"performance":{},"brands":[]},"get":{"phone-bridge/status":{"configured":false,"commands":{"状态":"查看星轨版本及本机记录总数","待发布":"查看当前待发布计划数量","任务":"查看当前已建立及待审核的渠道任务数量"},"events":[]},"image/jobs?mode=general":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"image/jobs?mode=product":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"image/scenes":{"groups":[{"label":"商品展示","scenes":[{"id":"white","label":"白底主图","example":"一只陶瓷杯居中摆放，柔光，白色无缝背景"},{"id":"lifestyle","label":"生活场景","example":"保温杯放在晨光下的木餐桌上，旁边一本书"},{"id":"flat","label":"平铺图","example":"俯拍咖啡冲煮套装，物品在浅灰桌面上整齐排列"},{"id":"detail","label":"细节微距","example":"贴近皮包的针脚与边缘，表现皮纹和缝线"},{"id":"model_display","label":"模特展示","example":"成年模特在纯灰影棚展示蓝色外套，保留衣领和袖口细节"},{"id":"ghost_mannequin","label":"隐形模特","example":"棉质深蓝衬衫立体展示，领口可见内衬，无人体"},{"id":"angle_grid","label":"产品多角度网格","example":""},{"id":"bundle_grid","label":"商品组合图","example":""},{"id":"packaging","label":"包装展示","example":"一只打开的素色纸盒和原装内托，强调包装结构"},{"id":"unboxing_steps","label":"包装开箱步骤图","example":""},{"id":"gift","label":"节日礼盒","example":"冬日送礼场景，将礼盒和商品摆放在暖色桌面"},{"id":"try_on","label":"试穿与商品融入","example":"成年徒步者试穿橙色背包，清楚呈现肩带和容量"}]},{"label":"品牌与营销","scenes":[{"id":"promo","label":"促销海报背景","example":"红色影棚背景配几何展台，右侧留空用于活动信息"},{"id":"feature","label":"卖点展示背景","example":"简洁浅蓝背景，展示防水袋封口，左侧留白用于标签"},{"id":"aplus_banner","label":"A+ 模块图","example":""},{"id":"product_compare","label":"同类商品对比图","example":""},{"id":"before_after","label":"使用前后对比","example":""},{"id":"spec_steps","label":"规格与步骤图","example":""},{"id":"social","label":"社交媒体配图","example":"竖屏展示一套彩色马克杯，上下留出平台界面位置"},{"id":"buyer","label":"买家秀","example":"室内自然光下有人手持新买的深绿马克杯"},{"id":"livestream","label":"直播陈列场景","example":"直播桌上陈列三只箱包，后方有柔光和空白展板"},{"id":"editorial","label":"杂志封面背景","example":"旅用箱包的杂志风摄影，顶部留空，主体偏右"},{"id":"brand_story","label":"工艺与品牌叙事","example":"陶艺工作台上的手作杯和陶土工具，表现成型过程"},{"id":"concept","label":"概念广告","example":"香水瓶立在蓝色玻璃棱镜间，投射几何光影"},{"id":"luxury","label":"高端商品氛围","example":"香水瓶在深色石台上，轮廓光突出瓶身"},{"id":"season_grid","label":"四季商品网格","example":""},{"id":"fitness","label":"运动广告","example":"跑鞋置于红色跑道，清晨边缘光，画面有动势"},{"id":"storefront","label":"门店与空间","example":"临街咖啡店和木质展示窗，室内外光线自然"},{"id":"device_mock","label":"设备展示图","example":"白色桌上一台显示浅蓝抽象画面的平板，略微俯拍"},{"id":"exploded","label":"零件拆解示意","example":"手电筒的电池、外壳、镜片与尾盖沿同一轴线分开"}]},{"label":"商品编辑","scenes":[{"id":"replace_background","label":"保留商品并换背景","example":"阳光照在浅木台面，中央留出商品位置"},{"id":"recolor","label":"商品改色","example":""},{"id":"seasonal_edit","label":"同款商品换季","example":"同款商品的冬季背景，窗外雪景，室内暖光"},{"id":"local_market","label":"面向不同市场换场景","example":"用于日本市场的家居展示，浅木背景和留白，无文字"},{"id":"inpaint","label":"商品局部重绘","example":"在选区内替换为简单圆形徽章"}]},{"label":"批量与输出","scenes":[{"id":"animation","label":"产品动图","example":""},{"id":"replace_product","label":"保留版式换商品","example":""},{"id":"translate","label":"商品图批量翻译","example":""},{"id":"cutout","label":"透明抠图","example":""}]}]},"image/jobs?mode=wardrobe":{"available":false,"cutout_available":true,"translation_available":false,"layout_available":true,"cutout_model":false,"jobs":[]},"video/jobs":{"available":true,"speech":false,"ai":false,"jobs":[]},"voice-clone":{"available":false,"profiles":[],"jobs":[]},"avatar":{"available":false,"profiles":[],"jobs":[]},"video/remix":{"projects":[],"available":true,"ai_available":false},"publications/observed-douyin?account=&keyword=&start=&end=":{"items":[],"total":0},"operations?period=all":{"period":"all","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:18+00:00","trend":[{"at":"2026-12","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=today":{"period":"today","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=week":{"period":"week","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-21","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=month":{"period":"month","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:19+00:00","trend":[{"at":"2026-12-01","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-02","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-03","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-04","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-05","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-06","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-07","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-08","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-09","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-10","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-11","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-12","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-13","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-14","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-15","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-16","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-17","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-18","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-19","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-20","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-21","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12-22","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"operations?period=year":{"period":"year","counts":{"contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0},"updated_at":"2026-12-22T05:33:20+00:00","trend":[{"at":"2026-01","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-02","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-03","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-04","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-05","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-06","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-07","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-08","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-09","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-10","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-11","contents":0,"generation_success":0,"generation_failed":0,"assets":0,"plans":0,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":0,"conversations":0},{"at":"2026-12","contents":12,"generation_success":0,"generation_failed":0,"assets":6,"plans":6,"manual_publications":0,"confirmed_wechat_publications":0,"accounts":6,"conversations":0}]},"radar/lookup?view=douyin-archive&date=&category=&query=":{"items":[],"date":null,"category":"全部","categories":[],"snapshot_count":0,"available_dates":[],"archive":true,"baseline":null,"source":"达多多热门视频榜","source_url":"https://www.daduoduo.com/aweme/hotAwemeRank"},"radar/lookup?view=douyin-popular&date=&category=&query=":{"items":[{"platform":"抖音","work_id":"700000007","account":"街角咖啡","title":"办公室手冲角改造","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":8137,"reads":null,"followers":17600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":56993,"comments":87,"shares":37,"observed_stamp":"","collects":67,"score":8137},{"platform":"抖音","work_id":"700000006","account":"豆子哥","title":"拉花失败合集","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":7274,"reads":null,"followers":16800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":55994,"comments":86,"shares":36,"observed_stamp":"","collects":66,"score":7274},{"platform":"抖音","work_id":"700000005","account":"手冲日记","title":"咖啡豆保存方法","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":6411,"reads":null,"followers":16000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":54995,"comments":85,"shares":35,"observed_stamp":"","collects":65,"score":6411},{"platform":"抖音","work_id":"700000004","account":"咖啡研究所","title":"新手第一套器具","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":5548,"reads":null,"followers":15200,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":53996,"comments":84,"shares":34,"observed_stamp":"","collects":64,"score":5548},{"platform":"抖音","work_id":"700000003","account":"街角咖啡","title":"周末去哪喝咖啡","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":4685,"reads":null,"followers":14400,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":52997,"comments":83,"shares":33,"observed_stamp":"","collects":63,"score":4685},{"platform":"抖音","work_id":"700000002","account":"豆子哥","title":"一杯咖啡的成本拆解","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":3822,"reads":null,"followers":13600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":51998,"comments":82,"shares":32,"observed_stamp":"","collects":62,"score":3822},{"platform":"抖音","work_id":"700000001","account":"手冲日记","title":"滤杯怎么选","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2959,"reads":null,"followers":12800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50999,"comments":81,"shares":31,"observed_stamp":"","collects":61,"score":2959},{"platform":"抖音","work_id":"700000000","account":"咖啡研究所","title":"在家做手冲的五个误区","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2096,"reads":null,"followers":12000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50000,"comments":80,"shares":30,"observed_stamp":"","collects":60,"score":2096}],"date":"2026-12-22","baseline":null,"snapshot_count":16,"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"categories":["咖啡","美食"],"available_dates":[]},"radar/lookup?view=douyin-daily&date=&category=&query=":{"items":[{"platform":"抖音","work_id":"700000000","account":"咖啡研究所","title":"在家做手冲的五个误区","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2096,"reads":null,"followers":12000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50000,"comments":80,"shares":30,"observed_stamp":"","collects":60,"score":1096,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":1000,"current_value":2096},{"platform":"抖音","work_id":"700000001","account":"手冲日记","title":"滤杯怎么选","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":2959,"reads":null,"followers":12800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":50999,"comments":81,"shares":31,"observed_stamp":"","collects":61,"score":959,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":2000,"current_value":2959},{"platform":"抖音","work_id":"700000002","account":"豆子哥","title":"一杯咖啡的成本拆解","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":3822,"reads":null,"followers":13600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":51998,"comments":82,"shares":32,"observed_stamp":"","collects":62,"score":822,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":3000,"current_value":3822},{"platform":"抖音","work_id":"700000003","account":"街角咖啡","title":"周末去哪喝咖啡","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":4685,"reads":null,"followers":14400,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":52997,"comments":83,"shares":33,"observed_stamp":"","collects":63,"score":685,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":4000,"current_value":4685},{"platform":"抖音","work_id":"700000004","account":"咖啡研究所","title":"新手第一套器具","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":5548,"reads":null,"followers":15200,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":53996,"comments":84,"shares":34,"observed_stamp":"","collects":64,"score":548,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":5000,"current_value":5548},{"platform":"抖音","work_id":"700000005","account":"手冲日记","title":"咖啡豆保存方法","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":6411,"reads":null,"followers":16000,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":54995,"comments":85,"shares":35,"observed_stamp":"","collects":65,"score":411,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":6000,"current_value":6411},{"platform":"抖音","work_id":"700000006","account":"豆子哥","title":"拉花失败合集","category":"咖啡","observed_at":"2026-12-22","published_at":"2026-12-19","likes":7274,"reads":null,"followers":16800,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":55994,"comments":86,"shares":36,"observed_stamp":"","collects":66,"score":274,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":7000,"current_value":7274},{"platform":"抖音","work_id":"700000007","account":"街角咖啡","title":"办公室手冲角改造","category":"美食","observed_at":"2026-12-22","published_at":"2026-12-19","likes":8137,"reads":null,"followers":17600,"url":"https://example.com/","source":"虚构示例","evidence_url":"https://example.com/","reads_lower_bound":0,"plays":56993,"comments":87,"shares":37,"observed_stamp":"","collects":67,"score":137,"baseline_date":"2026-12-21","baseline_source_url":"https://example.com/","baseline_value":8000,"current_value":8137}],"date":"2026-12-22","baseline":"2026-12-21","snapshot_count":16,"categories":["咖啡","美食"],"paired_works":8,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=douyin-weekly&date=&category=&query=":{"items":[],"date":"2026-12-22","baseline":"2026-12-15","snapshot_count":16,"categories":["咖啡","美食"],"paired_works":0,"available_dates":[],"missing_baseline":8,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-darkhorse&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-daily&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0},"radar/lookup?view=xiaohongshu-low&date=&category=&query=":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"categories":[],"available_dates":[]},"radar/lookup?view=wechat-growth&date=&category=&query=&group=account":{"items":[],"date":null,"baseline":null,"snapshot_count":0,"categories":[],"paired_works":0,"available_dates":[],"missing_baseline":0,"imprecise_growth":0,"incomplete_interactions":0,"mixed_read_sources":0,"mixed_like_sources":0,"accounts":[]},"radar/lookup?view=wechat-popular&date=&category=&query=&date_by=observation&start_date=":{"items":[],"date":null,"start_date":null,"date_by":"observation","snapshot_count":0,"categories":[],"baseline":null,"missing_baseline":0,"imprecise_growth":0},"radar/discovery/history":{"items":[]},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=week&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-21","end":"2026-12-27","selected":"2026-12-22"},"wechat/account-ranking?period=month&date=&category=&limit=50&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-01","end":"2026-12-31","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=100&metric=score":{"items":[],"accounts":0,"comparable":0,"metric":"score","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=reads":{"items":[],"accounts":0,"comparable":0,"metric":"reads","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=likes":{"items":[],"accounts":0,"comparable":0,"metric":"likes","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=recommends":{"items":[],"accounts":0,"comparable":0,"metric":"recommends","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"wechat/account-ranking?period=day&date=&category=&limit=50&metric=shares":{"items":[],"accounts":0,"comparable":0,"metric":"shares","ranked_accounts":0,"categories":[],"start":"2026-12-22","end":"2026-12-22","selected":"2026-12-22"},"risk?q=":{"rules":[{"id":"guide-0","term":"国家级","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},{"id":"guide-2","term":"最佳","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},{"id":"guide-1","term":"最高级","action":"flag","replacement":"","note":"","active":1,"source":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"}],"history":[],"guidance":"https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},"leads?id=":{"agents":[],"cases":[],"defaults":["怎么下单","报价","多少钱","如何购买","收费标准"],"case":null,"platform":"抖音"},"leads/comments?keyword=&account=&work_id=":{"total":0,"items":[],"queue":[],"agents":[]},"leads?platform=%E5%BE%AE%E4%BF%A1":{"agents":[],"cases":[],"defaults":["怎么下单","报价","多少钱","如何购买","收费标准"],"case":null,"platform":"微信"},"channel-tasks?kind=seeding&id=":{"tasks":[],"detail":null,"wecom":{"configured":false,"account":"","member":"","operations":[]},"wordpress":{"configured":false,"site":"","channel":"","operations":[]}},"channel-tasks?kind=article-publish&id=":{"tasks":[],"detail":null,"wecom":{"configured":false,"account":"","member":"","operations":[]},"wordpress":{"configured":false,"site":"","channel":"","operations":[]}},"service/feedback?status=all":{"items":[]},"usage?start=&end=&feature=&status=&view=points":{"account":{"enabled":false,"available":0,"held":0,"spent":0,"granted":0},"rates":{"writing":1,"agent":1,"storyboard":1,"discovery":2},"entries":[],"grants":[],"more":false},"payments/sandbox":{"configured":false,"points":0,"offer":{"amount":100,"currency":"usd","points":100},"orders":[],"reconciliations":[]}},"media":{"039fc58e7cda49828f5df8703156d8c5":"sample-1.jpg","bfef87a874154f23b1f6248bba114e98":"sample-2.jpg","63dd8a6105534b1b81ba25c54e3be273":"sample-3.jpg","b330b28c089f49a6a2fdc175d91fa62e":"sample-4.jpg","8f4c5f1b05434827ad99b333bceeb079":"sample-5.png","2efcf938e01b429e8b8795f55834ee2d":"sample-6.jpg"},"products":[{"platform":"shopee","market":"PH","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-1","title":"【示例】静音游戏鼠标","price":"1387","currency":"PHP","rating":null,"sold_label":"","rank":null,"signal":"","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"wholesale1688","market":"CN","category":"保温壶","observed_date":"2026-11-29","product_id":"demo-2","title":"【示例】温显焖茶壶礼盒","price":"208","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"1688_wholesale_quote","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"示例供应商","minimum_order":1,"unit":"个","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"wholesale1688","market":"CN","category":"保温壶","observed_date":"2026-11-29","product_id":"demo-3","title":"【示例】茶水分离保温壶","price":"2","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"1688_wholesale_quote","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":"10","supplier":"示例供应商","minimum_order":2,"unit":"个","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"个性礼品","observed_date":"2026-12-16","product_id":"demo-4","title":"【示例】定制宠物插画","price":"31","currency":"USD","rating":"4.4","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"家居","observed_date":"2026-12-16","product_id":"demo-5","title":"【示例】手工木质搁板","price":"75","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"etsy","market":"US","category":"家居","observed_date":"2026-12-16","product_id":"demo-6","title":"【示例】陶瓷咖啡杯","price":"23","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"etsy_bestseller_feature","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"amazon_products","market":"US","category":"沐浴香皂","observed_date":"2025-01-30","product_id":"demo-7","title":"【示例】檀香手工皂","price":"5","currency":"USD","rating":"4.7","sold_label":"","rank":null,"signal":"amazon_product_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":860,"reviews_count":190,"reviews_observed_date":"2025-01-31"},{"platform":"jd","market":"CN","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-8","title":"【示例】白色双模鼠标","price":"277","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"jd_price_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"jd","market":"CN","category":"游戏鼠标","observed_date":"2026-12-16","product_id":"demo-9","title":"【示例】轻量电竞鼠标","price":"123","currency":"CNY","rating":null,"sold_label":"","rank":null,"signal":"jd_price_observation","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"虚构示例价格","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"shopee","market":"SG","category":"鼠标","observed_date":"2026-12-16","product_id":"demo-10","title":"【示例】轻巧无线鼠标","price":"14","currency":"SGD","rating":null,"sold_label":"","rank":null,"signal":"","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-11","title":"【示例】自动滚动逗猫球","price":"6","currency":"USD","rating":null,"sold_label":"示例销量","rank":1,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-12","title":"【示例】羽毛逗猫棒","price":"5","currency":"USD","rating":null,"sold_label":"示例销量","rank":2,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"猫玩具","observed_date":"2026-12-16","product_id":"demo-13","title":"【示例】毛毡益智玩具","price":"9","currency":"USD","rating":null,"sold_label":"示例销量","rank":3,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-14","title":"【示例】六档笔记本支架","price":"3","currency":"USD","rating":null,"sold_label":"示例销量","rank":1,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-15","title":"【示例】折叠笔记本支脚","price":"3","currency":"USD","rating":null,"sold_label":"示例销量","rank":2,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"aliexpress","market":"ZZ","category":"笔记本支架","observed_date":"2026-12-16","product_id":"demo-16","title":"【示例】铝制笔记本支架","price":"6","currency":"USD","rating":null,"sold_label":"示例销量","rank":3,"signal":"shopcrossing_30d_category","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"营养补充品","observed_date":"2026-12-16","product_id":"demo-17","title":"【示例】每日营养软糖","price":"20","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":1,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"护肤","observed_date":"2026-12-16","product_id":"demo-18","title":"【示例】温和护肤套装","price":"62","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":2,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"清洁工具","observed_date":"2026-12-16","product_id":"demo-19","title":"【示例】无线清洁刷","price":"35","currency":"USD","rating":"4.3","sold_label":"示例销量","rank":3,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""},{"platform":"tiktok","market":"US","category":"营养补充品","observed_date":"2026-12-16","product_id":"demo-20","title":"【示例】软糖三件套","price":"49","currency":"USD","rating":"4.4","sold_label":"示例销量","rank":4,"signal":"shop_rank_30d","product_url":"https://example.com/","source_url":"https://example.com/","price_note":"","price_max":null,"supplier":"","minimum_order":null,"unit":"","ratings_count":null,"reviews_count":null,"reviews_observed_date":""}],"package":{"version":"0.3.0","current":true,"bytes":577342,"sha256":"d4f3258d64fd96397100c71d314353e0b2edb144b4d8d20f5f5c7eb999f32e86","url":"https://github.com/liangshicheng126-a11y/cooper.github.com/releases/download/xinggui-v0.3.0/xinggui-ai-0.3.0.zip"}};
+
 /* 网页演示版：用虚构示例代替本机服务，修改只保存在访问者自己的浏览器里。 */
 const DEMO = window.XINGGUI_DEMO;
 const demoStore = 'xinggui.web.demo.v1';
-const demoSaved = ['content','knowledge','accounts','publications','brand_keywords','content_reviews','workspace_profile','workspace_notices'];
+const demoSaved = ['content','knowledge','accounts','publications','brand_keywords','content_reviews','workspace_profile','workspace_notices','attachments','history','performance','brands'];
 const demoUploads = new Map();
-const demoFull = '这项功能要在完整版里使用。';
+const demoFull = '此功能在 Windows 完整版可用。';
 let demoState;
 
 /* 示例日期跟着今天走 */
@@ -26,7 +27,7 @@ function demoFresh() {
 function demoSave() {
   const kept=Object.fromEntries(demoSaved.map(key=>[key,demoState[key]]));
   kept.asset_ids=demoState.assets.filter(item=>DEMO.media[item.id]).map(item=>item.id);
-  try {localStorage.setItem(demoStore,JSON.stringify(kept));} catch {}
+  try{localStorage.setItem(demoStore,JSON.stringify(kept))}catch{throw new Error('未能保存，浏览器存储空间已满或不可用。请先复制文字。')}
 }
 function demoOpen() {
   demoFresh();
@@ -62,13 +63,6 @@ function demoText(value,name) {
   return text;
 }
 const demoWrites = {
-  content(data,stamp) {
-    const values={title:demoText(data.title,'标题'),kind:data.kind,platform:data.platform,prompt:data.prompt||'',body:data.body||'',status:data.body?.trim()?'ready':'draft',error:'',updated_at:stamp};
-    if(data.id)return Object.assign(demoFind('content',data.id),values);
-    const item={id:demoId(),...values,created_at:stamp};
-    demoState.content.unshift(item);
-    return item;
-  },
   knowledge(data,stamp) {
     const values={title:demoText(data.title,'标题'),body:demoText(data.body,'资料正文'),updated_at:stamp};
     if(data.id)return Object.assign(demoFind('knowledge',data.id),values);
@@ -130,15 +124,8 @@ function demoRead(path,query) {
   if(path==='marketplaces/products')return demoProducts(query);
   if(path==='updates/check')throw new Error(demoFull);
   if(path==='speech/status')return {available:false};
-  if(path==='operations') {
-    const result=demoShift(DEMO.get['operations?period='+query.get('period')]);
-    const live={contents:demoState.content.length,assets:demoState.assets.length,plans:demoState.publications.length,
-      accounts:demoState.accounts.length,manual_publications:demoState.publications.filter(item=>item.status==='published').length};
-    Object.assign(result.counts,live);
-    if(result.trend.length)Object.assign(result.trend.at(-1),live);
-    result.updated_at=new Date().toISOString();
-    return result;
-  }
+  if(path==='operations')return demoOperations(query);
+  if(path==='tasks')return demoTasks(query);
   const exact=DEMO.get[path+(query.size?'?'+query:'')];
   if(exact)return demoShift(exact);
   if(path==='radar/lookup') {
@@ -154,40 +141,410 @@ function demoRead(path,query) {
   }
   throw new Error(demoFull);
 }
-const demoFetch = window.fetch.bind(window);
-window.fetch = async (input,options={}) => {
+/* 网页只在浏览器内计算取用字数，按 Unicode 码点计数，与本机版一致。 */
+function demoPreview(data) {
+  const draft=data.id?demoFind('content',data.id):{};
+  function field(value,label,limit) {
+    if(typeof value!=='string')throw new Error('请填写有效的'+label+'。');
+    const text=value.trim();
+    if(Array.from(text).length>limit)throw new Error(label+'最多 '+limit+' 个字符。');
+    return text;
+  }
+  function selected(key,label,limit,table,column) {
+    const values=data[key]??draft[key]??[];
+    if(!Array.isArray(values)||values.length>limit||values.some(v=>typeof v!=='string'))
+      throw new Error(label+'应为列表，最多选择 '+limit+' 项。');
+    const available=new Set((demoState[table]||[]).map(row=>row[column]));
+    if(values.some(v=>!available.has(v)))throw new Error('选中的'+label+'已不存在，请刷新后重新选择。');
+    return [...new Set(values)];
+  }
+  const ids=selected('knowledge_ids','参考知识',5,'knowledge','id');
+  const brand_keywords=selected('brand_keywords','品牌关键词',10,'brand_keywords','keyword');
+  const brandId=field(data.brand_id??draft.brand_id??'','品牌编号',32);
+  const brand=brandId?{...demoFind('brands',brandId)}:null;
+  const constraints=field(data.constraints??draft.constraints??'','关键限制',500);
+  let truncated=false;
+  function excerpt(chars,limit) {
+    const total=chars.length,used=Math.min(total,limit);
+    if(used<total)truncated=true;
+    return {used,total,text:chars.slice(0,used).join('')};
+  }
+  const prompt=excerpt(Array.from(field(data.prompt??'','创作需求',12000)),4000);
+  const sources=ids.map(id=>{
+    const {title,body}=demoFind('knowledge',id);
+    return {id,title,chars:Array.from(body)};
+  });
+  // 每条含【标题】和换行，两条间再隔两个换行。短资料用剩的额度留给长资料。
+  let budget=4200-Math.max(0,sources.length-1)*2;
+  for(const source of sources)budget-=Array.from(source.title).length+3;
+  if(budget<0)throw new Error('资料标题过长，请减少选择的条数。');
+  const shortestFirst=sources.slice().sort((a,b)=>a.chars.length-b.chars.length);
+  shortestFirst.forEach((source,i)=>{
+    source.part=excerpt(source.chars,Math.floor(budget/(sources.length-i)));
+    budget-=source.part.used;
+  });
+  const references=sources.map(({id,title,part})=>({id,title,...part}));
+  const samples=(demoState.wechat_content_refs?.[data.id]||[]).map(sample=>({
+    title:excerpt(Array.from(sample.title||''),75),
+    author:excerpt(Array.from(sample.author||''),30),
+    summary:excerpt(Array.from(sample.summary||''),105)
+  }));
+  return {local:true,truncated,prompt,references,samples,brand,brand_keywords,constraints};
+}
+
+/* 网页演示保留示例任务。修改过的内容和新稿件不会被当作生成记录。 */
+function demoExampleDraft(original) {
+  const row=demoState.content.find(item=>item.id===original.id);
+  if(!row||row.version>1||row.updated_at!==row.created_at||row.status!=='ready')return null;
+  if(row.brand_id||row.constraints||row.knowledge_ids?.length||row.brand_keywords?.length)return null;
+  if(demoState.attachments?.some(file=>file.content_id===row.id))return null;
+  return ['title','body','prompt','kind','platform','status'].every(key=>row[key]===original[key])?row:null;
+}
+
+function demoTaskRows(){
+  const rows=[];
+  for(const original of DEMO.state.content){
+    const doc=demoExampleDraft(original);
+    if(!doc)continue;
+    const kind=doc.kind==='公众号文章'?'agent':'writing';
+    rows.push({id:doc.id,key:kind+':'+doc.id,kind,mode:doc.kind,document:true,latest:true,target:doc.id,
+      title:doc.title,description:doc.prompt,source:'虚构示例 · '+doc.platform+' · '+doc.kind,
+      note:'',status:'ready',bucket:'done',created_at:doc.created_at,updated_at:doc.updated_at,files:[]});
+  }
+  for(const item of demoState.assets.filter(x=>DEMO.media[x.id]&&x.mime.startsWith('image/')).slice(0,2)){
+    rows.push({id:item.id,key:'image:'+item.id,kind:'image',mode:'general',document:false,latest:true,
+      title:item.name,description:item.tags,source:'虚构示例 · 图片',note:'生成新图在完整版可用。',
+      status:'ready',bucket:'done',created_at:item.created_at,updated_at:item.created_at,
+      count:1,files:[{id:item.id,name:item.name}]});
+  }
+  return rows.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+}
+function demoTasks(query){
+  let rows=demoTaskRows();
+  if(query.get('task')){
+    const row=rows.find(x=>x.key===query.get('task'));
+    if(!row)throw new Error('示例任务已变动，请刷新任务列表。');
+    return row;
+  }
+  const kind=query.get('kind'), status=query.get('status'), q=(query.get('q')||'').trim().toLowerCase();
+  rows=rows.filter(item=>(!kind||kind===item.kind)&&[item.id,item.title,item.source,taskKinds[item.kind]].join(' ').toLowerCase().includes(q));
+  const counts={all:rows.length,active:0,review:0,failed:0,done:0};
+  for(const row of rows)counts[row.bucket]++;
+  if(status)rows=rows.filter(row=>row.bucket===status);
+  const pages=Math.max(1,Math.ceil(rows.length/20));
+  const page=Math.min(pages,Math.max(1,parseInt(query.get('page'),10)||1));
+  return {counts,page,pages,items:rows.slice(20*(page-1),20*page).map(({description,files,...row})=>row)};
+}
+
+/* 只对本浏览器已保存的记录计数，演示任务不计入真实的 AI 生成次数。 */
+function demoOperations(query){
+  const period=query.get('period')||'all', now=new Date();
+  const local=date=>new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const today=local(now), daily=['today','week','month'].includes(period);
+  const start={today,week:demoMoveDay(today,-((now.getDay()+6)%7)),month:today.slice(0,7)+'-01',year:today.slice(0,4)+'-01-01'}[period]||'';
+  const blank=()=>Object.fromEntries(operationMetrics.map(([key])=>[key,0]));
+  const counts=blank(),seen=new Map();
+  function add(key,items,dateKey='created_at'){
+    for(const item of items||[]){
+      const dt=new Date(item[dateKey]);
+      if(!Number.isFinite(+dt))continue;
+      const day=local(dt);
+      if(day>today||day<start)continue;
+      const at=day.slice(0,daily?10:7);
+      if(!seen.has(at))seen.set(at,blank());
+      seen.get(at)[key]++;counts[key]++;
+    }
+  }
+  add('contents',demoState.content); add('assets',demoState.assets); add('accounts',demoState.accounts);
+  add('plans',demoState.publications); add('conversations',demoState.assistant?.threads);
+  add('manual_publications',demoState.publications.filter(p=>p.status==='published'),'updated_at');
+  const trend=[], append=at=>trend.push({at,...(seen.get(at)||blank())});
+  if(daily){
+    for(let step=start;step<=today;step=demoMoveDay(step,1))append(step);
+  }else{
+    const first=period==='year'?start.slice(0,7):[...seen.keys()].sort()[0];
+    for(let i=23;first&&i>=0;i--){
+      const month=new Date(Date.UTC(now.getFullYear(),now.getMonth()-i,1)).toISOString().slice(0,7);
+      if(month>=first)append(month);
+    }
+  }
+  return {period,counts,trend,updated_at:now.toISOString()};
+}
+
+function demoMoveDay(day,delta){
+  return new Date(Date.parse(day+'T00:00:00Z')+delta*86400000).toISOString().slice(0,10);
+}
+function demoBeijingDate(stamp){
+  return new Date(Date.parse(stamp)+28800000).toISOString().slice(0,10);
+}
+function demoReportRows(days,today,stamp){
+  const empty={views:null,likes:null,comments:null,collects:null,shares:null,inquiries:null};
+  const rows=[];
+  function add(plan,doc,sample=null){
+    const entry=demoState.performance?.[plan.id];
+    const sampleDay=sample?demoMoveDay(today,-35):null;
+    const published_on=entry?.published_on||sampleDay;
+    const marked_on=sampleDay||demoBeijingDate(plan.updated_at);
+    const due=published_on?demoMoveDay(published_on,days):null;
+    const reading=entry?.samples[days];
+    const item={...empty,id:plan.id,content_id:doc.id,kind:doc.kind,platform:plan.platform,
+      title:sample?'【虚构示例】'+doc.title:entry?.title||doc.title,
+      account:sample?'示例账号':demoState.accounts.find(x=>x.id===plan.account_id)?.name||'',
+      example:!!sample,published_on,marked_on,due,url:entry?.url||'',revision:entry?.revision??null,
+      other_days:Object.keys(entry?.samples||{}).some(day=>Number(day)!==days),source:null};
+    if(reading)Object.assign(item,reading);
+    else if(sample&&!entry){
+      const scale={1:.4,3:.75,7:1,30:1.2}[days];
+      Object.keys(empty).forEach((k,i)=>item[k]=Math.round(sample[i]*scale));
+      item.source='虚构示例';item.updated_at=due+'T00:00:00+08:00';
+    }
+    item.interactions=[item.likes,item.comments,item.collects,item.shares].reduce((sum,n)=>sum==null||n==null?null:sum+n,0);
+    rows.push(item);
+  }
+  for(const plan of demoState.publications.filter(x=>x.status==='published')){
+    const doc=demoState.content.find(x=>x.id===plan.content_id);
+    if(doc)add(plan,doc);
+  }
+  // 只在没有已发布计划时展示示例，避免示例混入手动记录的排行和渠道均值。
+  if(!rows.length){
+    const examples=[[3140,162,28,71,15,9],[1890,96,12,47,34,6],[2400,125,42,84,19,13]];
+    const used=new Set();
+    for(const original of DEMO.state.content){
+      if(used.has(original.platform)||!examples.length||DEMO.state.publications.some(p=>p.content_id===original.id))continue;
+      const doc=demoExampleDraft(original);
+      if(!doc)continue;
+      used.add(doc.platform);
+      add({id:'sample-'+doc.id,platform:doc.platform},doc,examples.shift());
+    }
+  }
+  return rows;
+}
+function demoPerformance(data,stamp=new Date().toISOString()){
+  const days=data.days??7,today=demoBeijingDate(stamp);
+  if(![1,3,7,30].includes(days))throw new Error('请选择发布后第 1、3、7 或 30 天。');
+  const items=demoReportRows(days,today);
+  if(data.action==='report'){
+    const channels=[...new Set(items.map(x=>x.platform))].map(platform=>{
+      const group=items.filter(x=>x.platform===platform);
+      const channel={platform,total:group.length,recorded:group.filter(x=>x.source).length};
+      for(const key of ['views','interactions','inquiries','likes','comments','collects','shares']){
+        const numbers=group.map(x=>x[key]).filter(v=>v!=null);
+        channel[key]={count:numbers.length,avg:numbers.length?Math.round(10*numbers.reduce((a,b)=>a+b,0)/numbers.length)/10:null};
+      }
+      return channel;
+    });
+    return {days,today,items,channels};
+  }
+  if(data.action==='lookup'||data.use_radar)throw new Error('本机雷达匹配在完整版可用，网页演示可手动填写。');
+  if(data.action!=='save')throw new Error('无法识别的复盘操作。');
+  const item=items.find(x=>x.id===data.id);
+  if(!item)throw new Error('该作品已移出复盘，请刷新。');
+  if(item.revision!==(data.revision??null))throw new Error('复盘已在别处更新，请刷新后再录入。');
+  const url=String(data.url||'').trim(), published_on=data.published_on;
+  if(url||!item.example){
+    let dest;
+    try{dest=new URL(url)}catch{}
+    if(!dest||!/^https?:$/.test(dest.protocol)||!dest.hostname||dest.username||dest.password||dest.port==='0'||url.length>2000)
+      throw new Error('请填入不含账号、密码的 HTTP 或 HTTPS 作品链接。');
+    if(items.some(x=>x.id!==item.id&&x.url===url))throw new Error('此链接已关联另一条计划，请勿重复统计。');
+  }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(published_on)||!Number.isFinite(Date.parse(published_on))||
+    demoMoveDay(published_on,0)!==published_on||published_on>today)throw new Error('请核实实际发布日期，日期不能晚于今天。');
+  if(item.other_days&&(item.url!==url||item.published_on!==published_on))throw new Error('已有其他周期的读数，链接和发布日期需保持一致。');
+  const values={};
+  for(const key of ['views','likes','comments','collects','shares','inquiries']){
+    const n=data[key]??null;
+    if(n!==null&&(!Number.isSafeInteger(n)||n<0))throw new Error('读数请填写非负整数，未知请留空。');
+    values[key]=n;
+  }
+  const recorded=Object.values(values).some(x=>x!=null);
+  const due=demoMoveDay(published_on,days);
+  if(recorded&&due>today)throw new Error('观察日为 '+due+'，尚未到期。可先留空读数，仅保存链接。');
+  if(!recorded&&item.source&&!data.clear)throw new Error('请先确认清空这个周期的读数。');
+  const samples={...demoState.performance?.[item.id]?.samples};
+  if(recorded)samples[days]={...values,updated_at:stamp,source:item.example?'虚构示例 · 手动录入':'手动录入'};
+  else delete samples[days];
+  demoState.performance??={};
+  demoState.performance[item.id]={url,published_on,samples,revision:(item.revision||0)+1,title:item.title};
+  return {saved:true,recorded};
+}
+
+/* 网页体验版。仅在浏览器存储操作数据，保留旧版保存的草稿。 */
+function demoReload(){
+  const transient=demoState.assets.filter(a=>demoUploads.has(a.id));
+  demoFresh();
+  let kept;
+  try{kept=JSON.parse(localStorage.getItem(demoStore))}catch{throw new Error('无法读取当前浏览器的存储。请检查权限或导出文字。')}
+  if(kept){
+    for(const key of demoSaved)if(kept[key]!=null)demoState[key]=kept[key];
+    if(kept.asset_ids)demoState.assets=demoState.assets.filter(item=>kept.asset_ids.includes(item.id));
+  }else demoOpen();
+  demoState.assets.unshift(...transient);
+  for(const row of demoState.content)row.version??=1;
+}
+function demoReview(id){return demoState.content_reviews.find(r=>r.content_id===id)}
+function demoFiles(id){return demoState.attachments.filter(r=>r.content_id===id)}
+function demoRecord(row){
+  return {...row,review:demoReview(row.id),attachments:demoFiles(row.id)};
+}
+function checkDraftVersion(id,version){
+  const current=demoFind('content',id);
+  if(current.version!==version)throw Object.assign(new Error('这篇稿件在另一页更新了，请核对后再保存。'),{current:demoRecord(current)});
+  return current;
+}
+function rememberDraft(row,stamp){
+  const history=demoState.history[row.id]||[];
+  demoState.history[row.id]=[structuredClone(row),...history].slice(0,30);
+  row.version++;row.updated_at=stamp;
+  const review=demoReview(row.id);
+  if(review)Object.assign(review,{status:'pending',note:'',updated_at:stamp});
+}
+function demoWriteContent(data,stamp){
+  const values={title:demoText(data.title,'标题'),kind:data.kind,platform:data.platform,prompt:data.prompt||'',body:data.body||'',
+    status:data.body?.trim()?'ready':'draft',error:'',brand_id:data.brand_id||'',constraints:data.constraints||'',
+    knowledge_ids:data.knowledge_ids||[],brand_keywords:data.brand_keywords||[]};
+  demoPreview({...data,...values});
+  if(data.id){
+    const row=checkDraftVersion(data.id,data.version);
+    if(data.autosave&&(demoReview(row.id)?.status==='approved'||demoState.publications.some(p=>p.content_id===row.id)))
+      throw new Error('该稿件已审核或已有计划，请手动确认保存。');
+    if(Object.keys(values).some(k=>JSON.stringify(row[k]??(Array.isArray(values[k])?[]:''))!==JSON.stringify(values[k]))){
+      rememberDraft(row,stamp);
+      Object.assign(row,values);
+    }
+    return demoRecord(row);
+  }
+  const item={...values,id:demoId(),version:1,created_at:stamp,updated_at:stamp};
+  demoState.content.unshift(item);
+  return item;
+}
+function demoWriting(action,data,stamp){
+  const {id}=data;
+  switch(action){
+    case 'brand':{
+      const name=demoText(data.name,'品牌名称');
+      if(demoState.brands.some(x=>x.id!==id&&x.name===name))throw new Error('已有同名品牌，请换一个名称。');
+      const row={...data,id:id||demoId(),name,updated_at:stamp};
+      if(id)demoFind('brands',id);
+      demoState.brands=[row,...demoState.brands.filter(x=>x.id!==row.id)];
+      return row;
+    }
+    case 'delete-brand':
+      demoState.brands=demoState.brands.filter(b=>b.id!==id);
+      for(const row of demoState.content)if(row.brand_id===id)row.brand_id='';
+      return {ok:true};
+    case 'knowledge':return demoFind('knowledge',id);
+    case 'status':return {items:demoState.content.filter(i=>data.ids.includes(i.id)).map(({id,status})=>({id,status}))};
+    case 'history':return {items:demoState.history[id]||[]};
+    case 'draft':return demoRecord(demoFind('content',id));
+    case 'preview':
+      if(id)checkDraftVersion(id,data.version);
+      return demoPreview(data);
+    case 'search':{
+      const term=data.term.toLowerCase();
+      const rows=data.scope==='content'?demoState.content:demoState.knowledge;
+      return {ids:rows.filter(row=>[row.title,row.body,row.prompt].join('\n').toLowerCase().includes(term)).map(row=>row.id)};
+    }
+    case 'pictures':{
+      const row=checkDraftVersion(id,data.version);
+      if(demoState.publications.some(p=>p.content_id===id))throw new Error('已有发布计划，请先另存副本。');
+      const prior=demoFiles(id).map(r=>r.id);
+      if(JSON.stringify(prior)!==JSON.stringify(data.previous))throw new Error('配图已更新，请重新核对。');
+      const ids=[...new Set(data.ids)];
+      if(ids.length>9)throw new Error('最多选 9 张图片。');
+      const items=ids.map(key=>{
+        const a=demoFind('assets',key);
+        if(!DEMO.media[key]||!a.mime.startsWith('image/'))throw new Error('网页配图仅支持演示素材。');
+        return {id:key,name:a.name,mime:a.mime,content_id:id};
+      });
+      if(JSON.stringify(prior)!==JSON.stringify(ids)){
+        rememberDraft(row,stamp);
+        demoState.attachments=demoState.attachments.filter(a=>a.content_id!==id).concat(items);
+      }
+      return {items,version:row.version};
+    }
+  }
+  throw new Error(demoFull);
+}
+function demoDelete(path){
+  const [table,id]=path.split('/');
+  if(!['content','assets','knowledge','accounts','publications'].includes(table))throw new Error(demoFull);
+  demoFind(table,id);
+  if(table==='assets'&&demoState.attachments.some(x=>x.id===id))throw new Error('请先解除稿件的配图关联。');
+  if(table==='content'){
+    demoState.publications=demoState.publications.filter(p=>{
+      if(p.content_id!==id)return true;
+      delete demoState.performance[p.id];return false;
+    });
+    demoState.attachments=demoState.attachments.filter(a=>a.content_id!==id);
+    delete demoState.history[id];
+  }
+  if(table==='publications')delete demoState.performance[id];
+  if(table==='accounts')demoState.publications.forEach(item=>{if(item.account_id===id)item.account_id=null;});
+  demoState[table]=demoState[table].filter(item=>item.id!==id);
+  return {ok:true};
+}
+const demoFetch=window.fetch.bind(window);
+window.fetch=async(input,options={})=>{
   if(typeof input!=='string'||!input.startsWith('/api/'))return demoFetch(input,options);
   const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json'}});
   const url=new URL(input,'https://demo.invalid');
   const path=url.pathname.slice(5);
   const method=(options.method||'GET').toUpperCase();
   const stamp=new Date().toISOString();
-  try {
-    if(method==='GET')return reply(demoRead(path,url.searchParams));
-    let result;
-    if(method==='DELETE') {
-      const [table,id]=path.split('/');
-      if(!['content','assets','knowledge','accounts','publications'].includes(table))throw new Error(demoFull);
-      demoFind(table,id);
-      demoState[table]=demoState[table].filter(item=>item.id!==id);
-      if(table==='content')demoState.publications=demoState.publications.filter(item=>item.content_id!==id);
-      if(table==='accounts')demoState.publications.forEach(item=>{if(item.account_id===id)item.account_id=null;});
-      result={ok:true};
-    } else if(path==='assets/stream')result=demoUpload(options,stamp);
-    else if(demoWrites[path])result=demoWrites[path](JSON.parse(options.body||'{}'),stamp);
-    else throw new Error(demoFull);
-    demoSave();
-    return reply(result);
-  } catch(error) {return reply({error:error.message},409);}
+  const handle=()=>{
+    try{
+      demoReload();
+      if(method==='GET')return reply(demoRead(path,url.searchParams));
+      let result,save=true;
+      const data=path==='assets/stream'||method==='DELETE'?{}:JSON.parse(options.body||'{}');
+      if(method==='DELETE')result=demoDelete(path);
+      else if(path==='assets/stream')result=demoUpload(options,stamp);
+      else if(path==='content')result=demoWriteContent(data,stamp);
+      else if(path==='content/review'){
+        checkDraftVersion(data.id,data.version);
+        const review=demoReview(data.id);
+        if(!review)throw new Error('未进入审核流程。');
+        Object.assign(review,{status:data.status,note:data.note,updated_at:stamp});result={ok:true};
+      }else if(path.startsWith('writing/')){
+        const action=path.slice(8);
+        save=['brand','delete-brand','pictures'].includes(action);
+        result=demoWriting(action,data,stamp);
+      }else if(path==='performance'){
+        save=data.action==='save';result=demoPerformance(data,stamp);
+      }else if(Object.hasOwn(demoWrites,path)){
+        if(path==='publications'){
+          const doc=checkDraftVersion(data.content_id,data.version);
+          const review=demoReview(doc.id);
+          if(!doc.body.trim()||doc.status==='generating'||(review&&review.status!=='approved'))throw new Error('请补充正文并先完成必要的审核。');
+          if(data.account_id&&demoFind('accounts',data.account_id).platform!==data.platform)throw new Error('账号与平台不一致。');
+        }
+        result=demoWrites[path](data,stamp);
+      }else throw new Error(demoFull);
+      if(save)demoSave();
+      return reply(result);
+    }catch(e){return reply({error:e.message,current:e.current},e.current?409:400)}
+  };
+  return method!=='GET'&&navigator.locks?navigator.locks.request('xinggui.web.demo.write',handle):handle();
 };
-/* 本机导出和示例出处没有真实地址 */
+/* 导出当前计划的文字，不向站点请求工作台接口。 */
 document.addEventListener('click',event=>{
-  const link=event.target.closest?.('a[href]');
-  const href=link?.getAttribute('href')||'';
+  const href=event.target.closest?.('a[href]')?.getAttribute('href')||'';
   if(!href.startsWith('/api/')&&!href.startsWith('https://example.com'))return;
   event.preventDefault();
-  toast(href.startsWith('/api/')?demoFull:'这是虚构示例，没有真实出处。');
+  if(!href.startsWith('/api/export/'))return toast(href.startsWith('/api/')?demoFull:'这是虚构示例，没有真实出处。');
+  try{
+    demoReload();
+    const plan=demoFind('publications',href.split('/').pop());
+    const doc=demoFind('content',plan.content_id);
+    const link=document.createElement('a');
+    link.download=doc.title.replace(/[\\/:*?"<>|]/g,'-')+'.md';
+    link.href=URL.createObjectURL(new Blob(['# '+doc.title+'\n\n'+doc.body+'\n'],{type:'text/markdown;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  }catch(e){toast(e.message)}
 },true);
+
+
 
 const assistantView = {panel:'chat', thread:null, pending:false, prompt:'', error:''};
 const phoneBridgeView={data:null,error:'',busy:false};
@@ -241,10 +598,10 @@ function assistantPage() {
         <div class="editor-title"><h2>${esc(thread?.title || profile.name)}</h2>${tag(state.settings.configured?'已配置 AI':'待连接 AI',state.settings.configured?'green':'')}</div>
         <div class="assistant-transcript" id="assistant-transcript" aria-live="polite">${messages || empty('这段会话还没有消息','可以询问写作、资料整理或运营思路。','','','spark')}</div>
         ${assistantView.error?`<p class="help-box error-box" role="alert">${esc(assistantView.error)}</p>`:''}
-        ${state.settings.configured?'':'<p class="help-box">配置模型后即可发送。 <button class="text-link" data-page="settings">去连接 AI</button></p>'}
+        ${state.settings.configured?'':'<p class="help-box">接入文字 AI 或安装本机模型后，就能发送。 <button class="text-link" data-page="settings">去接入 AI</button></p>'}
         <div class="field"><label for="assistant-prompt">消息</label><textarea id="assistant-prompt" maxlength="12000" ${disabled} placeholder="输入想问的内容…">${esc(assistantView.prompt)}</textarea></div>
         <div class="actions">${assistantView.pending ? '' : speechButton('assistant-prompt')}${button(assistantView.pending ? '正在回复…' : '发送消息','assistant-send', disabled,'primary')}</div>
-        <p class="privacy-note">${state.settings.provider==='local'?'当前消息和近期会话由本机模型处理。':'发送时会把当前消息和最近的会话内容交给你配置的 AI 服务。'}</p>
+        <p class="privacy-note">${state.settings.provider==='local'?'当前消息和近期会话由本机模型处理。':`发送时会把当前消息和最近的会话内容交给${esc(state.settings.provider_label||'你接入的 AI')}。`}</p>
       </section>
       <aside class="side-panel"><div class="editor-title"><h2>历史会话</h2>${button(icon('plus')+'新建会话','assistant-new',disabled,'small')}</div>
         <div class="assistant-history">${threadItems || '<p class="muted">暂无会话</p>'}</div>
@@ -302,7 +659,7 @@ async function assistantAction(action, el) {
     assistantView.pending = true;
     refreshAssistantView();
     try {
-      if (!state.settings.configured) throw new Error('请先在连接与设置中配置 AI 服务。');
+      if (!state.settings.configured) throw new Error('请先到“连接与设置”接入文字 AI，或安装本机模型。');
       if (!assistantView.thread) await assistantGetThread((await api('assistant/threads', {})).id);
       assistantView.thread = await api('assistant/reply', {id:assistantView.thread.id, question});
       assistantView.prompt = '';
@@ -320,18 +677,21 @@ const operationPeriods = [['all','全部'],['today','今日'],['week','本周'],
 const operationMetrics = [
   ['contents','新增内容'],['generation_success','AI 生成成功'],['generation_failed','AI 生成失败'],
   ['assets','导入素材'],['plans','新建发布计划'],['manual_publications','人工标记发布'],
-  ['confirmed_wechat_publications','公众号确认发布'],['accounts','添加账号资料'],['conversations','新增会话'],
+  ['confirmed_wechat_publications','公众号确认发布'],['confirmed_wordpress_publications','WordPress 确认发布'],
+  ['uncertain_publications','发布待核对'],['accounts','添加账号资料'],['conversations','新增会话'],
 ];
 const operationsRefreshMs = 60000;
 const operationView = {period:'all',data:null,request:null,loading:false,error:'',refreshAt:0};
 
 function operationsPage() {
+  const head = tabHead('跟踪创作和发布进度，在相同观察期比较已发布的作品。');
+  if (route.id === 'performance') return head + performancePage();
   const buttons = operationPeriods.map(([id,label]) => {
     const selected = operationView.period === id;
     return button(label,'operations-period',`data-id="${id}" aria-pressed="${selected}"`,selected?'subtle':'quiet');
   }).join('');
   if (!operationView.loading && Date.now() >= operationView.refreshAt) queueMicrotask(tickOperations);
-  return pageHead('运营数据','查看这个工作空间内的创作、生成和发布数据。') +
+  return head +
     `<div class="toolbar"><div class="button-tray" role="group" aria-label="统计时间范围">${buttons}</div>` +
     `<div class="actions"><span id="operations-refresh-status" class="section-note">${operationsRefreshStatus()}</span>${button('立即刷新','operations-refresh',`aria-disabled="${operationView.loading}"`)}</div></div>` +
     `<section id="operations-report" aria-label="统计结果" aria-busy="${operationView.loading}">${operationsReport()}</section>`;
@@ -355,7 +715,9 @@ function operationsReport() {
     return warning + `<div class="wide-empty">${empty('当前时间范围内暂无统计数据','可切换日期范围或重新加载。','operations-refresh','重新加载','clock')}</div>`;
   }
   const figures = operationMetrics.map(([key,label]) => `<div class="metric"><span>${label}</span><strong>${result.counts[key] ?? 0}</strong></div>`).join('');
-  return `${warning}<div class="metric-grid">${figures}</div><div class="section-head"><h2>时间趋势</h2></div>
+  return `${warning}${operationGraph(result)}
+    <div class="section-head"><h2>工作区统计</h2><span class="section-note">待核对的任务不计入发布成功</span></div>
+    <div class="metric-grid">${figures}</div><div class="section-head"><h2>分期明细</h2></div>
     <div class="table-wrap"><table><thead><tr><th scope="col">时间</th>${operationMetrics.map(([,label])=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
     <tbody>${[...result.trend].reverse().map(row=>`<tr><th scope="row">${esc(row.at)}</th>${operationMetrics.map(([key])=>`<td>${row[key] ?? 0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
@@ -371,10 +733,12 @@ function updateOperationsReport() {
   });
   const refresh = $('[data-action="operations-refresh"]');
   refresh.setAttribute('aria-disabled',operationView.loading);
-  if (report.contains(document.activeElement)) refresh.focus();
+  const restoreTrendFocus = document.activeElement?.id === 'operation-trend-metric';
+  if (!restoreTrendFocus && report.contains(document.activeElement)) refresh.focus();
   $('#operations-refresh-status').textContent = operationsRefreshStatus();
   report.setAttribute('aria-busy',operationView.loading);
   report.innerHTML = operationsReport();
+  if (restoreTrendFocus) $('#operation-trend-metric')?.focus({preventScroll:true});
 }
 
 async function refreshOperations(period = operationView.period) {
@@ -410,7 +774,7 @@ function tickOperations() {
   if (route.page !== 'operations' || workspaceLocked || document.hidden || operationView.loading) return;
   const status = $('#operations-refresh-status');
   if (!status) return;
-  if (Date.now() >= operationView.refreshAt) refreshOperations();
+  if (Date.now() >= operationView.refreshAt && !$('#operations-report')?.contains(document.activeElement) && !$('.modal')) refreshOperations();
   else status.textContent = operationsRefreshStatus();
 }
 
@@ -565,8 +929,8 @@ function popularArchiveTable(result,entries) {
     · ${esc(result.category)} · 已留档原榜前 ${result.snapshot_count} 名（筛选后显示 ${entries.length} 条）。
     带 w 或亿的是来源页面显示的约数。</p>
     <div class="table-wrap"><table><thead><tr><th>原榜名次</th><th>作品标题摘要</th><th>账号</th><th>粉丝</th>
-    <th>点赞</th><th>转发</th><th>评论</th><th>榜单日期</th><th>留档日期</th></tr></thead><tbody>${entries.map(item=>`
-      <tr><td>${item.rank}</td><td>${radarWorkTitle(item)}</td><td>${esc(item.account)}</td>
+    <th>点赞</th><th>转发</th><th>评论</th><th>榜单日期</th><th>留档日期</th></tr></thead><tbody>${entries.map((item,index)=>`
+      <tr><td>${item.rank}</td><td>${radarWorkTitle(item)}<br>${button('用作选题','draft-topic',`data-index="${index}"`,'small quiet')}</td><td>${esc(item.account)}</td>
       <td>${esc(item.followers_display||'—')}</td><td>${esc(item.likes_display)}</td><td>${esc(item.shares_display||'—')}</td>
       <td>${esc(item.comments_display||'—')}</td><td>${esc(item.ranking_date)}</td><td>${esc(item.observed_date)}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -607,7 +971,7 @@ function radarPage() {
     const watched=state.radar_watches?.some(row=>row.platform===item.platform&&row.account===item.account);
     const monitor=showRange?`<td>${button(watched?'分析此文':'加入对标并拆解','radar-watch-from-ranking',`data-index="${index}"`,'small subtle')}</td>`:'';
     const value=item.baseline_date?radarPair(item):radarMetric(item.score,filters.view==='wechat-popular'&&item.reads_lower_bound);
-    return `<tr><td>${index+1}</td><td>${title}</td><td>${esc(item.account)}</td><td>${esc(item.category || '—')}</td>${showFollowers?`<td>${formatMetric(item.followers)}</td>`:''}<td>${value}</td>${showPublished?`<td>${esc(item.published_at)}</td>`:''}<td>${esc(item.observed_at)}</td><td>${radarSource(item)}</td>${monitor}</tr>`;
+    return `<tr><td>${index+1}</td><td>${title}<br>${button('用作选题','draft-topic',`data-index="${index}"`,'small quiet')}</td><td>${esc(item.account)}</td><td>${esc(item.category || '—')}</td>${showFollowers?`<td>${formatMetric(item.followers)}</td>`:''}<td>${value}</td>${showPublished?`<td>${esc(item.published_at)}</td>`:''}<td>${esc(item.observed_at)}</td><td>${radarSource(item)}</td>${monitor}</tr>`;
   }).join('')}</tbody></table></div>`) : `<div class="wide-empty">${empty(result?(accountView?'没有符合条件的公众号':'没有符合条件的作品'):'导入数据后查询榜单',emptyDetail,'','','search')}</div>`;
   const exportLink = entries.length ? `<a class="btn small" href="/api/radar/export?${attr(new URLSearchParams(filters))}">${icon('download')}导出结果</a>` : '';
   const actions = `<div class="actions">${button('抖音作品查询','radar-douyin-form')}${button('导入观测数据','radar-import','','primary')}</div>`;
@@ -1612,8 +1976,8 @@ function channelCreateForm(){
     <div class="field"><label for="channel-mode">任务操作</label><select id="channel-mode">${options(def.modes,def.modes[0])}</select></div></div>
     <div class="field"><label for="channel-criteria">${esc(def.condition)}</label><input id="channel-criteria" maxlength="400"></div>
     <div class="field"><label for="channel-body">话术或正文</label><textarea id="channel-body" maxlength="12000" rows="3"></textarea></div>
-    <div class="field"><label for="channel-targets">目标名单（制表符分隔的三列）</label><textarea id="channel-targets" maxlength="160000" rows="5"
-      placeholder="${attr(def.target)}&#9;来源记录&#9;授权依据"></textarea><small>可从表格复制三列，无需表头，每行一个目标。${kind==='wechat-contact'?'正式任务目标填写企业微信 external_userid。':kind==='moments-publish'?'正式任务目标填写已获授权的企业客户标签 ID（et 开头）。':kind==='moments-interact'?'正式查询目标填写实际朋友圈 moment_id。':kind==='wechat-add'?'正式渠道生成客户主动扫描的单人联系我二维码。':kind==='article-publish'?'WordPress 正式送审目标填写已配置的实际站点地址。':'使用脱敏引用即可。'}</small></div>
+    <div class="field"><label for="channel-targets">目标名单（每行三项：目标、来源、授权依据）</label><textarea id="channel-targets" maxlength="160000" rows="5"
+      placeholder="${attr(def.target)} | 来源记录 | 授权依据"></textarea><small>每行一个目标。可从表格复制三列，不要表头；手动填写时用竖线 | 隔开。${kind==='wechat-contact'?'正式任务目标填写企业微信 external_userid。':kind==='moments-publish'?'正式任务目标填写已获授权的企业客户标签 ID（et 开头）。':kind==='moments-interact'?'正式查询目标填写实际朋友圈 moment_id。':kind==='wechat-add'?'正式渠道生成客户主动扫描的单人联系我二维码。':kind==='article-publish'?'WordPress 正式送审目标填写已配置的实际站点地址。':'使用脱敏引用即可。'}</small></div>
     ${media?`<div class="field"><label for="channel-media">发布素材（最多九个）</label><select id="channel-media" multiple size="4">
        ${state.assets.filter(asset=>asset.mime.startsWith('image/')||asset.mime.startsWith('video/')).map(asset=>`<option value="${attr(asset.id)}">${esc(asset.name)}</option>`).join('')}</select></div>`:''}
     <div class="field-row"><div class="field"><label for="channel-start">最早执行时间</label><input id="channel-start" type="datetime-local" value="${channelDateInput()}"></div>
@@ -1916,7 +2280,7 @@ document.addEventListener('submit',event=>{
 
 
 const environmentLabels={workspace:'本机服务',browser:'当前浏览器',desktop_chrome:'桌面 Chrome',desktop_wechat:'桌面微信',
-  video:'视频组件',video_ai:'本机 AI 视频',speech:'语音组件',voice_ai:'本机声音克隆',local_ai:'本机模型',remote_ai:'外部 AI',douyin:'抖音授权',wechat:'公众号发布'};
+  video:'视频组件',video_ai:'本机 AI 视频',speech:'语音组件',voice_ai:'本机声音克隆',local_ai:'本机模型',remote_ai:'我的 AI 服务',douyin:'抖音授权',wechat:'公众号发布'};
 const environmentStatuses={ready:'已检测',missing:'待配置',error:'异常',configured:'已配置，待验证',disabled:'已关闭'};
 
 function environmentModal() {
@@ -1955,6 +2319,358 @@ async function browserEnvironment() {
 }
 
 
+/* 接入自己的 AI：保存服务、选择每种功能用哪个、测试连接 */
+const aiKinds = {
+  text:{name:'文字',uses:'写文案、AI 助理、智能体、客户回复、翻译',local:'本机模型（Qwen2.5 1.5B）',setup:'安装本地AI.cmd',work:'创作需求、对话和选中的知识'},
+  image:{name:'图片',uses:'通用图片、电商图片、模特换装',local:'本机模型（Stable Diffusion 1.5）',setup:'安装图片模型.cmd',work:'画面描述和参考图'},
+  video:{name:'视频',uses:'视频工坊里的“AI 视频生成”',local:'本机模型（Wan 2.1）',setup:'安装视频模型.cmd',work:'画面描述和参考图片'},
+  asr:{name:'语音转文字',uses:'语音输入、视频自动字幕',local:'本机模型（Whisper）',setup:'安装语音组件.cmd',work:'录音'},
+  tts:{name:'配音',uses:'素材混剪、数字人口播',local:'本机 Windows 语音',setup:'',work:'台词'},
+};
+const aiManual = '__manual';
+let aiPresets = null;
+let aiForm = null;
+
+const aiEngine = kind => state.ai?.engines?.[kind]||null;
+const aiKindList = kinds => kinds.map(kind=>aiKinds[kind].name).join('、');
+const aiShort = model => String(model).split('/').pop();
+/* 英文名字两边留空格，和中文排在一起才好认 */
+const aiSpaced = name => `${/^[\x21-\x7e]/.test(name)?' ':''}${esc(name)}${/[\x21-\x7e]$/.test(name)?' ':''}`;
+/* 各功能页共用的一句话：内容发到哪里、谁收费 */
+function aiCostText(kind) {
+  const engine=aiEngine(kind);
+  if(!engine)return '';
+  return engine.nearby?`${aiKinds[kind].work}由 ${esc(engine.host)} 上的程序处理，不会离开这台电脑或局域网。`:
+    `${aiKinds[kind].work}会发送到 ${esc(engine.host)}，费用由${aiSpaced(engine.name)}收取。`;
+}
+const aiCostNote = kind => aiEngine(kind)?`<p class="privacy-note">${aiCostText(kind)}</p>`:'';
+
+function aiRouteNote(kind) {
+  const engine=aiEngine(kind);
+  if(engine){
+    const note=aiCostText(kind);
+    if(kind!=='image'||engine.edits)return note;
+    return note+(state.ai.local.image?'这个服务不能读取参考图，改图和换装会用本机模型。':'这个服务不能读取参考图，改图和换装暂时不能用。');
+  }
+  if(state.ai.local[kind])return '';
+  return aiKinds[kind].setup?`本机还没安装。可以运行“${aiKinds[kind].setup}”，或接入自己的 AI。`:'这台电脑没有可用的 Windows 语音，可以接入自己的 AI。';
+}
+
+function aiRouteRow(kind) {
+  const {name,uses,local}=aiKinds[kind];
+  const chosen=state.ai.routes[kind];
+  const services=state.ai.services.filter(service=>service.ready.includes(kind));
+  const note=aiRouteNote(kind);
+  return `<div class="ai-route"><div><label for="ai-route-${kind}">${name}</label><p>${uses}</p></div>
+    <div class="field"><select id="ai-route-${kind}" data-ai-route="${kind}">
+      <option value="local" ${chosen==='local'?'selected':''}>${local}${state.ai.local[kind]?'':' · 未安装'}</option>
+      ${services.map(service=>`<option value="${attr(service.id)}" ${chosen===service.id?'selected':''}>${esc(service.name)} · ${esc(aiShort(service.models[kind]))}</option>`).join('')}
+    </select>${note?`<small>${note}</small>`:''}</div></div>`;
+}
+
+function aiServiceRow(service) {
+  const using=Object.keys(aiKinds).filter(kind=>state.ai.routes[kind]===service.id);
+  const kinds=Object.keys(aiKinds).filter(kind=>service.models[kind]);
+  const waiting=!service.ready.length;
+  return `<li class="ai-service"><div><h3>${esc(service.name)} ${waiting?tag('缺少 API Key','red'):using.length?tag('使用中','green'):tag('未使用')}</h3>
+    <p>${esc(service.host)} · 可以做${aiKindList(kinds)}</p></div>
+    <div class="actions">${button('测试','ai-check-open',`data-id="${attr(service.id)}" ${waiting?'disabled':''} aria-label="测试 ${attr(service.name)}"`,'small')}
+      ${button('编辑','ai-edit',`data-id="${attr(service.id)}" aria-label="编辑 ${attr(service.name)}"`,'small')}
+      ${button('删除','ai-delete',`data-id="${attr(service.id)}" aria-label="删除 ${attr(service.name)}"`,'small quiet danger')}</div></li>`;
+}
+
+function aiSettings() {
+  const {services}=state.ai;
+  return `<section class="settings-card"><div class="editor-title"><h2>我的 AI 服务</h2>${services.length?button(icon('plus')+'添加 AI 服务','ai-add','','small subtle'):''}</div>
+      ${services.length?`<ul class="ai-services">${services.map(aiServiceRow).join('')}</ul>`:
+        empty('还没有接入自己的 AI','选一家服务商，贴上密钥就能用。不接入时，继续使用本机模型。','ai-add','添加 AI 服务','spark')}</section>
+    <section class="settings-card"><h2>每种功能用哪个 AI</h2><p>可以混着用。本机模型在这台电脑上处理，不另外收费；自己的 AI 由服务商收费。</p>
+      ${Object.keys(aiKinds).map(aiRouteRow).join('')}
+      <p class="privacy-note">声音克隆、数字人口型、商品抠图和视频局部换物只在这台电脑上运行，不会交给 AI 服务。</p></section>`;
+}
+
+/* 添加与编辑 ============================================================== */
+const aiPreset = id => aiPresets.presets.find(preset=>preset.id===id);
+const aiModelKinds = preset => Object.keys(aiKinds).filter(kind=>preset.models[kind]);
+
+/* 按名字粗分模型列表，分不出来的都算文字模型 */
+function aiGuessKind(model) {
+  const name=model.toLowerCase();
+  if(/embed|rerank|bge-|moderation|guard|ocr/.test(name))return '';
+  if(/image-edit|kontext/.test(name))return 'edit';
+  if(/image|kolors|flux|seedream|cogview|stable-diffusion|sdxl|dall-e|banana/.test(name))return 'image';
+  if(/video|seedance|cogvideo|wan[\d.-]|hailuo|minimax-h|kling|sora|veo/.test(name))return 'video';
+  if(/asr|transcribe|whisper|sensevoice|paraformer/.test(name))return 'asr';
+  if(/tts|cosyvoice|speech|voice|audio/.test(name))return 'tts';
+  return 'text';
+}
+
+function aiModelField(name,label,choices,value,none='') {
+  const listed=[...new Set([...(value?[value]:[]),...choices])];
+  const field=`<input id="ai-${name}-manual" maxlength="150" aria-label="${label}（手动填写）" placeholder="服务商给出的完整模型名称" ${listed.length||none?'hidden':''}>`;
+  return `<div class="field"><label for="ai-${name}${listed.length||none?'':'-manual'}"><small>${label}</small></label>${listed.length||none?`<select id="ai-${name}" data-ai-model="${name}">
+    ${none?`<option value="">${none}</option>`:''}${listed.map(model=>`<option value="${attr(model)}" ${model===value?'selected':''}>${esc(model)}</option>`).join('')}
+    <option value="${aiManual}">手动填写…</option></select>`:''}${field}</div>`;
+}
+
+function aiChoices(preset,kind) {
+  const fetched=aiForm.fetched.filter(model=>aiGuessKind(model)===kind);
+  if(kind==='edit')return [...(Array.isArray(preset.edit)?preset.edit:[]),...fetched,...(preset.custom?aiForm.fetched.filter(model=>aiGuessKind(model)==='image'):[])];
+  return [...(preset.models[kind]||[]),...fetched];
+}
+
+function aiKindFields(preset,values) {
+  return aiModelKinds(preset).map(kind=>{
+    const on=kind in values.models;
+    const choices=aiChoices(preset,kind);
+    let details=aiModelField(kind,kind==='image'&&Array.isArray(preset.edit)?'画新图的模型':'模型',choices,values.models[kind]||(preset.custom?'':choices[0]||''));
+    if(kind==='image'&&Array.isArray(preset.edit))
+      details+=aiModelField('edit','改图和换装的模型',aiChoices(preset,'edit'),values.models.edit??(aiForm.service?.models.image?'':preset.edit[0]||''),'不使用，只画新图');
+    if(kind==='tts')details+=preset.voices?`<div class="field"><label for="ai-voice"><small>音色</small></label><select id="ai-voice">
+      ${Object.entries({...(values.voice&&!preset.voices[values.voice]?{[values.voice]:values.voice}:{}),...preset.voices}).map(([id,name])=>`<option value="${attr(id)}" ${id===values.voice?'selected':''}>${esc(name)}</option>`).join('')}</select></div>`:
+      `<div class="field"><label for="ai-voice"><small>音色名称</small></label><input id="ai-voice" maxlength="120" value="${attr(values.voice||'')}" placeholder="例如 alloy"></div>`;
+    return `<div class="ai-kind"><label class="check-chip"><input type="checkbox" data-ai-kind="${kind}" ${on?'checked':''}>${aiKinds[kind].name}</label>
+      <div class="field-row" ${on?'':'hidden'}>${details}</div></div>`;
+  }).join('');
+}
+
+function aiAddressField(preset,values) {
+  return `<div class="field"><label for="ai-address">服务地址</label><input id="ai-address" type="url" maxlength="500" value="${attr(values.base_url)}" placeholder="https://你的服务地址/v1">
+    <small>${preset.custom?'需要兼容 OpenAI 格式，通常填到 /v1 为止。':''}这台电脑和局域网里的服务可以用 http，其他要用 https。</small></div>`;
+}
+
+function aiFormBody(values) {
+  const preset=aiPreset(aiForm.preset);
+  const saved=aiForm.service?.has_key;
+  const console=`<a href="${attr(preset.console)}" target="_blank" rel="noopener">${esc(preset.name)}${preset.keyless?'':' 后台'}</a>`;
+  const key=`<div class="field"><label for="ai-key">API Key（密钥）${preset.keyless||preset.custom?' <small>没有可以不填</small>':''}</label>
+    <input id="ai-key" type="password" maxlength="2000" autocomplete="new-password" spellcheck="false" value="${attr(values.api_key)}" placeholder="${saved?'已保存，不改就留空':'粘贴密钥'}">
+    <small>${preset.console&&!preset.keyless?`在 ${console} 创建和管理。${esc(preset.hint||'')}`:''}保存时会在这台电脑上加密，页面上不会再显示。</small></div>`;
+  const name=`<div class="field"><label for="ai-name">名称</label><input id="ai-name" maxlength="40" value="${attr(values.name)}" placeholder="${attr(preset.name)}"></div>`;
+  return `${preset.keyless&&!aiForm.service?`<p class="help-box">先安装并打开 ${console}，下载一个模型，再点下面的“读取可用模型”。</p>`:''}
+    ${preset.custom?`<div class="field-row">${name}</div>${aiAddressField(preset,values)}`:''}
+    ${preset.keyless?'':key}
+    <fieldset class="ai-kinds"><legend>用它来做什么</legend>
+      <div class="actions"><span class="muted">勾选后，这项功能就改用这个服务。</span>${button('读取可用模型','ai-models','','small')}</div>
+      ${aiKindFields(preset,values)}</fieldset>
+    ${preset.custom?'':moreSettings('ai','更多设置',preset.watermark?'名称、服务地址、AI 标识':preset.keyless?'名称、服务地址、密钥':'名称、服务地址',`${name}${aiAddressField(preset,values)}${preset.keyless?key:''}
+      ${preset.watermark?`<div class="field">${studioCheck('ai-watermark',values.watermark,'保留图片和视频上的 AI 生成标识')}<small>国内平台要求标明 AI 生成的内容，建议保留。</small></div>`:''}`)}
+    ${preset.keyless?'':'<p class="privacy-note">使用时，你填写的内容、参考图或录音会发送到这个服务，费用由服务商收取。</p>'}`;
+}
+
+function aiBlankValues(preset) {
+  const models={};
+  for(const kind of aiModelKinds(preset)){
+    const free=!state.ai.engines[kind];
+    if(free&&(['text','image'].includes(kind)||!state.ai.local[kind])&&(preset.models[kind].length||kind==='text'))models[kind]=preset.models[kind][0]||'';
+  }
+  if(!Object.keys(models).length){const kind=aiModelKinds(preset)[0];models[kind]=preset.models[kind][0]||'';}
+  return {name:'',base_url:preset.base_url,api_key:'',models,voice:Object.keys(preset.voices||{})[0]||'',watermark:true};
+}
+
+async function aiOpenForm(service=null) {
+  aiPresets||=await api('ai/presets',null,'GET');
+  aiForm={service,preset:service?.preset||'siliconflow',fetched:[]};
+  const groups=[...new Set(aiPresets.presets.map(preset=>preset.group))];
+  const picker=service?'':`<div class="field"><label for="ai-preset">服务商</label><select id="ai-preset">${groups.map(group=>`<optgroup label="${attr(group)}">
+    ${aiPresets.presets.filter(preset=>preset.group===group).map(preset=>`<option value="${preset.id}">${esc(preset.name)}${preset.custom?'（兼容 OpenAI 格式）':group==='多种功能'?`（${aiKindList(aiModelKinds(preset))}）`:''}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+  const values=service?{...service,api_key:''}:aiBlankValues(aiPreset(aiForm.preset));
+  modal(service?`编辑“${esc(service.name)}”`:'添加 AI 服务',`${picker}<div id="ai-form">${aiFormBody(values)}</div><p id="ai-status" class="muted" role="status"></p>`,
+    button('取消','close-modal')+button('直接保存','ai-save','','quiet')+button('测试并保存','ai-test-save','','primary'),true);
+}
+
+function aiModelValue(name) {
+  const select=$('#ai-'+name);
+  return (select&&select.value!==aiManual?select.value:$(`#ai-${name}-manual`).value).trim();
+}
+
+function aiReadForm() {
+  const models={};
+  for(const box of $$('[data-ai-kind]')){
+    if(!box.checked)continue;
+    const kind=box.dataset.aiKind;
+    models[kind]=aiModelValue(kind);
+    if(kind==='image'&&$('#ai-edit-manual'))models.edit=aiModelValue('edit');
+  }
+  return {id:aiForm.service?.id||'',preset:aiForm.preset,name:$('#ai-name').value,base_url:$('#ai-address').value,api_key:$('#ai-key').value,
+    models,voice:$('#ai-voice')?.value||'',watermark:$('#ai-watermark')?.checked??true};
+}
+
+/* 错误紧贴要改的格子，光标也跳过去；说不清是哪一格时，写在按钮上方 */
+function aiShowError(message,field) {
+  aiClearErrors();
+  const box=field?.closest('.field')||field?.closest('.ai-kind');
+  if(!box||!field.offsetParent){
+    $('.modal-error').textContent=message;
+    $('.modal-error').scrollIntoView({block:'center'});
+    return true;
+  }
+  box.insertAdjacentHTML('beforeend',`<p class="field-error" role="alert">${esc(message)}</p>`);
+  field.setAttribute('aria-invalid','true');
+  field.focus();
+  box.scrollIntoView({block:'center'});
+  return true;
+}
+
+function aiClearErrors() {
+  $$('.modal .field-error').forEach(item=>item.remove());
+  $$('.modal [aria-invalid]').forEach(item=>item.removeAttribute('aria-invalid'));
+  $('.modal-error').textContent='';
+}
+
+const aiServerError = message => aiShowError(message,message.includes('API Key')?$('#ai-key'):message.includes('服务地址')&&!message.includes('模型')?$('#ai-address'):null);
+
+/* 提交前在页面上先查漏 */
+function aiFormProblem(values) {
+  const preset=aiPreset(values.preset);
+  const show=aiShowError;
+  if(!values.base_url.trim())return show('请填写服务地址。',$('#ai-address'));
+  if(!values.api_key.trim()&&!aiForm.service?.has_key&&!preset.keyless&&!preset.custom)return show('请粘贴这个服务商的 API Key。',$('#ai-key'));
+  const kinds=Object.keys(values.models).filter(kind=>kind!=='edit');
+  if(!kinds.length)return show('请至少勾选一项功能。',$('[data-ai-kind]'));
+  const missing=kinds.find(kind=>!values.models[kind]);
+  if(missing)return show(`请填写${aiKinds[missing].name}模型的名称，或点“读取可用模型”来选。`,$(`#ai-${missing}-manual`));
+  return false;
+}
+
+function aiBusy(on,message='') {
+  $$('.modal-footer .btn,[data-action="ai-models"]').forEach(item=>{if(item.dataset.action!=='close-modal')item.disabled=on;});
+  $('#ai-status').innerHTML=message?`${on?'<span class="spinner"></span>':''}${esc(message)}`:'';
+}
+
+async function aiSubmit(test) {
+  const values=aiReadForm();
+  const dialog=$('.modal');
+  aiClearErrors();
+  if(aiFormProblem(values))return;
+  aiBusy(true,test?'正在连接，通常要几秒…':'正在保存…');
+  try {
+    if(test)await api('ai/test',values);
+    if(!dialog.isConnected)return;
+    const {service}=await api('ai/services',values);
+    closeModal();
+    await aiReload();
+    const using=Object.keys(aiKinds).filter(kind=>state.ai.routes[kind]===service.id);
+    toast(`${test?'连接正常，':''}“${service.name}”已保存。${using.length?`${aiKindList(using)}现在用它。`:''}`);
+  } catch(error) {
+    if(!dialog.isConnected)return;
+    aiBusy(false);
+    aiServerError(error.message);
+  }
+}
+
+async function aiFetchModels(el) {
+  const values=aiReadForm();
+  aiClearErrors();
+  aiBusy(true,'正在读取模型列表…');
+  try {
+    const {models}=await api('ai/models',values);
+    if(!el.isConnected)return;
+    aiForm.fetched=models;
+    const preset=aiPreset(aiForm.preset);
+    const found=aiModelKinds(preset).filter(kind=>models.some(model=>aiGuessKind(model)===kind));
+    for(const kind of Object.keys(values.models))if(!values.models[kind]&&kind!=='edit')values.models[kind]=models.find(model=>aiGuessKind(model)===kind)||'';
+    $$('.ai-kind',$('#ai-form')).forEach(row=>row.remove());
+    $('.ai-kinds').insertAdjacentHTML('beforeend',aiKindFields(preset,values));
+    aiBusy(false,`读到 ${models.length} 个模型${found.length?`，已放进${aiKindList(found)}的选项里`:''}。`);
+  } catch(error) {
+    if(!el.isConnected)return;
+    aiBusy(false);
+    aiServerError(error.message);
+  }
+}
+
+/* 换了服务后，图片和视频页面要重新确认能用什么 */
+async function aiReload() {
+  imageStudio.mode=null;
+  studio.jobs=null;
+  dirty=false;
+  await load();
+}
+
+/* 测试 ==================================================================== */
+const aiChecks={text:['测试','正在提问…'],image:['生成一张测试图','正在生成，通常要 10 到 60 秒…'],video:['检查密钥','正在检查…'],
+  asr:['测试','正在识别…'],tts:['试听','正在配音…']};
+
+function aiCheckModal(service) {
+  modal(`测试“${esc(service.name)}”`,`<p class="muted">每次测试都会真实调用一次服务。图片按一张收费，视频只检查密钥，不会生成。</p>
+    <ul class="ai-services ai-checks">${Object.keys(aiKinds).filter(kind=>service.models[kind]).map(kind=>`<li class="ai-service"><div><h3>${aiKinds[kind].name}</h3><p>${esc(service.models[kind])}</p>
+      <div class="ai-result" data-ai-result="${kind}" role="status"></div></div>
+      <div class="actions">${button(aiChecks[kind][0],'ai-check',`data-id="${attr(service.id)}" data-kind-name="${kind}"`,'small')}</div></li>`).join('')}</ul>`,
+    button('关闭','close-modal'),true);
+}
+
+async function aiCheck(el) {
+  const kind=el.dataset.kindName;
+  const box=$(`[data-ai-result="${kind}"]`);
+  el.disabled=true;
+  box.innerHTML=`<p><span class="spinner"></span>${aiChecks[kind][1]}</p>`;
+  try {
+    const result=await api('ai/test',{id:el.dataset.id,capability:kind});
+    const {preview}=result;
+    box.innerHTML=`<p>${tag('正常','green')} ${esc(result.message)} <span class="muted">用时 ${result.seconds} 秒</span></p>
+      ${preview?.kind==='image'?`<img src="${attr(preview.url)}" alt="测试图">`:preview?.kind==='audio'?`<audio controls src="${attr(preview.url)}" aria-label="配音试听"></audio>`:''}`;
+  } catch(error) {
+    box.innerHTML=`<p class="help-box error-box">${esc(error.message)}</p>`;
+  } finally {el.disabled=false;}
+}
+
+async function aiAction(action,el) {
+  const service=state.ai.services.find(item=>item.id===el.dataset.id);
+  if(action==='ai-add')return aiOpenForm();
+  if(action==='ai-edit'&&service)return aiOpenForm(service);
+  if(action==='ai-save'||action==='ai-test-save')return aiSubmit(action==='ai-test-save');
+  if(action==='ai-models')return aiFetchModels(el);
+  if(action==='ai-check-open'&&service)return aiCheckModal(service);
+  if(action==='ai-check')return aiCheck(el);
+  if(action==='ai-delete'&&service){
+    const using=Object.keys(aiKinds).filter(kind=>state.ai.routes[kind]===service.id);
+    return confirmModal('删除这个 AI 服务？',`“${service.name}”和它的密钥会从这台电脑删除。${using.length?`${aiKindList(using)}会改回本机模型。`:''}`,'删除',async()=>{
+      await api('ai/services/delete',{id:service.id});
+      await aiReload();
+      toast('AI 服务已删除。');
+    },{danger:true});
+  }
+}
+
+document.addEventListener('input',event=>{
+  if(event.target.getAttribute?.('aria-invalid')&&event.target.closest('#ai-form'))aiClearErrors();
+});
+document.addEventListener('change',async event=>{
+  const target=event.target;
+  if(target.id==='ai-preset'){
+    const key=$('#ai-key').value;
+    aiForm.preset=target.value;
+    aiForm.fetched=[];
+    aiClearErrors();
+    $('#ai-status').textContent='';
+    $('#ai-form').innerHTML=aiFormBody({...aiBlankValues(aiPreset(target.value)),api_key:key});
+    return;
+  }
+  if(target.dataset.aiKind)return target.closest('.ai-kind').querySelector('.field-row').hidden=!target.checked;
+  if(target.dataset.aiModel){
+    const manual=$(`#ai-${target.dataset.aiModel}-manual`);
+    manual.hidden=target.value!==aiManual;
+    if(!manual.hidden)manual.focus();
+    return;
+  }
+  if(target.dataset.aiRoute){
+    const kind=target.dataset.aiRoute;
+    target.disabled=true;
+    try {
+      await api('ai/routes',{capability:kind,service:target.value});
+      await aiReload();
+      const engine=aiEngine(kind);
+      toast(engine?`${aiKinds[kind].name}现在用“${engine.name}”。`:`${aiKinds[kind].name}改回${aiKinds[kind].local}。`);
+      $('#ai-route-'+kind)?.focus();
+    } catch(error) {
+      toast(error.message);
+      render();
+    }
+  }
+});
+
+
 const studioModes = {presenter:'真人视频包装',news:'新闻体视频',montage:'素材混剪'};
 const studioModeLabels={...studioModes,ai:'AI 视频生成','remix-ai':'AI 局部换物',avatar:'数字人口播'};
 const studioThemes = {ink:'蓝灰简报',editorial:'深色字幕',news:'蓝色新闻条'};
@@ -1967,7 +2683,7 @@ const studio = {
   config:{title:'',mode:'news',theme:'news',ratio:'16:9',resolution:1080,clips:[newScene()],
     music_id:'',presenter:'',role:'',show_title:true,watermark:false,fade:true,shuffle:false,copies:1,
     auto_subtitles:false,auto_match:false,keywords:'',producer:'',produce_id:'',duration:0,voice:'none'},
-  jobs:null, available:false, speech:false, ai:false, filter:'all', error:'', loading:null, submitting:false,
+  jobs:null, available:false, speech:false, ai:false, engine:null, filter:'all', error:'', loading:null, submitting:false,
 };
 
 function studioOptions(values, selected) {
@@ -2020,13 +2736,17 @@ function videoHistory() {
   const tabs = Object.entries(filters).map(([id,label]) => button(label,'video-filter',`data-id="${id}"`,studio.filter===id?'small subtle':'small quiet')).join('');
   const jobs = studio.jobs?.filter(job => studio.filter==='all'||job.status===studio.filter||(studio.filter==='queued'&&job.status==='rendering')) || [];
   const cards = jobs.map(job => {
+    const remote = job.config.remote_label;
+    const working = remote&&{queued:['排队中','blue'],rendering:['服务商生成中','blue'],failed:['生成失败','red']}[job.status];
     const files = job.files.map(file => `<div class="studio-result"><video controls playsinline preload="metadata" src="${demoFile(file.id)}" aria-label="${attr(file.name)}"></video><div class="actions"><a class="btn small" href="${demoFile(file.id)}" download="${attr(file.name)}">${icon('download')}下载 MP4</a>
       ${job.status==='approved'?button('编辑发布文案','video-draft',`data-id="${job.id}" data-asset="${file.id}"`,'small subtle'):''}</div></div>`).join('');
-    return `<article class="studio-job"><div class="studio-job-head"><div><h3>${esc(job.title)}</h3><p class="muted">${esc(studioModeLabels[job.mode])} · ${fmtDate(job.created_at)}</p></div>${tag(...(videoStates[job.status] || ['未知','']))}</div>
-      ${job.error?`<p class="help-box error-box" role="alert">${esc(job.error)}</p>`:''}${files}
-      <div class="actions">${['review','approved','rejected'].includes(job.status)?
+    const finished = ['review','approved','rejected'].includes(job.status);
+    return `<article class="studio-job"><div class="studio-job-head"><div><h3>${esc(job.title)}</h3><p class="muted">${esc(studioModeLabels[job.mode])}${remote?` · ${esc(remote)}`:''} · ${fmtDate(job.created_at)}</p></div>${tag(...(working || videoStates[job.status] || ['未知','']))}</div>
+      ${job.error?`<p class="help-box error-box" role="alert">${esc(job.error)}</p>`:''}${files||(finished?'<p class="muted">成片已从素材库删除。</p>':'')}
+      <div class="actions">${finished&&files?
         `${job.status!=='approved'?button('通过审核','video-review',`data-id="${job.id}" data-status="approved"`,'small subtle'):''}
          ${job.status!=='rejected'?button('驳回','video-review',`data-id="${job.id}" data-status="rejected"`,'small quiet'):''}`:''}
+        ${job.status==='failed'&&job.config.remote_tasks?button('取回结果','video-resume',`data-id="${job.id}"`,'small subtle'):''}
         ${job.mode==='avatar'?'<button type="button" class="btn small quiet" data-page="avatar">查看数字人</button>':
           job.mode==='remix-ai'?button('打开改编项目','video-open-remix',`data-id="${job.config.project_id}"`,'small quiet'):
           ['failed','review','approved','rejected'].includes(job.status)?button('复制设置','video-copy',`data-id="${job.id}"`,'small quiet'):''}
@@ -2051,8 +2771,9 @@ function videoPage() {
       <div class="field"><label for="studio-resolution">分辨率</label><select id="studio-resolution">${studioOptions({720:'720p',1080:'1080p'},String(config.resolution))}</select></div></div>
     <div class="section-head"><h2>画面与字幕</h2><span class="section-note">共 ${config.clips.length} 段，最多 12 段</span></div>
     <p class="privacy-note" style="margin:0 0 12px">图片和视频从素材库选择。${config.mode==='presenter'?'第一段请选口播视频。':''}</p>
-    <div class="actions studio-options ${config.mode==='presenter'?'':'hidden'}">${studioCheck('studio-auto-subtitles',config.auto_subtitles,'本机自动字幕')}${studioCheck('studio-auto-match',config.auto_match,'按素材标签匹配画中画')}${!studio.speech?'<span class="section-note">自动字幕需安装语音组件</span>':''}</div>
-    <div class="field ${config.mode==='montage'?'':'hidden'}"><label for="studio-voice">AI 配音</label><select id="studio-voice">${studioOptions({none:'保留素材原声',zh:'本机中文女声',en:'本机英语女声'},config.voice||'none')}</select><div class="actions">${button('用智能体生成分镜','video-storyboard','','small subtle')}</div></div>
+    <div class="actions studio-options ${config.mode==='presenter'?'':'hidden'}">${studioCheck('studio-auto-subtitles',config.auto_subtitles,'自动字幕')}${studioCheck('studio-auto-match',config.auto_match,'按素材标签匹配画中画')}${!studio.speech?'<span class="section-note">自动字幕需要安装语音组件，或接入语音转文字 AI</span>':''}</div>
+    ${config.mode==='presenter'&&aiEngine('asr')?`<p class="privacy-note" style="margin:-8px 0 16px">自动字幕使用${esc(aiEngine('asr').label)}。${aiCostText('asr')}</p>`:''}
+    <div class="field ${config.mode==='montage'?'':'hidden'}"><label for="studio-voice">AI 配音</label><select id="studio-voice">${studioOptions({none:'保留素材原声',...ownVoice(),zh:'本机中文女声',en:'本机英语女声'},config.voice||'none')}</select>${aiEngine('tts')?`<small>选“我的 AI 配音”时，${aiCostText('tts')}</small>`:''}<div class="actions">${button('用智能体生成分镜','video-storyboard','','small subtle')}</div></div>
     ${videoScenes()}
     <div class="field">${button(icon('plus')+'添加片段','video-add',config.clips.length>=12?'disabled':'')}</div>
     ${moreSettings('video','更多设置',config.mode==='news'?'人物、配乐、显示选项、批量出片、AI 标识':'配乐、显示选项',`
@@ -2087,23 +2808,34 @@ function captureStudio() {
     narration:$(`#studio-narration-${index}`).value}));
 }
 
+const ownVoice = () => aiEngine('tts')?{ai:`我的 AI 配音 · ${aiEngine('tts').name}`}:{};
+
 function videoAIForm(config = {}) {
   const files = state.assets;
   const images = files.filter(asset=>/^image\//.test(asset.mime)&&/\.(png|jpe?g|webp)$/i.test(asset.name));
   const videos = files.filter(asset=>/^video\//.test(asset.mime)&&/\.(mp4|mov|webm)$/i.test(asset.name));
   const sounds = files.filter(asset=>/^audio\//.test(asset.mime)&&/\.(mp3|wav)$/i.test(asset.name));
-  modal('AI 视频生成',`<p class="help-box ${studio.ai?'':'error-box'}">${studio.ai?'本机模型生成 1 至 3 秒的短片。参考图片和视频可选，声音作为成片配乐。':'请运行“安装视频组件.cmd”和“安装视频模型.cmd”，完成后重新打开此窗口。'}</p>
+  const own = studio.engine;
+  const seconds = (own?own.seconds:[1,2,3,4,5]).map(String);
+  const sizes = own?own.sizes:[256,320];
+  const keep = (list,value,fallback) => list.map(String).includes(String(value))?String(value):String(fallback);
+  const intro = own?`使用${aiSpaced(own.label)}。通常要等 1 到 10 分钟，可以先去做别的。`:
+    studio.ai?'本机模型生成 1 至 5 秒的短片。参考图片和视频可选，声音作为成片配乐。':
+    `请运行“安装视频组件.cmd”和“安装视频模型.cmd”，或者<button type="button" class="text-link" data-action="configure-ai">接入自己的视频 AI</button>。`;
+  modal('AI 视频生成',`<p class="help-box ${studio.ai?'':'error-box'}">${intro}</p>
     <div class="field"><label for="video-ai-title">任务标题</label><input id="video-ai-title" maxlength="120" value="${attr(config.title||'')}"></div>
     <div class="field"><label for="video-ai-prompt">画面描述</label><textarea id="video-ai-prompt" maxlength="2400" rows="3" placeholder="描述物体、动作和镜头，例如一只蓝色纸风车在桌上缓慢转动。">${esc(config.prompt||'')}</textarea></div>
-    <div class="field-row"><div class="field"><label for="video-ai-ratio">画面比例</label><select id="video-ai-ratio">${options(['1:1','16:9','9:16'],config.ratio||'1:1')}</select></div>
-    <div class="field"><label for="video-ai-resolution">模型推理短边</label><select id="video-ai-resolution">${options(['256','320'],String(config.resolution||256))}</select></div></div>
-    <div class="field-row"><div class="field"><label for="video-ai-duration">出片时长（秒）</label><select id="video-ai-duration">${options(['1','2','3','4','5'],String(config.duration||1))}</select></div>
+    <div class="field-row"><div class="field"><label for="video-ai-ratio">画面比例</label><select id="video-ai-ratio">${options(['16:9','9:16','1:1'],config.ratio||(own?'9:16':'1:1'))}</select></div>
+    <div class="field"><label for="video-ai-resolution">${own?'清晰度':'模型推理短边'}</label><select id="video-ai-resolution">${studioOptions(Object.fromEntries(sizes.map(size=>[size,own?size+'p':String(size)])),keep(sizes,config.resolution,own?sizes[Math.min(1,sizes.length-1)]:256))}</select></div></div>
+    <div class="field-row"><div class="field"><label for="video-ai-duration">出片时长（秒）</label><select id="video-ai-duration">${options(seconds,keep(seconds,config.duration,seconds.includes('5')&&own?5:seconds[0]))}</select></div>
     <div class="field"><label for="video-ai-copies">出片数量</label><select id="video-ai-copies">${options(['1','2'],String(config.copies||1))}</select></div></div>
-    <div class="field"><label for="video-ai-output">MP4 导出短边</label><select id="video-ai-output">${studioOptions({0:'保留推理尺寸',480:'480 像素',720:'720 像素',1080:'1080 像素'},String(config.resolution?config.output||0:720))}</select><small>选择更大的导出尺寸时，程序放大模型画面并保留完整构图。</small></div>
-    <div class="field"><label for="video-ai-image">参考图片</label><select id="video-ai-image">${mediaOptions(images,config.image_id,'无')}</select></div>
-    <div class="field"><label for="video-ai-video">参考视频</label><select id="video-ai-video">${mediaOptions(videos,config.video_id,'无')}</select></div>
+    ${own?'':`<div class="field"><label for="video-ai-output">MP4 导出短边</label><select id="video-ai-output">${studioOptions({0:'保留推理尺寸',480:'480 像素',720:'720 像素',1080:'1080 像素'},String(config.resolution?config.output||0:720))}</select><small>选择更大的导出尺寸时，程序放大模型画面并保留完整构图。</small></div>`}
+    <div class="field"><label for="video-ai-image">参考图片</label><select id="video-ai-image">${mediaOptions(images,config.image_id,'无')}</select>${own?'<small>作为视频的第一个画面，成片比例跟随图片。</small>':''}</div>
+    ${own?'':`<div class="field"><label for="video-ai-video">参考视频</label><select id="video-ai-video">${mediaOptions(videos,config.video_id,'无')}</select></div>`}
     <div class="field"><label for="video-ai-audio">成片配乐</label><select id="video-ai-audio">${mediaOptions(sounds,config.audio_id,'无')}</select></div>
-    ${studioCheck('video-ai-rights',false,'我有权使用所选参考素材与配乐')}`,
+    ${own?.sound?`<div class="field">${studioCheck('video-ai-sound',Boolean(config.sound),'让 AI 同时生成声音')}<small>部分服务商会加收费用。选了成片配乐时，用配乐代替。</small></div>`:''}
+    ${studioCheck('video-ai-rights',false,'我有权使用所选参考素材与配乐')}
+    ${own?`<p class="privacy-note">${aiCostText('video')}${own.nearby?'':'视频按条或按秒收费，提交前请确认时长和数量。'}</p>`:''}`,
     button('取消','close-modal')+button('开始生成','video-ai-submit',studio.ai?'':'disabled','primary'));
 }
 
@@ -2123,6 +2855,7 @@ async function refreshVideoJobs(force) {
     studio.available = value.available;
     studio.speech = value.speech;
     studio.ai = value.ai;
+    studio.engine = value.engine;
     studio.error = '';
     if (route.page==='video' && (first||force)) {
       captureStudio();
@@ -2130,6 +2863,7 @@ async function refreshVideoJobs(force) {
     } else if (route.page==='video' && changed) {
       const history = $('#studio-history');
       if (history) history.innerHTML = videoHistory();
+      freshen();
     }
   } catch (error) {
     studio.error = error.message;
@@ -2150,11 +2884,20 @@ async function videoAction(action, el) {
     if (route.page==='video') videoAIForm();
     return;
   }
+  if (action==='video-resume') {
+    el.disabled = true;
+    try {
+      await api('video/resume',{id:el.dataset.id});
+      await fetchVideoJobs();
+      toast('正在取回结果，不会重复收费。');
+    } finally { el.disabled = false; }
+    return;
+  }
   if (action==='video-ai-submit') {
-    const value = name => $(`#video-ai-${name}`).value;
+    const value = name => $(`#video-ai-${name}`)?.value??'';
     const fields = {title:value('title'),prompt:value('prompt'),ratio:value('ratio'),resolution:value('resolution'),output:value('output'),
       duration:value('duration'),copies:value('copies'),image_id:value('image'),video_id:value('video'),
-      audio_id:value('audio'),authorized:$('#video-ai-rights').checked};
+      audio_id:value('audio'),sound:Boolean($('#video-ai-sound')?.checked),authorized:$('#video-ai-rights').checked};
     const outlet = $('.modal-error');
     el.disabled = true;
     outlet.textContent = '';
@@ -2163,7 +2906,7 @@ async function videoAction(action, el) {
       if (el.isConnected) closeModal();
       studio.filter = 'all';
       await fetchVideoJobs();
-      toast('已提交本机视频生成任务。');
+      toast('已提交视频生成任务。');
     } catch(error) {
       outlet.textContent = error.message;
     } finally { el.disabled = false; }
@@ -2187,7 +2930,7 @@ async function videoAction(action, el) {
     try {
       const result=await api('agents/storyboard',{id:$('#storyboard-agent').value,title,topic:$('#storyboard-topic').value});
       config.title=title;
-      config.voice='zh';
+      config.voice=aiEngine('tts')?'ai':'zh';
       config.clips=result.clips;
       await load(false);
       closeModal();
@@ -2420,7 +3163,7 @@ function loadAvatars() {
     avatarView.error='';
     if(route.page!=='avatar')return;
     if(!before||before.available!==result.available||JSON.stringify(before.profiles)!==JSON.stringify(result.profiles))render();
-    else if(JSON.stringify(before.jobs)!==JSON.stringify(result.jobs))$('#avatar-jobs').innerHTML=avatarJobs();
+    else if(JSON.stringify(before.jobs)!==JSON.stringify(result.jobs)){$('#avatar-jobs').innerHTML=avatarJobs();freshen();}
   }).catch(error=>{
     avatarView.error=error.message;
     if(route.page==='avatar')render();
@@ -2446,7 +3189,8 @@ function avatarJobForm(profile,draft) {
   modal('新建数字人口播',`${character}
     <div class="field"><label for="avatar-title">视频标题</label><input id="avatar-title" maxlength="120" value="${attr(draft?.title||'')}"></div>
     <div class="field"><label for="avatar-script">口播台词</label><textarea id="avatar-script" maxlength="280" rows="4">${esc(draft?.body||'')}</textarea></div>
-    <div class="field"><label for="avatar-voice">口播配音</label><select id="avatar-voice">${studioOptions({zh:'本机中文女声',en:'本机英语女声',asset:'使用素材库配音'},'zh')}</select></div>
+    <div class="field"><label for="avatar-voice">口播配音</label><select id="avatar-voice">${studioOptions({...ownVoice(),zh:'本机中文女声',en:'本机英语女声',asset:'使用素材库配音'},aiEngine('tts')?'ai':'zh')}</select>
+      ${aiEngine('tts')?`<small>选“我的 AI 配音”时，${aiCostText('tts')}</small>`:''}</div>
     <div id="avatar-audio-fields" hidden><div class="field"><label for="avatar-audio">配音文件</label><select id="avatar-audio">${mediaOptions(audio,'','选择 WAV 或 MP3')}</select>
     <small>请使用与台词相符的配音。成片口型按上传的音频生成。</small></div>${studioCheck('avatar-audio-rights',false,'我有权使用所选配音文件')}</div>
     <p class="privacy-note">单段口播支持 0.5 至 20 秒。当前使用的 Wav2Lip 权重供非商业研究和评估。</p>`,
@@ -2843,6 +3587,7 @@ setInterval(async()=>{
     if(remixRoute(key)&&!remix.busy&&$('#remix-results')&&JSON.stringify(result.renders)!==JSON.stringify(remix.value.renders)){
       remix.value.renders=result.renders;
       $('#remix-results').innerHTML=remixRenders(result.renders);
+      freshen();
     }
   } catch {} finally {remix.poll=false;}
 },2500);
@@ -2862,7 +3607,7 @@ const imageLayouts={
   spec_steps:{photos:['规格','步骤一','步骤二'],summary:'用实拍图和已核对的尺寸、步骤说明排版。',size:'1200 × 640'},
   season_grid:{photos:['春季','夏季','秋季','冬季'],summary:'把四张同款商品的季节照片排成网格。',size:'1024 × 1024'}
 };
-const imageStates={queued:['排队中','blue'],generating:['本机生成中','blue'],ready:['已完成','green'],failed:['生成失败','red']};
+const imageStates={queued:['排队中','blue'],generating:['生成中','blue'],ready:['已完成','green'],failed:['生成失败','red']};
 const imageListingPictures=['白底主图','生活场景图','细节图','卖点图'];
 const animationMotions={zoom:'缓慢推近再拉远',pan:'左右平移'};
 const translationLanguages={'zh-Hans-CN':'简体中文','en-US':'英语'};
@@ -2876,13 +3621,14 @@ const imageDefaults=()=>({prompt:'',negative:'',ratio:'1:1',size:512,count:1,pre
   seed:'',confirmed:false,listing_title:'',listing_features:'',
   layout_ids:[],layout_title:'',layout_labels:[],layout_variant:'basic',swap_ids:[],swap_fill:'#ffffff',
   swap_region:defaultImageRegion()});
-const imageStudio={mode:null,jobs:null,available:false,cutoutAvailable:false,cutoutModel:false,translationAvailable:false,
+const imageStudio={mode:null,jobs:null,available:false,engines:{create:null,edit:null},cutoutAvailable:false,cutoutModel:false,translationAvailable:false,
   layoutAvailable:false,scenes:[],error:'',busy:false,poll:false,forms:{general:imageDefaults(),product:imageDefaults()}};
 let wardrobeForm = {reference_id:'',garment_id:'',prompt:'',ratio:'1:1',size:512,points:[],confirmed:false};
 const imageMode=()=>['product','wardrobe'].includes(route.id)?route.id:'general';
+const imageSetup='<button type="button" class="text-link" data-page="settings">去接入</button>';
 const onImagePage=mode=>route.page==='images'&&imageMode()===mode;
 
-const imageHead = description => tabHead(description);
+const imageHead = description => returnFromImages()+tabHead(description);
 const imageRecords = title => `<section class="editor-card image-section"><div class="editor-title"><h2>${title}</h2>${button('刷新','images-refresh','','small quiet')}</div><div id="image-history">${imageHistory()}</div></section>`;
 
 function imageSceneField(value) {
@@ -2902,6 +3648,7 @@ function imageStudioPage() {
     imageStudio.mode=mode;
     imageStudio.jobs=null;
     imageStudio.available=false;
+    imageStudio.engines={create:null,edit:null};
     imageStudio.cutoutModel=false;
     imageStudio.layoutAvailable=false;
     imageStudio.error='';
@@ -2929,18 +3676,22 @@ function imageStudioPage() {
   const matte=cutout||background||packshot;
   const subject=matte&&values.matte_method==='subject';
   const requiresReference=listing||localEdit||background||inpaint;
-  const components=localEdit?imageStudio.cutoutAvailable:imageStudio.available&&(!(background||inpaint)||imageStudio.cutoutAvailable);
+  const engine=localEdit?null:imageStudio.engines[inpaint?'edit':'create'];
+  const own=Boolean(engine?.service);
+  const native=own&&!listing&&!background&&!inpaint;
+  const components=localEdit?imageStudio.cutoutAvailable:Boolean(engine)&&(!(background||inpaint||own)||imageStudio.cutoutAvailable);
   const ready=components&&(!subject||imageStudio.cutoutModel);
   const references=state.assets.filter(asset=>['image/png','image/jpeg'].includes(asset.mime));
   const example=mode==='product'&&!listing?productScene(values.preset)?.example:'';
   const info=imageStudio.jobs===null&&!imageStudio.error?'正在检查图片组件…':
     subject&&!imageStudio.cutoutModel?'请运行“安装商品抠图模型.cmd”，安装后刷新记录。':
-    localEdit||(background||inpaint)&&imageStudio.available&&!imageStudio.cutoutAvailable?(components?'本机商品处理':'请在程序目录运行“安装视频组件.cmd”，安装后刷新。'):
-    ready?'本机模型 · Stable Diffusion 1.5':'请在程序目录运行“安装图片模型.cmd”，安装后刷新。';
+    localEdit||engine&&!components?(components?'本机商品处理':'请在程序目录运行“安装视频组件.cmd”，安装后刷新。'):
+    own?engine.label:ready?'本机模型 · Stable Diffusion 1.5':
+    inpaint&&imageStudio.engines.create?'你接入的图片 AI 不能读取参考图，局部重绘需要换一个能改图的服务。':'在程序目录运行“安装图片模型.cmd”，或者接入自己的图片 AI。';
   const checking=imageStudio.jobs===null&&!imageStudio.error;
   return imageHead(mode==='product'?'选一个商品场景，用商品图或画面描述生成电商图片。':'用画面描述生成 PNG，也可以从自己的参考图开始。')+
     `<div class="studio-layout image-layout"><section class="editor-card image-section"><div class="editor-title"><h2>新建图片任务</h2>${ready||checking?`<span class="section-note">${esc(info)}</span>`:''}</div>
-    ${ready||checking?'':`<p class="help-box setup-note">${esc(info)}</p>`}
+    ${ready||checking?'':`<p class="help-box setup-note">${esc(info)}${localEdit||engine?'':' '+imageSetup}</p>`}
     <form id="image-studio-form"><fieldset class="image-fields" ${imageStudio.busy?'disabled':''}>
       ${mode==='product'?imageSceneField(values.preset):''}
       ${listing?`<div class="field"><label for="image-listing-title">商品名称</label><input id="image-listing-title" name="listing_title" maxlength="28" value="${attr(values.listing_title)}" required></div>
@@ -2953,7 +3704,8 @@ function imageStudioPage() {
         ${mode==='product'&&values.preset==='try_on'?button('用两张实图换装','images-mode','data-mode="wardrobe"','small subtle'):''}</div>`}
       ${animation?`<div class="field"><label for="animation-kind">帧图来源</label><select id="animation-kind" name="animation_kind">${studioOptions({grid:'已有帧图网格',photo:'从单张商品照片生成'},values.animation_kind)}</select></div>`:''}
       <div class="field"><label for="image-reference">${animation&&!photoAnimation?'帧图网格':requiresReference?'商品参考图':'参考图（选填）'}</label><select id="image-reference" name="reference_id" ${requiresReference?'required':''}>${mediaOptions(references,values.reference_id,requiresReference?'选择商品素材':'不使用参考图')}</select>
-      ${listing?'<small>四张成品会使用这张商品图。透明底 PNG 可露出新场景，已有底色的图片会保留其底色。</small>':''}</div>
+      ${listing?'<small>四张成品会使用这张商品图。透明底 PNG 可露出新场景，已有底色的图片会保留其底色。</small>':
+        !requiresReference&&engine&&!imageStudio.engines.edit?'<small>当前的图片 AI 不能读取参考图，请留空。</small>':''}</div>
       <div class="field"><label for="image-file">从本机导入参考图</label><input id="image-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"></div>
       <div id="image-reference-fields" ${values.reference_id?'':'hidden'}>
         <label class="check-chip"><input id="image-reference-confirm" type="checkbox" name="confirmed" ${values.confirmed?'checked':''} ${values.reference_id?'required':'disabled'}>我有权使用这张参考图</label>
@@ -2976,13 +3728,14 @@ function imageStudioPage() {
       <div class="field"><label for="animation-fps">每秒帧数</label><input type="number" id="animation-fps" name="animation_fps" min="${photoAnimation?2:1}" max="12" value="${values.animation_fps}" required></div>
       <div class="field"><label for="animation-format">动图格式</label><select id="animation-format" name="animation_format">${studioOptions({gif:'GIF',webp:'WebP'},values.animation_format)}</select></div></div>
       <p class="muted">${photoAnimation?'用照片生成 2 秒循环动图。镜头移动时会裁切部分边缘。':'帧图应大小一致，程序从左到右、从上到下循环播放。'}</p>`:''}
-      <div class="field-row">${localEdit||inpaint?'':`<div class="field"><label for="image-ratio">画面比例</label><select id="image-ratio" name="ratio">${options(['1:1','4:3','3:4','16:9','9:16'],values.ratio)}</select></div>`}
-      <div class="field"><label for="image-size">${animation&&!photoAnimation?'帧图网格最长边':'最长边'}</label><select id="image-size" name="size">${studioOptions({512:'512 像素',768:'768 像素',1024:'1024 像素'},String(values.size))}</select></div>
+      <div class="field-row">${localEdit||inpaint?'':`<div class="field"><label for="image-ratio">画面比例</label><select id="image-ratio" name="ratio">${options(['1:1','4:3','3:4','16:9','9:16'],values.ratio)}</select>${native?'<small>尺寸由模型决定，长边通常有 1000 到 2500 像素。</small>':''}</div>`}
+      ${native?'':`<div class="field"><label for="image-size">${animation&&!photoAnimation?'帧图网格最长边':'最长边'}</label><select id="image-size" name="size">${studioOptions({512:'512 像素',768:'768 像素',1024:'1024 像素'},String(values.size))}</select></div>`}
       ${localEdit||listing||inpaint?'':`<div class="field"><label for="image-count">生成张数</label><select id="image-count" name="count">${studioOptions({1:'1 张',2:'2 张',3:'3 张',4:'4 张'},String(values.count))}</select></div>`}</div>
       ${localEdit?'':`${listing?`<div class="field"><span>套图包含</span><p>${imageListingPictures.join('、')}</p></div>`:''}
       ${moreSettings('image','更多设置','随机种子、不想出现的内容',`<div class="field"><label for="image-seed">随机种子（选填）</label><input type="number" id="image-seed" name="seed" min="0" max="2147483647" step="1" value="${attr(values.seed)}"><small>填同一个数字，可以用同一组参数得到相近的结果。</small></div>
       <div class="field"><label for="image-negative">不希望出现的内容（选填）</label><textarea id="image-negative" name="negative" maxlength="800" rows="2">${esc(values.negative)}</textarea></div>`,Boolean(values.seed||values.negative))}`}
       <button type="submit" class="btn primary" ${ready?'':'disabled'}>${listing?'生成 Listing 套图':packshot?'生成纯色主图':cutout?`生成透明 ${values.cutout_format==='webp'?'WebP':'PNG'}`:recolor?'生成改色 PNG':inpaint?'生成重绘 PNG':animation?'合成产品动图':background?'换背景':'开始生成'}</button>
+      ${own?aiCostNote('image'):''}
     </fieldset><p id="image-form-status" role="status"></p></form></section>
     ${imageRecords('生成记录')}</div>`;
 }
@@ -3002,8 +3755,9 @@ function imageTranslationPage(values) {
       </fieldset>
       <p class="muted">每图最多 8 行。Windows 在本机识别原文，译文以白底文字盖在原位置。生成后可核对原文和译文。</p>
       <label class="check-chip"><input type="checkbox" name="confirmed" ${values.confirmed?'checked':''} required>我有权使用选中的商品图</label>
-      ${!imageStudio.translationAvailable?'<p class="muted">请安装本机文字模型和视频组件，再刷新记录。</p>':''}
+      ${!imageStudio.translationAvailable?'<p class="muted">需要视频组件，以及本机文字模型或自己接入的文字 AI。</p>':''}
       <button type="submit" class="btn primary" ${imageStudio.translationAvailable?'':'disabled'}>批量翻译商品图</button>
+      ${aiEngine('text')?`<p class="privacy-note">图上识别出的文字会发送到 ${esc(aiEngine('text').host)} 翻译，图片不会发送。</p>`:''}
     </fieldset><p id="image-form-status" role="status"></p></form></section>
     ${imageRecords('生成记录')}</div>`;
 }
@@ -3120,24 +3874,27 @@ function bindProductRegion(stage,key,minimum) {
 
 function wardrobePage() {
   const images=state.assets.filter(asset=>['image/png','image/jpeg'].includes(asset.mime));
+  const own=Boolean(imageStudio.engines.edit?.service);
   const info=imageStudio.jobs===null?'正在检查换装组件…':
-    imageStudio.available?'选择模特与服装图，沿原衣服外缘标记换装区域。':'请安装视频组件和本机视频模型，再刷新记录。';
-  queueMicrotask(drawWardrobe);
+    own?`使用${aiSpaced(imageStudio.engines.edit.label)}。选好两张图，写下要求就能生成。`:
+    imageStudio.available?'选择模特与服装图，沿原衣服外缘标记换装区域。':`请安装视频组件和本机视频模型，或接入能改图的图片 AI。${imageSetup}`;
+  if(!own)queueMicrotask(drawWardrobe);
   return imageHead('用有权使用的服装图片重绘模特原有的服装。')+
     `<div class="studio-layout image-layout"><section class="editor-card image-section"><h2>换装素材</h2><p>${info}</p>
     <form id="wardrobe-form"><fieldset class="image-fields" ${imageStudio.busy?'disabled':''}>
       <div class="field-row"><div class="field"><label for="wardrobe-model">模特图片</label><select id="wardrobe-model" name="reference_id" required>${mediaOptions(images,wardrobeForm.reference_id,'选择已授权的模特图')}</select></div>
       <div class="field"><label for="wardrobe-garment">服装图片</label><select id="wardrobe-garment" name="garment_id" required>${mediaOptions(images,wardrobeForm.garment_id,'选择服装参考图')}</select></div></div>
-      <div class="field-row"><div class="field"><label for="wardrobe-ratio">画面比例</label><select id="wardrobe-ratio" name="ratio">${options(['1:1','4:3','3:4','16:9','9:16'],wardrobeForm.ratio)}</select></div>
+      ${own?'':`<div class="field-row"><div class="field"><label for="wardrobe-ratio">画面比例</label><select id="wardrobe-ratio" name="ratio">${options(['1:1','4:3','3:4','16:9','9:16'],wardrobeForm.ratio)}</select></div>
       <div class="field"><label for="wardrobe-size">最长边</label><select id="wardrobe-size" name="size">${studioOptions({384:'384 像素',512:'512 像素'},String(wardrobeForm.size))}</select></div></div>
       <div id="wardrobe-stage" class="wardrobe-stage" ${wardrobeForm.reference_id?'':'hidden'}><img id="wardrobe-preview" alt="待换装的模特图片"><canvas id="wardrobe-outline" width="1000" height="1000" aria-label="标记衣服外缘"></canvas></div>
       <p id="wardrobe-points" class="muted" role="status"></p>
       <div class="field-row"><div class="field"><label for="wardrobe-x">标记左右位置（%）</label><input id="wardrobe-x" type="number" min="0" max="100" value="25"></div>
       <div class="field"><label for="wardrobe-y">标记上下位置（%）</label><input id="wardrobe-y" type="number" min="0" max="100" value="25"></div></div>
-      <div class="actions">${button('添加标记','images-wardrobe-point','','small')}${button('撤回最后一个标记','images-wardrobe-undo','','small')}${button('清除标记','images-wardrobe-clear','','small quiet')}</div>
+      <div class="actions">${button('添加标记','images-wardrobe-point','','small')}${button('撤回最后一个标记','images-wardrobe-undo','','small')}${button('清除标记','images-wardrobe-clear','','small quiet')}</div>`}
       <div class="field"><div class="editor-title"><label for="wardrobe-prompt">换装说明</label>${speechButton('wardrobe-prompt')}</div><textarea id="wardrobe-prompt" name="prompt" rows="3" maxlength="1200" required placeholder="例如将原有灰色上衣换成参考图里的红色短袖，保留姿势与背景。">${esc(wardrobeForm.prompt)}</textarea></div>
       ${studioCheck('wardrobe-rights',wardrobeForm.confirmed,'我有权使用模特图片和服装图片')}
       <div class="actions"><button type="submit" class="btn primary" ${imageStudio.available?'':'disabled'}>生成换装图</button><button type="button" class="btn quiet" data-page="library">打开素材库</button></div>
+      ${own?aiCostNote('image'):''}
     </fieldset><p id="wardrobe-status" role="status"></p></form></section>
     ${imageRecords('换装记录')}</div>`;
 }
@@ -3203,15 +3960,18 @@ function imageHistory() {
       const role=config.listing?imageListingPictures[file.ordinal-1]:'';
       const format=config.animation?.format.toUpperCase()||(config.cutout_format==='webp'?'WebP':'PNG');
       return `<figure><img src="${demoFile(attr(file.id))}" alt="${attr(role||`生成结果 ${index+1}`)}" loading="lazy">
-        <figcaption><a class="btn small" href="${demoFile(attr(file.id))}" download="${attr(file.name)}">${icon('download')}${role?`下载${role}`:`下载 ${format}`}</a></figcaption></figure>`;
+        <figcaption><a class="btn small" href="${demoFile(attr(file.id))}" download="${attr(file.name)}">${icon('download')}${role?`下载${role}`:`下载 ${format}`}</a>${imageDraftId?button('配给稿件','draft-attach-result',`data-id="${file.id}"`,'small subtle'):''}</figcaption></figure>`;
     }).join('');
-    const engine=job.backend==='cpu'?' · CPU':job.backend==='ffmpeg'||job.backend==='ocr'?' · 本机组件':job.backend?' · 显卡':'';
+    const own=job.backend.startsWith('ai:');
+    const plain=!config.listing&&!['cutout','solid_packshot','recolor','inpaint','replace_background','seasonal_edit','local_market'].includes(config.preset);
+    const native=plain&&(own||!job.backend&&Boolean(imageStudio.engines[job.reference_id?'edit':'create']?.service));
+    const engine=own?` · ${esc(job.backend.slice(3))}`:job.backend==='cpu'?' · CPU':job.backend==='ffmpeg'||job.backend==='ocr'?' · 本机组件':job.backend?' · 显卡':'';
     const translation=config.translation;
     const layout=config.layout;
     const summary=layout?` · ${layout.width} × ${layout.height} 像素 · ${layout.ids.length} 张源图`:
       translation?` · ${translationLanguages[translation.source]} → ${translationLanguages[translation.target]} · ${config.count} 张`:
       config.animation?` · ${config.animation.kind==='photo'?`单图 · ${animationMotions[config.animation.motion]} · 2 秒`:`${config.animation.rows}×${config.animation.columns} 格`} · ${config.animation.fps} 帧/秒`:
-      `${['cutout','recolor','inpaint'].includes(config.preset)?'':` · ${esc(config.ratio)}`} · 最长边 ${config.size}px · ${config.count} 张`;
+      `${['cutout','recolor','inpaint'].includes(config.preset)||!config.ratio?'':` · ${esc(config.ratio)}`}${native?'':` · 最长边 ${config.size}px`} · ${job.status==='ready'&&job.images.length||config.count} 张`;
     return `<article class="studio-job"><div class="studio-job-head"><h3>${esc(layout?.title||config.listing?.title||config.prompt)}</h3>${tag(...imageStates[job.status])}</div>
       <p>${esc(fmtDate(job.created_at))}${summary}${engine}${config.matte_method==='subject'?' · 主体识别':''}${config.recolor_region?' · 选区改色':''}</p>
       ${job.reference_name&&!translation&&!layout?`<p>参考图 · ${esc(job.reference_name)}</p>`:''}${config.garment_name?`<p>服装图 · ${esc(config.garment_name)}</p>`:''}${config.preset&&!translation?`<p>场景 · ${esc(productScene(config.preset)?.label||imagePresets[config.preset]||config.prompt)}</p>`:''}
@@ -3236,6 +3996,7 @@ async function loadImageJobs(mode, full=false) {
     if(!onImagePage(mode))return;
     const changed=JSON.stringify(imageStudio.jobs)!==JSON.stringify(result.jobs)||imageStudio.error;
     imageStudio.available=result.available;
+    imageStudio.engines=result.engines;
     imageStudio.cutoutAvailable=result.cutout_available;
     imageStudio.cutoutModel=result.cutout_model;
     imageStudio.translationAvailable=result.translation_available;
@@ -3243,6 +4004,7 @@ async function loadImageJobs(mode, full=false) {
     imageStudio.jobs=result.jobs;
     imageStudio.error='';
     if(full)render();else if(changed&&$('#image-history'))$('#image-history').innerHTML=imageHistory();
+    if(changed)freshen();
   } catch(error) {
     if(!onImagePage(mode))return;
     imageStudio.error=error.message;
@@ -3385,7 +4147,7 @@ document.addEventListener('submit',async event=>{
       strength:values.preset==='inpaint'?values.inpaint_strength:values.strength,
       reference_confirmed:values.confirmed,seed:values.seed===''?null:Number(values.seed)});
     if(onImagePage(mode)){
-      status.textContent='已加入本机生成队列。';
+      status.textContent='已加入生成队列。';
       await loadImageJobs(mode);
     }
   } catch(error) {if(onImagePage(mode))status.textContent=error.message;}
@@ -3437,7 +4199,7 @@ async function imageAction(action,el) {
     const job=imageStudio.jobs.find(item=>item.id===el.dataset.id);
     if(!job)return;
     if(mode==='wardrobe'){
-      wardrobeForm={...job.config,reference_id:job.reference_id||'',confirmed:false};
+      wardrobeForm={...job.config,ratio:job.config.ratio||'1:1',size:[384,512].includes(job.config.size)?job.config.size:512,reference_id:job.reference_id||'',confirmed:false};
       render();
       $('#wardrobe-prompt').focus();
       return;
@@ -3920,6 +4682,13 @@ function workspaceSecurityPanel() {
     <div class="actions">${button('停止本机服务','workspace-auth-stop')}</div></section>`;
 }
 
+/* 程序文件已换成新版、后台还是旧版时，旧后台不认识新页面，先提示重启 */
+function restartPage() {
+  return pageHead('星轨已更新','重新启动后就能用新版，内容、素材和设置都会保留。')+`<section class="settings-card"><h2>重新启动</h2>
+    <p>先停止后台服务，再到程序文件夹双击“启动星轨”。还有任务在生成时，可以等它做完再停止。</p>
+    <div class="actions">${button('停止本机服务','workspace-auth-stop','','primary')}</div></section>`;
+}
+
 async function workspaceAuthAction(action,el) {
   if(action==='workspace-auth-stop'){
     return confirmModal('停止本机服务？','正在处理的任务会停止。可通过“启动星轨”再次打开工作台。','停止服务',async()=>{
@@ -3994,7 +4763,7 @@ async function speechAction(action, el) {
     closeSpeechCapture();
     activeSpeech = {target, chunks:[], original:target.value,
       selectionStart:target.selectionStart, selectionEnd:target.selectionEnd};
-    modal('语音输入', `<p class="help-box">${status.available?'可以录音或选择本机文件。识别在这台电脑上完成，最多读取前 120 秒。':'请先在程序目录安装视频与语音组件，再打开此窗口。'}</p>
+    modal('语音输入', `<p class="help-box">${status.available?`可以录音或选择本机文件，最多读取前 120 秒。${aiCostText('asr')||'识别在这台电脑上完成。'}`:'请先在程序目录安装视频与语音组件，或到“连接与设置”接入语音转文字 AI。'}</p>
       <div class="field"><label for="speech-language">语言</label><select id="speech-language"><option value="zh">中文</option><option value="en">英语</option><option value="auto">自动检测</option></select></div>
       <div class="field"><label for="speech-file">本机音频或视频（可选）</label><input type="file" accept=".wav,.mp3,.mp4,.mov,.webm,.ogg" id="speech-file"></div>
       <div class="actions">${button('开始录音','speech-record',status.available?'':'disabled')}${button('停止录音','speech-stop','disabled')}</div>
@@ -4059,7 +4828,7 @@ async function speechAction(action, el) {
     const record = $('[data-action="speech-record"]');
     record.disabled = true;
     el.disabled = true;
-    speechStatus('正在本机转写…');
+    speechStatus('正在转写…');
     try {
       const result = await fetch('/api/speech/transcribe',{method:'POST',body:audio,signal:request.signal,headers:{
         'Content-Type':'application/octet-stream','X-Workspace-Token':state.token,
@@ -4295,12 +5064,49 @@ function agentRunModal(id,tool,samples=[]) {
   const name=item?.name||creativeTools[tool]?.[0];
   if(!name)return;
   const choices=(state.knowledge||[]).map(record=>`<label class="check-chip"><input type="checkbox" name="tool-knowledge" value="${record.id}">${esc(record.title)}</label>`).join('');
-  const source=state.settings.provider==='local'?'模型在本机生成。':state.settings.configured?`生成使用 ${esc(state.settings.provider_label)}。`:'请先安装本地 AI 或配置外部服务。';
+  const source=state.settings.provider==='local'?'模型在本机生成。':state.settings.configured?`生成使用 ${esc(state.settings.provider_label)}。`:'请先到“连接与设置”接入文字 AI，或安装本机模型。';
   const post = item?.type==='post' ? `<div class="field-row"><div class="field"><label for="post-platform">目标平台</label><select id="post-platform">${options(platforms,'小红书')}</select></div><div class="field"><label for="post-pages">图文页数</label><input id="post-pages" type="number" min="1" max="9" value="1"></div></div><div class="field"><label for="post-style">图文风格</label><input id="post-style" maxlength="120" placeholder="例如：生活分享风"></div>` : '';
   modal('运行创作任务',`<h3>${esc(name)}</h3><div class="field"><label for="agent-topic">创作主题和要求</label><textarea id="agent-topic" maxlength="3000" placeholder="给出主题、重要事实和要求。"></textarea></div>
     ${samples.length?`<div class="help-box"><b>已选样本</b><ul>${samples.map(row=>`<li data-sample-id="${row.id}">${esc(row.title)}</li>`).join('')}</ul></div>`:''}
-    ${post}${!item&&choices?`<div class="field"><span>参考知识（最多 5 条）</span><div class="knowledge-select">${choices}</div></div>`:''}<p class="privacy-note">${source}</p>`,
+    ${post}${!item&&choices?`<div class="field"><span>参考知识（最多 5 条）</span><div class="knowledge-select">${choices}</div></div>`:''}
+    <div class="field"><label for="agent-constraints">关键限制（选填）</label>
+      <textarea id="agent-constraints" maxlength="500" placeholder="例如：仅写周末场次，不承诺折扣。"></textarea>
+      <small>最多 500 字。这一栏会完整提供给 AI，生成后请复核。</small></div>
+    <p class="privacy-note">${source}</p><section id="agent-coverage" hidden tabindex="-1" aria-live="polite"></section>`,
     button('取消','close-modal')+button('生成作品','agent-run',`data-tool="${tool||''}" data-id="${id||''}"`,'primary'));
+  const run=$('[data-action="agent-run"]',$('.modal'));
+  $('.modal').addEventListener('input',()=>{
+    delete run.dataset.confirmation;
+    run.textContent='生成作品';
+    $('#agent-coverage').hidden=true;
+  });
+}
+
+function agentExcerpt(label,part) {
+  const range=part.used<part.total?`取前 ${part.used} 字，共 ${part.total} 字`:`全部 ${part.total} 字`;
+  return `<details class="field"><summary>${esc(label)} · ${range}</summary>
+    <textarea readonly aria-label="${attr(label)}取用内容">${esc(part.text)}</textarea></details>`;
+}
+
+function agentSampleCoverage(preview) {
+  return (preview.samples||[]).map((sample,i)=>
+    [['title','标题'],['author','作者'],['summary','摘要']].map(([key,name])=>
+      agentExcerpt(`公众号样本 ${i+1} · ${name}`,sample[key])).join('')).join('');
+}
+
+function showAgentPreview(el,preview) {
+  const box=$('#agent-coverage');
+  box.innerHTML=`<div class="help-box"><b>${preview.truncated?'部分内容超出长度限制':'参考内容已变化'}，请确认本次取用范围</b>
+    <p>展开可查看实际使用的文字。可以缩短资料，或将必须保留的要求写到「关键限制」。</p>
+    ${agentExcerpt('完整需求（含角色信息）',preview.prompt)}
+    ${preview.references.map(row=>agentExcerpt(row.title,row)).join('')}
+    ${agentSampleCoverage(preview)}
+    ${preview.constraints?'<p>关键限制 · 完整保留</p>':''}</div>`;
+  box.hidden=false;
+  el.dataset.confirmation=preview.confirmation;
+  el.textContent='确认范围并生成';
+  box.focus();
+  box.scrollIntoView({block:'start'});
 }
 
 async function agentAction(action,el) {
@@ -4322,19 +5128,31 @@ async function agentAction(action,el) {
     });
   }
   if(action==='agent-run') {
+    if(el.disabled)return;
     el.disabled=true;
+    const dialog=el.closest('.modal');
+    const alert=$('.modal-error',dialog);
+    alert.textContent='';
+    const fields=$$('input,textarea,select',dialog).filter(field=>!field.disabled&&!field.readOnly);
+    fields.forEach(field=>field.disabled=true);
     try {
-      const choice=$$('input[name="tool-knowledge"]:checked',$('.modal')).map(input=>input.value);
+      const choice=$$('input[name="tool-knowledge"]:checked',dialog).map(input=>input.value);
       const result=await api('agents/run',{id,tool,topic:$('#agent-topic').value,knowledge_ids:choice,
-        sample_ids:$$('[data-sample-id]',$('.modal')).map(row=>row.dataset.sampleId),
+        sample_ids:$$('[data-sample-id]',dialog).map(row=>row.dataset.sampleId),
+        constraints:$('#agent-constraints').value,confirmation:el.dataset.confirmation,
         post_platform:$('#post-platform')?.value,post_pages:$('#post-pages')?.value,post_style:$('#post-style')?.value});
+      if(!dialog.isConnected){await load(false);return toast('任务已开始，可在创作中心查看。')}
       closeModal();
       await load(false);
       go('create',result.id);
     } catch(error) {
-      const alert=$('.modal-error');
-      if(alert)alert.textContent=error.message;
-    } finally {el.disabled=false;}
+      if(!dialog.isConnected)return toast(error.message);
+      if(error.preview)return showAgentPreview(el,error.preview);
+      alert.textContent=error.message;
+    } finally {
+      fields.forEach(field=>field.disabled=false);
+      el.disabled=false;
+    }
   }
   if(action==='agent-review-form') {
     if(dirty) {
@@ -4346,7 +5164,7 @@ async function agentAction(action,el) {
   }
   if(action==='agent-review-submit') {
     return submitModal(async()=>{
-      await api('content/review',{id,status:el.dataset.status,note:$('#agent-review-note').value});
+      await api('content/review',{id,version:editorVersion(id),status:el.dataset.status,note:$('#agent-review-note').value});
       toast('审核结果已保存。');
     });
   }
@@ -5173,9 +5991,9 @@ function douyinSubmitPage(){
     `<div class="wide-empty">${empty('暂无正式抖音投稿任务','创建抖音发布计划后，选择已确认的 MP4、文案及可见范围，再启用正式投稿。','','','send')}</div>`);
 }
 
-function douyinEnableForm(key){
+async function douyinEnableForm(key){
   const plan=state.publications.find(row=>row.id===key);
-  const content=contentById(plan?.content_id);
+  const content=plan?await writing('draft',{id:plan.content_id}):null;
   const account=state.accounts.find(row=>row.id===plan?.account_id);
   if(!content||!canEnableDouyin(plan,account))return toast('当前计划或正式授权尚未准备好。');
   const caption=content.body?.length<=1000?content.body:content.title;
@@ -5426,7 +6244,7 @@ let wordpressAutoChoices=new Map();
 
 function canEnableWordpressAuto(plan,account,content){
   return plan?.platform==='WordPress'&&plan.status==='pending'&&!wordpressAutoJob(plan.id)&&content?.platform==='WordPress'&&
-    content.body.trim()&&content.status==='ready'&&canPlanPublication(content.id)&&
+    hasBody(content)&&content.status==='ready'&&canPlanPublication(content.id)&&
     ![...(state.attachments||[]),...(state.content_media||[])].some(row=>row.content_id===content.id)&&
     (state.wordpress_publish?.accounts||[]).some(channel=>channel.account===account?.name);
 }
@@ -5468,7 +6286,7 @@ function wordpressAutoPage(){
     `<div class="wide-empty">${empty('暂无 WordPress 自动发布任务','为 WordPress 账号创建待发布计划，确认实际站点和正文后启用。','','','send')}</div>`);
 }
 
-function wordpressAutoForm(id){
+async function wordpressAutoForm(id){
   const targets=new Map((state.wordpress_publish?.accounts||[]).map(row=>[row.account,row]));
   const candidates=state.publications.flatMap(plan=>{
     if(id&&plan.id!==id)return [];
@@ -5477,6 +6295,7 @@ function wordpressAutoForm(id){
     return canEnableWordpressAuto(plan,account,content)?[{plan,account,content}]:[];
   });
   if(!candidates.length)return modal('启用 WordPress 自动发布','<p>暂无可启用的纯文本计划。</p>',button('关闭','close-modal'));
+  for(const row of candidates)row.content=await writing('draft',{id:row.content.id});
   wordpressAutoChoices=new Map(candidates.map(({plan,account,content})=>[plan.id,
     [plan.id,content.title,content.body,content.kind,account.name,targets.get(account.name).site,plan.scheduled_at]]));
   const entries=candidates.map(({plan,account,content})=>`<li class="release-candidate">
@@ -5517,6 +6336,1096 @@ async function wordpressAutoAction(action,element){
   }
 }
 
+
+/* 编辑中的版本跟随表单。不能用后台刷新的版本号提交用户仍在编辑的旧稿。 */
+const writing=(action,data={})=>api('writing/'+action,data);
+const hasBody=item=>typeof item?.body==='string'?Boolean(item.body.trim()):Boolean(item?.has_body);
+const surface=()=>$('#draft-surface');
+const activeHomeText=()=>route.page==='home'&&Boolean($('#prompt')?.value);
+const draftBusy=()=>Boolean(surface()&&(pendingSave||sendingDraft));
+const editorVersion=id=>surface()?.dataset.id===id?Number(surface().dataset.version):contentById(id)?.version;
+let pendingSave=null,sendingDraft=false,autoTimer,writerSearch=new Set(),writerChanges=0;
+let writingMode='',conflictDraft=null,returnDraftId='',imageDraftId='',waitingPreview=null,oldVersions=[];
+function resetWriter(){
+  clearTimeout(autoTimer);writerChanges=0;conflictDraft=null;waitingPreview=null;oldVersions=[];
+  writingMode='';
+}
+function cacheDraft(item){
+  if(item.review){
+    const review=state.content_reviews.find(r=>r.content_id===item.id);
+    if(review)Object.assign(review,item.review);else state.content_reviews.push(item.review);
+    delete item.review;
+  }
+  if(item.attachments){
+    state.attachments=state.attachments.filter(r=>r.content_id!==item.id).concat(item.attachments);
+    delete item.attachments;
+  }
+  const run=state.agent_runs?.find(r=>r.content_id===item.id);
+  if(run)Object.assign(run,{status:item.status,title:item.title,error:item.error});
+  const row=contentById(item.id);
+  item.has_body=hasBody(item);
+  if(row)Object.assign(row,item);else state.content.unshift(item);
+}
+function loadEditorView(id){
+  const active=route;
+  queueMicrotask(async()=>{
+    try{
+      const record=await writing('draft',{id});
+      if(active!==route||workspaceLocked||surface())return;
+      cacheDraft(record);render();
+    }catch(e){
+      if(active===route&&$('#draft-loading'))$('#draft-loading').textContent=e.message;
+    }
+  });
+  return pageHead('编辑内容','')+'<p role="status" id="draft-loading">正在读取正文…</p>';
+}
+function homeComposer(){
+  writingMode=writingMode||(state.settings.configured?'brief':'body');
+  const body=writingMode==='body';
+  return `<section class="composer" id="draft-surface" data-id="" data-version="0">
+    <div class="composer-head"><h2>写新内容</h2>
+    <div class="filters" role="group" aria-label="开始方式">${[['body','已有文案'],['brief','让 AI 写']].map(([mode,name])=>
+       `<button class="filter ${writingMode===mode?'active':''}" data-action="draft-mode" data-mode="${mode}" aria-pressed="${writingMode===mode}">${name}</button>`).join('')}</div></div>
+    <div class="home-kinds">${kindTabs()}</div>
+    <textarea id="prompt" class="prompt" aria-label="${body?'已有文案':'创作需求'}" maxlength="${body?100000:12000}" placeholder="${body?'在此粘贴或直接写正文，下一步可以检查、配图、排期。':'想写什么、写给谁看、要什么语气？'}"></textarea>
+    ${body?'':`<div class="composer-templates"><span>用模板</span>${templates.map((item,index)=>button(item.name,'template',`data-index="${index}"`,'small')).join('')}</div>`}
+    <div class="composer-foot"><div class="composer-options"><select id="platform" class="compact-select" aria-label="目标平台">${options(platforms,'小红书')}</select><span class="word-count" id="prompt-count">0 字</span></div>
+      <div class="actions">${speechButton('prompt')}${body?button('继续编辑','save-content','','primary'):button('保存草稿','save-content')+button(icon('spark')+'AI 生成','generate','','primary')}</div>
+    </div><div id="draft-status" role="status"></div>
+  </section>`;
+}
+function changeMode(mode){
+  if(mode===writingMode||draftBusy())return;
+  const old=surface(),value=$('#prompt').value,platform=$('#platform').value;
+  if(mode==='brief'&&value.length>12000)return toast('内容超过 12,000 字。请先精简或直接作为正文保存。');
+  writingMode=mode;
+  const info={...old.dataset};
+  old.outerHTML=homeComposer();
+  Object.assign(surface().dataset,info);
+  $('#prompt').value=value;$('#platform').value=platform;bindWriter();
+  if(value||info.id)writerChanged();
+  $('#prompt').focus();
+}
+function itemData(){
+  const form=surface(),id=form?.dataset.id;
+  const plain=route.page==='home'&&writingMode==='body';
+  const text=$('#prompt')?.value||'';
+  const prompt=plain?'':text.trim(),body=plain?text:$('#body')?.value||'';
+  return {...(id?{id,version:Number(form.dataset.version)}:{}),
+    title:$('#title')?.value.trim()||(body.trim()||prompt).split('\n')[0].slice(0,28)||'未命名内容',
+    kind:selectedKind,platform:$('#platform')?.value||'小红书',prompt,body,
+    knowledge_ids:$$('input[name="knowledge"]:checked',form).map(el=>el.value),
+    brand_keywords:$$('input[name="brand-keyword"]:checked',form).map(el=>el.value),
+    brand_id:$('#draft-brand')?.value||'',constraints:$('#draft-constraints')?.value.trim()||''};
+}
+function protectedDraft(id){
+  return id&&(state.publications.some(p=>p.content_id===id)||(state.content_reviews||[]).some(r=>r.content_id===id&&r.status==='approved'));
+}
+function writerNote(text,error=false){
+  const el=$('#draft-status');if(!el)return;
+  el.classList.toggle('draft-warning',error);el.textContent=text;
+}
+function writerChanged(){
+  if(!surface()||surface().dataset.generating==='true')return;
+  dirty=true;writerChanges++;
+  $('#unsaved')?.classList.remove('hidden');
+  showPromptLength();
+  if($('#body-count'))$('#body-count').textContent=$('#body').value.length+' 字 · 尚未保存';
+  clearTimeout(autoTimer);
+  if(conflictDraft)return writerNote('有版本冲突，请手动保存以对比',true);
+  if(protectedDraft(surface().dataset.id))return writerNote('已审核或已排期，请手动保存');
+  writerNote('等待自动保存');
+  scheduleAutosave();
+}
+function showPromptLength(){
+  const count=$('#prompt-count'),len=$('#prompt')?.value.length||0;
+  const limited=writingMode!=='body'&&len>4000;
+  if(count){count.textContent=len+' 字'+(limited?' · 本机只取前 4,000 字，请预览':'');count.classList.toggle('draft-warning',limited);}
+}
+function scheduleAutosave(){
+  clearTimeout(autoTimer);
+  const form=surface();
+  autoTimer=setTimeout(async()=>{
+    if(!form?.isConnected||!dirty||conflictDraft||protectedDraft(form.dataset.id))return;
+    if(composing||draftBusy()||$('.modal'))return scheduleAutosave();
+    const data=itemData();
+    if(!data.body.trim()&&!data.prompt&&!data.id&&!$('#title')?.value.trim())return writerNote('填写正文或需求后自动保存');
+    try{await persistDraft(true)}catch(e){writerNote(e.message,true)}
+  },1800);
+}
+function setChoices(item){
+  $$('input[name="knowledge"]',surface()).forEach(el=>el.checked=!!item?.knowledge_ids?.includes(el.value));
+  $$('input[name="brand-keyword"]',surface()).forEach(el=>el.checked=!!item?.brand_keywords?.includes(el.value));
+}
+function bindWriter(){
+  const form=surface();if(!form)return;
+  const item=contentById(form.dataset.id);
+  if(route.page==='create')setChoices(item);
+  showPromptLength();
+  form.addEventListener('input',e=>{
+    if(e.target.matches('#title,#body,#platform,#prompt,#draft-brand,#draft-constraints,[name="knowledge"],[name="brand-keyword"]')){
+      if(e.target.type==='checkbox'&&e.target.checked){
+        const max=e.target.name==='knowledge'?5:10;
+        if($$('input[name="'+e.target.name+'"]:checked',form).length>max){
+          e.target.checked=false;return toast('最多选择 '+max+' 项。');
+        }
+      }
+      writerChanged();
+    }
+  });
+  if(protectedDraft(form.dataset.id))writerNote('已审核或已排期，请手动保存');
+}
+function editCopy(item){
+  const copy={...item};delete copy.id;delete copy.version;
+  copy.title=(copy.title.slice(0,140)+' · 副本');
+  return copy;
+}
+async function persistDraft(auto=false,copy=false){
+  clearTimeout(autoTimer);
+  if(pendingSave){
+    const saved=await pendingSave;
+    if(auto||!surface())return saved;
+    if(!dirty&&!copy)return saved;
+  }
+  const form=surface();
+  if(!form||sendingDraft||form.dataset.generating==='true')return;
+  if(!copy&&conflictDraft){if(!auto)compareConflict();return}
+  const data=copy?editCopy(itemData()):itemData();
+  if(!data.id&&!data.body.trim()&&!data.prompt&&!$('#title')?.value.trim()){if(!auto)toast('请先写下创作需求或正文。');return}
+  if(!copy&&!dirty&&data.id)return data.id;
+  const edit=writerChanges;
+  writerNote('正在保存…');
+  const buttons=$$('[data-action="save-content"],[data-action="generate"],[data-action="queue-editor"]',form);
+  buttons.forEach(el=>el.disabled=true);
+  pendingSave=(async()=>{
+    try{
+      const result=await api('content',{...data,autosave:auto});
+      if(!form.isConnected)return;
+      cacheDraft(result);
+      form.dataset.id=result.id;form.dataset.version=result.version;
+      if(route.page==='create'&&route.id!==result.id){
+        route={page:'create',id:result.id};
+        history.replaceState(null,'','#create/'+result.id);
+      }
+      conflictDraft=null;
+      if(edit!==writerChanges){
+        writerNote('已保存上一版，还有新修改');scheduleAutosave();return;
+      }
+      dirty=false;
+      $('#unsaved')?.classList.add('hidden');
+      if($('#title')&&!$('#title').value.trim())$('#title').value=result.title;
+      if($('#body-count'))$('#body-count').textContent=result.body.length+' 字 · '+fmtTime(result.updated_at)+' 保存';
+      const badge=$('.output-card .editor-title .tag');
+      if(badge)badge.outerHTML=statusTag(result);
+      writerNote((auto?'已自动保存':'已保存')+' · 第 '+result.version+' 版');
+      if(auto&&route.page==='home')$('#draft-status').insertAdjacentHTML('beforeend',` <a href="#create/${result.id}">打开草稿</a>`);
+      return result.id;
+    }catch(e){
+      if(!form.isConnected)return;
+      writerNote(e.message,true);
+      if(e.current){conflictDraft=e.current;dirty=true;if(!auto)compareConflict();return}
+      throw e;
+    }finally{
+      pendingSave=null;buttons.forEach(el=>el.disabled=false);
+    }
+  })();
+  return pendingSave;
+}
+async function saveContent(generate=false){
+  if(!surface()||sendingDraft)return;
+  if(generate)return showInput(true);
+  const id=await persistDraft();
+  if(!id||dirty)return;
+  if(route.page==='home'||state.content_reviews?.some(r=>r.content_id===id))go('create',id,true);
+  toast('内容已保存到这个浏览器。');return id;
+}
+function startFromTopic({title='',prompt='',platform='',kind=''}){
+  if(dirty||draftBusy())return toast('请先保存当前修改。');
+  closeModal();go('create',null,true);
+  $('#title').value=title.slice(0,150);$('#prompt').value=prompt.slice(0,12000);
+  if(platforms.includes(platform))$('#platform').value=platform;
+  selectedKind=kinds.includes(kind)?kind:kinds[0];
+  $$('[data-kind]').forEach(el=>el.classList.toggle('active',el.dataset.kind===selectedKind));
+  writerChanged();$('#prompt').focus();
+}
+async function configureFromDraft(){
+  closeModal();
+  const data=itemData();
+  if(data.prompt||data.body.trim()||data.id){
+    returnDraftId=await persistDraft();
+    if(!returnDraftId||dirty)return;
+  }
+  go('settings');
+}
+function returnToDraftLink(){
+  const item=contentById(returnDraftId);
+  return item?`<div class="return-draft">${icon('edit')}<span>已保存 · ${esc(item.title)}</span><a class="btn small subtle" href="#create/${item.id}">返回稿件</a></div>`:'';
+}
+async function refreshWritingJobs(manual=false){
+  if(refreshPending||workspaceLocked||document.hidden||!state.token||sendingDraft)return;
+  const form=surface(),active=form?.dataset.generating==='true'?form.dataset.id:'';
+  const ids=[...new Set([active,...state.content.filter(x=>x.status==='generating').map(x=>x.id)].filter(Boolean))];
+  if(!ids.length)return;
+  refreshPending=true;
+  try{
+    let finished=false;
+    for(let start=0;start<ids.length;start+=100){
+      const batch=ids.slice(start,start+100);
+      const {items}=await writing('status',{ids:batch});
+      for(const id of batch){
+        const current=items.find(x=>x.id===id);
+        if(current?.status==='generating')continue;
+        if(!current){state.content=state.content.filter(x=>x.id!==id);finished=true;continue}
+        const result=await writing('draft',{id});
+        if(workspaceLocked)return;
+        if((contentById(id)?.version||0)<=result.version)cacheDraft(result);
+        finished=true;
+      }
+    }
+    if(!finished){if(manual===true)toast('任务仍在进行中。');return}
+    if(active&&form.isConnected&&!dirty&&!$('.modal')&&contentById(active)?.status!=='generating'){
+      render();
+      const result=contentById(active);
+      toast(result?.status==='ready'?'正文已生成，可对比版本或继续编辑。':result?.error||'任务已结束。');
+    }else if(['home','agents','publish'].includes(route.page)&&!dirty&&!editing()&&!activeHomeText()&&!$('.modal'))render();
+    else syncShell();
+  }catch(e){if(manual===true)toast(e.message)}finally{refreshPending=false}
+}
+
+
+/* 本机输入预算、重写确认、旧版恢复 */
+async function showInput(generate){
+  if(pendingSave)await pendingSave;
+  clearTimeout(autoTimer);
+  const form=surface(),data=itemData(),edit=writerChanges;
+  if(!form||sendingDraft)return;
+  if(generate&&!state.settings.configured){
+    if(dirty)scheduleAutosave();
+    return modal('AI 生成在完整版可用','<p>网页版可以手动编辑、核对资料和安排演示计划。Windows 完整版支持本机模型和外部 AI 服务。</p>',
+      button('继续编辑','close-modal')+button('保存并查看完整版说明','configure-ai','','primary'));
+  }
+  if(generate&&!data.prompt){if(dirty)scheduleAutosave();toast('请先填写创作需求。');return $('#prompt')?.focus()}
+  try{
+    const preview=await writing('preview',data);
+    if(!form.isConnected||edit!==writerChanges)return toast('内容已变动，请重新预览。');
+    waitingPreview={preview,data,form,edit};
+    if(generate&&!preview.truncated&&!data.body.trim())return await generatePreview();
+    const host=preview.local?'按本机模型的输入限制预览 · 生成在完整版可用':state.settings.configured?new URL(state.settings.base_url).host:'尚未连接文字 AI';
+    const summary=preview.truncated?'<p class="help-box error-box">部分内容超出限制。请检查实际取用的文字，把不可遗漏的要求写入「关键限制」。</p>':'';
+    const profile=preview.brand?brandDescription(preview.brand):'';
+    modal('核对 AI 将使用的资料',`<p class="muted">${esc(host)} · ${esc(data.platform)} · ${esc(data.title)}</p>${summary}
+       <div class="draft-preview">${agentExcerpt('创作需求',preview.prompt)}${preview.references.map(row=>agentExcerpt(row.title,row)).join('')}${agentSampleCoverage(preview)}</div>
+       ${profile}${preview.brand_keywords.length?`<p>品牌词 · ${esc(preview.brand_keywords.join('、'))}</p>`:''}
+       ${preview.constraints?`<p class="help-box">关键限制 · 完整保留<br>${esc(preview.constraints)}</p>`:''}
+       ${data.body?'已有正文会保存在历史版本中，生成后可对比、恢复。':''}`,
+       button('返回编辑','close-modal')+(state.settings.configured&&data.prompt?button(preview.truncated?'确认取用范围并生成':data.body?'保留原版并生成':'确认生成','draft-generate','','primary'):''),true);
+  }catch(e){
+    if(e.current){conflictDraft=e.current;compareConflict()}else throw e;
+  }finally{if(dirty&&!sendingDraft)scheduleAutosave()}
+}
+async function generatePreview(){
+  if(!waitingPreview||sendingDraft)return;
+  const {preview,data,form,edit}=waitingPreview;
+  if(!form.isConnected||edit!==writerChanges||JSON.stringify(data)!==JSON.stringify(itemData())){
+    closeModal();return toast('稿件有变动，请重新核对。');
+  }
+  closeModal();clearTimeout(autoTimer);
+  sendingDraft=true;form.inert=true;
+  writerNote('正在提交…');
+  try{
+    const result=await api('generate',{...data,confirmation:preview.confirmation});
+    // 已受理的任务不能因首次读取失败而让用户重复提交。轮询会恢复正式版本。
+    let record;
+    try{record=await writing('draft',{id:result.id})}
+    catch{record={...data,...result,version:data.version||0,error:'',updated_at:new Date().toISOString()}}
+    if(!form.isConnected||workspaceLocked)return;
+    cacheDraft(record);
+    dirty=false;go('create',result.id,true);
+    toast(record.status==='generating'?'已开始生成，可在任务中心查看。':record.status==='ready'?'正文已生成。':record.error);
+  }catch(e){
+    if(e.current){conflictDraft=e.current;compareConflict()}else{writerNote(e.message,true);if(dirty)scheduleAutosave();throw e}
+  }finally{form.inert=false;sendingDraft=false;}
+}
+function comparisonPart(a='',b=''){
+  if(!a)return '<span class="muted">未填写</span>';
+  if(a===b)return esc(a);
+  let i=0,j=0;
+  while(i<a.length&&a[i]===b[i])i++;
+  while(j<Math.min(a.length,b.length)-i&&a[a.length-j-1]===b[b.length-j-1])j++;
+  return esc(a.slice(0,i))+'<mark>'+esc(a.slice(i,a.length-j))+'</mark>'+esc(a.slice(a.length-j));
+}
+function compareMarkup(a,b,first,second){
+  const cell=(x,y,label)=>{
+    const refs=(x.knowledge_ids||[]).map(id=>state.knowledge.find(k=>k.id===id)?.title).filter(Boolean);
+    const profile=state.brands.find(br=>br.id===x.brand_id);
+    return `<section><h3>${esc(label)}</h3><small>${esc(x.platform)} · ${esc(x.kind)}</small><p><b>${comparisonPart(x.title,y.title)}</b></p>
+      <h4>正文</h4><div>${comparisonPart(x.body,y.body)}</div><h4>创作需求</h4><div>${comparisonPart(x.prompt,y.prompt)}</div>
+      <h4>关键限制</h4><div>${comparisonPart(x.constraints,y.constraints)}</div>
+      <h4>资料</h4><div>${esc([profile?.name,...refs,...(x.brand_keywords||[])].filter(Boolean).join('、')||'未选择')}</div></section>`;
+  };
+  return '<div class="draft-columns">'+cell(a,b,first)+cell(b,a,second)+'</div>';
+}
+function compareConflict(){
+  if(!conflictDraft)return;
+  modal('这篇稿件在另一页更新了',`<p>你的文字仍在编辑器里。可另存一份，或放弃本页改动，使用最新版本。</p>
+    ${compareMarkup(itemData(),conflictDraft,'我的修改','已保存 · 第 '+conflictDraft.version+' 版')}`,
+    button('继续编辑','close-modal')+button('放弃本页修改','draft-latest')+button('我的修改另存为副本','draft-copy','','primary'),true);
+}
+async function compareHistory(){
+  if(pendingSave)await pendingSave;
+  const id=surface().dataset.id;
+  if(!id)return toast('先保存一版内容，再修改即可对比。');
+  const form=surface();
+  const {items}=await writing('history',{id});
+  if(!form.isConnected)return;
+  oldVersions=items;
+  if(!items.length)return modal('版本对比','<p>当前只有初始版本。修改并保存后，最近 30 个旧版本会保存在浏览器。</p>',button('确定','close-modal'));
+  modal('版本对比',`<div class="field"><label for="draft-version">选择旧版 <small>最多保留 30 版</small></label>
+    <select id="draft-version">${items.map((r,i)=>`<option value="${i}">第 ${r.version} 版 · ${fmtDate(r.updated_at)} · ${esc(r.title)}</option>`).join('')}</select>
+    <small>高亮显示改动范围。只恢复文字与资料选择，配图和排期保持现状。确认后请手动保存。</small></div><div id="draft-diff"></div>`,
+    button('关闭','close-modal')+button('将所选版本放回编辑器','draft-restore','','primary'),true);
+  const paint=()=>{
+    const past=items[Number($('#draft-version').value)];
+    $('#draft-diff').innerHTML=compareMarkup(past,itemData(),'第 '+past.version+' 版','当前编辑');
+  };
+  $('#draft-version').onchange=paint;paint();
+}
+function restoreIntoForm(){
+  const past=oldVersions[Number($('#draft-version').value)];
+  if(!past)return;
+  closeModal();
+  for(const key of ['title','body','prompt','platform'])$('#'+key).value=past[key];
+  $('#draft-brand').value=past.brand_id||'';
+  $('#draft-constraints').value=past.constraints||'';
+  selectedKind=past.kind;$$('[data-kind]').forEach(el=>el.classList.toggle('active',el.dataset.kind===selectedKind));
+  setChoices(past);
+  writerChanged();clearTimeout(autoTimer);
+  writerNote('已放回第 '+past.version+' 版，请手动保存');$('#body').focus();
+}
+
+/* 可选的多品牌档案，只有明确选用时才会送入生成请求。 */
+const draftBrandFields=[['name','品牌名称','品牌名称'],['positioning','品牌定位','我们提供什么，为什么与众不同'],['audience','目标客户','主要面向谁'],['features','产品特点','已核实的卖点和使用场景'],['style','写作风格','例如，用短句，不用夸张形容词']];
+function brandDescription(brand){
+  return `<div class="draft-brand-copy"><h3>${esc(brand.name)}</h3>${draftBrandFields.slice(1).filter(([key])=>brand[key]).map(([key,label])=>`<p><b>${label}</b> ${esc(brand[key])}</p>`).join('')}</div>`;
+}
+function brandOptions(id){
+  return '<option value="">不使用品牌档案</option>'+state.brands.map(b=>`<option value="${b.id}" ${b.id===id?'selected':''}>${esc(b.name)}</option>`).join('');
+}
+function brandSelector(item,off){
+  return `<div class="field"><div class="editor-title"><label for="draft-brand">品牌记忆</label>${button('新建品牌','draft-brand-new',off,'small quiet')}</div>
+    <select id="draft-brand" ${off}>${brandOptions(item?.brand_id)}</select></div>`;
+}
+function brandProfiles(){
+  return tabHead('保存品牌定位、读者与语气。创作时选择品牌即可引用。',button(icon('plus')+'新建品牌','draft-brand-new','','primary'))+
+    (state.brands.length?`<div class="draft-brands">${state.brands.map(b=>`<article class="editor-card">${brandDescription(b)}
+      <div class="actions">${button('用于创作','draft-brand-use',`data-id="${b.id}"`,'small subtle')}${button('编辑','draft-brand-new',`data-id="${b.id}"`,'small')}${button('删除','draft-brand-remove',`data-id="${b.id}"`,'small quiet danger')}</div></article>`).join('')}</div>`:
+    empty('还没有品牌档案','每个品牌可以使用独立的客户画像、产品资料和写作风格。','draft-brand-new','新建第一个品牌','tag'));
+}
+function brandForm(id){
+  const b=state.brands.find(row=>row.id===id)||{};
+  modal(id?'编辑品牌记忆':'新建品牌记忆',draftBrandFields.map(([key,label,tip])=>`<div class="field"><label for="brand-field-${key}">${label}</label>${key==='name'?
+    `<input id="brand-field-name" required maxlength="80" placeholder="${tip}" value="${attr(b.name||'')}">`:
+    `<textarea rows="2" id="brand-field-${key}" maxlength="300" placeholder="${tip}">${esc(b[key]||'')}</textarea>`}</div>`).join(''),
+    button('取消','close-modal')+button('保存品牌','draft-brand-save',`data-id="${id||''}"`,'primary'));
+}
+async function storeBrand(el){
+  const fields=Object.fromEntries(draftBrandFields.map(([key])=>[key,$('#brand-field-'+key).value]));
+  el.disabled=true;
+  try{
+    const b=await writing('brand',{id:el.dataset.id,...fields});
+    state.brands=[b,...state.brands.filter(row=>row.id!==b.id)];
+    closeModal();
+    if($('#draft-brand')){$('#draft-brand').innerHTML=brandOptions(b.id);writerChanged()}else render();
+    toast('已保存品牌档案。');
+  }catch(e){if($('.modal-error'))$('.modal-error').textContent=e.message}
+  finally{el.disabled=false}
+}
+
+
+/* 选题 → 成稿 → 配图 → 核对 → 本机排期。 */
+const draftFiles=id=>(state.attachments||[]).filter(row=>row.content_id===id);
+function returnFromImages(){
+  const item=contentById(imageDraftId);
+  return item?`<div class="return-draft">${icon('image')}<span>正在为「${esc(item.title)}」准备图片</span>${button('返回稿件','draft-back','','small subtle')}</div>`:'';
+}
+async function picturePicker(preselect=''){
+  const id=route.page==='images'?imageDraftId:await persistDraft();
+  if(!id||dirty)return;
+  if(state.publications.some(p=>p.content_id===id))return toast('已创建计划，请先另存为副本再配图。');
+  const selected=draftFiles(id).map(row=>row.id);
+  if(preselect&&!selected.includes(preselect))selected.push(preselect);
+  const assets=state.assets.filter(row=>DEMO.media[row.id]&&row.mime.startsWith('image/'));
+  assets.sort((a,b)=>(selected.includes(a.id)?selected.indexOf(a.id):100)-(selected.includes(b.id)?selected.indexOf(b.id):100));
+  modal('为稿件配图',`<p class="muted">${esc(contentById(id)?.title)} · 使用下方示例图试排版。自选图片、AI 生成与含图导出在完整版可用。</p>
+    <div class="actions draft-pick-toolbar"><span id="pick-counter" class="muted"></span></div>
+    <div class="draft-pictures">${assets.map(asset=>photoChoice(asset,selected.includes(asset.id))).join('')}</div>
+    <p id="no-pictures" ${assets.length?'hidden':''}>还没有图片。可以直接导入，或生成新图。</p>`,
+    button('取消','close-modal')+button('保存配图','draft-picture-save',`data-id="${id}"`,'primary'),true);
+  const count=()=>$('#pick-counter').textContent='已选 '+$$('[name="draft-photo"]:checked').length+' 张';
+  count();
+  $('.draft-pictures').onchange=count;
+}
+function photoChoice(asset,checked){
+  return `<label><input type="checkbox" name="draft-photo" value="${asset.id}" ${checked?'checked':''}>
+    <img src="${demoFile(asset.id)}" loading="lazy" alt=""><span>${esc(asset.name)}</span></label>`;
+}
+async function savePictures(el){
+  const id=el.dataset.id;
+  const ids=$$('[name="draft-photo"]:checked').map(x=>x.value);
+  if(ids.length>9)return $('.modal-error').textContent='每篇最多 9 张图片。';
+  el.disabled=true;
+  try{
+    const version=editorVersion(id);
+    const result=await writing('pictures',{id,version,previous:draftFiles(id).map(r=>r.id),ids});
+    state.attachments=state.attachments.filter(x=>x.content_id!==id).concat(result.items);
+    contentById(id).version=result.version;
+    const review=state.content_reviews?.find(row=>row.content_id===id);
+    if(review&&result.version!==version)Object.assign(review,{status:'pending',note:''});
+    closeModal();imageDraftId='';go('create',id,true);
+    toast('已保存配图。');
+  }catch(e){if($('.modal-error'))$('.modal-error').textContent=e.message}
+  finally{el.disabled=false}
+}
+async function queueEdited(){
+  if(!$('#body')?.value.trim()){
+    toast('这篇还没有正文，请先填写。');$('#body')?.focus();return;
+  }
+  const id=await persistDraft();
+  if(!id||dirty)return;
+  if(!canPlanPublication(id)){toast('请先完成作品审核。');return}
+  publicationModal(id);
+}
+async function renderProof(id){
+  const box=$('#draft-proof'),select=$('#publication-content');
+  const submit=$('[data-action="submit-publication"]');
+  submit.disabled=true;box.textContent='正在读取待核对的内容…';delete box.dataset.id;
+  try{
+    const item=await writing('draft',{id});
+    if(!box.isConnected||select.value!==id)return;
+    if(!hasBody(item)||item.status==='generating')throw new Error('这篇内容还没准备好，请返回编辑。');
+    if(item.version!==editorVersion(id))throw new Error('稿件已在别处更新，请重新打开后核对。');
+    box.dataset.id=id;box.dataset.version=item.version;
+    box.innerHTML=`<details class="draft-proof" open><summary>正文预览 · ${item.body.length} 字 · 第 ${item.version} 版</summary>
+      <div>${esc(item.body)}</div><div class="proof-thumbs">${item.attachments.filter(f=>f.mime.startsWith('image/')).map(f=>`<img src="${demoFile(f.id)}" alt="${attr(f.name)}">`).join('')}</div></details>`;
+    $('#proof-label')?.remove();
+    $('.modal-error').insertAdjacentHTML('beforebegin','<label class="check-chip" id="proof-label"><input id="proof-check" type="checkbox">我已核对稿件、平台、账号与时间</label>');
+    const approve=$('#proof-check');
+    approve.onchange=()=>submit.disabled=!approve.checked;
+    for(const name of ['publication-platform','publication-account','publication-time']){
+      $('#'+name).oninput=()=>{approve.checked=false;submit.disabled=true};
+    }
+  }catch(e){box.textContent=e.message}
+}
+async function draftAction(action,el){
+  const id=el.dataset.id;
+  switch(action){
+    case 'draft-jump':
+      $('#body')?.focus({preventScroll:true});
+      $('.output-card')?.scrollIntoView({block:'start'});return;
+    case 'draft-mode':return changeMode(el.dataset.mode);
+    case 'draft-preview':return showInput(false);
+    case 'draft-generate':return generatePreview();
+    case 'draft-history':return compareHistory();
+    case 'draft-restore':return restoreIntoForm();
+    case 'draft-refresh':return refreshWritingJobs(true);
+    case 'draft-brand-new':return brandForm(id);
+    case 'draft-brand-save':return storeBrand(el);
+    case 'draft-brand-use':startFromTopic({});$('#draft-brand').value=id;writerChanged();return;
+    case 'draft-brand-remove':return confirmModal('删除品牌记忆？','已写好的正文会保留，后续生成将不再引用该档案。','确认删除',async()=>{
+      await writing('delete-brand',{id});await load();
+    },{danger:true});
+    case 'draft-copy':{
+      closeModal();
+      const key=await persistDraft(false,true);
+      if(key&&!dirty){go('create',key,true);toast('已另存文字与选用资料。配图和发布计划保留在原稿。')}
+      return;
+    }
+    case 'draft-latest':{
+      if(!conflictDraft)return;
+      const form=surface(),dialog=el.closest('.modal');
+      const record=await writing('draft',{id:conflictDraft.id});
+      if(!form?.isConnected||!dialog?.isConnected)return;
+      closeModal();cacheDraft(record);go('create',record.id,true);return;
+    }
+    case 'draft-pictures':return picturePicker();
+    case 'draft-picture-save':return savePictures(el);
+    case 'draft-go-images':{
+      imageDraftId=id;
+      const item=contentById(id);
+      imageStudio.forms.general={...imageDefaults(),prompt:('为「'+item.title+'」制作一张自然、无文字的配图。'+(item.body||item.prompt)).slice(0,1200)};
+      closeModal();go('images');return;
+    }
+    case 'draft-attach-result':await load(false);return picturePicker(id);
+    case 'draft-back':{const key=imageDraftId;imageDraftId='';go('create',key);return}
+    case 'draft-topic':{
+      const row=radarView.result?.items?.[Number(el.dataset.index)];if(!row)return;
+      const type=radarView.filters.view.split('-')[0];
+      const platform={wechat:'公众号',douyin:'抖音',xiaohongshu:'小红书'}[type];
+      startFromTopic({title:('选题 · '+row.title).slice(0,120),platform,kind:platform==='公众号'?'公众号文章':platform==='抖音'?'视频脚本':'图文文案',
+        prompt:`借鉴选题方向，结合我的真实资料，从不同角度写一篇原创内容。缺少事实时请标注待补充。\n参考标题：${row.title}\n来源：${[row.account,row.source||radarView.result.source,row.ranking_date||row.observed_at,row.evidence_url||row.url||radarView.result.source_url||row.work_id].filter(Boolean).join(' · ')}`});
+    }
+  }
+}
+
+
+
+const taskKinds = {writing:'文案',agent:'智能体',image:'图片',video:'视频',avatar:'数字人口播',remix:'参考视频改编',voice:'声音克隆'};
+const taskStatuses = {all:'全部',active:'进行中',review:'待处理',failed:'失败',done:'已完成'};
+const taskGraphics = {writing:'file',agent:'spark',image:'image',video:'video',avatar:'users',remix:'video',voice:'audio'};
+const taskView = {kind:'',status:'',q:'',page:1,serial:0,timer:null,typing:null,result:null};
+
+function taskCenterPage(){
+  queueMicrotask(()=>refreshTaskCenter());
+  return pageHead('任务中心','查看文案和媒体任务的进度、审核状态与失败原因。',taskControl('刷新','refresh'))+
+    '<section id="task-center" aria-label="生成任务">'+
+    '<div class="task-find"><div class="filters" id="task-statuses" role="group" aria-label="按状态筛选">'+taskFilters()+'</div>'+
+    '<div class="task-search"><select id="task-kind" class="compact-select" aria-label="任务类型">'+
+      studioOptions({'':'全部类型',...taskKinds},taskView.kind)+'</select>'+
+    '<input id="task-query" type="search" class="filter-search" aria-label="搜索任务" maxlength="100" placeholder="搜标题、来源、任务编号" value="'+attr(taskView.q)+'"></div></div>'+
+    '<div id="task-message" role="status" class="muted">正在读取任务…</div><div id="task-results" aria-busy="true"></div></section>';
+}
+function taskControl(text,action,key='',style=''){
+  return `<button type="button" data-job-click="${action}" data-job="${attr(key)}" class="btn ${style}">${text}</button>`;
+}
+function taskFilters(counts){
+  return Object.entries(taskStatuses).map(([value,label])=>{
+    const key=value==='all'?'':value;
+    const selected=taskView.status===key;
+    return `<button type="button" class="filter ${selected?'active':''}" data-job-click="status" data-job="${key}" aria-pressed="${selected}">${label}${counts?' '+counts[value]:''}</button>`;
+  }).join('');
+}
+function taskStage(job){
+  const states={queued:['排队中','blue'],generating:['生成中','blue'],rendering:['合成中','blue'],
+    running:['配音中','blue'],ready:['已完成','green'],approved:['审核通过','green'],review:['待审核','purple'],
+    rejected:['已驳回','amber'],failed:[job.resumable?'可取回结果':'失败','red']};
+  return tag(...(states[job.status]||['待确认','']));
+}
+function taskActions(job,details=false){
+  const output=[];
+  const add=(label,action)=>output.push(taskControl(label,action,job.key,'small subtle'));
+  if(!details)output.push(taskControl('详情','info',job.key,'small'));
+  const text=['writing','agent'].includes(job.kind);
+  const failed=job.status==='failed';
+  if(text){
+    if(failed&&job.mode==='storyboard'&&job.latest)add('重试分镜','storyboard');
+    else add(!job.latest?'查看当前稿':failed?'编辑后重试':job.bucket==='review'?'去审核':'打开稿件','open');
+  }else if(failed&&job.kind==='image')add('重试','retry');
+  else if(failed&&job.resumable)add('取回结果','resume');
+  else if(failed&&job.kind!=='remix')add('编辑后重试','prefill');
+  else add(job.kind==='remix'?'打开项目':job.status==='review'?'去审核':'打开记录','open');
+  if(details&&failed&&!text&&job.kind!=='remix')output.unshift(taskControl('打开原页面','open',job.key,'small'));
+  return output.join('');
+}
+function taskRows(result){
+  if(!result.items.length){
+    if(taskView.kind||taskView.status||taskView.q)return '<div class="task-clear">'+empty('没有符合条件的任务','可以调整类型、状态或关键词。','','','search')+taskControl('清除筛选','reset')+'</div>';
+    return empty('暂无生成任务','在创作中心发起文案生成，或在图片与视频中制作素材。','new-content','新建内容','clock');
+  }
+  const rows=result.items.map(job=>`<article class="task-entry" data-job-row="${attr(job.key)}">
+    <span class="type-box">${icon(taskGraphics[job.kind])}</span>
+    <div class="task-name"><h3>${esc(job.title)}</h3>
+      <p class="muted">${esc(taskKinds[job.kind])}${taskKinds[job.kind]===job.source?'':' · '+esc(job.source)} · ${esc(fmtDate(job.updated_at))}</p>
+      ${job.note?`<p class="task-note ${job.bucket==='failed'?'task-error':''}">${esc(job.note)}</p>`:''}</div>
+    ${taskStage(job)}<div class="actions">${taskActions(job)}</div></article>`).join('');
+  return '<div class="task-list">'+rows+'</div>'+(result.pages<=1?'':`<nav class="task-pages" aria-label="任务翻页">
+    <button class="btn small" type="button" data-job-click="prev" ${result.page<=1?'disabled':''}>上一页</button>
+    <span>第 ${result.page} / ${result.pages} 页</span>
+    <button class="btn small" type="button" data-job-click="next" ${result.page>=result.pages?'disabled':''}>下一页</button></nav>`);
+}
+function taskMounted(){return route.page==='tasks'&&!workspaceLocked&&$('#task-center')}
+function leaveTaskCenter(){
+  ++taskView.serial;
+  clearTimeout(taskView.timer);
+  clearTimeout(taskView.typing);
+  taskView.result=null;
+}
+function taskLater(delay){
+  clearTimeout(taskView.timer);
+  if(taskMounted()&&!document.hidden)taskView.timer=setTimeout(()=>refreshTaskCenter(true),delay);
+}
+async function refreshTaskCenter(automatic=false){
+  const node=taskMounted();
+  if(!node)return;
+  clearTimeout(taskView.timer);
+  if(automatic&&($('.modal')||composing))return taskLater(3000);
+  const serial=++taskView.serial;
+  const {kind,status,q,page}=taskView;
+  const out=$('#task-results');
+  if(!automatic)out.setAttribute('aria-busy','true');
+  try{
+    const result=await api('tasks?'+new URLSearchParams({kind,status,q:q.trim(),page}),null,'GET');
+    if(serial!==taskView.serial||node!==taskMounted())return;
+    const prior=taskView.result;
+    taskView.result=result;
+    taskView.page=result.page;
+    const focused=document.activeElement;
+    const action=focused?.dataset.jobClick;
+    const key=focused?.dataset.job;
+    const tabs=$('#task-statuses');
+    const filters=taskFilters(result.counts);
+    if(tabs.innerHTML!==filters)tabs.innerHTML=filters;
+    if(!automatic||!out.children.length||JSON.stringify(result)!==JSON.stringify(prior))out.innerHTML=taskRows(result);
+    if(action&&!focused.isConnected)$$('[data-job-click]',node).find(el=>el.dataset.jobClick===action&&el.dataset.job===key)?.focus({preventScroll:true});
+    const active=result.counts.active;
+    $('#task-message').textContent=`共 ${result.counts[status||'all']} 项 · ${active?'进行中的任务每 3 秒更新':'按最近更新排列'}`;
+    taskLater(active?3000:30000);
+  }catch(error){
+    if(serial!==taskView.serial||node!==taskMounted())return;
+    $('#task-message').textContent='任务读取失败。'+error.message;
+    if(!automatic)out.replaceChildren();
+    taskLater(15000);
+  }finally{if(serial===taskView.serial)out.setAttribute('aria-busy','false')}
+}
+
+function taskDetails(job){
+  const field=(name,value)=>value?`<dt>${name}</dt><dd>${esc(value)}</dd>`:'';
+  const outputs=job.files.map(file=>`<a href="${demoFile(encodeURIComponent(file.id))}" class="btn small" download="${attr(file.name)}">${icon('download')}${esc(file.name)}</a>`).join('');
+  const removed=!job.document&&['ready','review','approved','rejected'].includes(job.status)&&!outputs;
+  const time=value=>new Date(value).toLocaleString('zh-CN',{hour12:false});
+  const summary=`<div class="task-detail"><div class="actions">${taskStage(job)}<h3>${esc(job.title)}</h3></div>
+    <dl>${field('任务编号',job.id)}${field('任务类型',taskKinds[job.kind])}${field('来源',job.source)}
+      ${field('创建时间',time(job.created_at))}${field('更新时间',time(job.updated_at))}
+      ${field('画面比例',job.ratio)}${field('计划数量',job.count)}
+      ${field('任务内容',job.description)}${field(job.status==='failed'?'失败原因':'说明',job.note)}</dl>
+    ${job.document&&!job.latest?'<p class="help-box">这篇稿件后来又生成过，打开时将显示当前版本。更早的版本可在编辑器里查看。</p>':''}
+    ${outputs?'<div class="actions">'+outputs+'</div>':''}
+    ${removed?'<p class="muted">当前素材库中没有这条任务的成品。</p>':''}
+    </div>`;
+  modal('任务详情',summary,button('关闭','close-modal')+taskActions(job,true));
+}
+
+async function taskOpen(job){
+  closeModal();
+  if(job.document){
+    if(await load(false)===false||!taskMounted())return;
+    if(!contentById(job.target))throw new Error('这篇稿件已删除。');
+    return go('create',job.target);
+  }
+  if(job.kind==='image'){imageStudio.mode=null;return go('images',job.mode==='general'?null:job.mode)}
+  if(job.kind==='voice'){voiceView.data=null;voiceView.error='';return go('voices')}
+  if(job.kind==='remix'){remix.key=null;return go('remix',job.project_id||null)}
+  if(job.kind==='avatar'&&job.status!=='review'){avatarView.data=null;avatarView.error='';return go('avatar')}
+  await fetchVideoJobs();
+  if(!taskMounted())return;
+  if(studio.error)throw new Error(studio.error);
+  studio.filter=job.status==='review'?'review':'all';
+  go('video');
+  const target=$$('#studio-history [data-id]').find(el=>el.dataset.id===job.id)?.closest('.studio-job');
+  if(target){
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
+}
+async function taskPrefill(job){
+  closeModal();
+  if(await load(false)===false||!taskMounted())return;
+  if(job.mode==='storyboard'){
+    go('video');
+    await videoAction('video-storyboard',{});
+    if($('#storyboard-topic')){
+      const selected=$('#storyboard-agent');
+      selected.value=job.agent_id||'';
+      if(!selected.value)selected.selectedIndex=-1;
+      $('#storyboard-title').value=job.title;
+      $('#storyboard-topic').value=job.title;
+      toast('已填入标题，请核对智能体并补充视频需求。');
+    }
+    return;
+  }
+  if(job.kind==='voice'){
+    await refreshVoices();
+    if(!taskMounted())return;
+    go('voices');
+    if(voiceView.error||!voiceView.data?.available)return toast(voiceView.error||'请先安装声音模型和视频组件。');
+    if(!voiceView.data.profiles.some(p=>p.id===job.profile_id&&!p.revoked_at))return toast('原音色授权已撤回，请选择有授权的音色。');
+    await voicesAction('voices-generate',{dataset:{id:job.profile_id}});
+    if($('#voice-script'))$('#voice-script').value=job.description;
+    return;
+  }
+  if(job.kind==='avatar'){
+    await loadAvatars();
+    if(!taskMounted())return;
+    go('avatar');
+    if(avatarView.error||!avatarView.data?.available)return toast(avatarView.error||'请先安装数字人组件。');
+    const profile=avatarView.data.profiles.find(p=>p.id===job.profile_id&&!p.revoked_at);
+    if(!profile)return toast('原人像授权已撤回，请选择有授权的人像。');
+    avatarJobForm(profile,{title:job.title,body:job.description});
+    const voice=$('#avatar-voice');
+    voice.value=job.voice;
+    voice.dispatchEvent(new Event('change',{bubbles:true}));
+    if(job.audio_id)$('#avatar-audio').value=job.audio_id;
+    return;
+  }
+  await fetchVideoJobs();
+  if(!taskMounted())return;
+  if(studio.error)throw new Error(studio.error);
+  const prior=studio.jobs.find(item=>item.id===job.id);
+  if(!prior||prior.status!=='failed')throw new Error('任务状态已经变化，请刷新。');
+  if(prior.mode==='ai'){
+    go('video');
+    return videoAIForm(prior.config);
+  }
+  confirmModal('带入上次合成设置？','将替换视频工坊中尚未提交的设置，核对后可手动提交。','带入设置',()=>{
+    studio.config=structuredClone(prior.config);
+    go('video');
+  });
+}
+function taskRetry(job){
+  const resume=Boolean(job.resumable);
+  const message=resume?'将通过已保存的任务编号向原视频服务商查询结果。':
+    '将按原设置重试。使用外部服务时，描述和参考图可能会发送至当前服务商并产生费用。请确认有权使用这些素材。';
+  confirmModal(resume?'取回视频结果？':'重新提交图片任务？',message,resume?'取回结果':'确认重试',async()=>{
+    await api(resume?'video/resume':'image/retry',{id:job.id});
+    if(!taskMounted())return;
+    toast(resume?'已开始取回结果。':'图片任务已重新排队。');
+    await refreshTaskCenter();
+  });
+}
+document.addEventListener('click',async event=>{
+  const btn=event.target.closest('[data-job-click]');
+  if(!btn||!taskMounted()||btn.disabled)return;
+  const {jobClick:action,job:key}=btn.dataset;
+  clearTimeout(taskView.typing);
+  if(['reset','prev','next','status','refresh'].includes(action)){
+    if(action==='reset'){
+      $('#task-query').value=taskView.q='';
+      $('#task-kind').value=taskView.kind='';
+      taskView.status='';
+    }
+    if(action==='status')taskView.status=key;
+    if(action==='prev'||action==='next'){
+      taskView.page+=action==='prev'?-1:1;
+      $('#task-center').scrollIntoView({block:'start'});
+    }else if(action!=='refresh')taskView.page=1;
+    return refreshTaskCenter();
+  }
+  btn.disabled=true;
+  try{
+    const job=await api('tasks?'+new URLSearchParams({task:key}),null,'GET');
+    if(!btn.isConnected||!taskMounted())return;
+    if(action==='info'){btn.disabled=false;return taskDetails(job)}
+    if(action==='open')return await taskOpen(job);
+    if(job.status!=='failed'||(action==='resume'&&!job.resumable)){
+      closeModal();
+      await refreshTaskCenter();
+      return toast('任务状态已更新，请重新查看。');
+    }
+    if(action==='prefill'||action==='storyboard')return await taskPrefill(job);
+    if(action==='retry'||action==='resume')taskRetry(job);
+  }catch(error){toast(error.message)}
+  finally{btn.disabled=false}
+});
+function taskSearchInput(event){
+  if(event.target.id!=='task-query'||event.isComposing)return;
+  taskView.q=event.target.value;
+  taskView.page=1;
+  clearTimeout(taskView.typing);
+  taskView.typing=setTimeout(()=>refreshTaskCenter(),250);
+}
+document.addEventListener('input',taskSearchInput);
+document.addEventListener('compositionend',taskSearchInput);
+document.addEventListener('change',event=>{
+  if(event.target.id!=='task-kind')return;
+  taskView.kind=event.target.value;
+  taskView.page=1;
+  refreshTaskCenter();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(taskMounted()&&!document.hidden)refreshTaskCenter();
+});
+
+
+/* Statistics use recorded workspace events. Reviews compare distinct works at the same age. */
+const perfView = {days:7, metric:'interactions', platform:'', query:'', limit:20, data:null, request:0};
+const perfFields = {views:'播放或阅读',likes:'点赞',comments:'评论',collects:'收藏',shares:'分享',inquiries:'有效咨询'};
+const perfMetrics = {interactions:'总互动',...perfFields};
+const perfDays = [1,3,7,30];
+const perfFormat = value=>value==null?'待补充':value.toLocaleString('zh-CN',{maximumFractionDigits:1});
+let operationTrendKey='contents';
+
+function operationGraph(result){
+  const key=operationTrendKey;
+  const label=operationMetrics.find(([id])=>key===id)[1];
+  const peak=Math.max(0,...result.trend.map(r=>r[key]));
+  const columns=result.trend.map((r,i)=>{
+    const value=r[key]||0, height=peak?100*value/peak:0;
+    const date=result.period==='all'||result.period==='year'?r.at:r.at.slice(5);
+    const fullLabel=esc(r.at+' · '+label+' '+value);
+    const show=result.trend.length<=10||i%Math.ceil(result.trend.length/8)===0;
+    return '<div role="listitem" class="perf-col" title="'+fullLabel+'" aria-label="'+fullLabel+'">'+
+      '<div class="perf-plot"><div class="perf-bar" style="height:'+height+'%">'+
+      (value&&result.trend.length<=14?'<b>'+perfFormat(value)+'</b>':'')+'</div></div>'+
+      '<small aria-hidden="true">'+(show?esc(date):'')+'</small></div>';
+  }).join('');
+  return '<section class="perf-trend" aria-label="时间趋势"><div class="perf-head"><h2>时间趋势</h2>'+
+    '<label>统计指标 <select class="compact-select" id="operation-trend-metric">'+
+    operationMetrics.map(([id,text])=>'<option value="'+id+'" '+(id===key?'selected':'')+'>'+text+'</option>').join('')+
+    '</select></label></div><p class="muted">'+esc(label)+' · 合计 '+perfFormat(result.counts[key])+
+    (result.period==='all'?' · 图中最多显示最近 24 个月':'')+'</p>'+
+    (peak?'<div class="perf-axis"><div class="perf-scale"><span>'+perfFormat(peak)+'</span><span>0</span></div>'+
+      '<div class="perf-graph" role="list" aria-label="'+esc(label)+'趋势，精确读数见下方分期明细">'+columns+'</div></div>':
+      '<p class="perf-quiet">图示时段内没有这项记录，可切换统计指标。</p>')+'</section>';
+}
+
+function performancePage(){
+  queueMicrotask(()=>refreshPerformance());
+  return '<div class="toolbar"><div class="filters" role="group" aria-label="观察周期">'+
+    perfDays.map(d=>'<button type="button" data-perf-day="'+d+'" class="filter '+(d===perfView.days?'active':'')+
+      '" aria-pressed="'+(d===perfView.days)+'">第 '+d+' 天</button>').join('')+
+    '</div>'+button('刷新复盘','performance-refresh','','small')+'</div>'+
+    '<section id="perf-report" aria-label="内容复盘" aria-busy="true"><p class="muted">正在读取复盘…</p></section>';
+}
+
+async function refreshPerformance(){
+  const root=$('#perf-report');
+  if(!root||workspaceLocked)return;
+  const seq=++perfView.request;
+  const {days}=perfView;
+  root.setAttribute('aria-busy','true');
+  root.innerHTML='<p class="muted">正在读取复盘…</p>';
+  for(const el of $$('[data-perf-day]')){
+    const current=Number(el.dataset.perfDay)===days;
+    el.classList.toggle('active',current);
+    el.setAttribute('aria-pressed',String(current));
+  }
+  try{
+    const data=await api('performance',{action:'report',days});
+    if(seq!==perfView.request||!root.isConnected||workspaceLocked)return;
+    perfView.data=data;
+    if(!data.channels.some(ch=>ch.platform===perfView.platform))perfView.platform='';
+    if(!data.items.length){
+      root.innerHTML='<div class="wide-empty">'+empty('还没有可复盘的作品','作品发布后，在发布队列中核实状态。收到平台成功回执或手动标记已发布的计划会出现在这里。','performance-plans','查看发布计划','chart')+'</div>';
+      return;
+    }
+    const recorded=data.items.filter(item=>item.source).length;
+    root.innerHTML='<section class="perf-panel"><div class="perf-head"><h2>渠道效果对比</h2><span class="muted">已录入 '+recorded+' / '+data.items.length+' 篇</span></div>'+
+      '<p class="muted">按北京时间，发布日为第 0 天。只比较第 '+days+' 天的累计值。每项均值仅计有读数的作品，0 也计入。</p>'+
+      '<div class="perf-channels">'+data.channels.map(perfChannel).join('')+'</div>'+
+      '<p class="section-note">总互动为点赞、评论、收藏和分享之和，四项齐全才统计。不同平台对播放和阅读的定义可能不同。有效咨询只填能确定由该作品带来的咨询。</p></section>'+
+      '<div class="perf-head perf-section"><h2>作品表现排行</h2><div class="actions">'+
+      '<input id="perf-search" type="search" placeholder="搜索标题或账号" aria-label="搜索标题或账号" class="filter-search" value="'+attr(perfView.query)+'">'+
+      '<select class="compact-select" id="perf-platform" aria-label="渠道"><option value="">全部渠道</option>'+
+      data.channels.map(ch=>'<option '+(ch.platform===perfView.platform?'selected':'')+'>'+esc(ch.platform)+'</option>').join('')+'</select>'+
+      '<select id="perf-metric" aria-label="排序指标" class="compact-select">'+Object.entries(perfMetrics).map(([id,name])=>'<option value="'+id+'" '+(id===perfView.metric?'selected':'')+'>按'+name+'</option>').join('')+
+      '</select></div></div><div id="perf-ranking"></div>';
+    paintPerformanceRows();
+  }catch(error){
+    if(root.isConnected&&seq===perfView.request)root.innerHTML='<p role="alert">'+esc(error.message)+'</p>';
+  }finally{if(seq===perfView.request)root.setAttribute('aria-busy','false');}
+}
+
+function perfChannel(channel){
+  return '<div class="perf-channel"><div><h3>'+esc(channel.platform)+'</h3><small>已录 '+channel.recorded+' / '+channel.total+' 篇</small></div>'+
+    ['views','interactions','inquiries'].map(key=>'<div><small>篇均'+(key==='interactions'?'互动':perfMetrics[key])+'</small>'+
+      '<p><b>'+perfFormat(channel[key].avg)+'</b> <small>'+channel[key].count+' 篇</small></p></div>').join('')+'</div>';
+}
+
+function paintPerformanceRows(){
+  const root=$('#perf-ranking');
+  if(!root||!perfView.data)return;
+  const {query,metric,platform,data,limit}=perfView;
+  const q=query.trim().toLowerCase();
+  const items=data.items.filter(item=>(!platform||item.platform===platform)&&
+    (item.title+' '+(item.account||'')).toLowerCase().includes(q))
+    .sort((a,b)=>(b[metric]??-1)-(a[metric]??-1));
+  if(!items.length){root.innerHTML='<p class="muted">没有匹配的作品，请更改筛选条件。</p>';return;}
+  let rank=0;
+  const cards=items.slice(0,limit).map((item,index)=>{
+    if(!index||item[metric]!==items[index-1][metric])rank=index+1;
+    const source=item.source||(!item.url?'未关联作品':item.due>data.today?'未到观察日':'待补充');
+    const primary=item[metric]==null?'—':rank;
+    const stats=[metric,...['views','interactions','inquiries'].filter(key=>key!==metric)];
+    const dateText=item.published_on?item.published_on+' 发布 · '+item.due+' 观察':item.marked_on+' 确认发布';
+    const meta=[item.platform,item.account,dateText].filter(Boolean).join(' · ');
+    return '<article class="perf-entry"><div class="perf-work"><span class="perf-position">'+primary+'</span><div>'+
+      '<h3>'+esc(item.title)+'</h3><p>'+esc(meta)+'</p>'+
+      '<small>'+esc(source)+'</small> '+(item.url?'<a class="text-link" href="'+attr(item.url)+'" target="_blank" rel="noopener noreferrer">查看作品</a>':'')+
+      '</div></div><div class="perf-stats">'+stats.map(key=>'<div><small>'+perfMetrics[key]+'</small><p>'+perfFormat(item[key])+'</p></div>').join('')+'</div>'+
+      '<div class="actions">'+button(item.source?'修改读数':'录入效果','performance-record','data-id="'+attr(item.id)+'"','small subtle')+
+      button('复用选题','performance-topic','data-id="'+attr(item.id)+'"','small')+'</div></article>';
+  }).join('');
+  root.innerHTML='<div class="perf-entries">'+cards+'</div>'+
+    (items.length>limit?'<div class="show-more">'+button('再显示 '+Math.min(20,items.length-limit)+' 篇','performance-more')+'</div>':'');
+}
+
+function reusePerformanceTopic(id){
+  const row=perfView.data?.items.find(x=>x.id===id);
+  if(!row)return toast('请刷新后再试。');
+  const numbers=Object.entries(perfMetrics).filter(([key])=>row[key]!=null)
+    .map(([key,name])=>name+' '+row[key]).join('、');
+  const prompt=['参考《'+row.title+'》的主题，面向同类读者换一个具体角度，写一篇新内容。保留真实信息，缺少的事实请标注待补充。',
+    '原稿来源：'+row.platform+(row.account?' · '+row.account:'')+' · '+(row.published_on||row.marked_on),
+    row.url?'作品链接：'+row.url:'本机原稿编号：'+row.content_id,
+    numbers?'第 '+perfView.data.days+' 天的累计读数：'+numbers+'。仅供选题参考，不写入新正文。':''
+  ].filter(Boolean).join('\n');
+  startFromTopic({title:('新选题 · '+row.title).slice(0,150),prompt,platform:row.platform,kind:row.kind});
+}
+
+
+async function openPerformance(id,days=perfView.days){
+  const origin=location.hash;
+  const result=await api('performance',{action:'report',days});
+  if(origin!==location.hash||workspaceLocked)return;
+  const item=result.items.find(row=>row.id===id);
+  if(!item)throw new Error('找不到已发布的计划，请先核实发布状态。');
+  const prior=item.url||item.receipt_url||'';
+  const fields=Object.entries(perfFields).map(([key,label])=>
+    '<div class="field"><label for="perf-'+key+'">'+label+'</label>'+
+    '<input id="perf-'+key+'" type="text" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="待补充" value="'+(item[key]??'')+'"></div>').join('');
+  modal('录入作品效果',
+    '<div id="perf-form"><h3>'+esc(item.title)+'</h3><p class="muted">'+esc([item.platform,item.account].filter(Boolean).join(' · '))+
+    (item.source?' · '+esc(item.source)+' · '+fmtDate(item.updated_at)+' 录入':'')+'</p>'+
+    '<div class="field"><label for="perf-url">作品链接</label><input id="perf-url" type="url" value="'+attr(prior)+'" maxlength="2000" placeholder="粘贴已发布作品的公开链接">'+
+    (item.receipt_url?'<small>已带入平台回执中的链接，请核实。</small>':'')+'</div>'+
+    '<div class="field-row"><div class="field"><label for="perf-date">实际发布日期</label>'+
+    '<input type="date" max="'+result.today+'" id="perf-date" value="'+attr(item.published_on||item.marked_on)+'"></div>'+
+    '<div class="field"><label for="perf-window">观察周期</label><select id="perf-window">'+perfDays.map(d=>'<option value="'+d+'" '+(days===d?'selected':'')+'>第 '+d+' 天</option>').join('')+'</select></div></div>'+
+    '<div class="perf-head"><p role="status" id="perf-due"></p>'+
+    (['抖音','小红书','公众号'].includes(item.platform)?button('匹配本机雷达','performance-lookup','','small subtle'):'')+'</div>'+
+    '<p class="section-note">按北京时间，发布日为第 0 天。填当天的累计值，未知请留空。有效咨询只统计可明确归属的咨询。空表可先关联作品。</p>'+
+    '<p id="perf-match" role="status" class="section-note"></p>'+
+    '<div class="perf-inputs">'+fields+'</div>'+
+    (item.other_days?'<p class="section-note">其他周期已有记录，作品链接和发布日期应保持一致。</p>':'')+
+    (item.source?'<label class="check-chip" id="perf-clear-label" hidden><input type="checkbox" id="perf-clear">确认清空第 '+days+' 天的读数</label>':'')+
+    '</div>',
+    button('取消','close-modal')+button('保存复盘','performance-save','','primary'),true);
+  const form=$('#perf-form'),windowSelect=$('#perf-window');
+  const dialog=form.closest('.modal'),feedback=$('.modal-error',dialog),save=$('[data-action="performance-save"]',dialog);
+  const lookup=$('[data-action="performance-lookup"]',dialog);
+  const metricInputs=Object.keys(perfFields).map(key=>$('#perf-'+key));
+  let radarMatch=null;
+  const details=()=>({id,days,url:$('#perf-url',form).value.trim(),published_on:$('#perf-date',form).value,revision:item.revision});
+  function hint(){
+    const {published_on:date}=details();
+    const due=date?new Date(date+'T00:00:00Z'):null;
+    let dateText='';
+    if(due&&!Number.isNaN(due.getTime())){
+      due.setUTCDate(due.getUTCDate()+days);
+      dateText=due.toISOString().slice(0,10);
+    }
+    $('#perf-due',form).textContent=dateText?'观察日 '+dateText+(dateText>result.today?' · 尚未到期':''):'请核实发布日期';
+    const clear=$('#perf-clear-label',form);
+    if(clear)clear.hidden=metricInputs.some(field=>field.value.trim());
+  }
+  const unchanged=()=>JSON.stringify([details(),...metricInputs.map(el=>el.value)]);
+  const initial=unchanged();
+  hint();
+  form.addEventListener('input',event=>{
+    if(event.target===windowSelect)return;
+    if(event.target.id==='perf-url'||event.target.id==='perf-date'){
+      radarMatch=null;
+      $('#perf-match',form).textContent='';
+    }
+    if(event.target.id!=='perf-clear'&&$('#perf-clear',form))$('#perf-clear',form).checked=false;
+    hint();
+  });
+  windowSelect.addEventListener('change',async()=>{
+    const chosen=Number(windowSelect.value);
+    windowSelect.value=String(days);
+    if(unchanged()!==initial){feedback.textContent='请先保存当前修改，再切换观察周期。';return;}
+    save.disabled=true;
+    windowSelect.disabled=true;
+    try{await openPerformance(id,chosen);}
+    catch(error){feedback.textContent=error.message;}
+    finally{windowSelect.disabled=false;save.disabled=false;}
+  });
+  lookup?.addEventListener('click',async()=>{
+    feedback.textContent='';
+    lookup.disabled=save.disabled=true;
+    const before=unchanged();
+    try{
+      const match=await api('performance',{action:'lookup',...details()});
+      if(!form.isConnected)return;
+      if(before!==unchanged())throw new Error('录入内容已修改，请重新匹配。');
+      radarMatch=match;
+      const values=Object.entries(match.metrics).filter(([,value])=>value!=null);
+      const box=$('#perf-match',form);
+      box.textContent='来自 '+match.source+' · '+match.account+' · '+match.title+' · '+match.observed_at+' · '+
+        values.map(([key,v])=>perfFields[key]+' '+perfFormat(v)).join('、')+' ';
+      const confirm=document.createElement('button');
+      confirm.className='text-link';
+      confirm.type='button';
+      confirm.textContent='采用以上读数';
+      confirm.onclick=()=>{
+        for(const [key,value] of values)$('#perf-'+key,form).value=value;
+        confirm.replaceWith('已带入，可继续补录。');
+        hint();
+      };
+      box.append(confirm);
+    }catch(error){feedback.textContent=error.message;}
+    finally{lookup.disabled=save.disabled=false;}
+  });
+  save.addEventListener('click',async()=>{
+    save.disabled=windowSelect.disabled=true;
+    if(lookup)lookup.disabled=true;
+    feedback.textContent='';
+    try{
+      const data={...details(),action:'save',clear:$('#perf-clear',form)?.checked||false};
+      for(const key of Object.keys(perfFields)){
+        const val=$('#perf-'+key,form).value.trim();
+        if(val&&(!/^\d+$/.test(val)||!Number.isSafeInteger(Number(val))))throw new Error(perfFields[key]+'请填非负整数，未知请留空。');
+        data[key]=val?Number(val):null;
+      }
+      data.use_radar=Boolean(radarMatch&&Object.entries(radarMatch.metrics).every(([key,val])=>val==null||data[key]===val));
+      for(const el of $$('input',form))el.disabled=true;
+      const response=await api('performance',data);
+      if(form.isConnected)closeModal();
+      perfView.days=days;
+      toast(response.recorded?'复盘已保存。':data.clear?'本周期的读数已清空。':'作品已关联，观察日到达后可以补充读数。');
+      if($('#perf-report'))await refreshPerformance();
+    }catch(error){feedback.textContent=error.message;}
+    finally{
+      for(const el of $$('input',form))el.disabled=false;
+      save.disabled=windowSelect.disabled=false;
+      if(lookup)lookup.disabled=false;
+    }
+  });
+}
+
+document.addEventListener('click',async event=>{
+  const el=event.target.closest('button[data-perf-day],button[data-action^="performance-"]');
+  if(!el||el.disabled)return;
+  if(el.hasAttribute('data-perf-day')){
+    perfView.days=Number(el.dataset.perfDay);
+    perfView.limit=20;
+    await refreshPerformance();
+    return;
+  }
+  try{
+    switch(el.dataset.action){
+      case 'performance-refresh':return refreshPerformance();
+      case 'performance-plans':return go('publish');
+      case 'performance-record':await openPerformance(el.dataset.id);break;
+      case 'performance-topic':reusePerformanceTopic(el.dataset.id);break;
+      case 'performance-more':perfView.limit+=20;paintPerformanceRows();break;
+    }
+  }catch(error){toast(error.message||'未能读取复盘。');}
+});
+document.addEventListener('change',event=>{
+  if(event.target.id==='operation-trend-metric'){
+    operationTrendKey=event.target.value;
+    const graph=$('.perf-trend');
+    if(graph&&operationView.data){
+      graph.outerHTML=operationGraph(operationView.data);
+      $('#operation-trend-metric')?.focus({preventScroll:true});
+    }
+  }
+  if(event.target.id==='perf-platform'||event.target.id==='perf-metric'){
+    perfView[event.target.id==='perf-platform'?'platform':'metric']=event.target.value;
+    perfView.limit=20;
+    paintPerformanceRows();
+  }
+});
+document.addEventListener('input',event=>{
+  if(event.target.id==='perf-search'){
+    perfView.query=event.target.value;
+    perfView.limit=20;
+    paintPerformanceRows();
+  }
+});
+
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const paths = {
@@ -5555,7 +7464,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const attr = esc;
 const kinds = ['图文文案','视频脚本','分镜脚本','公众号文章'];
 const platforms = ['小红书','抖音','视频号','公众号','WordPress','其他'];
-const labels = {home:'工作台',assistant:'AI 助理',create:'创作中心',images:'图片生成',video:'视频工坊',voices:'声音克隆',avatar:'数字人口播',remix:'参考视频改编',agents:'智能体库',creative:'公众号创作',library:'素材库',knowledge:'知识库',accounts:'账号管理',publish:'发布队列',operations:'运营数据',radar:'账号雷达',sourcing:'选品决策',brand:'营销品牌',leads:'客户筛选',service:'工作台服务',settings:'连接与设置'};
+const labels = {home:'工作台',tasks:'任务中心',assistant:'AI 助理',create:'创作中心',images:'图片生成',video:'视频工坊',voices:'声音克隆',avatar:'数字人口播',remix:'参考视频改编',agents:'智能体库',creative:'公众号创作',library:'素材库',knowledge:'知识库',accounts:'账号管理',publish:'发布队列',operations:'运营数据',radar:'账号雷达',sourcing:'选品决策',brand:'营销品牌',leads:'客户筛选',service:'工作台服务',settings:'连接与设置'};
 const statuses = {draft:['草稿',''],ready:['可编辑','green'],generating:['生成中','blue'],failed:['生成失败','red']};
 let state = {content:[],assets:[],knowledge:[],accounts:[],publications:[],settings:{},token:''};
 let route = {page:'home',id:null};
@@ -5582,15 +7491,21 @@ async function api(path, data, method = 'POST') {
   const response = await fetch('/api/' + path, {method,headers:{'Content-Type':'application/json','X-Workspace-Token':state.token},...(data?{body:JSON.stringify(data)}:{})});
   const value = await response.json();
   if(response.status===401&&!path.startsWith('auth/'))showWorkspaceLogin();
-  if(!response.ok) throw new Error(value.error || '操作失败，请重试。');
+  if(!response.ok) throw Object.assign(new Error(value.error || '操作失败，请重试。'),{current:value.current,preview:value.preview,status:response.status});
   return value;
 }
+let loadNumber=0;
 async function load(renderAfter=true) {
-  const response=await fetch('/api/state');
+  const ticket=++loadNumber;
+  const key=route.page==='create'&&route.id!=='list'?route.id||'':'';
+  const response=await fetch('/api/state?'+new URLSearchParams({summary:'1',draft:key}));
   if(response.status===401){showWorkspaceLogin();return false;}
-  if(!response.ok) throw new Error('演示没有打开，请刷新页面。');
-  state=await response.json();
-  if(renderAfter) render();
+  if(!response.ok)throw new Error('演示没有打开，请刷新页面。');
+  const next=await response.json();
+  if(ticket!==loadNumber)return false;
+  state=next;
+  if(renderAfter)render();
+  return true;
 }
 function toast(message) {
   const box=$('#toast'); box.textContent=message;box.classList.add('show');
@@ -5599,9 +7514,11 @@ function toast(message) {
 function currentItem(){return route.id?contentById(route.id):null}
 function go(page,id=null,force=false) {
   $('.shell')?.classList.remove('menu-open');
+  if(!force&&draftBusy())return toast('正在保存或生成，请稍候。');
   if(dirty&&!force){confirmModal('离开当前编辑？','有尚未保存的修改。选择“继续编辑”可返回保存。','离开页面',()=>{dirty=false;go(page,id,true)},{cancel:'继续编辑'});return}
-  route={page,id};filter='all';search='';shown=pageSize;dirty=false;selectedKind=currentItem()?.kind||'图文文案';
-  location.hash=page+(id?'/'+id:'');render();window.scrollTo({top:0,behavior:'instant'});freshen();
+  resetWriter();
+  route={page,id};filter='all';search='';shown=pageSize;queueLimits.clear();dirty=false;selectedKind=currentItem()?.kind||'图文文案';
+  location.hash=page+(id?'/'+id:'');render();window.scrollTo({top:0,behavior:'instant'});freshen(true);
 }
 function readRoute(){const [page,id]=location.hash.slice(1).split('/');return {page:labels[page]?page:'home',id:id||null}}
 /* 左侧菜单：按用途分组。当前页所在的组自动展开；放不下时，先收起较早展开的组。 */
@@ -5614,13 +7531,14 @@ const navGroups = [
 ];
 /* 页面里的分页签：[编号, 名称]，链接就是 #页面/编号 */
 const pageTabs = {
+  operations:[['','运营概览'],['performance','内容复盘']],
   publish:[['','发布计划'],['content','待发布内容'],['planner','批量排程'],['schedule','自动发布'],['records','发布记录']],
   radar:[['','数据榜单'],['discovery','头部账号发现'],['watch','对标监测'],['diagnosis','抖音账号诊断'],['wechat-diagnosis','公众号账号诊断'],['wechat-accounts','公众号热门账号榜']],
   sourcing:[['','利润对比'],['amazon','热销榜'],['shopee','商品价格'],['wholesale1688','1688 找货']],
   leads:[['','抖音意向筛选'],['discovery','抖音寻客'],['wechat','微信筛客'],['channel-seeding','渠道任务']],
   images:[['','通用图片'],['product','电商图片'],['wardrobe','模特换装']],
   library:[['','全部素材'],['portraits','虚拟人像'],['avatar/portraits','真人人像']],
-  brand:[['','品牌关键词'],['risk','风控词']],
+  brand:[['','品牌关键词'],['profiles','品牌记忆'],['risk','风控词']],
   service:[['','个人信息'],['notices','公告中心'],['feedback','问题反馈'],['usage','算力明细'],['payments','充值沙箱'],['updates','版本更新']],
 };
 /* 分页签下面的第二层，键是上面的「页面/编号」 */
@@ -5653,7 +7571,7 @@ function shell() {
     <div class="nav-items" id="nav-${group.id}" inert><div>${group.pages.map(page=>navLink(page)).join('')}</div></div></section>`).join('');
   return `<div class="shell"><aside class="sidebar">
       <div class="brand"><img class="brand-mark" src="./favicon.svg" alt=""><strong>星轨</strong></div>
-      <nav class="nav-scroll" aria-label="主菜单">${navLink('home','home')}${navLink('assistant','spark')}${groups}</nav>
+      <nav class="nav-scroll" aria-label="主菜单">${navLink('home','home')}${navLink('tasks','clock')}${navLink('assistant','spark')}${groups}</nav>
       <div class="sidebar-bottom">${navLink('service','info')}${navLink('settings','settings')}
         <div class="local-state"><i class="dot"></i><span>网页演示</span><span class="flex-spacer"></span><span id="app-version"></span></div></div>
     </aside><div class="workspace"><header class="topbar">
@@ -5757,6 +7675,7 @@ document.addEventListener('toggle',event=>{const key=event.target.dataset?.more;
 /* 长列表分批显示 */
 const pageSize = 50;
 let shown = pageSize;
+const queueLimits=new Map();
 const showMore = total => total>shown ? `<div class="show-more">${button(`再显示 ${Math.min(pageSize,total-shown)} 条（共 ${total} 条）`,'show-more')}</div>` : '';
 
 function contentTable(items,limit=shown) {
@@ -5826,7 +7745,7 @@ function todoList(rows) {
 }
 function firstSteps() {
   const step=(glyph,title,text)=>`<div class="workflow-step"><span class="workflow-node">${icon(glyph)}</span><h3>${title}</h3><p>${text}</p></div>`;
-  return `<section class="todo"><div class="workflow">${step('edit','写内容','写下需求让 AI 生成，或粘贴已有文案')}${step('folder','检查修改','核对事实、日期和措辞')}${step('send','安排发布','选平台、账号和时间')}</div></section>`;
+  return `<section class="todo"><div class="workflow">${step('edit','写内容','直接粘贴正文，或写下需求让 AI 生成')}${step('folder','检查修改','核对事实、日期和措辞')}${step('send','安排发布','选平台、账号和时间')}</div></section>`;
 }
 function weekStrip() {
   const counts={};
@@ -5837,10 +7756,14 @@ function weekStrip() {
     return `<li class="${count?'busy':''} ${index?'':'today'}" aria-label="${date.getMonth()+1} 月 ${date.getDate()} 日，${count} 条计划"><span>${index?weekdays[date.getDay()].slice(1):'今天'}</span><b>${count}</b><span>${date.getDate()} 日</span></li>`;
   }).join('')}</ol>`;
 }
+const connectionRow = (name,ready,text) => `<div class="connect-item"><span>${name}</span>${tag('完整版可用')}</div>`;
+const platformConnections = () => connectionRow('公众号发布',state.wechat_publish?.configured&&'可用','未授权')+
+  connectionRow('抖音投稿',state.douyin_publish?.configured&&'可用','未授权')+connectionRow('WordPress 发布',state.wordpress_publish?.accounts?.length&&'可用','未授权');
 function connectionList() {
-  const row=(name,ready,text)=>`<div class="connect-item"><span>${name}</span>${tag('完整版可用')}</div>`;
-  return row('AI 文案',state.settings.configured,'未连接')+row('图片生成',state.image_runtime_available,'未安装')+row('视频生成',state.video_runtime_available,'未安装')+
-    row('公众号发布',state.wechat_publish?.configured,'未授权')+row('抖音投稿',state.douyin_publish?.configured,'未授权')+row('WordPress 发布',state.wordpress_publish?.accounts?.length,'未授权');
+  const own=kind=>aiEngine(kind)?.name;
+  return connectionRow('AI 文案',state.settings.configured&&(own('text')||'本机可用'),'未连接')+
+    connectionRow('图片生成',state.image_runtime_available&&(own('image')||'本机可用'),'未安装')+
+    connectionRow('视频生成',state.video_runtime_available&&(own('video')||'本机可用'),'未安装')+platformConnections();
 }
 const templates = [
   {name:'探店与产品介绍',kind:'图文文案',platform:'小红书',text:'为【产品或门店名称】写一篇小红书介绍。\n目标读者：【填写受众】\n真实特点：【填写 3 个特点】\n语气：自然、具体，避免夸张功效和虚构体验。\n包含标题、正文和 3 个相关话题。'},
@@ -5852,14 +7775,10 @@ function home() {
   const todo=fresh?[]:todoItems();
   const [,today]=dayName(dayKey(Date.now()));
   const count=todo.length;
-  const note=state.settings.configured?state.settings.provider==='local'?'本机模型可用，创作需求在这台电脑上处理。':`已连接 ${esc(state.settings.provider_label)}，生成时会把需求发送到你配置的服务。`:'草稿保存在这个浏览器。AI 生成在完整版可用。';
+  const note=state.settings.configured?state.settings.provider==='local'?'本机模型可用，创作需求在这台电脑上处理。':`正在使用${esc(state.settings.provider_label)}，生成时会把需求发送到这个服务。`:'草稿保存在此浏览器。AI 生成在完整版可用。';
   return pageHead(fresh?'三步发出第一篇内容':'今天要做的事',fresh?today:`${today} · ${count?`${count} 件待处理`:'都处理完了'}`)+
     `<div class="home-grid"><div>${fresh?firstSteps():todoList(todo)}
-      <section class="composer"><div class="composer-head"><h2>写新内容</h2>${kindTabs()}</div>
-        <textarea id="prompt" class="prompt" aria-label="创作需求" maxlength="12000" placeholder="写给谁看、讲什么、要什么语气。例如：为社区咖啡店写一篇小红书文案，介绍周末手冲体验，语气自然，不夸大。"></textarea>
-        <div class="composer-templates"><span>用模板</span>${templates.map((item,index)=>button(item.name,'template',`data-index="${index}"`,'small')).join('')}</div>
-        <div class="composer-foot"><div class="composer-options"><select id="platform" class="compact-select" aria-label="目标平台">${options(platforms,'小红书')}</select><span class="word-count" id="prompt-count">0 字</span></div>
-          <div class="actions">${speechButton('prompt')}${button('保存草稿','save-content')}${button(icon('spark')+'AI 生成','generate','','primary')}</div></div></section>
+      ${homeComposer()}
       <div class="connection-line">${icon('shield')}<span>${note}</span>${state.settings.configured?'':'<button type="button" class="text-link" data-page="settings">去连接</button>'}</div>
       ${state.content.length?`<div class="section-head"><h2>最近创作</h2><a href="#create/list">全部 ${state.content.length} 篇</a></div><div id="recent-content">${contentTable(state.content,5)}</div>`:''}
     </div><aside>
@@ -5873,26 +7792,31 @@ function home() {
 function creation() {
   const item=currentItem();
   if(route.id&&!item)return pageHead('内容已不存在','可新建内容继续创作。')+button('新建内容','new-content','','primary');
+  if(item&&typeof item.body!=='string')return loadEditorView(item.id);
   const generating=item?.status==='generating';
   const off=generating?'disabled':'';
   selectedKind=item?.kind||selectedKind;
   const privacy=state.settings.configured?(state.settings.provider==='local'?'生成使用本机模型，所选知识留在电脑上。':
-    `生成时会把创作需求和选中的知识发送到 ${esc(new URL(state.settings.base_url).host)}，可能产生服务商费用。`):'AI 尚未连接。可以直接写正文、保存内容和安排发布。';
-  return pageHead(item?'编辑内容':'创作中心','左边写需求，右边改正文，改好后安排发布。',`<a class="btn" href="#create/list">${icon('file')}全部内容</a>`)+
-    `<div class="editor-grid"><section class="editor-card"><h2>创作需求</h2>${kindTabs()}
-      <div class="field"><label for="title">内容标题</label><input id="title" maxlength="150" placeholder="给这篇内容起个名字" value="${attr(item?.title||'')}" ${off}></div>
-      <div class="field"><label for="platform">目标平台</label><select id="platform" ${off}>${options(platforms,item?.platform||'小红书')}</select></div>
+    `生成时会把需求、所选资料、品牌和限制发送到 ${esc(new URL(state.settings.base_url).host)}，可能产生服务商费用。`):'可直接写正文、保存内容和试排期。AI 生成在完整版可用。';
+  return pageHead(item?'编辑内容':'创作中心','写好正文，选配图片并核对，最后安排发布。',`<div class="actions">${button("跳到正文","draft-jump","","draft-jump")}<a class="btn" href="#create/list">${icon('file')}全部内容</a></div>`)+
+    `<div class="editor-grid" id="draft-surface" data-id="${item?.id||''}" data-version="${item?.version||0}" data-generating="${!!generating}"><section class="editor-card"><h2>创作需求</h2>${kindTabs()}
+      <div class="field-row draft-basics"><div class="field"><label for="title">内容标题</label><input id="title" maxlength="150" placeholder="给这篇内容起个名字" value="${attr(item?.title||'')}" ${off}></div>
+      <div class="field"><label for="platform">目标平台</label><select id="platform" ${off}>${options(platforms,item?.platform||'小红书')}</select></div></div>
       <div class="field"><label for="prompt">主题、受众与表达要求</label><textarea id="prompt" class="prompt" maxlength="12000" ${off} placeholder="例如：面向刚开始健身的上班族，写一段 60 秒口播脚本，介绍如何建立每周两练的习惯。">${esc(item?.prompt||'')}</textarea><small id="prompt-count">${(item?.prompt||'').length} 字</small></div>
-      <div class="field"><span>参考知识 <small>可选，最多 5 条</small></span>${state.knowledge.length?`<div class="knowledge-select">${state.knowledge.map(x=>`<label class="check-chip"><input type="checkbox" name="knowledge" value="${x.id}" ${off}>${esc(x.title)}</label>`).join('')}</div>`:
+      ${brandSelector(item,off)}
+      ${moreSettings('draft-sources','参考知识与品牌词','可选',`<div class="field"><span>参考知识 <small>可选，最多 5 条</small></span>${state.knowledge.length?`<div class="knowledge-select">${state.knowledge.map(x=>`<label class="check-chip"><input type="checkbox" name="knowledge" value="${x.id}" ${off}>${esc(x.title)}</label>`).join('')}</div>`:
         '<small>知识库还是空的。可先保存品牌、产品等资料。</small>'}</div>
-      ${brandInputs(generating)}${item?.error?`<div class="help-box error-box">${esc(item.error)}</div>`:''}<p class="privacy-note">${privacy}</p>
-      <div class="form-actions">${generating?'':speechButton('prompt')}${button('保存内容','save-content',off,'small')}${button(generating?'<span class="spinner"></span>正在生成':icon('spark')+'AI 生成','generate',off,'primary')}</div></section>
+      ${brandInputs(generating)}`,!!(item?.knowledge_ids?.length||item?.brand_keywords?.length))}
+      <div class="field"><label for="draft-constraints">关键限制 <small>单独发送，最多 500 字</small></label><textarea id="draft-constraints" rows="2" maxlength="500" ${off} placeholder="例如，只写周六活动，不公布价格。">${esc(item?.constraints||'')}</textarea></div>
+      ${item?.error?`<div class="help-box error-box">${esc(item.error)}</div>`:''}<p class="privacy-note">${privacy}</p>
+      <div class="form-actions">${generating?'':speechButton('prompt')}${button('资料预览','draft-preview',off,'small quiet')}${button(generating?'<span class="spinner"></span>正在生成':icon('spark')+'AI 生成','generate',off,'primary')}</div></section>
     <section class="editor-card output-card"><div class="editor-title"><div class="actions"><h2>正文</h2>${item?statusTag(item):tag('未保存')}</div>
       <div class="actions"><span class="unsaved-indicator hidden" id="unsaved">有修改，尚未保存</span>${generating?'':speechButton('body')}
         <button type="button" class="icon-btn" data-action="copy-body" aria-label="复制正文" title="复制正文">${icon('copy')}</button><button type="button" class="icon-btn" data-action="download-content" aria-label="下载 Markdown" title="下载 Markdown">${icon('download')}</button></div></div>
-      ${linkedVideo(item?.id)}${linkedAttachments(item?.id)}${agentReviewPanel(item)}${generating?'<div class="help-box"><span class="spinner"></span>AI 正在处理，完成后正文会自动更新。</div>':''}
-      <textarea id="body" class="output" maxlength="100000" aria-label="正文编辑" ${off} placeholder="在这里直接写正文，或让 AI 根据左侧需求生成。生成的内容要核对事实、措辞和平台要求。">${esc(item?.body||'')}</textarea>
-      <div class="editor-foot"><span class="word-count" id="body-count">${(item?.body||'').length} 字${item?` · ${fmtDate(item.updated_at)} 保存`:''}</span>${button(icon('send')+'安排发布','queue-editor',off,'subtle')}</div></section></div>`;
+      <div class="draft-tools">${button(icon('image')+'配图','draft-pictures',off,'small')}${button('版本对比','draft-history',off,'small')}${button('另存副本','draft-copy',off,'small quiet')}<span id="draft-status" role="status"></span></div>
+      ${linkedVideo(item?.id)}${linkedAttachments(item?.id)}${agentReviewPanel(item)}${generating?'<div class="help-box"><span class="spinner"></span>AI 正在处理，完成后正文会自动更新。<button class="text-link" data-action="draft-refresh">刷新进度</button></div>':''}
+      <textarea id="body" class="output" maxlength="100000" aria-label="正文编辑" ${off} placeholder="在这里直接写正文，或让 AI 根据创作需求生成。生成的内容要核对事实、措辞和平台要求。">${esc(item?.body||'')}</textarea>
+      <div class="editor-foot"><span class="word-count" id="body-count">${(item?.body||'').length} 字${item?` · ${fmtDate(item.updated_at)} 保存`:''}</span><div class="actions">${button('保存内容','save-content',off)}${button(icon('send')+'安排发布','queue-editor',off,'primary')}</div></div></section></div>`;
 }
 const filterTabs = items => `<div class="filters" role="group" aria-label="筛选">${items.map(([value,name,count])=>`<button type="button" class="filter ${filter===value?'active':''}" data-filter="${value}" aria-pressed="${filter===value}">${name}${count===undefined?'':` ${count}`}</button>`).join('')}</div>`;
 const searchBox = (label,placeholder) => `<input type="search" class="filter-search" id="filter-search" aria-label="${label}" placeholder="${placeholder}" value="${attr(search)}">`;
@@ -5900,7 +7824,7 @@ const noMatch = () => `<div class="wide-empty">${empty('没有找到匹配的内
 
 function contentList() {
   const words=search.trim().toLowerCase();
-  const found=state.content.filter(x=>!words||(x.title+x.body+x.prompt).toLowerCase().includes(words));
+  const found=state.content.filter(x=>!words||writerSearch.has(x.id));
   const items=found.filter(x=>filter==='all'||x.status===filter);
   const count=status=>found.filter(x=>x.status===status).length;
   return pageHead('全部内容','所有草稿、生成结果和已编辑文案。')+
@@ -5941,8 +7865,8 @@ function library() {
 function knowledge() {
   const scoped=libraryRecords('knowledge');
   const words=search.trim().toLowerCase();
-  const items=scoped.filter(x=>!words||(x.title+x.body).toLowerCase().includes(words));
-  const cards=items.slice(0,shown).map(x=>`<article class="knowledge-card"><div class="knowledge-top">${icon('book')}<h3 title="${attr(x.title)}">${esc(x.title)}</h3></div><p>${esc(x.body)}</p>
+  const items=scoped.filter(x=>!words||writerSearch.has(x.id));
+  const cards=items.slice(0,shown).map(x=>`<article class="knowledge-card"><div class="knowledge-top">${icon('book')}<h3 title="${attr(x.title)}">${esc(x.title)}</h3></div><p>${esc(x.body??x.excerpt)}</p>
     <div class="knowledge-bottom"><span>${fmtDate(x.updated_at)} 更新</span><div class="cell-actions"><button type="button" class="icon-btn" data-action="edit-knowledge" data-id="${x.id}" aria-label="编辑 ${attr(x.title)}" title="编辑">${icon('edit')}</button>
     <button type="button" class="icon-btn danger" data-action="delete" data-table="knowledge" data-id="${x.id}" aria-label="删除 ${attr(x.title)}" title="删除">${icon('trash')}</button></div></div></article>`).join('');
   return pageHead('知识库','保存品牌资料和产品事实，创作时按需引用。',`<div class="actions">${button('知识问答','library-ask-form')}${button('新建知识库','library-form','data-kind-name="knowledge"')}${button(icon('plus')+'新建知识','new-knowledge','','primary')}</div>`)+
@@ -5963,7 +7887,7 @@ function publicationInbox() {
   for(const plan of state.publications)(plan.status==='published'?published:scheduled).add(plan.content_id);
   const unreviewed=new Set((state.content_media||[]).filter(row=>row.review_status!=='approved').map(row=>row.content_id));
   const words=search.trim().toLowerCase();
-  const pending=state.content.filter(item=>item.status!=='generating'&&!published.has(item.id)&&item.body.trim()&&(!words||item.title.toLowerCase().includes(words)));
+  const pending=state.content.filter(item=>item.status!=='generating'&&!published.has(item.id)&&hasBody(item)&&(!words||item.title.toLowerCase().includes(words)));
   const listed=pending.filter(item=>filter==='all'||publicationContentKind(item)===filter);
   const rows=listed.slice(0,shown).map(item=>{
     const canPlan=canPlanPublication(item.id);
@@ -6004,50 +7928,59 @@ function publication() {
     const day=['late','done'].includes(key)&&plan.scheduled_at?fmtDate(plan.scheduled_at).split(' ')[0]:'';
     return `<article class="queue-card"><div class="queue-time">${plan.scheduled_at?fmtTime(plan.scheduled_at):'—'}</div><div class="queue-main"><h3 title="${attr(item?.title||'')}">${esc(item?.title||'内容已删除')}</h3>
       <div class="queue-meta">${publicationPlanStatus(plan)}${day?`<span>${day}</span>`:''}<span>${esc(plan.platform)}</span><span>${esc(account?.name||'未指定账号')}</span>${plan.note?`<span>备注：${esc(plan.note)}</span>`:''}</div></div>
-      <div class="queue-actions"><a class="btn small quiet" href="/api/export/${plan.id}">${icon('download')}导出文案包</a>${creatorUrls[plan.platform]?`<a class="btn small quiet" href="${creatorUrls[plan.platform]}" target="_blank" rel="noopener noreferrer">${icon('external')}官方后台</a>`:''}${publicationPlanControls(plan,account,item)}</div></article>`;
+      <div class="queue-actions"><a class="btn small quiet" href="/api/export/${plan.id}">${icon('download')}导出正文</a>${creatorUrls[plan.platform]?`<a class="btn small quiet" href="${creatorUrls[plan.platform]}" target="_blank" rel="noopener noreferrer">${icon('external')}官方后台</a>`:''}${plan.status==='published'?button('录入效果','performance-record',`data-id="${plan.id}"`,'small quiet'):''}${publicationPlanControls(plan,account,item)}</div></article>`;
   };
   const count=status=>state.publications.filter(plan=>plan.status===status).length;
-  return tabHead('按时间排好的发布计划。普通计划导出文案后手动发，已授权的平台可以自动发。',button(icon('plus')+'新建发布计划','new-publication','','primary'))+
+  return tabHead('仅演示排期，不会向平台发送内容。可导出正文，含图文案包与授权发布在完整版可用。',button(icon('plus')+'新建发布计划','new-publication','','primary'))+
     `<div class="toolbar">${filterTabs([['all','全部',state.publications.length],['pending','待发布',count('pending')],['published','已发布',count('published')]])}</div>`+
-    (groups.size?[...groups].map(([key,group])=>`<div class="queue-day ${key==='late'?'late':''}"><h2>${group.name}</h2><span class="section-note">${[group.note,`${group.plans.length} 条`].filter(Boolean).join(' · ')}</span></div>
-      <div class="queue-list">${group.plans.slice(0,shown).map(plan=>row(plan,key)).join('')}</div>${key==='done'?showMore(group.plans.length):''}`).join(''):
+    (groups.size?[...groups].map(([key,group])=>{
+      const total=group.plans.length,limit=Math.min(total,queueLimits.get(key)||pageSize);
+      const note=total>pageSize?`已显示 ${limit} / ${total} 条`:`${total} 条`;
+      const more=total>limit?`<div class="show-more">${button(`再显示 ${Math.min(pageSize,total-limit)} 条`,'show-more',`data-queue="${attr(key)}"`)}</div>`:'';
+      return `<div class="queue-day ${key==='late'?'late':''}"><h2>${group.name}</h2><span class="section-note">${[group.note,note].filter(Boolean).join(' · ')}</span></div>
+        <div class="queue-list">${group.plans.slice(0,limit).map(plan=>row(plan,key)).join('')}</div>${more}`;
+    }).join(''):
     `<div class="wide-empty">${empty('还没有发布计划','从写好的内容里选一篇，定好平台和时间。','new-publication','新建发布计划','send')}</div>`);
 }
-function settingsPage() {
-  const local=state.settings.provider==='local';
-  return pageHead('连接与设置','选择你自己的 AI 服务，管理本机工作空间。',button('环境诊断','environment-open'))+
-    `<div class="settings-layout"><section class="settings-card"><h2>AI 文案服务</h2><p>支持 Chat Completions 格式的服务。${local?`当前使用 ${esc(state.settings.provider_label)}，可以留空下方字段。`:'留空服务地址和模型时，软件会使用已安装的本机模型。'}</p>
-      <div class="field"><label for="base-url">服务基础地址</label><input id="base-url" type="url" maxlength="500" value="${attr(state.settings.base_url||'')}" placeholder="https://你的服务地址/v1"><small>填写基础地址，系统会在后面添加 /chat/completions。远程服务需使用 HTTPS。</small></div>
-      <div class="field"><label for="model">模型名称</label><input id="model" maxlength="150" value="${attr(state.settings.model||'')}" placeholder="填写服务商提供的完整模型名称"></div>
-      <div class="field"><label for="api-key">API Key ${state.settings.has_key?tag('已保存','green'):''}</label><input id="api-key" type="password" maxlength="2000" autocomplete="new-password" placeholder="${state.settings.has_key?'留空可保留已保存的 Key':'粘贴你的服务密钥'}"><small>在本机 Windows 中加密保存，不会返回到前端页面。</small></div>
-      <div class="help-box">点击“AI 生成”时，创作需求和你选中的知识会发送到此服务。服务商可能按用量收费，请先核对自己的服务额度。</div>
-      <div class="actions">${button('保存 AI 连接','save-settings','','primary')}${state.settings.has_key?button('清除已保存的 Key','clear-key','','quiet danger'):''}</div></section>
-    <aside class="settings-info"><h2>连接状态</h2><div style="margin-top:8px">${connectionList()}</div>
-      <div class="side-divider"></div><h2>备份工作空间</h2><p>数据存在本机 SQLite。关闭服务后，复制程序目录内的 data 文件夹就能备份草稿和素材。API Key 的 Windows 加密绑定当前系统用户，换电脑时需重新填写。</p></aside></div>`;
+function settingsPage(){
+  return pageHead('连接与设置','网页试用不会接收你的 API 密钥或平台账号密码。')+
+  `<div class="settings-layout"><div class="settings-main"><section class="settings-card">
+  <h2>在自己的电脑上接入 AI</h2><p>Windows 完整版可安装本机模型或连接自己的 AI 服务。图片生成、离线语音和平台授权在完整版可用。</p>
+  <div class="actions" style="margin-top:16px">${button('下载完整版','demo-package','','primary')}<a class="btn" href="#create/list">查看草稿</a></div></section></div>
+  <aside class="settings-info"><h2>网页试用</h2><p>只在当前浏览器保存草稿和演示计划。清除网站数据会删除这些修改。重要文字请提前导出。请勿填写真实密钥或敏感资料。</p></aside></div>`;
 }
-const pageViews = {home,assistant:()=>assistantPage(),create:()=>route.id==='list'?contentList():creation(),video:()=>videoPage(),voices:()=>voicesPage(),avatar:()=>avatarPage(),remix:()=>remixPage(),
+const pageViews = {home,tasks:()=>taskCenterPage(),assistant:()=>assistantPage(),create:()=>route.id==='list'?contentList():creation(),video:()=>videoPage(),voices:()=>voicesPage(),avatar:()=>avatarPage(),remix:()=>remixPage(),
   agents:()=>agentPage(),creative:()=>creativePage(),images:()=>imageStudioPage(),library:()=>route.id==='portraits'?virtualPortraitsPage():library(),knowledge,accounts,publish:publication,
-  operations:()=>operationsPage(),radar:()=>radarPage(),sourcing:()=>sourcingPage(),brand:()=>brandPage(),leads:()=>leadsPage(),service:()=>workspaceServicePage(),settings:settingsPage};
+  operations:()=>operationsPage(),radar:()=>radarPage(),sourcing:()=>sourcingPage(),brand:()=>route.id==='profiles'?brandProfiles():brandPage(),leads:()=>leadsPage(),service:()=>workspaceServicePage(),settings:settingsPage};
 function render() {
   if(workspaceLocked)return showWorkspaceLogin();
-  const page=(pageViews[route.page]||home)();
+  if(route.page!=='tasks')leaveTaskCenter();
+  const page=state.ai?(pageViews[route.page]||home)():restartPage();
   if(!$('.shell')){$('#app').innerHTML=shell();shownPage='';}
-  $('.main').innerHTML=page+'<div class="meta-footer">星轨 · 网页演示，内容均为虚构示例</div>';
+  $('.main').innerHTML=(route.page==='settings'?returnToDraftLink():'')+page+'<div class="meta-footer">星轨 · 网页演示 · 示例为虚构内容 · 修改仅存此浏览器</div>';
   shownDay=dayKey(Date.now());
   syncShell();
   bindFields();
 }
-function bindFields(){['prompt','title','body','platform'].forEach(id=>{const input=$('#'+id);if(input)input.addEventListener('input',()=>{dirty=true;$('#unsaved')?.classList.remove('hidden');if(id==='prompt'&&$('#prompt-count'))$('#prompt-count').textContent=input.value.length+' 字';if(id==='body'&&$('#body-count'))$('#body-count').textContent=input.value.length+' 字 · 尚未保存'})})}
+function bindFields(){bindWriter()}
 
 /* 列表搜索：用输入法打拼音时先不刷新，选好字再搜；刷新后保留原来的输入框和光标 */
 let composing = false;
 let searchTimer;
 function searchList(input) {
   clearTimeout(searchTimer);
-  searchTimer=setTimeout(()=>{
+  searchTimer=setTimeout(async()=>{
     if(!input.isConnected||composing)return;
     const caret=input.selectionStart;
-    search=input.value;
+    const term=input.value;
+    if(term.trim()&&(route.page==='knowledge'||route.page==='create'&&route.id==='list')){
+      try{
+        const result=await writing('search',{term:term.trim(),scope:route.page==='knowledge'?'knowledge':'content'});
+        if(!input.isConnected||input.value!==term||composing)return;
+        writerSearch=new Set(result.ids);
+      }catch(error){toast(error.message);return}
+    }
+    search=term;
     shown=pageSize;
     render();
     const fresh=$('#filter-search');
@@ -6071,7 +8004,7 @@ document.addEventListener('input',event=>{
 
 /* 顶部搜索：功能、内容、知识、素材一起搜，方向键选择，回车打开 */
 function functionLinks() {
-  const links=Object.entries(labels).map(([page,name])=>[name,'#'+page,groupOf(page)?.name||'功能']);
+  const links=Object.entries(labels).map(([page,name])=>[name,'#'+page,groupOf(page)?.name||(page==='settings'?'接入自己的 AI、API Key':'功能')]);
   for(const [page,tabs] of Object.entries(pageTabs))for(const [id,name] of tabs)if(id)links.push([name,tabHash(page,id),labels[page]]);
   for(const [key,pills] of Object.entries(pagePills))for(const [id,name] of pills)links.push([name,tabHash(key.split('/')[0],id),labels[key.split('/')[0]]]);
   return links;
@@ -6111,64 +8044,106 @@ document.addEventListener('keydown',event=>{
   items[next].classList.add('active');
   items[next].scrollIntoView({block:'nearest'});
 });
-/* 后台任务会改动数据（生成完成、自动发布、排期到点）。进入这些页面或切回窗口时取一次最新数据，有变化才重画。 */
+/* 后台任务会改动数据（生成完成、自动发布、排期到点）。进入页面、切回窗口或任务做完时取一次最新数据。
+   livePages 有变化就重画；filePages 里有素材下拉框，要能马上选到刚生成的文件。 */
 const livePages = new Set(['home','library','publish']);
+const filePages = new Set(['images','video','avatar','remix','voices']);
+const fileKey = () => state.assets.map(asset=>asset.id).join();
 let freshening = false;
 let shownDay = '';
-async function freshen() {
-  if(freshening||workspaceLocked||!state.token||document.hidden||!livePages.has(route.page))return;
+async function freshen(arrived=false) {
+  if(freshening||workspaceLocked||!state.token||document.hidden)return;
   freshening=true;
   try {
+    if(route.page==='create'&&route.id!=='list'&&$('#draft-surface')){
+      await refreshWritingJobs();return;
+    }
     const before=JSON.stringify(state);
+    const files=fileKey();
     if((await load(false))===false)return;
-    const changed=JSON.stringify(state)!==before||shownDay!==dayKey(Date.now());
-    if(changed&&livePages.has(route.page)&&!editing()&&!dirty&&!$('.modal'))render();else syncShell();
+    const changed=livePages.has(route.page)&&(JSON.stringify(state)!==before||shownDay!==dayKey(Date.now()));
+    const newFiles=filePages.has(route.page)&&fileKey()!==files;
+    if((changed||newFiles&&arrived)&&!activeHomeText()&&!editing()&&!dirty&&!$('.modal'))return render();
+    syncShell();
+    if(newFiles)refreshFileChoices();
   } catch {} finally {freshening=false;}
 }
-document.addEventListener('visibilitychange',freshen);
+/* 只更新素材下拉框里的选项，不重画页面：已填的内容、选好的文件和正在播放的视频都不受影响 */
+function refreshFileChoices() {
+  const ids=new Set(state.assets.map(asset=>asset.id));
+  const fresh=document.createElement('template');
+  fresh.innerHTML=pageViews[route.page]();
+  for(const select of $$('.main select[id]')) {
+    const next=fresh.content.getElementById(select.id);
+    if(!next||![...next.options].some(option=>ids.has(option.value)))continue;
+    const chosen=select.value;
+    select.innerHTML=next.innerHTML;
+    select.value=chosen;
+    if(select.selectedIndex<0)select.selectedIndex=0;
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
+/* 文件删除后，各页的生成记录要重新读取，避免还显示已删的成片 */
+function forgetJobs() {
+  studio.jobs=null;
+  imageStudio.mode=null;
+  avatarView.data=null;
+  voiceView.data=null;
+  remix.key=null;
+}
 /* 正在填写表单时，后台刷新不重画页面，避免清空已填内容 */
 const editing = () => composing||Boolean(document.activeElement?.closest('.main input:not([type=checkbox]),.main textarea,.main select'));
-function modal(title,body,footer='',wide=false){lastFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-backdrop"><section class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${attr(title)}"><div class="modal-header"><h2>${title}</h2><button class="icon-btn" data-action="close-modal" aria-label="关闭弹窗">${icon('close')}</button></div>${body}<div class="modal-error" role="alert"></div>${footer?`<div class="modal-footer">${footer}</div>`:''}</section></div>`;const opened=$('.modal');const first=$$('input,textarea,select',opened).find(field=>!field.disabled&&field.offsetParent)||$('.modal-footer .btn',opened)||$('button',opened);setTimeout(()=>{if(opened.isConnected)first.focus()},30)}
+function modal(title,body,footer='',wide=false){$('#toast')?.classList.remove('show');lastFocus=document.activeElement;$('#modal-root').innerHTML=`<div class="modal-backdrop"><section class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${attr(title)}"><div class="modal-header"><h2>${title}</h2><button class="icon-btn" data-action="close-modal" aria-label="关闭弹窗">${icon('close')}</button></div>${body}<div class="modal-error" role="alert"></div>${footer?`<div class="modal-footer">${footer}</div>`:''}</section></div>`;const opened=$('.modal');const first=$$('input,textarea,select',opened).find(field=>!field.disabled&&field.offsetParent)||$('.modal-footer .btn',opened)||$('button',opened);setTimeout(()=>{if(opened.isConnected&&!opened.contains(document.activeElement))first.focus()},30)}
 function closeModal(){$('#modal-root').innerHTML='';lastFocus?.focus?.();lastFocus=null}
 function confirmModal(title,message,label,callback,{cancel='取消',danger=false}={}){modal(title,`<p class="modal-message">${esc(message)}</p>`,button(cancel,'close-modal')+button(label,'confirm','',danger?'primary danger':'primary'));$('[data-action="confirm"]',$('.modal')).addEventListener('click',async event=>{event.target.disabled=true;try{await callback();closeModal()}catch(error){$('.modal-error').textContent=error.message;event.target.disabled=false}})}
-function itemData(){const prompt=$('#prompt')?.value.trim()||'';const old=currentItem();return {...(old?{id:old.id}:{}),title:$('#title')?.value.trim()||prompt.slice(0,28)||'未命名内容',kind:selectedKind,platform:$('#platform')?.value||'小红书',prompt,body:$('#body')?.value??old?.body??'',knowledge_ids:$$('input[name="knowledge"]:checked').map(x=>x.value),brand_keywords:$$('input[name="brand-keyword"]:checked').map(x=>x.value)}}
-async function saveContent(generate=false){if(busy)return;const data=itemData();if(!data.prompt&&!data.body){toast('先写下创作需求或正文。');return}if(generate&&!state.settings.configured){modal('AI 生成要用完整版','<p class="modal-message">完整版可以连接 AI 服务，或使用本机模型生成文案。演示里可以手动写正文并保存。</p>',button('知道了','close-modal','','primary'));return}if(generate&&!data.prompt){toast('请填写创作需求。');return}if(generate&&data.body){confirmModal('重新生成正文？','新结果会替换当前正文。需要保留原稿时，可先下载 Markdown。','重新生成',()=>performSave(data,true));return}return performSave(data,generate)}
-async function performSave(data,generate){busy=true;$$('[data-action="save-content"],[data-action="generate"]').forEach(x=>x.disabled=true);try{const result=await api(generate?'generate':'content',data);dirty=false;await load(false);go('create',result.id,true);toast(generate?'已开始生成，完成后正文会自动更新。':'内容已保存到这个浏览器。');return result.id}finally{busy=false;$$('[data-action="save-content"],[data-action="generate"]').forEach(x=>x.disabled=currentItem()?.status==='generating')}}
-function knowledgeModal(id){const item=state.knowledge.find(x=>x.id===id);modal(item?'编辑知识':'新建知识',`<div class="field"><label for="knowledge-title">标题</label><input id="knowledge-title" maxlength="150" value="${attr(item?.title||'')}" placeholder="例如：品牌介绍与写作语气"></div><div class="field"><label for="knowledge-body">资料正文</label><textarea id="knowledge-body" maxlength="20000" style="min-height:240px" placeholder="填写真实的产品资料、品牌语气和常见问题…">${esc(item?.body||'')}</textarea><small>每条最多 20,000 字。</small></div><div class="field"><label for="knowledge-library">归入知识库（选填）</label><select id="knowledge-library">${libraryPicker('knowledge',libraryScope.knowledge,'不归入')}</select></div>`,button('取消','close-modal')+button('保存知识','submit-knowledge',item?`data-id="${item.id}"`:'','primary'),true)}
+async function knowledgeModal(id){const item=id?await writing('knowledge',{id}):null;modal(item?'编辑知识':'新建知识',`<div class="field"><label for="knowledge-title">标题</label><input id="knowledge-title" maxlength="150" value="${attr(item?.title||'')}" placeholder="例如：品牌介绍与写作语气"></div><div class="field"><label for="knowledge-body">资料正文</label><textarea id="knowledge-body" maxlength="20000" style="min-height:240px" placeholder="填写真实的产品资料、品牌语气和常见问题…">${esc(item?.body||'')}</textarea><small>每条最多 20,000 字。</small></div><div class="field"><label for="knowledge-library">归入知识库（选填）</label><select id="knowledge-library">${libraryPicker('knowledge',libraryScope.knowledge,'不归入')}</select></div>`,button('取消','close-modal')+button('保存知识','submit-knowledge',item?`data-id="${item.id}"`:'','primary'),true)}
 function accountModal(){modal('添加账号资料',`<div class="field"><label for="account-platform">平台</label><select id="account-platform">${options(platforms,'抖音')}</select></div><div class="field"><label for="account-name">账号名称</label><input id="account-name" maxlength="100" placeholder="例如：品牌主账号"></div><div class="field"><label for="account-note">用途与备注</label><textarea id="account-note" maxlength="1000" placeholder="例如：发布产品介绍，每周三篇。不要在这里填写账号密码。"></textarea></div><div class="help-box">这一步只保存资料，不会登录或授权平台账号。</div>`,button('取消','close-modal')+button('保存账号资料','submit-account','','primary'))}
-function publicationModal(contentId){const eligible=state.content.filter(x=>x.body.trim()&&x.status!=='generating'&&canPlanPublication(x.id));if(!eligible.length){modal('先准备一篇内容','<p class="modal-message">发布队列需要有正文的内容。先进入创作中心，手动写一篇或连接 AI 生成。</p>',button('关闭','close-modal')+button('去创作','create-from-modal','','primary'));return}const selected=contentId&&eligible.some(x=>x.id===contentId)?contentId:eligible[0].id;const item=contentById(selected);modal('安排发布计划',`<div class="field"><label for="publication-content">发布内容</label><select id="publication-content">${eligible.map(x=>`<option value="${x.id}" ${x.id===selected?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div><div class="field-row"><div class="field"><label for="publication-platform">目标平台</label><select id="publication-platform">${options(platforms,item.platform)}</select></div><div class="field"><label for="publication-account">账号资料（可选）</label><select id="publication-account"></select></div></div><div class="field"><label for="publication-time">计划发布时间（可选）</label><input id="publication-time" type="datetime-local"><small>按电脑本地时间记录。公众号计划可在保存后单独启用公开发布。</small></div><div class="field"><label for="publication-note">发布备注</label><textarea id="publication-note" maxlength="1000" placeholder="例如：补充封面后发布，检查活动日期。"></textarea></div>`,button('取消','close-modal')+button('保存发布计划','submit-publication','','primary'));updatePublicationAccounts();$('#publication-platform').addEventListener('change',updatePublicationAccounts);$('#publication-content').addEventListener('change',()=>{$('#publication-platform').value=contentById($('#publication-content').value).platform;updatePublicationAccounts()})}
+function publicationModal(contentId){const eligible=state.content.filter(x=>hasBody(x)&&x.status!=='generating'&&canPlanPublication(x.id));if(contentId&&!eligible.some(x=>x.id===contentId)){toast('请补充正文并完成必要的审核，再安排发布。');$('#body')?.focus();return}if(!eligible.length){modal('先准备一篇内容','<p class="modal-message">发布队列需要有正文的内容。先进入创作中心，手动写一篇或连接 AI 生成。</p>',button('关闭','close-modal')+button('去创作','create-from-modal','','primary'));return}const selected=contentId||eligible[0].id;const item=contentById(selected);modal('安排发布计划',`<div class="field"><label for="publication-content">发布内容</label><select id="publication-content" ${contentId?'disabled':''}>${eligible.map(x=>`<option value="${x.id}" ${x.id===selected?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div><div id="draft-proof"></div><div class="field-row"><div class="field"><label for="publication-platform">目标平台</label><select id="publication-platform">${options(platforms,item.platform)}</select></div><div class="field"><label for="publication-account">账号资料（可选）</label><select id="publication-account"></select></div></div><div class="field"><label for="publication-time">计划发布时间（可选）</label><input id="publication-time" type="datetime-local"><small>使用设备本地时间，仅保存在浏览器。</small></div><div class="field"><label for="publication-note">发布备注</label><textarea id="publication-note" maxlength="1000" placeholder="例如：补充封面后发布，检查活动日期。"></textarea></div>`,button('取消','close-modal')+button('保存发布计划','submit-publication','','primary'));renderProof(selected);updatePublicationAccounts();$('#publication-platform').addEventListener('change',updatePublicationAccounts);$('#publication-content').addEventListener('change',()=>{$('#publication-platform').value=contentById($('#publication-content').value).platform;updatePublicationAccounts();renderProof($('#publication-content').value)})}
 function updatePublicationAccounts(){const p=$('#publication-platform').value;$('#publication-account').innerHTML='<option value="">暂不指定账号</option>'+state.accounts.filter(x=>x.platform===p).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
-function uploadModal(){modal('导入本机素材',`<div class="file-drop">${icon('upload')}<p>选择要放入素材库的文件</p><small>支持图片、音视频、文本与 PDF，视频最大 500 MB，其他文件最大 20 MB</small><input id="upload-file" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.mp3,.wav,.txt,.md,.pdf" aria-label="选择素材文件"></div><div id="selected-file" class="selected-file"></div><div class="field" style="margin-top:20px"><label for="upload-tags">标签（可选）</label><input id="upload-tags" maxlength="250" placeholder="例如：产品、封面、夏季活动"></div><div class="field"><label for="upload-library">归入素材库（选填）</label><select id="upload-library">${libraryPicker('assets',libraryScope.assets,'不归入')}</select></div><p class="privacy-note">文件只留在当前页面，不会上传，关闭后不保留。</p>`,button('取消','close-modal')+button('导入素材','submit-upload','','primary'));$('#upload-file').addEventListener('change',()=>{const f=$('#upload-file').files[0];$('#selected-file').textContent=f?`${f.name}（${bytes(f.size)}）`:''})}
+function uploadModal(){modal('导入本机素材',`<div class="file-drop">${icon('upload')}<p>选择要放入素材库的文件</p><small>支持图片、音视频、文本与 PDF，视频最大 500 MB，其他文件最大 20 MB</small><input id="upload-file" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.mp3,.wav,.txt,.md,.pdf" aria-label="选择素材文件"></div><div id="selected-file" class="selected-file"></div><div class="field" style="margin-top:20px"><label for="upload-tags">标签（可选）</label><input id="upload-tags" maxlength="250" placeholder="例如：产品、封面、夏季活动"></div><div class="field"><label for="upload-library">归入素材库（选填）</label><select id="upload-library">${libraryPicker('assets',libraryScope.assets,'不归入')}</select></div><p class="privacy-note">文件只留在当前页面，刷新后不保留。</p>`,button('取消','close-modal')+button('导入素材','submit-upload','','primary'));$('#upload-file').addEventListener('change',()=>{const f=$('#upload-file').files[0];$('#selected-file').textContent=f?`${f.name}（${bytes(f.size)}）`:''})}
 async function submitModal(fn){const btn=$('.modal-footer .primary');if(btn)btn.disabled=true;try{await fn();closeModal();await load();dirty=false}catch(error){const box=$('.modal-error');if(box)box.textContent=error.message;else toast(error.message)}finally{if(btn)btn.disabled=false}}
 function downloadText(text,name){const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-async function handle(action,el){if(action.startsWith('wordpress-auto-'))return wordpressAutoAction(action,el);if(action.startsWith('douyin-publish-'))return douyinPublishAction(action,el);if(action.startsWith('channel-'))return channelAction(action,el);if(action.startsWith('account-cli-'))return accountGrantAction(action,el);if(action.startsWith('workspace-auth-'))return workspaceAuthAction(action,el);if(action.startsWith('service-'))return workspaceServiceAction(action,el);if(action.startsWith('leads-'))return leadAction(action,el);if(action.startsWith('assistant-'))return assistantAction(action,el);if(action.startsWith('radar-')||action.startsWith('brand-'))return insightAction(action,el);if(action.startsWith('avatars-'))return avatarAction(action,el);if(action.startsWith('voices-'))return voicesAction(action,el);if(action.startsWith('video-'))return videoAction(action,el);if(action.startsWith('remix-'))return remixAction(action,el);if(action.startsWith('images-'))return imageAction(action,el);if(action.startsWith('speech-'))return speechAction(action,el);if(action.startsWith('library-'))return libraryAction(action,el);if(action.startsWith('wechat-'))return wechatAction(action,el);if(action.startsWith('sourcing-'))return sourcingAction(action,el);if(action.startsWith('release-'))return releaseAction(action,el);if(action.startsWith('agent-'))return agentAction(action,el);switch(action){
+async function handle(action,el){
+if(action==='demo-package')return $('#demo-about').click();
+if(action.startsWith('draft-'))return draftAction(action,el);
+if(action.startsWith('wordpress-auto-'))return wordpressAutoAction(action,el);if(action.startsWith('douyin-publish-'))return douyinPublishAction(action,el);if(action.startsWith('channel-'))return channelAction(action,el);if(action.startsWith('account-cli-'))return accountGrantAction(action,el);if(action.startsWith('workspace-auth-'))return workspaceAuthAction(action,el);if(action.startsWith('service-'))return workspaceServiceAction(action,el);if(action.startsWith('leads-'))return leadAction(action,el);if(action.startsWith('assistant-'))return assistantAction(action,el);if(action.startsWith('radar-')||action.startsWith('brand-'))return insightAction(action,el);if(action.startsWith('avatars-'))return avatarAction(action,el);if(action.startsWith('voices-'))return voicesAction(action,el);if(action.startsWith('video-'))return videoAction(action,el);if(action.startsWith('remix-'))return remixAction(action,el);if(action.startsWith('images-'))return imageAction(action,el);if(action.startsWith('speech-'))return speechAction(action,el);if(action.startsWith('library-'))return libraryAction(action,el);if(action.startsWith('wechat-'))return wechatAction(action,el);if(action.startsWith('sourcing-'))return sourcingAction(action,el);if(action.startsWith('release-'))return releaseAction(action,el);if(action.startsWith('agent-'))return agentAction(action,el);if(action.startsWith('ai-'))return aiAction(action,el);switch(action){
 case 'environment-open':environmentModal();break;
 case 'environment-refresh':await refreshEnvironment();break;
 case 'operations-period':await refreshOperations(el.dataset.id);break;
 case 'operations-refresh':await refreshOperations();break;
 case 'menu':{const opened=$('.shell').classList.toggle('menu-open');el.setAttribute('aria-expanded',String(opened));break;}
 case 'nav-group':toggleGroup(el.dataset.id);break;
-case 'show-more':shown+=pageSize;render();break;
-case 'todo-all':homeView.all=!homeView.all;render();break;
+case 'show-more':{
+  const group=el.dataset.queue;
+  if(group)queueLimits.set(group,(queueLimits.get(group)||pageSize)+pageSize);
+  else shown+=pageSize;
+  render();break;
+}
+case 'todo-all':homeView.all=!homeView.all;$('.todo').outerHTML=todoList(todoItems());$('[data-action="todo-all"]')?.focus({preventScroll:true});break;
 case 'close-modal':closeModal();break;
 case 'new-content':go('create');break;
 case 'edit-content':go('create',el.dataset.id);break;
 case 'save-content':await saveContent();break;
 case 'generate':await saveContent(true);break;
-case 'configure-ai':closeModal();go('settings');break;
+case 'configure-ai':await configureFromDraft();break;
 case 'create-from-modal':closeModal();go('create');break;
 case 'template':{const item=templates[Number(el.dataset.index)];if(dirty&&$('#prompt').value.trim()){toast('需求框里已有内容，请先保存或清空，再用模板。');return}selectedKind=item.kind;$$('[data-kind]').forEach(x=>x.classList.toggle('active',x.dataset.kind===selectedKind));$('#platform').value=item.platform;$('#prompt').value=item.text;$('#prompt').dispatchEvent(new Event('input'));$('#prompt').focus();break}
 case 'copy-body':{const body=$('#body')?.value||'';if(!body){toast('正文还是空的。');break}try{await navigator.clipboard.writeText(body);toast('正文已复制。')}catch{const output=$('#body');output.focus();output.select();toast('已选中正文，按 Ctrl+C 复制。')}break}
 case 'download-content':{const d=itemData();if(!d.body){toast('请先填写正文。');break}downloadText('# '+d.title+'\n\n'+d.body,d.title.replace(/[<>:"/\\|?*]/g,'_')+'.md');break}
 case 'new-knowledge':knowledgeModal();break;
-case 'edit-knowledge':knowledgeModal(el.dataset.id);break;
+case 'edit-knowledge':await knowledgeModal(el.dataset.id);break;
 case 'submit-knowledge':await submitModal(async()=>{await api('knowledge',{...(el.dataset.id?{id:el.dataset.id}:{}),title:$('#knowledge-title').value,body:$('#knowledge-body').value,library_id:$('#knowledge-library').value});toast('知识已保存。')});break;
 case 'new-account':accountModal();break;
 case 'submit-account':await submitModal(async()=>{await api('accounts',{name:$('#account-name').value,platform:$('#account-platform').value,note:$('#account-note').value});toast('账号资料已保存。')});break;
 case 'plan-content':publicationModal(el.dataset.id);break;
 case 'new-publication':publicationModal();break;
-case 'queue-editor':{let id=route.id;if(dirty||!id){id=await saveContent()}if(id&&id!=='list'){if(!canPlanPublication(id)){toast('请先通过作品审核。');return}publicationModal(id)}break}
-case 'submit-publication':await submitModal(async()=>{await api('publications',{content_id:$('#publication-content').value,platform:$('#publication-platform').value,account_id:$('#publication-account').value,scheduled_at:$('#publication-time').value,note:$('#publication-note').value});toast('发布计划已保存。')});break;
+case 'queue-editor':await queueEdited();break;
+case 'submit-publication':await submitModal(async()=>{
+  const selected=$('#publication-content').value;
+  if($('#draft-proof').dataset.id!==selected||!$('#proof-check')?.checked)throw new Error('请先核对正文、目标平台和账号。');
+  await api('publications',{content_id:selected,version:Number($('#draft-proof').dataset.version),platform:$('#publication-platform').value,account_id:$('#publication-account').value,scheduled_at:$('#publication-time').value,note:$('#publication-note').value});
+  toast('演示计划已保存在当前浏览器，不会对外发布。')
+});break;
 case 'mark-published':{const record=state.publications.find(x=>x.id===el.dataset.id);confirmModal(record.status==='published'?'撤回发布标记？':'确认已经手动发布？',record.status==='published'?'这条计划将重新显示为待发布。':'只有你已在目标平台完成发布后，才应做此标记。本操作不会上传内容。',record.status==='published'?'撤回标记':'已完成手动发布',async()=>{await api('publication-status',{id:record.id,status:record.status==='published'?'pending':'published'});await load();toast('发布标记已更新。')});break}
 case 'upload':uploadModal();break;
 case 'submit-upload':await submitModal(async()=>{
@@ -6189,34 +8164,23 @@ case 'submit-upload':await submitModal(async()=>{
     toast('素材已导入，关闭页面后不保留。');
   } finally { el.textContent=label; }
 });break;
-case 'delete':{const table=el.dataset.table;const item=state[table].find(x=>x.id===el.dataset.id);if(!item)break;const name=item.title||item.name||'这条发布计划';confirmModal('删除这条记录？',`“${name}”将从演示里删除。可在“下载完整版”里恢复示例内容。`,'确认删除',async()=>{await api(table+'/'+item.id,null,'DELETE');await load();toast('记录已删除。')},{danger:true});break}
-case 'save-settings':{el.disabled=true;try{await api('settings',{base_url:$('#base-url').value,model:$('#model').value,api_key:$('#api-key').value});dirty=false;await load();toast('AI 连接已保存。首次生成时会验证服务是否可用。')}finally{el.disabled=false}break}
-case 'clear-key':confirmModal('清除 API Key？','清除后，AI 生成会暂停，直到重新填写 Key。','清除 Key',async()=>{await api('settings',{base_url:state.settings.base_url,model:state.settings.model,clear_key:true});dirty=false;await load();toast('API Key 已清除。')});break;
-case 'search-result':if(el.dataset.pageResult==='create')go('create',el.dataset.id);else if(el.dataset.pageResult==='knowledge'){go('knowledge');knowledgeModal(el.dataset.id)}else{go('library');if(route.page==='library')libraryAction('library-preview',el)}break;
+case 'delete':{const table=el.dataset.table;const item=state[table].find(x=>x.id===el.dataset.id);if(!item)break;const name=item.title||item.name||'这条发布计划';confirmModal('删除这条记录？',`“${name}”将从浏览器中删除，此操作无法撤销。${table==='assets'?'用它做过的任务会保留记录，但不能再查看这个文件。':table==='publications'?'关联的复盘读数也会删除。':''}`,'确认删除',async()=>{await api(table+'/'+item.id,null,'DELETE');if(table==='assets')forgetJobs();await load();toast('记录已删除。')},{danger:true});break}
+case 'search-result':if(el.dataset.pageResult==='create')go('create',el.dataset.id);else if(el.dataset.pageResult==='knowledge'){go('knowledge');if(route.page==='knowledge')await knowledgeModal(el.dataset.id)}else{go('library');if(route.page==='library')libraryAction('library-preview',el)}break;
 }}
-document.addEventListener('click',async event=>{const target=event.target.closest('button[data-action],button[data-page],button[data-kind],button[data-filter]');if(!event.target.closest('.global-search'))closeSearch();const link=event.target.closest('a[href^="#"]');if(link&&!event.ctrlKey&&!event.metaKey){if(link.matches('.search-result'))closeSearch(true);if(dirty){event.preventDefault();const [page,id]=link.hash.slice(1).split('/');return go(page,id||null)}}if(!target)return;try{if(target.dataset.page){go(target.dataset.page);return}if(target.dataset.kind){if(currentItem()?.status==='generating')return;selectedKind=target.dataset.kind;$$('[data-kind]').forEach(x=>x.classList.toggle('active',x.dataset.kind===selectedKind));dirty=true;$('#unsaved')?.classList.remove('hidden');return}if(target.dataset.filter){filter=target.dataset.filter;shown=pageSize;render();return}await handle(target.dataset.action,target)}catch(error){toast(error.message||'操作未完成，请重试。')}});
-document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search')?.focus()}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'&&$('#prompt')){event.preventDefault();saveContent().catch(e=>toast(e.message))}const modalBox=$('.modal');if(modalBox&&event.key==='Escape'){closeModal();return}if(modalBox&&event.key==='Tab'){const focusables=$$('button:not(:disabled),input,textarea,select,a[href]',modalBox);const first=focusables[0],last=focusables.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+document.addEventListener('click',async event=>{const target=event.target.closest('button[data-action],button[data-page],button[data-kind],button[data-filter]');if(!event.target.closest('.global-search'))closeSearch();const link=event.target.closest('a[href^="#"]');if(link&&!event.ctrlKey&&!event.metaKey){if(link.matches('.search-result'))closeSearch(true);if(dirty){event.preventDefault();const [page,id]=link.hash.slice(1).split('/');return go(page,id||null)}}if(!target)return;try{if(target.dataset.page){go(target.dataset.page);return}if(target.dataset.kind){if(currentItem()?.status==='generating')return;selectedKind=target.dataset.kind;$$('[data-kind]').forEach(x=>x.classList.toggle('active',x.dataset.kind===selectedKind));writerChanged();return}if(target.dataset.filter){filter=target.dataset.filter;shown=pageSize;queueLimits.clear();render();return}await handle(target.dataset.action,target)}catch(error){toast(error.message||'操作未完成，请重试。')}});
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('#global-search')?.focus()}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'&&$('#prompt')&&!$('.modal')){event.preventDefault();saveContent().catch(e=>toast(e.message))}const modalBox=$('.modal');if(modalBox&&event.key==='Escape'){closeModal();return}if(modalBox&&event.key==='Tab'){const focusables=$$('button:not(:disabled),input,textarea,select,a[href]',modalBox);const first=focusables[0],last=focusables.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
 document.addEventListener('click',event=>{if(event.target.matches?.('.shell.menu-open')){event.target.classList.remove('menu-open');$('.mobile-menu')?.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){$('.shell')?.classList.remove('menu-open');$('.mobile-menu')?.setAttribute('aria-expanded','false')}});
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
-window.addEventListener('hashchange',()=>{const next=readRoute();if(next.page===route.page&&next.id===route.id)return;if(dirty){location.hash=route.page+(route.id?'/'+route.id:'');toast('请先保存当前修改，再切换页面。');return}route=next;filter='all';search='';shown=pageSize;selectedKind=currentItem()?.kind||'图文文案';render();freshen()});
-setInterval(async()=>{
-  if(refreshPending||workspaceLocked||!state.content.some(x=>x.status==='generating')||$('.modal')||dirty)return;
-  refreshPending=true;
-  try {
-    const waiting=state.content.filter(x=>x.status==='generating').map(x=>x.id);
-    await load(false);
-    const finished=waiting.some(id=>contentById(id)?.status!=='generating');
-    if(finished&&['home','create','agents','publish'].includes(route.page)&&!editing()&&!dirty&&!$('.modal'))render();else syncShell();
-    if(waiting.some(id=>contentById(id)?.status==='ready'))toast('AI 正文已生成，请审核后保存。');
-  } catch {} finally {refreshPending=false;}
-},2500);
+window.addEventListener('hashchange',()=>{const next=readRoute();if(next.page===route.page&&next.id===route.id)return;if(dirty||draftBusy()){location.hash=route.page+(route.id?'/'+route.id:'');toast('请先保存当前修改，再切换页面。');return}resetWriter();route=next;filter='all';search='';shown=pageSize;queueLimits.clear();selectedKind=currentItem()?.kind||'图文文案';render();freshen(true)});
+setInterval(refreshWritingJobs,2500);
 route=readRoute();load().catch(error=>{$('#app').innerHTML=`<div class="boot"><h1>工作台未能打开</h1><p class="muted">${esc(error.message)}</p><p>请双击“启动星轨.vbs”后刷新。</p></div>`});
+
 
 /* 演示条与下载说明 --------------------------------------------------------- */
 {
   const info=DEMO.package;
-  document.body.insertAdjacentHTML('afterbegin',`<div class="demo-bar" role="region" aria-label="网页演示说明"><span><b>网页演示</b><span class="demo-long">内容均为虚构示例，修改只保存在这个浏览器。</span><span class="demo-short">内容均为虚构示例</span></span>
+  document.body.insertAdjacentHTML('afterbegin',`<div class="demo-bar" role="region" aria-label="网页演示说明"><span><b>网页演示</b><span class="demo-long">预置内容为虚构示例，修改仅存此浏览器。</span><span class="demo-short">示例内容为虚构</span></span>
     <button type="button" class="btn small" id="demo-about">下载完整版</button></div>`);
   $('#demo-about').addEventListener('click',()=>{
     modal('星轨完整版',`<p class="modal-message">完整版在 Windows 电脑上运行，需要 Python 3.10 以上。AI、图片和视频要另外安装或连接模型，平台发布要自己授权。</p>
@@ -6231,9 +8195,9 @@ route=readRoute();load().catch(error=>{$('#app').innerHTML=`<div class="boot"><h
   });
   /* 演示页不接收服务地址、密钥和密码 */
   const guard=()=>{
-    for(const field of $$('#base-url,#model,#api-key,.main input[type="password"]'))if(!field.disabled){field.disabled=true;field.value='';field.placeholder='完整版可用';}
+    for(const field of $$('#base-url,#model,#api-key,input[type="password"]'))if(!field.disabled){field.disabled=true;field.value='';field.placeholder='完整版可用';}
     for(const control of $$('[data-action="save-settings"],[data-action="clear-key"],#workspace-password-form button,[data-action="workspace-auth-stop"]'))if(!control.disabled)control.disabled=true;
   };
-  new MutationObserver(guard).observe($('#app'),{childList:true,subtree:true});
+  new MutationObserver(guard).observe(document.body,{childList:true,subtree:true});
   guard();
 }
