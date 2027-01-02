@@ -46,7 +46,11 @@ export default function VideoPreviewGrid({ videos, watchVideoLabel, openOriginal
                 <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/30 via-cyan-500/20 to-fuchsia-500/30" />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-              <span className="absolute inset-0 flex items-center justify-center">
+              <span
+                className={`absolute inset-0 flex ${
+                  video.playButton === "corner" ? "items-end justify-end p-3" : "items-center justify-center"
+                }`}
+              >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-transform duration-300 sm:group-hover:scale-110">
                   <Play className="h-5 w-5 fill-white translate-x-0.5" />
                 </span>

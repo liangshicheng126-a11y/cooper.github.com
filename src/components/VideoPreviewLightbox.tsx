@@ -12,6 +12,8 @@ export type VideoPreviewItem = {
   mp4Url?: string;
   poster?: string;
   fallbackHref?: string;
+  /** 播放按钮位置，默认正中；封面中间有文字时用 corner（右下角） */
+  playButton?: "center" | "corner";
 };
 
 type Props = {
