@@ -168,6 +168,12 @@ export default function ProjectDetailClient({
         poster: "/videos/thumbnails/pulse-68.jpg",
         fallbackHref: "https://xhslink.com/o/A5eP2LMyyG7",
       },
+      {
+        title: t.media.videoTitles[9],
+        href: "https://xhslink.com/o/7rLL2GFNMIo",
+        poster: "/videos/thumbnails/end-of-ai.jpg",
+        fallbackHref: "https://xhslink.com/o/7rLL2GFNMIo",
+      },
     ],
   };
   const hasVideoPreview = Boolean(videoByProject[id]?.length);
