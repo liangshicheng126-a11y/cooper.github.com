@@ -171,7 +171,7 @@ export default function ProjectDetailClient({
       {
         title: t.media.videoTitles[9],
         href: "https://xhslink.com/o/7rLL2GFNMIo",
-        poster: "/videos/thumbnails/end-of-ai.jpg",
+        poster: "/videos/thumbnails/end-of-ai-code.jpg",
         fallbackHref: "https://xhslink.com/o/7rLL2GFNMIo",
       },
     ],
